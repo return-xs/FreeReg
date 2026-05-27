@@ -102,6 +102,8 @@ class pipeline_match():
             raise TypeError('Wrong se3 solver type! use se3/pnp/se3_force/essential')
 
     def feature_pca_and_aggregate(self, sitem, titem, sid, tid):
+        # sitem：源帧，来自 rgb
+        # titem：目标帧，来自 depth
         sf_merge, tf_merge = [], []
         for i in range(len(self.rgb_ftype)):
             rgbf = self.rgb_ftype[i]
