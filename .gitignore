@@ -20,3 +20,11 @@ data/**/*.zip
 data/**/*.png
 data/**/*.txt
 !data/demo/*
+.aris
+.claude
+.github
+research-wiki
+refine-logs
+research
+output
+logs
