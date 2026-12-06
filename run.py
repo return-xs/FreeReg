@@ -71,7 +71,10 @@ if __name__ == '__main__':
     name2dataset={
         '3dmatch':f'config/3dmatch.yaml',
         'scannet':f'config/scannet.yaml',
-        'kitti':f'config/kitti.yaml'
+        'kitti':f'config/kitti.yaml',
+        'kitti_odom00':f'config/kitti_odom00.yaml',
+        'kitti_odom05':f'config/kitti_odom05.yaml',
+        'kitti_odom07':f'config/kitti_odom07.yaml'
     }
     
     if args.type in ['dg']:

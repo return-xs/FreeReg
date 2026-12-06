@@ -1,0 +1,5 @@
+[
+ {"key": "3dmatch|sun3d-hotel_umd-maryland_hotel3|3|5", "ds": "3dmatch", "scene": "sun3d-hotel_umd-maryland_hotel3", "q": "3", "t": "5"},
+ {"key": "scannet|scene0224_00|4|7", "ds": "scannet", "scene": "scene0224_00", "q": "4", "t": "7"},
+ {"key": "kitti|2011_09_26_drive_0005_sync|21|23", "ds": "kitti", "scene": "2011_09_26_drive_0005_sync", "q": "21", "t": "23"}
+]

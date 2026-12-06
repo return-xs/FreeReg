@@ -1,0 +1,216 @@
+{
+ "occlusion_matching": [
+  {
+   "title": "CFTrack: Enhancing Lightweight Visual Tracking through Contrastive Learning and Feature Matching",
+   "published": "2025-02-27",
+   "id": "2502.19705v1",
+   "abs": "Achieving both efficiency and strong discriminative ability in lightweight visual tracking is a challenge, especially on mobile and edge devices with limited computational resources. Conventional lightweight trackers often struggle with robustness under occlus"
+  },
+  {
+   "title": "MaskFlownet: Asymmetric Feature Matching with Learnable Occlusion Mask",
+   "published": "2020-03-24",
+   "id": "2003.10955v2",
+   "abs": "Feature warping is a core technique in optical flow estimation; however, the ambiguity caused by occluded areas during warping is a major problem that remains unsolved. In this paper, we propose an asymmetric occlusion-aware feature matching module, which can "
+  },
+  {
+   "title": "Unsupervised Light Field Depth Estimation via Multi-view Feature Matching with Occlusion Prediction",
+   "published": "2023-01-20",
+   "id": "2301.08433v2",
+   "abs": "Depth estimation from light field (LF) images is a fundamental step for numerous applications. Recently, learning-based methods have achieved higher accuracy and efficiency than the traditional methods. However, it is costly to obtain sufficient depth labels f"
+  },
+  {
+   "title": "Learning Feature Recovery Transformer for Occluded Person Re-identification",
+   "published": "2023-01-05",
+   "id": "2301.01879v1",
+   "abs": "One major issue that challenges person re-identification (Re-ID) is the ubiquitous occlusion over the captured persons. There are two main challenges for the occluded person Re-ID problem, i.e., the interference of noise during feature matching and the loss of"
+  },
+  {
+   "title": "Continuous Marine Tracking via Autonomous UAV Handoff",
+   "published": "2025-07-17",
+   "id": "2507.12763v1",
+   "abs": "This paper introduces an autonomous UAV vision system for continuous, real-time tracking of marine animals, specifically sharks, in dynamic marine environments. The system integrates an onboard computer with a stabilised RGB-D camera and a custom-trained OSTra"
+  },
+  {
+   "title": "PoseTrackReID: Dataset Description",
+   "published": "2020-11-12",
+   "id": "2011.06243v1",
+   "abs": "Current datasets for video-based person re-identification (re-ID) do not include structural knowledge in form of human pose annotations for the persons of interest. Nonetheless, pose information is very helpful to disentangle useful feature information from ba"
+  },
+  {
+   "title": "Real-time Surface Deformation Recovery from Stereo Videos",
+   "published": "2020-07-16",
+   "id": "2007.08576v1",
+   "abs": "Tissue deformation during the surgery may significantly decrease the accuracy of surgical navigation systems. In this paper, we propose an approach to estimate the deformation of tissue surface from stereo videos in real-time, which is capable of handling occl"
+  },
+  {
+   "title": "The Role of Cyclopean-Eye in Stereo Vision",
+   "published": "2025-06-26",
+   "id": "2506.20900v1",
+   "abs": "This work investigates the geometric foundations of modern stereo vision systems, with a focus on how 3D structure and human-inspired perception contribute to accurate depth reconstruction. We revisit the Cyclopean Eye model and propose novel geometric constra"
+  }
+ ],
+ "illum_matching": [
+  {
+   "title": "A Resilient Image Matching Method with an Affine Invariant Feature Detector and Descriptor",
+   "published": "2017-12-29",
+   "id": "1802.09623v1",
+   "abs": "Image feature matching is to seek, localize and identify the similarities across the images. The matched local features between different images can indicate the similarities of their content. Resilience of image feature matching to large view point changes is"
+  },
+  {
+   "title": "A Feature Matching Method Based on Multi-Level Refinement Strategy",
+   "published": "2024-02-21",
+   "id": "2402.13488v2",
+   "abs": "Feature matching is a fundamental and crucial process in visual SLAM, and precision has always been a challenging issue in feature matching. In this paper, based on a multi-level fine matching strategy, we propose a new feature matching method called KTGP-ORB."
+  },
+  {
+   "title": "Scene-Aware Feature Matching",
+   "published": "2023-08-19",
+   "id": "2308.09949v2",
+   "abs": "Current feature matching methods focus on point-level matching, pursuing better representation learning of individual features, but lacking further understanding of the scene. This results in significant performance degradation when handling challenging scenes"
+  },
+  {
+   "title": "Local Feature Extraction from Salient Regions by Feature Map Transformation",
+   "published": "2023-01-25",
+   "id": "2301.10413v1",
+   "abs": "Local feature matching is essential for many applications, such as localization and 3D reconstruction. However, it is challenging to match feature points accurately in various camera viewpoints and illumination conditions. In this paper, we propose a framework"
+  },
+  {
+   "title": "Benchmarking Visual Feature Representations for LiDAR-Inertial-Visual Odometry Under Challenging Conditions",
+   "published": "2026-03-19",
+   "id": "2603.18589v1",
+   "abs": "Accurate localization in autonomous driving is critical for successful missions including environmental mapping and survivor searches. In visually challenging environments, including low-light conditions, overexposure, illumination changes, and high parallax, "
+  },
+  {
+   "title": "AirVO: An Illumination-Robust Point-Line Visual Odometry",
+   "published": "2022-12-15",
+   "id": "2212.07595v3",
+   "abs": "This paper proposes an illumination-robust visual odometry (VO) system that incorporates both accelerated learning-based corner point algorithms and an extended line feature algorithm. To be robust to dynamic illumination, the proposed system employs the convo"
+  },
+  {
+   "title": "LIFE: Lighting Invariant Flow Estimation",
+   "published": "2021-04-07",
+   "id": "2104.03097v2",
+   "abs": "We tackle the problem of estimating flow between two images with large lighting variations. Recent learning-based flow estimation frameworks have shown remarkable performance on image pairs with small displacement and constant illuminations, but cannot work we"
+  },
+  {
+   "title": "A Novel Intrinsic Image Decomposition Method to Recover Albedo for Aerial Images in Photogrammetry Processing",
+   "published": "2022-04-08",
+   "id": "2204.04142v1",
+   "abs": "Recovering surface albedos from photogrammetric images for realistic rendering and synthetic environments can greatly facilitate its downstream applications in VR/AR/MR and digital twins. The textured 3D models from standard photogrammetric pipelines are subop"
+  }
+ ],
+ "tta_depth": [
+  {
+   "title": "Test-Time Adaptation for Height Completion via Self-Supervised ViT Features and Monocular Foundation Models",
+   "published": "2026-04-02",
+   "id": "2604.02009v1",
+   "abs": "Accurate digital surface models (DSMs) are essential for many geospatial applications, including urban monitoring, environmental analyses, infrastructure management, and change detection. However, large-scale DSMs frequently contain incomplete or outdated regi"
+  },
+  {
+   "title": "FOCUS: Frequency-Optimized Conditioning of DiffUSion Models for mitigating catastrophic forgetting during Test-Time Adaptation",
+   "published": "2025-08-20",
+   "id": "2508.14437v1",
+   "abs": "Test-time adaptation enables models to adapt to evolving domains. However, balancing the tradeoff between preserving knowledge and adapting to domain shifts remains challenging for model adaptation methods, since adapting to domain shifts can induce forgetting"
+  }
+ ],
+ "overlap_reg": [
+  {
+   "title": "MT-PCR: Leveraging Modality Transformation for Large-Scale Point Cloud Registration with Limited Overlap",
+   "published": "2025-03-17",
+   "id": "2503.12833v1",
+   "abs": "Large-scale scene point cloud registration with limited overlap is a challenging task due to computational load and constrained data acquisition. To tackle these issues, we propose a point cloud registration method, MT-PCR, based on Modality Transformation. MT"
+  },
+  {
+   "title": "SG-PGM: Partial Graph Matching Network with Semantic Geometric Fusion for 3D Scene Graph Alignment and Its Downstream Tasks",
+   "published": "2024-03-28",
+   "id": "2403.19474v1",
+   "abs": "Scene graphs have been recently introduced into 3D spatial understanding as a comprehensive representation of the scene. The alignment between 3D scene graphs is the first step of many downstream tasks such as scene graph aided point cloud registration, mosaic"
+  },
+  {
+   "title": "DIPR: Efficient Point Cloud Registration via Dynamic Iteration",
+   "published": "2023-12-05",
+   "id": "2312.02877v2",
+   "abs": "Point cloud registration (PCR) is an essential task in 3D vision. Existing methods achieve increasingly higher accuracy. However, a large proportion of non-overlapping points in point cloud registration consume a lot of computational resources while negatively"
+  },
+  {
+   "title": "Overlap Bias Matching is Necessary for Point Cloud Registration",
+   "published": "2023-08-18",
+   "id": "2308.09364v1",
+   "abs": "Point cloud registration is a fundamental problem in many domains. Practically, the overlap between point clouds to be registered may be relatively small. Most unsupervised methods lack effective initial evaluation of overlap, leading to suboptimal registratio"
+  },
+  {
+   "title": "CorrI2P: Deep Image-to-Point Cloud Registration via Dense Correspondence",
+   "published": "2022-07-12",
+   "id": "2207.05483v3",
+   "abs": "Motivated by the intuition that the critical step of localizing a 2D image in the corresponding 3D point cloud is establishing 2D-3D correspondence between them, we propose the first feature-based dense correspondence framework for addressing the image-to-poin"
+  },
+  {
+   "title": "3D Focusing-and-Matching Network for Multi-Instance Point Cloud Registration",
+   "published": "2024-11-12",
+   "id": "2411.07740v2",
+   "abs": "Multi-instance point cloud registration aims to estimate the pose of all instances of a model point cloud in the whole scene. Existing methods all adopt the strategy of first obtaining the global correspondence and then clustering to obtain the pose of each in"
+  },
+  {
+   "title": "Point Cloud Registration using Representative Overlapping Points",
+   "published": "2021-07-06",
+   "id": "2107.02583v1",
+   "abs": "3D point cloud registration is a fundamental task in robotics and computer vision. Recently, many learning-based point cloud registration methods based on correspondences have emerged. However, these methods heavily rely on such correspondences and meet great "
+  },
+  {
+   "title": "Memory-Efficient Point Cloud Registration via Overlapping Region Sampling",
+   "published": "2024-10-29",
+   "id": "2410.21753v1",
+   "abs": "Recent advances in deep learning have improved 3D point cloud registration but increased graphics processing unit (GPU) memory usage, often requiring preliminary sampling that reduces accuracy. We propose an overlapping region sampling method to reduce memory "
+  }
+ ],
+ "freq_matching": [
+  {
+   "title": "JamMa: Ultra-lightweight Local Feature Matching with Joint Mamba",
+   "published": "2025-03-05",
+   "id": "2503.03437v1",
+   "abs": "Existing state-of-the-art feature matchers capture long-range dependencies with Transformers but are hindered by high spatial complexity, leading to demanding training and highlatency inference. Striking a better balance between performance and efficiency rema"
+  },
+  {
+   "title": "Match and Locate: low-frequency monocular odometry based on deep feature matching",
+   "published": "2023-11-16",
+   "id": "2311.10034v1",
+   "abs": "Accurate and robust pose estimation plays a crucial role in many robotic systems. Popular algorithms for pose estimation typically rely on high-fidelity and high-frequency signals from various sensors. Inclusion of these sensors makes the system less affordabl"
+  },
+  {
+   "title": "Single image super-resolution based on trainable feature matching attention network",
+   "published": "2024-05-29",
+   "id": "2405.18872v1",
+   "abs": "Convolutional Neural Networks (CNNs) have been widely employed for image Super-Resolution (SR) in recent years. Various techniques enhance SR performance by altering CNN structures or incorporating improved self-attention mechanisms. Interestingly, these advan"
+  },
+  {
+   "title": "SGCNeRF: Few-Shot Neural Rendering via Sparse Geometric Consistency Guidance",
+   "published": "2024-04-01",
+   "id": "2404.00992v3",
+   "abs": "Neural Radiance Field (NeRF) technology has made significant strides in creating novel viewpoints. However, its effectiveness is hampered when working with sparsely available views, often leading to performance dips due to overfitting. FreeNeRF attempts to ove"
+  },
+  {
+   "title": "Deep Online Video Stabilization",
+   "published": "2018-02-22",
+   "id": "1802.08091v1",
+   "abs": "Video stabilization technique is essential for most hand-held captured videos due to high-frequency shakes. Several 2D-, 2.5D- and 3D-based stabilization techniques are well studied, but to our knowledge, no solutions based on deep neural networks had been pro"
+  },
+  {
+   "title": "HiFi-GAN: High-Fidelity Denoising and Dereverberation Based on Speech Deep Features in Adversarial Networks",
+   "published": "2020-06-10",
+   "id": "2006.05694v2",
+   "abs": "Real-world audio recordings are often degraded by factors such as noise, reverberation, and equalization distortion. This paper introduces HiFi-GAN, a deep learning method to transform recorded speech to sound as though it had been recorded in a studio. We use"
+  },
+  {
+   "title": "DSVO: Direct Stereo Visual Odometry",
+   "published": "2018-09-19",
+   "id": "1810.03963v2",
+   "abs": "This paper proposes a novel approach to stereo visual odometry without stereo matching. It is particularly robust in scenes of repetitive high-frequency textures. Referred to as DSVO (Direct Stereo Visual Odometry), it operates directly on pixel intensities, w"
+  },
+  {
+   "title": "Nonlinear Intensity Sonar Image Matching based on Deep Convolution Features",
+   "published": "2021-11-17",
+   "id": "2111.08994v3",
+   "abs": "With the continuous development of underwater vision technology, more and more remote sensing images could be obtained. In the underwater scene, sonar sensors are currently the most effective remote perception devices, and the sonar images captured by them cou"
+  }
+ ]
+}

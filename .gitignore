@@ -4,27 +4,48 @@
 */*/*/.DS*
 */*/*/*/.DS*
 */*/*/*/*/.DS*
-__pycache__
-*/__pycache__
-*/*/__pycache__
-*/*/*/__pycache__
-*/*/*/*/__pycache__
-*/*/*/*/*/__pycache__
+
+# Python
+__pycache__/
+*.py[cod]
+
+# 权重、缓存、压缩包
 *.npy
 *.pth
-*.npz
-*.py[cod]
 *.pt
 *.ckpt
-data/**/*.zip
-data/**/*.png
-data/**/*.txt
-!data/demo/*
-.aris
-.claude
-.github
-research-wiki
-refine-logs
-research
-output
-logs
+*.npz
+*.zip
+*.tar
+*.tar.gz
+
+# 图表与论文 PDF 不入库（文字记录另存 Markdown）
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.webp
+*.pdf
+
+# 数据只保留 demo；其余数据集不入库
+data/*
+!data/demo/
+!data/demo/**
+
+# 运行产物、缓存、临时检索草稿
+output/
+logs/
+tmp/
+demo/
+.aris/
+.github/
+.claude/
+.scratch_lit/
+research/
+research-wiki/.tmp_notes/
+*.log
+tale_features*/
+tale_features_odom*/
+
+# 文献：只存笔记与检索记录，不存 PDF 库
+research-wiki/pdf-library/

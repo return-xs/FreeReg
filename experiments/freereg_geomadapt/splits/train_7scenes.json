@@ -1,0 +1,5506 @@
+[
+ {
+  "scene": "chess",
+  "source": {
+   "seq": "seq-01",
+   "idx": "000",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/chess/seq-01/color_000.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/chess/seq-01/depth_000.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/chess/seq-01/pose_000.txt"
+  },
+  "target": {
+   "seq": "seq-01",
+   "idx": "010",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/chess/seq-01/color_010.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/chess/seq-01/depth_010.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/chess/seq-01/pose_010.txt"
+  },
+  "gt": [
+   [
+    0.8221866581027509,
+    -0.23944086969023667,
+    0.5164465168799038,
+    -1.174581659195573
+   ],
+   [
+    0.49019948141871617,
+    0.7590409301276562,
+    -0.42848292170091823,
+    0.4017951053947719
+   ],
+   [
+    -0.2894088721336386,
+    0.6054455277568666,
+    0.7414378707673404,
+    -1.0110828103865308
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ]
+ },
+ {
+  "scene": "chess",
+  "source": {
+   "seq": "seq-01",
+   "idx": "013",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/chess/seq-01/color_013.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/chess/seq-01/depth_013.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/chess/seq-01/pose_013.txt"
+  },
+  "target": {
+   "seq": "seq-01",
+   "idx": "028",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/chess/seq-01/color_028.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/chess/seq-01/depth_028.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/chess/seq-01/pose_028.txt"
+  },
+  "gt": [
+   [
+    -0.15094984629591787,
+    0.6342208237629272,
+    -0.758322503619483,
+    1.2376730350402985
+   ],
+   [
+    -0.40631556371226685,
+    0.6595289553228817,
+    0.632467228069574,
+    -0.22985792221892765
+   ],
+   [
+    0.9012344105042907,
+    0.40356933332724926,
+    0.15812682460310198,
+    0.5644707080161224
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ]
+ },
+ {
+  "scene": "chess",
+  "source": {
+   "seq": "seq-05",
+   "idx": "021",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/chess/seq-05/color_021.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/chess/seq-05/depth_021.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/chess/seq-05/pose_021.txt"
+  },
+  "target": {
+   "seq": "seq-05",
+   "idx": "036",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/chess/seq-05/color_036.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/chess/seq-05/depth_036.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/chess/seq-05/pose_036.txt"
+  },
+  "gt": [
+   [
+    0.983951654202734,
+    -0.1586547109235816,
+    -0.08194895548066328,
+    0.3204724837757345
+   ],
+   [
+    0.10281847026689431,
+    0.8785847716295866,
+    -0.4664298169261869,
+    0.8466524914614562
+   ],
+   [
+    0.1459965056360081,
+    0.4505125030191986,
+    0.8807899696295007,
+    -0.7149052615447172
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ]
+ },
+ {
+  "scene": "chess",
+  "source": {
+   "seq": "seq-05",
+   "idx": "017",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/chess/seq-05/color_017.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/chess/seq-05/depth_017.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/chess/seq-05/pose_017.txt"
+  },
+  "target": {
+   "seq": "seq-05",
+   "idx": "027",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/chess/seq-05/color_027.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/chess/seq-05/depth_027.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/chess/seq-05/pose_027.txt"
+  },
+  "gt": [
+   [
+    0.3411435522729945,
+    0.3899919001192181,
+    -0.8552963317899891,
+    1.5800729621257752
+   ],
+   [
+    -0.39145743829617957,
+    0.8861890373104112,
+    0.24794371827420203,
+    -0.6223526847443365
+   ],
+   [
+    0.8546591059329165,
+    0.25021318866871006,
+    0.4549807487087001,
+    0.5115848998495943
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ]
+ },
+ {
+  "scene": "chess",
+  "source": {
+   "seq": "seq-05",
+   "idx": "010",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/chess/seq-05/color_010.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/chess/seq-05/depth_010.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/chess/seq-05/pose_010.txt"
+  },
+  "target": {
+   "seq": "seq-05",
+   "idx": "015",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/chess/seq-05/color_015.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/chess/seq-05/depth_015.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/chess/seq-05/pose_015.txt"
+  },
+  "gt": [
+   [
+    0.015263382372129642,
+    -0.7306219414734176,
+    0.6826172416174967,
+    0.07771772409660005
+   ],
+   [
+    0.5115272460978569,
+    0.5923100861265955,
+    0.6225318778065957,
+    -0.23309952356550834
+   ],
+   [
+    -0.8591614834460876,
+    0.3396766721297628,
+    0.3827618575734697,
+    1.136959961285954
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ]
+ },
+ {
+  "scene": "chess",
+  "source": {
+   "seq": "seq-02",
+   "idx": "003",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/chess/seq-02/color_003.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/chess/seq-02/depth_003.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/chess/seq-02/pose_003.txt"
+  },
+  "target": {
+   "seq": "seq-02",
+   "idx": "013",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/chess/seq-02/color_013.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/chess/seq-02/depth_013.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/chess/seq-02/pose_013.txt"
+  },
+  "gt": [
+   [
+    0.9191040646283555,
+    -0.14405643445438623,
+    0.36681486510491335,
+    -0.1904126471456104
+   ],
+   [
+    0.1897322938297715,
+    0.9775920315890986,
+    -0.09147603200220941,
+    0.09416724819371058
+   ],
+   [
+    -0.3454123543508301,
+    0.15366818217845643,
+    0.9258150239349308,
+    -0.15478450001562666
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ]
+ },
+ {
+  "scene": "chess",
+  "source": {
+   "seq": "seq-01",
+   "idx": "021",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/chess/seq-01/color_021.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/chess/seq-01/depth_021.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/chess/seq-01/pose_021.txt"
+  },
+  "target": {
+   "seq": "seq-01",
+   "idx": "026",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/chess/seq-01/color_026.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/chess/seq-01/depth_026.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/chess/seq-01/pose_026.txt"
+  },
+  "gt": [
+   [
+    0.09509620934122813,
+    0.1541694998407547,
+    -0.9834668704531194,
+    1.0755954463249835
+   ],
+   [
+    -0.3784076738232785,
+    0.9193838292104898,
+    0.10754289325424113,
+    -0.06454900156860832
+   ],
+   [
+    0.9207620227133074,
+    0.36191135303610705,
+    0.14577507442751017,
+    0.33772006302180907
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ]
+ },
+ {
+  "scene": "chess",
+  "source": {
+   "seq": "seq-06",
+   "idx": "023",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/chess/seq-06/color_023.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/chess/seq-06/depth_023.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/chess/seq-06/pose_023.txt"
+  },
+  "target": {
+   "seq": "seq-06",
+   "idx": "033",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/chess/seq-06/color_033.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/chess/seq-06/depth_033.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/chess/seq-06/pose_033.txt"
+  },
+  "gt": [
+   [
+    0.7977779328087125,
+    -0.541086358669504,
+    -0.2661292000294547,
+    0.6693595304120454
+   ],
+   [
+    0.6029033413092376,
+    0.7089735129171585,
+    0.36591102589286456,
+    -0.10219620667724844
+   ],
+   [
+    -0.009319089992769421,
+    -0.4523773618465212,
+    0.8918011060075469,
+    0.9975556940547639
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ]
+ },
+ {
+  "scene": "chess",
+  "source": {
+   "seq": "seq-04",
+   "idx": "022",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/chess/seq-04/color_022.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/chess/seq-04/depth_022.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/chess/seq-04/pose_022.txt"
+  },
+  "target": {
+   "seq": "seq-04",
+   "idx": "027",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/chess/seq-04/color_027.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/chess/seq-04/depth_027.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/chess/seq-04/pose_027.txt"
+  },
+  "gt": [
+   [
+    0.968071985207544,
+    -0.22175901210258583,
+    -0.11696036862929601,
+    0.2242715140800764
+   ],
+   [
+    0.24632366003118547,
+    0.9281849496214378,
+    0.278959708397908,
+    -0.42799001552509014
+   ],
+   [
+    0.046698062622818864,
+    -0.2988635770567387,
+    0.9531634689511838,
+    1.342144930444471
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ]
+ },
+ {
+  "scene": "chess",
+  "source": {
+   "seq": "seq-04",
+   "idx": "012",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/chess/seq-04/color_012.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/chess/seq-04/depth_012.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/chess/seq-04/pose_012.txt"
+  },
+  "target": {
+   "seq": "seq-04",
+   "idx": "022",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/chess/seq-04/color_022.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/chess/seq-04/depth_022.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/chess/seq-04/pose_022.txt"
+  },
+  "gt": [
+   [
+    0.9946929624899294,
+    -0.08806208192359016,
+    0.05371869427879636,
+    0.6194004355851238
+   ],
+   [
+    0.0881599913805129,
+    0.9961361458902439,
+    0.0005772246918391684,
+    0.05689652560351521
+   ],
+   [
+    -0.053559434601364635,
+    0.004159527236072921,
+    0.9985835222676409,
+    0.3874259828858862
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ]
+ },
+ {
+  "scene": "chess",
+  "source": {
+   "seq": "seq-05",
+   "idx": "006",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/chess/seq-05/color_006.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/chess/seq-05/depth_006.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/chess/seq-05/pose_006.txt"
+  },
+  "target": {
+   "seq": "seq-05",
+   "idx": "011",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/chess/seq-05/color_011.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/chess/seq-05/depth_011.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/chess/seq-05/pose_011.txt"
+  },
+  "gt": [
+   [
+    0.7815878421448894,
+    0.0954835101998175,
+    -0.6164581392411874,
+    -0.1383687634707494
+   ],
+   [
+    -0.2516455767127248,
+    0.9525158000520466,
+    -0.17150690008528482,
+    0.28517807513023097
+   ],
+   [
+    0.5708079481030067,
+    0.28917040767935925,
+    0.7685025798730672,
+    -0.6816764985710297
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ]
+ },
+ {
+  "scene": "chess",
+  "source": {
+   "seq": "seq-04",
+   "idx": "013",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/chess/seq-04/color_013.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/chess/seq-04/depth_013.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/chess/seq-04/pose_013.txt"
+  },
+  "target": {
+   "seq": "seq-04",
+   "idx": "023",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/chess/seq-04/color_023.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/chess/seq-04/depth_023.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/chess/seq-04/pose_023.txt"
+  },
+  "gt": [
+   [
+    0.9823428426451727,
+    -0.10233635423446348,
+    0.15679491484106478,
+    0.5208917820253264
+   ],
+   [
+    0.08709145998539286,
+    0.9910751253787248,
+    0.10122110076074642,
+    -0.14159586205888286
+   ],
+   [
+    -0.16574910801377393,
+    -0.08577842874158413,
+    0.9824579425668942,
+    0.699107354519382
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ]
+ },
+ {
+  "scene": "chess",
+  "source": {
+   "seq": "seq-06",
+   "idx": "013",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/chess/seq-06/color_013.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/chess/seq-06/depth_013.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/chess/seq-06/pose_013.txt"
+  },
+  "target": {
+   "seq": "seq-06",
+   "idx": "028",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/chess/seq-06/color_028.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/chess/seq-06/depth_028.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/chess/seq-06/pose_028.txt"
+  },
+  "gt": [
+   [
+    0.752958547979445,
+    0.1981324824247694,
+    -0.6275902756840105,
+    1.4429355621663218
+   ],
+   [
+    -0.5685271875079925,
+    0.6761889904343348,
+    -0.4686131179811607,
+    -0.23974812462541706
+   ],
+   [
+    0.331522132813795,
+    0.7096369915831992,
+    0.621766646542801,
+    0.7760183231667691
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ]
+ },
+ {
+  "scene": "chess",
+  "source": {
+   "seq": "seq-03",
+   "idx": "016",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/chess/seq-03/color_016.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/chess/seq-03/depth_016.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/chess/seq-03/pose_016.txt"
+  },
+  "target": {
+   "seq": "seq-03",
+   "idx": "021",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/chess/seq-03/color_021.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/chess/seq-03/depth_021.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/chess/seq-03/pose_021.txt"
+  },
+  "gt": [
+   [
+    0.8867799029153051,
+    -0.39691550297427913,
+    0.23686004151762188,
+    -0.0367323756458996
+   ],
+   [
+    0.14262483601481615,
+    0.722425454376018,
+    0.6766001393711838,
+    -0.6795697129642282
+   ],
+   [
+    -0.4396718496940059,
+    -0.5662203433709804,
+    0.6972181463204912,
+    0.8565372159735236
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ]
+ },
+ {
+  "scene": "chess",
+  "source": {
+   "seq": "seq-06",
+   "idx": "009",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/chess/seq-06/color_009.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/chess/seq-06/depth_009.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/chess/seq-06/pose_009.txt"
+  },
+  "target": {
+   "seq": "seq-06",
+   "idx": "014",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/chess/seq-06/color_014.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/chess/seq-06/depth_014.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/chess/seq-06/pose_014.txt"
+  },
+  "gt": [
+   [
+    0.99875459497409,
+    0.023032767275448014,
+    0.04454188127437962,
+    -0.6557588875782172
+   ],
+   [
+    -0.035034077473242414,
+    0.9560300872124908,
+    0.2911994407346653,
+    -0.6046515974843878
+   ],
+   [
+    -0.03587476725488729,
+    -0.2924001879601008,
+    0.9556351705975509,
+    -0.11860959983843852
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ]
+ },
+ {
+  "scene": "chess",
+  "source": {
+   "seq": "seq-02",
+   "idx": "028",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/chess/seq-02/color_028.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/chess/seq-02/depth_028.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/chess/seq-02/pose_028.txt"
+  },
+  "target": {
+   "seq": "seq-02",
+   "idx": "033",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/chess/seq-02/color_033.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/chess/seq-02/depth_033.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/chess/seq-02/pose_033.txt"
+  },
+  "gt": [
+   [
+    0.8798038985232138,
+    -0.3656955790343081,
+    0.303715478191258,
+    -0.40438608630070294
+   ],
+   [
+    0.44809916548206985,
+    0.8512654592136203,
+    -0.2730705296381588,
+    0.18413664558489
+   ],
+   [
+    -0.15868856794455682,
+    0.37634687523475885,
+    0.9128092064007495,
+    -0.6074250220085441
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ]
+ },
+ {
+  "scene": "chess",
+  "source": {
+   "seq": "seq-04",
+   "idx": "006",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/chess/seq-04/color_006.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/chess/seq-04/depth_006.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/chess/seq-04/pose_006.txt"
+  },
+  "target": {
+   "seq": "seq-04",
+   "idx": "016",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/chess/seq-04/color_016.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/chess/seq-04/depth_016.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/chess/seq-04/pose_016.txt"
+  },
+  "gt": [
+   [
+    0.7377990545743833,
+    0.38968974763334907,
+    -0.5512099097963448,
+    0.7377022994795418
+   ],
+   [
+    -0.6474092608089086,
+    0.6397350543131218,
+    -0.41428851455089977,
+    0.433786281799575
+   ],
+   [
+    0.19118174031185364,
+    0.6625145998302217,
+    0.7242728630215597,
+    -0.3453049022357223
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ]
+ },
+ {
+  "scene": "chess",
+  "source": {
+   "seq": "seq-04",
+   "idx": "011",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/chess/seq-04/color_011.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/chess/seq-04/depth_011.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/chess/seq-04/pose_011.txt"
+  },
+  "target": {
+   "seq": "seq-04",
+   "idx": "016",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/chess/seq-04/color_016.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/chess/seq-04/depth_016.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/chess/seq-04/pose_016.txt"
+  },
+  "gt": [
+   [
+    0.8631140548431362,
+    -0.14339406260177442,
+    -0.48424240329654966,
+    0.6915685515027444
+   ],
+   [
+    -0.05574971819832328,
+    0.9259422621418567,
+    -0.3735525891344553,
+    0.34992202513004533
+   ],
+   [
+    0.5019430806824556,
+    0.34941649229667154,
+    0.7911925636464989,
+    -0.02831504317597039
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ]
+ },
+ {
+  "scene": "chess",
+  "source": {
+   "seq": "seq-01",
+   "idx": "007",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/chess/seq-01/color_007.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/chess/seq-01/depth_007.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/chess/seq-01/pose_007.txt"
+  },
+  "target": {
+   "seq": "seq-01",
+   "idx": "017",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/chess/seq-01/color_017.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/chess/seq-01/depth_017.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/chess/seq-01/pose_017.txt"
+  },
+  "gt": [
+   [
+    0.7466646175874815,
+    -0.5885535005865359,
+    0.3100825946733937,
+    -0.39749933907567725
+   ],
+   [
+    0.3445535719565273,
+    0.7408862523906444,
+    0.5765631797169912,
+    -0.16430617879794585
+   ],
+   [
+    -0.5690693137710664,
+    -0.32366037558151545,
+    0.7559478273924763,
+    1.4954822898107878
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ]
+ },
+ {
+  "scene": "chess",
+  "source": {
+   "seq": "seq-05",
+   "idx": "000",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/chess/seq-05/color_000.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/chess/seq-05/depth_000.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/chess/seq-05/pose_000.txt"
+  },
+  "target": {
+   "seq": "seq-05",
+   "idx": "010",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/chess/seq-05/color_010.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/chess/seq-05/depth_010.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/chess/seq-05/pose_010.txt"
+  },
+  "gt": [
+   [
+    0.25526642797467447,
+    0.48757346709972044,
+    -0.8349570526458326,
+    1.292529021983665
+   ],
+   [
+    -0.7127960552139483,
+    0.6783913380782518,
+    0.17822317320488876,
+    0.2341098729373916
+   ],
+   [
+    0.6533201534968538,
+    0.5496406787652022,
+    0.5207014639966571,
+    -0.06495418093445582
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ]
+ },
+ {
+  "scene": "chess",
+  "source": {
+   "seq": "seq-01",
+   "idx": "026",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/chess/seq-01/color_026.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/chess/seq-01/depth_026.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/chess/seq-01/pose_026.txt"
+  },
+  "target": {
+   "seq": "seq-01",
+   "idx": "031",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/chess/seq-01/color_031.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/chess/seq-01/depth_031.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/chess/seq-01/pose_031.txt"
+  },
+  "gt": [
+   [
+    0.955580603583119,
+    0.08250816448758125,
+    -0.28298819866454894,
+    0.6172521926645618
+   ],
+   [
+    -0.11634417663668681,
+    0.987666455691281,
+    -0.10488914837883843,
+    0.018610621268251082
+   ],
+   [
+    0.2708448034439439,
+    0.1331541997276784,
+    0.9533862698809275,
+    -0.28399734217607225
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ]
+ },
+ {
+  "scene": "chess",
+  "source": {
+   "seq": "seq-06",
+   "idx": "018",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/chess/seq-06/color_018.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/chess/seq-06/depth_018.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/chess/seq-06/pose_018.txt"
+  },
+  "target": {
+   "seq": "seq-06",
+   "idx": "023",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/chess/seq-06/color_023.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/chess/seq-06/depth_023.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/chess/seq-06/pose_023.txt"
+  },
+  "gt": [
+   [
+    0.8545987523863352,
+    0.22684832844937236,
+    -0.46714904002454366,
+    0.5777641441006663
+   ],
+   [
+    -0.39226408917383715,
+    0.871470671633373,
+    -0.29441667891091383,
+    0.021864542691956146
+   ],
+   [
+    0.34032218027243577,
+    0.43485912428445095,
+    0.8337316838531602,
+    0.8010823695449937
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ]
+ },
+ {
+  "scene": "chess",
+  "source": {
+   "seq": "seq-05",
+   "idx": "001",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/chess/seq-05/color_001.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/chess/seq-05/depth_001.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/chess/seq-05/pose_001.txt"
+  },
+  "target": {
+   "seq": "seq-05",
+   "idx": "011",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/chess/seq-05/color_011.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/chess/seq-05/depth_011.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/chess/seq-05/pose_011.txt"
+  },
+  "gt": [
+   [
+    0.25691936687669387,
+    0.34717884779851693,
+    -0.901942081603104,
+    1.0627973784987854
+   ],
+   [
+    -0.44465696123106074,
+    0.8710958345235219,
+    0.20864266526076897,
+    0.35608442379331173
+   ],
+   [
+    0.8581023034808071,
+    0.34743297887087693,
+    0.37817151475223476,
+    -0.13912622281457615
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ]
+ },
+ {
+  "scene": "chess",
+  "source": {
+   "seq": "seq-02",
+   "idx": "019",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/chess/seq-02/color_019.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/chess/seq-02/depth_019.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/chess/seq-02/pose_019.txt"
+  },
+  "target": {
+   "seq": "seq-02",
+   "idx": "029",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/chess/seq-02/color_029.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/chess/seq-02/depth_029.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/chess/seq-02/pose_029.txt"
+  },
+  "gt": [
+   [
+    0.9790699749930584,
+    0.1380118162934955,
+    0.14976818194966915,
+    -0.21559580827162317
+   ],
+   [
+    -0.08038333018525756,
+    0.9375596627894245,
+    -0.3384661766714575,
+    0.16096641588745608
+   ],
+   [
+    -0.1871274057394392,
+    0.31933694923453826,
+    0.9290140783851597,
+    -0.8312878271742351
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ]
+ },
+ {
+  "scene": "chess",
+  "source": {
+   "seq": "seq-03",
+   "idx": "011",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/chess/seq-03/color_011.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/chess/seq-03/depth_011.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/chess/seq-03/pose_011.txt"
+  },
+  "target": {
+   "seq": "seq-03",
+   "idx": "021",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/chess/seq-03/color_021.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/chess/seq-03/depth_021.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/chess/seq-03/pose_021.txt"
+  },
+  "gt": [
+   [
+    0.8482674942628221,
+    0.2347752779517865,
+    -0.4747307148862146,
+    0.7829257039759306
+   ],
+   [
+    -0.19653304948037487,
+    0.9719358764162256,
+    0.1294973384748902,
+    0.04149756137035859
+   ],
+   [
+    0.4918122749914493,
+    -0.016553787883684154,
+    0.870578748960496,
+    0.13421620368178355
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ]
+ },
+ {
+  "scene": "chess",
+  "source": {
+   "seq": "seq-04",
+   "idx": "013",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/chess/seq-04/color_013.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/chess/seq-04/depth_013.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/chess/seq-04/pose_013.txt"
+  },
+  "target": {
+   "seq": "seq-04",
+   "idx": "028",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/chess/seq-04/color_028.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/chess/seq-04/depth_028.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/chess/seq-04/pose_028.txt"
+  },
+  "gt": [
+   [
+    0.7361165481803035,
+    -0.5241421308932122,
+    0.42835048333403886,
+    1.171167019763057
+   ],
+   [
+    0.4033731406043558,
+    0.8478542858428466,
+    0.3442613732782286,
+    0.0660075274259706
+   ],
+   [
+    -0.5436021922116804,
+    -0.08063230477828913,
+    0.8355104014499476,
+    0.8928363313066884
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ]
+ },
+ {
+  "scene": "chess",
+  "source": {
+   "seq": "seq-03",
+   "idx": "032",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/chess/seq-03/color_032.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/chess/seq-03/depth_032.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/chess/seq-03/pose_032.txt"
+  },
+  "target": {
+   "seq": "seq-03",
+   "idx": "037",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/chess/seq-03/color_037.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/chess/seq-03/depth_037.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/chess/seq-03/pose_037.txt"
+  },
+  "gt": [
+   [
+    0.801268826493016,
+    -0.5767696586513024,
+    0.15913075997021545,
+    0.5421973719067632
+   ],
+   [
+    0.5399863692590733,
+    0.8116530994395557,
+    0.22283958102048232,
+    -0.07767049299689643
+   ],
+   [
+    -0.2576958620306376,
+    -0.09262296347396073,
+    0.9617868993995826,
+    0.5671711612898125
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ]
+ },
+ {
+  "scene": "chess",
+  "source": {
+   "seq": "seq-04",
+   "idx": "017",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/chess/seq-04/color_017.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/chess/seq-04/depth_017.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/chess/seq-04/pose_017.txt"
+  },
+  "target": {
+   "seq": "seq-04",
+   "idx": "027",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/chess/seq-04/color_027.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/chess/seq-04/depth_027.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/chess/seq-04/pose_027.txt"
+  },
+  "gt": [
+   [
+    0.9735846026621323,
+    0.22799210197365122,
+    0.01438039904232486,
+    0.2950519727463178
+   ],
+   [
+    -0.20534384834891015,
+    0.84581941314896,
+    0.492422187652912,
+    -0.37705148872786814
+   ],
+   [
+    0.10010487922126342,
+    -0.4823613143545784,
+    0.8702654656526155,
+    1.6860642573365408
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ]
+ },
+ {
+  "scene": "chess",
+  "source": {
+   "seq": "seq-06",
+   "idx": "011",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/chess/seq-06/color_011.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/chess/seq-06/depth_011.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/chess/seq-06/pose_011.txt"
+  },
+  "target": {
+   "seq": "seq-06",
+   "idx": "016",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/chess/seq-06/color_016.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/chess/seq-06/depth_016.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/chess/seq-06/pose_016.txt"
+  },
+  "gt": [
+   [
+    0.97199900765676,
+    0.20142719256044722,
+    -0.12115042608994399,
+    -0.05437780920124058
+   ],
+   [
+    -0.1883798410313319,
+    0.975813511670951,
+    0.11101252522757016,
+    -0.3789827036672488
+   ],
+   [
+    0.14058344950117982,
+    -0.08508198546076463,
+    0.9864208447943625,
+    -0.8190063194964834
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ]
+ },
+ {
+  "scene": "chess",
+  "source": {
+   "seq": "seq-04",
+   "idx": "011",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/chess/seq-04/color_011.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/chess/seq-04/depth_011.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/chess/seq-04/pose_011.txt"
+  },
+  "target": {
+   "seq": "seq-04",
+   "idx": "026",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/chess/seq-04/color_026.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/chess/seq-04/depth_026.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/chess/seq-04/pose_026.txt"
+  },
+  "gt": [
+   [
+    0.8684517902282232,
+    -0.24986950296554733,
+    -0.4282847955294805,
+    0.9828203880853567
+   ],
+   [
+    0.3502769628280978,
+    0.9205325307181101,
+    0.17321852665534063,
+    0.0006086699281614427
+   ],
+   [
+    0.350955272114976,
+    -0.30044513391286715,
+    0.886925198209011,
+    1.734897439860134
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ]
+ },
+ {
+  "scene": "chess",
+  "source": {
+   "seq": "seq-05",
+   "idx": "019",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/chess/seq-05/color_019.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/chess/seq-05/depth_019.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/chess/seq-05/pose_019.txt"
+  },
+  "target": {
+   "seq": "seq-05",
+   "idx": "024",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/chess/seq-05/color_024.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/chess/seq-05/depth_024.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/chess/seq-05/pose_024.txt"
+  },
+  "gt": [
+   [
+    0.8025500373239994,
+    0.30199194232811066,
+    -0.5145035017242396,
+    1.1073326300322854
+   ],
+   [
+    -0.27220297268068006,
+    0.9527852715545855,
+    0.1346570559703339,
+    -0.29625138945125573
+   ],
+   [
+    0.5308878310163777,
+    0.031974252458903424,
+    0.8468563047046715,
+    0.02627380769119142
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ]
+ },
+ {
+  "scene": "chess",
+  "source": {
+   "seq": "seq-02",
+   "idx": "020",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/chess/seq-02/color_020.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/chess/seq-02/depth_020.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/chess/seq-02/pose_020.txt"
+  },
+  "target": {
+   "seq": "seq-02",
+   "idx": "030",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/chess/seq-02/color_030.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/chess/seq-02/depth_030.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/chess/seq-02/pose_030.txt"
+  },
+  "gt": [
+   [
+    0.9777157776293701,
+    0.14805746264910608,
+    0.14901908949938325,
+    0.16180127614144935
+   ],
+   [
+    -0.06735022429134528,
+    0.8928943173302912,
+    -0.44524052053164953,
+    0.23951522233780292
+   ],
+   [
+    -0.1989776061834106,
+    0.4252762392704739,
+    0.8829557674034604,
+    -0.7277143623575391
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ]
+ },
+ {
+  "scene": "fire",
+  "source": {
+   "seq": "seq-02",
+   "idx": "007",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/fire/seq-02/color_007.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/fire/seq-02/depth_007.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/fire/seq-02/pose_007.txt"
+  },
+  "target": {
+   "seq": "seq-02",
+   "idx": "017",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/fire/seq-02/color_017.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/fire/seq-02/depth_017.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/fire/seq-02/pose_017.txt"
+  },
+  "gt": [
+   [
+    0.8012173665838223,
+    -0.19815941924026378,
+    0.564637980320492,
+    0.08897511912870634
+   ],
+   [
+    0.3407600871679405,
+    0.9267469944033642,
+    -0.15828423650902698,
+    0.23913652118477036
+   ],
+   [
+    -0.49191547039468964,
+    0.3192155880497078,
+    0.8100427171802724,
+    0.18578484768977802
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ]
+ },
+ {
+  "scene": "fire",
+  "source": {
+   "seq": "seq-04",
+   "idx": "009",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/fire/seq-04/color_009.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/fire/seq-04/depth_009.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/fire/seq-04/pose_009.txt"
+  },
+  "target": {
+   "seq": "seq-04",
+   "idx": "014",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/fire/seq-04/color_014.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/fire/seq-04/depth_014.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/fire/seq-04/pose_014.txt"
+  },
+  "gt": [
+   [
+    0.45579339848020345,
+    0.4737950871836686,
+    -0.7535245353076732,
+    0.7240937596416459
+   ],
+   [
+    -0.8203184976074258,
+    0.5521581374182839,
+    -0.14901185152772517,
+    -0.19719793690123177
+   ],
+   [
+    0.34546918200153587,
+    0.6860483477571899,
+    0.6403333220063725,
+    0.3855710878888464
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ]
+ },
+ {
+  "scene": "fire",
+  "source": {
+   "seq": "seq-03",
+   "idx": "005",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/fire/seq-03/color_005.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/fire/seq-03/depth_005.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/fire/seq-03/pose_005.txt"
+  },
+  "target": {
+   "seq": "seq-03",
+   "idx": "015",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/fire/seq-03/color_015.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/fire/seq-03/depth_015.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/fire/seq-03/pose_015.txt"
+  },
+  "gt": [
+   [
+    0.9926226727670124,
+    -0.10446951436712444,
+    0.061845586225090704,
+    1.7272142120691742
+   ],
+   [
+    0.11660548355426051,
+    0.9622146381776968,
+    -0.2461421753363134,
+    0.3642262071918797
+   ],
+   [
+    -0.0337951877992874,
+    0.2515325338014898,
+    0.9672826188272322,
+    0.2920354919656047
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ]
+ },
+ {
+  "scene": "fire",
+  "source": {
+   "seq": "seq-04",
+   "idx": "025",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/fire/seq-04/color_025.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/fire/seq-04/depth_025.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/fire/seq-04/pose_025.txt"
+  },
+  "target": {
+   "seq": "seq-04",
+   "idx": "035",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/fire/seq-04/color_035.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/fire/seq-04/depth_035.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/fire/seq-04/pose_035.txt"
+  },
+  "gt": [
+   [
+    0.28004837789632786,
+    -0.4307010815526615,
+    0.8579651913138878,
+    0.07704410295541815
+   ],
+   [
+    0.4840720068256609,
+    0.8351450157720879,
+    0.2612434723379258,
+    -0.3573917926889233
+   ],
+   [
+    -0.8290270561221139,
+    0.34213376525098416,
+    0.44238153957164794,
+    1.0365584105499588
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ]
+ },
+ {
+  "scene": "fire",
+  "source": {
+   "seq": "seq-01",
+   "idx": "011",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/fire/seq-01/color_011.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/fire/seq-01/depth_011.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/fire/seq-01/pose_011.txt"
+  },
+  "target": {
+   "seq": "seq-01",
+   "idx": "026",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/fire/seq-01/color_026.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/fire/seq-01/depth_026.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/fire/seq-01/pose_026.txt"
+  },
+  "gt": [
+   [
+    0.7532080445033946,
+    -0.4626215561303633,
+    0.46766069741809013,
+    -0.9081485006524264
+   ],
+   [
+    0.3380165658064582,
+    0.8820932803280983,
+    0.3282002590705557,
+    -0.18271960273843602
+   ],
+   [
+    -0.5643571921402525,
+    -0.08913219105050531,
+    0.8207489566621077,
+    0.5000657596666886
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ]
+ },
+ {
+  "scene": "fire",
+  "source": {
+   "seq": "seq-03",
+   "idx": "016",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/fire/seq-03/color_016.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/fire/seq-03/depth_016.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/fire/seq-03/pose_016.txt"
+  },
+  "target": {
+   "seq": "seq-03",
+   "idx": "031",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/fire/seq-03/color_031.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/fire/seq-03/depth_031.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/fire/seq-03/pose_031.txt"
+  },
+  "gt": [
+   [
+    0.5958763031871342,
+    0.6908261119983429,
+    -0.4095530744529022,
+    0.31546739271591795
+   ],
+   [
+    -0.4733186366506387,
+    0.714087571564489,
+    0.5158597303955768,
+    -0.4826865201846313
+   ],
+   [
+    0.6488230684139903,
+    -0.11354365920100212,
+    0.752468010795726,
+    -1.1593043840392614
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ]
+ },
+ {
+  "scene": "fire",
+  "source": {
+   "seq": "seq-02",
+   "idx": "003",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/fire/seq-02/color_003.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/fire/seq-02/depth_003.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/fire/seq-02/pose_003.txt"
+  },
+  "target": {
+   "seq": "seq-02",
+   "idx": "008",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/fire/seq-02/color_008.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/fire/seq-02/depth_008.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/fire/seq-02/pose_008.txt"
+  },
+  "gt": [
+   [
+    0.8170448544712648,
+    0.20518304219440217,
+    -0.5388367439548936,
+    0.336262930615522
+   ],
+   [
+    -0.14898249613067563,
+    0.9779375501189265,
+    0.1464936148169158,
+    0.03773333744653114
+   ],
+   [
+    0.5570111858886344,
+    -0.0394155382943622,
+    0.8295807502570041,
+    0.18613774888391518
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ]
+ },
+ {
+  "scene": "fire",
+  "source": {
+   "seq": "seq-02",
+   "idx": "011",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/fire/seq-02/color_011.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/fire/seq-02/depth_011.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/fire/seq-02/pose_011.txt"
+  },
+  "target": {
+   "seq": "seq-02",
+   "idx": "026",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/fire/seq-02/color_026.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/fire/seq-02/depth_026.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/fire/seq-02/pose_026.txt"
+  },
+  "gt": [
+   [
+    0.8801202609409049,
+    -0.21391293994570498,
+    0.4238690349041771,
+    -0.3891127053958583
+   ],
+   [
+    0.3042747294310365,
+    0.9394699843168635,
+    -0.15765816424360302,
+    0.5532412862848156
+   ],
+   [
+    -0.36448764814272044,
+    0.26772357122526813,
+    0.8919211642900797,
+    -0.061871899606294245
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ]
+ },
+ {
+  "scene": "fire",
+  "source": {
+   "seq": "seq-01",
+   "idx": "008",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/fire/seq-01/color_008.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/fire/seq-01/depth_008.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/fire/seq-01/pose_008.txt"
+  },
+  "target": {
+   "seq": "seq-01",
+   "idx": "018",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/fire/seq-01/color_018.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/fire/seq-01/depth_018.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/fire/seq-01/pose_018.txt"
+  },
+  "gt": [
+   [
+    0.5264860178171252,
+    -0.4625991660237319,
+    0.7133256626936634,
+    -1.6277538398715912
+   ],
+   [
+    0.5180307290011766,
+    0.8398448460424321,
+    0.16231188297712132,
+    -1.0881977231629214
+   ],
+   [
+    -0.674176855736512,
+    0.2840616991785172,
+    0.681799817394821,
+    1.8726461518816306
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ]
+ },
+ {
+  "scene": "fire",
+  "source": {
+   "seq": "seq-01",
+   "idx": "026",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/fire/seq-01/color_026.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/fire/seq-01/depth_026.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/fire/seq-01/pose_026.txt"
+  },
+  "target": {
+   "seq": "seq-01",
+   "idx": "036",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/fire/seq-01/color_036.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/fire/seq-01/depth_036.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/fire/seq-01/pose_036.txt"
+  },
+  "gt": [
+   [
+    0.7250520150073535,
+    -0.393678972598961,
+    0.5651097005052617,
+    -0.4360672671873089
+   ],
+   [
+    0.3369225422687789,
+    0.9184005944765705,
+    0.20753453383341441,
+    0.04205439532383809
+   ],
+   [
+    -0.6007080232763619,
+    0.03991534246301202,
+    0.7985086140622623,
+    0.10642306140602587
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ]
+ },
+ {
+  "scene": "fire",
+  "source": {
+   "seq": "seq-04",
+   "idx": "004",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/fire/seq-04/color_004.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/fire/seq-04/depth_004.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/fire/seq-04/pose_004.txt"
+  },
+  "target": {
+   "seq": "seq-04",
+   "idx": "019",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/fire/seq-04/color_019.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/fire/seq-04/depth_019.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/fire/seq-04/pose_019.txt"
+  },
+  "gt": [
+   [
+    0.02462658653140731,
+    0.7787986392452475,
+    -0.6268511256548905,
+    1.7689783499541032
+   ],
+   [
+    -0.618073927586182,
+    0.5047109651922589,
+    0.6027585662154104,
+    -0.4699247456200757
+   ],
+   [
+    0.7857789075199167,
+    0.3725880924452139,
+    0.4937496179633284,
+    0.4310558443926128
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ]
+ },
+ {
+  "scene": "fire",
+  "source": {
+   "seq": "seq-03",
+   "idx": "028",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/fire/seq-03/color_028.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/fire/seq-03/depth_028.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/fire/seq-03/pose_028.txt"
+  },
+  "target": {
+   "seq": "seq-03",
+   "idx": "038",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/fire/seq-03/color_038.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/fire/seq-03/depth_038.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/fire/seq-03/pose_038.txt"
+  },
+  "gt": [
+   [
+    0.9585039521095102,
+    0.11950595112910355,
+    -0.25892773291120363,
+    0.2941487033942283
+   ],
+   [
+    -0.16049925495154557,
+    0.9765900511272326,
+    -0.14337308966146742,
+    -0.6856534751294829
+   ],
+   [
+    0.2357331787900933,
+    0.17896905403643212,
+    0.9552268035344119,
+    0.16488768483436672
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ]
+ },
+ {
+  "scene": "fire",
+  "source": {
+   "seq": "seq-04",
+   "idx": "000",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/fire/seq-04/color_000.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/fire/seq-04/depth_000.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/fire/seq-04/pose_000.txt"
+  },
+  "target": {
+   "seq": "seq-04",
+   "idx": "010",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/fire/seq-04/color_010.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/fire/seq-04/depth_010.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/fire/seq-04/pose_010.txt"
+  },
+  "gt": [
+   [
+    0.9890565087860691,
+    -0.09745536197439061,
+    0.11102373396352311,
+    -0.39691446795198837
+   ],
+   [
+    0.04440968879422941,
+    0.9129376494385353,
+    0.4057424584919779,
+    -0.13686539692386704
+   ],
+   [
+    -0.14089061945305664,
+    -0.39637048648044176,
+    0.9072389841711961,
+    -0.18404779969008517
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ]
+ },
+ {
+  "scene": "fire",
+  "source": {
+   "seq": "seq-03",
+   "idx": "019",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/fire/seq-03/color_019.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/fire/seq-03/depth_019.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/fire/seq-03/pose_019.txt"
+  },
+  "target": {
+   "seq": "seq-03",
+   "idx": "034",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/fire/seq-03/color_034.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/fire/seq-03/depth_034.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/fire/seq-03/pose_034.txt"
+  },
+  "gt": [
+   [
+    0.8367177667829717,
+    0.500029352175254,
+    -0.223456928881931,
+    0.5902477634219992
+   ],
+   [
+    -0.31363279523075455,
+    0.7719366010043638,
+    0.5530052455587866,
+    -0.7812643480248238
+   ],
+   [
+    0.44901368169343026,
+    -0.3926235047513694,
+    0.8026890958322804,
+    -0.8586669736459508
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ]
+ },
+ {
+  "scene": "fire",
+  "source": {
+   "seq": "seq-02",
+   "idx": "025",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/fire/seq-02/color_025.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/fire/seq-02/depth_025.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/fire/seq-02/pose_025.txt"
+  },
+  "target": {
+   "seq": "seq-02",
+   "idx": "035",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/fire/seq-02/color_035.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/fire/seq-02/depth_035.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/fire/seq-02/pose_035.txt"
+  },
+  "gt": [
+   [
+    0.8763778933183857,
+    -0.34676988567498973,
+    0.33426613965390833,
+    -0.17998774592868932
+   ],
+   [
+    0.35621124704476476,
+    0.9337751499709251,
+    0.034814699140021825,
+    -0.2289888625869173
+   ],
+   [
+    -0.32420541327242114,
+    0.08855598563023434,
+    0.9418518532011529,
+    0.631300406489733
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ]
+ },
+ {
+  "scene": "fire",
+  "source": {
+   "seq": "seq-02",
+   "idx": "009",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/fire/seq-02/color_009.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/fire/seq-02/depth_009.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/fire/seq-02/pose_009.txt"
+  },
+  "target": {
+   "seq": "seq-02",
+   "idx": "024",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/fire/seq-02/color_024.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/fire/seq-02/depth_024.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/fire/seq-02/pose_024.txt"
+  },
+  "gt": [
+   [
+    0.718483809800873,
+    -0.25966390456030136,
+    0.6452851601428583,
+    -0.5232263875290059
+   ],
+   [
+    0.4387316561287717,
+    0.889085362232186,
+    -0.13071770790176843,
+    0.6233021249898253
+   ],
+   [
+    -0.5397725670646679,
+    0.3770129908363184,
+    0.7527055106701014,
+    -0.2492983373952805
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ]
+ },
+ {
+  "scene": "fire",
+  "source": {
+   "seq": "seq-01",
+   "idx": "014",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/fire/seq-01/color_014.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/fire/seq-01/depth_014.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/fire/seq-01/pose_014.txt"
+  },
+  "target": {
+   "seq": "seq-01",
+   "idx": "029",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/fire/seq-01/color_029.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/fire/seq-01/depth_029.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/fire/seq-01/pose_029.txt"
+  },
+  "gt": [
+   [
+    0.9207413577711775,
+    -0.34636528414007156,
+    0.17979908493103502,
+    -0.37194886659043114
+   ],
+   [
+    0.3544643658920646,
+    0.9349987335868277,
+    -0.013948105621097127,
+    -0.4482092301403832
+   ],
+   [
+    -0.16328542117885617,
+    0.076561664459583,
+    0.9836394094791081,
+    0.20499549558783023
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ]
+ },
+ {
+  "scene": "fire",
+  "source": {
+   "seq": "seq-02",
+   "idx": "004",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/fire/seq-02/color_004.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/fire/seq-02/depth_004.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/fire/seq-02/pose_004.txt"
+  },
+  "target": {
+   "seq": "seq-02",
+   "idx": "009",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/fire/seq-02/color_009.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/fire/seq-02/depth_009.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/fire/seq-02/pose_009.txt"
+  },
+  "gt": [
+   [
+    0.588575848971058,
+    0.384664775698196,
+    -0.7110664750540188,
+    0.7159112226051846
+   ],
+   [
+    -0.29433058199377293,
+    0.9211515365946,
+    0.2546983888154282,
+    -0.23312557827002536
+   ],
+   [
+    0.752979653290717,
+    0.059374952779094645,
+    0.6553798089440667,
+    0.45484649255259807
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ]
+ },
+ {
+  "scene": "fire",
+  "source": {
+   "seq": "seq-04",
+   "idx": "003",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/fire/seq-04/color_003.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/fire/seq-04/depth_003.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/fire/seq-04/pose_003.txt"
+  },
+  "target": {
+   "seq": "seq-04",
+   "idx": "018",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/fire/seq-04/color_018.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/fire/seq-04/depth_018.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/fire/seq-04/pose_018.txt"
+  },
+  "gt": [
+   [
+    0.6223497697210514,
+    0.5643158252001511,
+    -0.5425014486976426,
+    1.784303753844846
+   ],
+   [
+    -0.5198861194664444,
+    0.8161063047035361,
+    0.25250993981267433,
+    0.09655684848351731
+   ],
+   [
+    0.5852200406125654,
+    0.12488237809225024,
+    0.8012412957819424,
+    -0.45518107052830503
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ]
+ },
+ {
+  "scene": "fire",
+  "source": {
+   "seq": "seq-02",
+   "idx": "014",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/fire/seq-02/color_014.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/fire/seq-02/depth_014.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/fire/seq-02/pose_014.txt"
+  },
+  "target": {
+   "seq": "seq-02",
+   "idx": "024",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/fire/seq-02/color_024.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/fire/seq-02/depth_024.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/fire/seq-02/pose_024.txt"
+  },
+  "gt": [
+   [
+    0.9911278689265234,
+    0.018527282197495467,
+    -0.1317204889874332,
+    -0.5871273871414973
+   ],
+   [
+    -0.06015920108409719,
+    0.9456396488558059,
+    -0.31964263999432996,
+    0.7769674989215481
+   ],
+   [
+    0.11863972731703591,
+    0.3247251610968755,
+    0.9383568797240571,
+    -0.2894628999905129
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ]
+ },
+ {
+  "scene": "fire",
+  "source": {
+   "seq": "seq-03",
+   "idx": "006",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/fire/seq-03/color_006.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/fire/seq-03/depth_006.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/fire/seq-03/pose_006.txt"
+  },
+  "target": {
+   "seq": "seq-03",
+   "idx": "011",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/fire/seq-03/color_011.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/fire/seq-03/depth_011.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/fire/seq-03/pose_011.txt"
+  },
+  "gt": [
+   [
+    0.6767922799049777,
+    -0.31060349344699617,
+    0.6674549653899937,
+    0.2963467237811451
+   ],
+   [
+    0.4589102140027937,
+    0.886934875787698,
+    -0.05258525877524058,
+    0.8017392479899278
+   ],
+   [
+    -0.5756553454877678,
+    0.34188885104576716,
+    0.7428015676683337,
+    -1.1801159602906064
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ]
+ },
+ {
+  "scene": "fire",
+  "source": {
+   "seq": "seq-04",
+   "idx": "013",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/fire/seq-04/color_013.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/fire/seq-04/depth_013.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/fire/seq-04/pose_013.txt"
+  },
+  "target": {
+   "seq": "seq-04",
+   "idx": "028",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/fire/seq-04/color_028.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/fire/seq-04/depth_028.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/fire/seq-04/pose_028.txt"
+  },
+  "gt": [
+   [
+    0.7751564655405382,
+    0.43534601096106,
+    -0.45791012242147405,
+    0.7829687810909571
+   ],
+   [
+    -0.3068645324908447,
+    0.8929457039180609,
+    0.3294892397572041,
+    -0.24954696476435034
+   ],
+   [
+    0.5523101994483816,
+    -0.11488643629901824,
+    0.8257165666678646,
+    -0.11125586294701673
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ]
+ },
+ {
+  "scene": "fire",
+  "source": {
+   "seq": "seq-04",
+   "idx": "014",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/fire/seq-04/color_014.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/fire/seq-04/depth_014.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/fire/seq-04/pose_014.txt"
+  },
+  "target": {
+   "seq": "seq-04",
+   "idx": "024",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/fire/seq-04/color_024.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/fire/seq-04/depth_024.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/fire/seq-04/pose_024.txt"
+  },
+  "gt": [
+   [
+    0.28349225360701774,
+    0.8121889548015067,
+    -0.5099268528445762,
+    0.7816059071286614
+   ],
+   [
+    -0.31124402475284096,
+    0.5808900255016528,
+    0.7521650963006068,
+    -0.47275992940648254
+   ],
+   [
+    0.9070840332503008,
+    -0.05451835604755685,
+    0.4174269440588724,
+    0.043372923831423174
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ]
+ },
+ {
+  "scene": "fire",
+  "source": {
+   "seq": "seq-01",
+   "idx": "015",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/fire/seq-01/color_015.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/fire/seq-01/depth_015.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/fire/seq-01/pose_015.txt"
+  },
+  "target": {
+   "seq": "seq-01",
+   "idx": "025",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/fire/seq-01/color_025.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/fire/seq-01/depth_025.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/fire/seq-01/pose_025.txt"
+  },
+  "gt": [
+   [
+    0.934611294925807,
+    0.21865642885786007,
+    -0.28059257395994736,
+    0.19539579220319236
+   ],
+   [
+    -0.16226808058632555,
+    0.96400434654243,
+    0.21073245137853094,
+    0.13134304398920216
+   ],
+   [
+    0.3165761731860866,
+    -0.15142689349303948,
+    0.9364267169560407,
+    -0.13081771375042806
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ]
+ },
+ {
+  "scene": "fire",
+  "source": {
+   "seq": "seq-03",
+   "idx": "009",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/fire/seq-03/color_009.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/fire/seq-03/depth_009.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/fire/seq-03/pose_009.txt"
+  },
+  "target": {
+   "seq": "seq-03",
+   "idx": "019",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/fire/seq-03/color_019.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/fire/seq-03/depth_019.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/fire/seq-03/pose_019.txt"
+  },
+  "gt": [
+   [
+    0.5401595115859027,
+    0.5729174422658498,
+    -0.6164589043973449,
+    0.828555982136638
+   ],
+   [
+    -0.750033799270836,
+    0.6599815851358114,
+    -0.04383697213923146,
+    -0.2554371863261382
+   ],
+   [
+    0.3817351709979515,
+    0.48603413762047426,
+    0.7861940334246993,
+    0.7927949752502097
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ]
+ },
+ {
+  "scene": "fire",
+  "source": {
+   "seq": "seq-01",
+   "idx": "003",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/fire/seq-01/color_003.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/fire/seq-01/depth_003.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/fire/seq-01/pose_003.txt"
+  },
+  "target": {
+   "seq": "seq-01",
+   "idx": "013",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/fire/seq-01/color_013.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/fire/seq-01/depth_013.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/fire/seq-01/pose_013.txt"
+  },
+  "gt": [
+   [
+    0.7929735201597489,
+    -0.30343220780325453,
+    0.5283435448426356,
+    -1.027215754426979
+   ],
+   [
+    0.38212348338337465,
+    0.9231148674696047,
+    -0.04335347936936969,
+    0.054603556116118335
+   ],
+   [
+    -0.47457050320779426,
+    0.23626556918440567,
+    0.8479424928149074,
+    0.31287852153383394
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ]
+ },
+ {
+  "scene": "fire",
+  "source": {
+   "seq": "seq-04",
+   "idx": "022",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/fire/seq-04/color_022.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/fire/seq-04/depth_022.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/fire/seq-04/pose_022.txt"
+  },
+  "target": {
+   "seq": "seq-04",
+   "idx": "027",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/fire/seq-04/color_027.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/fire/seq-04/depth_027.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/fire/seq-04/pose_027.txt"
+  },
+  "gt": [
+   [
+    0.8292127868108935,
+    -0.38966783480657413,
+    0.4007439199947598,
+    -0.5883100456813032
+   ],
+   [
+    0.39761297980915894,
+    0.9151163587843222,
+    0.06708082038544669,
+    0.1621081932081342
+   ],
+   [
+    -0.3928620379360229,
+    0.10371021997654951,
+    0.9137550597404814,
+    -0.2451900442754586
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ]
+ },
+ {
+  "scene": "fire",
+  "source": {
+   "seq": "seq-04",
+   "idx": "016",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/fire/seq-04/color_016.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/fire/seq-04/depth_016.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/fire/seq-04/pose_016.txt"
+  },
+  "target": {
+   "seq": "seq-04",
+   "idx": "031",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/fire/seq-04/color_031.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/fire/seq-04/depth_031.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/fire/seq-04/pose_031.txt"
+  },
+  "gt": [
+   [
+    0.7721135187642226,
+    0.2313472469015663,
+    -0.5919469428384659,
+    0.030062090824924614
+   ],
+   [
+    -0.33591184259160906,
+    0.9392443151323687,
+    -0.07105624195051356,
+    -0.06361611993612537
+   ],
+   [
+    0.5395248095511851,
+    0.25369026306555226,
+    0.8028816497419607,
+    0.45542336283471363
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ]
+ },
+ {
+  "scene": "fire",
+  "source": {
+   "seq": "seq-02",
+   "idx": "011",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/fire/seq-02/color_011.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/fire/seq-02/depth_011.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/fire/seq-02/pose_011.txt"
+  },
+  "target": {
+   "seq": "seq-02",
+   "idx": "016",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/fire/seq-02/color_016.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/fire/seq-02/depth_016.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/fire/seq-02/pose_016.txt"
+  },
+  "gt": [
+   [
+    0.3546465644921293,
+    -0.24791148672550756,
+    0.9015340457587951,
+    -0.19563148389893953
+   ],
+   [
+    0.5473820336590696,
+    0.8367658565281377,
+    0.014779080889634809,
+    -0.03724863754326771
+   ],
+   [
+    -0.7580471640565938,
+    0.4882335806041627,
+    0.43245863552673847,
+    0.6910780291356142
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ]
+ },
+ {
+  "scene": "fire",
+  "source": {
+   "seq": "seq-03",
+   "idx": "024",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/fire/seq-03/color_024.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/fire/seq-03/depth_024.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/fire/seq-03/pose_024.txt"
+  },
+  "target": {
+   "seq": "seq-03",
+   "idx": "034",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/fire/seq-03/color_034.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/fire/seq-03/depth_034.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/fire/seq-03/pose_034.txt"
+  },
+  "gt": [
+   [
+    0.48260234755107995,
+    0.6705532544318646,
+    -0.563458647775305,
+    1.2693152154872345
+   ],
+   [
+    -0.4221748294499313,
+    0.7417655888041049,
+    0.5211587199351583,
+    -0.9853472595970973
+   ],
+   [
+    0.7674226461735418,
+    -0.013640455555402014,
+    0.6410501469337495,
+    0.0642322607533502
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ]
+ },
+ {
+  "scene": "fire",
+  "source": {
+   "seq": "seq-03",
+   "idx": "029",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/fire/seq-03/color_029.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/fire/seq-03/depth_029.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/fire/seq-03/pose_029.txt"
+  },
+  "target": {
+   "seq": "seq-03",
+   "idx": "039",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/fire/seq-03/color_039.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/fire/seq-03/depth_039.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/fire/seq-03/pose_039.txt"
+  },
+  "gt": [
+   [
+    0.9586939440915827,
+    0.1814033022439706,
+    -0.21921519622458308,
+    0.024621714621097857
+   ],
+   [
+    -0.20513394714549255,
+    0.9745529981737528,
+    -0.09062335854144475,
+    -0.5934151619061657
+   ],
+   [
+    0.19719918912249004,
+    0.13183668998153183,
+    0.9714889354635677,
+    0.2781293416869997
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ]
+ },
+ {
+  "scene": "fire",
+  "source": {
+   "seq": "seq-03",
+   "idx": "008",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/fire/seq-03/color_008.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/fire/seq-03/depth_008.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/fire/seq-03/pose_008.txt"
+  },
+  "target": {
+   "seq": "seq-03",
+   "idx": "023",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/fire/seq-03/color_023.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/fire/seq-03/depth_023.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/fire/seq-03/pose_023.txt"
+  },
+  "gt": [
+   [
+    0.8558883402627937,
+    0.4020250066364304,
+    -0.3253902289233125,
+    0.24086399867370678
+   ],
+   [
+    -0.46005613424477615,
+    0.8792550409006701,
+    -0.12376888991913662,
+    0.010279517017129924
+   ],
+   [
+    0.236340585197195,
+    0.25561980900098563,
+    0.9374809729751922,
+    0.4080846645408346
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ]
+ },
+ {
+  "scene": "heads",
+  "source": {
+   "seq": "seq-02",
+   "idx": "003",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/heads/seq-02/color_003.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/heads/seq-02/depth_003.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/heads/seq-02/pose_003.txt"
+  },
+  "target": {
+   "seq": "seq-02",
+   "idx": "013",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/heads/seq-02/color_013.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/heads/seq-02/depth_013.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/heads/seq-02/pose_013.txt"
+  },
+  "gt": [
+   [
+    0.939627825053561,
+    -0.29281552211972656,
+    0.1772190933063196,
+    0.5004250843201754
+   ],
+   [
+    0.29699783078376246,
+    0.9548934461964631,
+    0.002964725076171205,
+    0.22897360493372113
+   ],
+   [
+    -0.17009624701039755,
+    0.04984653513030299,
+    0.9841908107983769,
+    -0.29481107932721623
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ]
+ },
+ {
+  "scene": "heads",
+  "source": {
+   "seq": "seq-02",
+   "idx": "028",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/heads/seq-02/color_028.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/heads/seq-02/depth_028.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/heads/seq-02/pose_028.txt"
+  },
+  "target": {
+   "seq": "seq-02",
+   "idx": "033",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/heads/seq-02/color_033.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/heads/seq-02/depth_033.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/heads/seq-02/pose_033.txt"
+  },
+  "gt": [
+   [
+    0.4065204479765733,
+    -0.4935196158737267,
+    0.7688994352202589,
+    0.4792038570007903
+   ],
+   [
+    0.5692403630997467,
+    0.795072290272016,
+    0.20935426302599167,
+    -0.17691592337109574
+   ],
+   [
+    -0.7146394449204686,
+    0.35257832925692556,
+    0.6041528390198259,
+    0.3654651076514328
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ]
+ },
+ {
+  "scene": "heads",
+  "source": {
+   "seq": "seq-01",
+   "idx": "013",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/heads/seq-01/color_013.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/heads/seq-01/depth_013.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/heads/seq-01/pose_013.txt"
+  },
+  "target": {
+   "seq": "seq-01",
+   "idx": "023",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/heads/seq-01/color_023.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/heads/seq-01/depth_023.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/heads/seq-01/pose_023.txt"
+  },
+  "gt": [
+   [
+    0.9800548855306853,
+    0.05289297446223942,
+    -0.19163759443918002,
+    1.2042492436702925
+   ],
+   [
+    -0.03174759127782669,
+    0.9932448412042499,
+    0.11178908524407166,
+    -0.19252116861849777
+   ],
+   [
+    0.1962532538706973,
+    -0.10348935453235904,
+    0.9750906052078117,
+    -0.16408415857434955
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ]
+ },
+ {
+  "scene": "heads",
+  "source": {
+   "seq": "seq-02",
+   "idx": "033",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/heads/seq-02/color_033.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/heads/seq-02/depth_033.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/heads/seq-02/pose_033.txt"
+  },
+  "target": {
+   "seq": "seq-02",
+   "idx": "038",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/heads/seq-02/color_038.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/heads/seq-02/depth_038.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/heads/seq-02/pose_038.txt"
+  },
+  "gt": [
+   [
+    0.7927078940606407,
+    -0.44721567122105926,
+    0.4142778367832645,
+    -0.3701787461727883
+   ],
+   [
+    0.37834114368408445,
+    0.8937907257151902,
+    0.24086395822017642,
+    -0.12233915091719044
+   ],
+   [
+    -0.47799069661132054,
+    -0.03420128043473102,
+    0.8776984183587362,
+    -0.03970966048668578
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ]
+ },
+ {
+  "scene": "heads",
+  "source": {
+   "seq": "seq-01",
+   "idx": "018",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/heads/seq-01/color_018.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/heads/seq-01/depth_018.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/heads/seq-01/pose_018.txt"
+  },
+  "target": {
+   "seq": "seq-01",
+   "idx": "033",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/heads/seq-01/color_033.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/heads/seq-01/depth_033.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/heads/seq-01/pose_033.txt"
+  },
+  "gt": [
+   [
+    0.9930797406611961,
+    -0.04995142574428432,
+    -0.10656667531157686,
+    0.625934232460879
+   ],
+   [
+    0.06211526567985241,
+    0.9915472182780114,
+    0.11417761914058491,
+    -0.12266914416280333
+   ],
+   [
+    0.09995614400336932,
+    -0.12001776001894662,
+    0.9877484115934531,
+    -0.20958287273650944
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ]
+ },
+ {
+  "scene": "heads",
+  "source": {
+   "seq": "seq-02",
+   "idx": "006",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/heads/seq-02/color_006.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/heads/seq-02/depth_006.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/heads/seq-02/pose_006.txt"
+  },
+  "target": {
+   "seq": "seq-02",
+   "idx": "011",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/heads/seq-02/color_011.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/heads/seq-02/depth_011.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/heads/seq-02/pose_011.txt"
+  },
+  "gt": [
+   [
+    0.6591942649245918,
+    0.13181818710858428,
+    -0.7403586881570992,
+    0.7623007758464175
+   ],
+   [
+    -0.030086233947383603,
+    0.9883622221016001,
+    0.1492256744584975,
+    -0.01375847113975126
+   ],
+   [
+    0.7513702307396322,
+    -0.07611285872317779,
+    0.6554694147353866,
+    0.012955381106080022
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ]
+ },
+ {
+  "scene": "heads",
+  "source": {
+   "seq": "seq-01",
+   "idx": "009",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/heads/seq-01/color_009.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/heads/seq-01/depth_009.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/heads/seq-01/pose_009.txt"
+  },
+  "target": {
+   "seq": "seq-01",
+   "idx": "014",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/heads/seq-01/color_014.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/heads/seq-01/depth_014.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/heads/seq-01/pose_014.txt"
+  },
+  "gt": [
+   [
+    0.0016707044311374472,
+    -0.47691404978056795,
+    0.8789608679399468,
+    -0.451190615701515
+   ],
+   [
+    0.5837877153066336,
+    0.7140797438037513,
+    0.3863457992390683,
+    -0.16237567729047037
+   ],
+   [
+    -0.8119138911999009,
+    0.5125166624959061,
+    0.27961259133797545,
+    0.4791356478171209
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ]
+ },
+ {
+  "scene": "heads",
+  "source": {
+   "seq": "seq-01",
+   "idx": "028",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/heads/seq-01/color_028.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/heads/seq-01/depth_028.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/heads/seq-01/pose_028.txt"
+  },
+  "target": {
+   "seq": "seq-01",
+   "idx": "033",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/heads/seq-01/color_033.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/heads/seq-01/depth_033.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/heads/seq-01/pose_033.txt"
+  },
+  "gt": [
+   [
+    0.9961636908575521,
+    -0.04233675868261621,
+    0.07673488436992683,
+    0.5700249392972796
+   ],
+   [
+    0.025732147390130106,
+    0.978296656521852,
+    0.20568150260990992,
+    0.19247571686712706
+   ],
+   [
+    -0.08377435187822263,
+    -0.2029350081913829,
+    0.9756045400284279,
+    -0.28814989821774994
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ]
+ },
+ {
+  "scene": "heads",
+  "source": {
+   "seq": "seq-02",
+   "idx": "004",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/heads/seq-02/color_004.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/heads/seq-02/depth_004.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/heads/seq-02/pose_004.txt"
+  },
+  "target": {
+   "seq": "seq-02",
+   "idx": "009",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/heads/seq-02/color_009.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/heads/seq-02/depth_009.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/heads/seq-02/pose_009.txt"
+  },
+  "gt": [
+   [
+    0.9605465889551349,
+    0.15394591808520097,
+    -0.2316770306465344,
+    0.29890751201368276
+   ],
+   [
+    -0.21122639287654343,
+    0.9455976312591315,
+    -0.24743338552020858,
+    0.12147593635778564
+   ],
+   [
+    0.18098104258680445,
+    0.2866116376205554,
+    0.940821991130586,
+    0.042256767622928876
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ]
+ },
+ {
+  "scene": "heads",
+  "source": {
+   "seq": "seq-02",
+   "idx": "018",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/heads/seq-02/color_018.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/heads/seq-02/depth_018.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/heads/seq-02/pose_018.txt"
+  },
+  "target": {
+   "seq": "seq-02",
+   "idx": "023",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/heads/seq-02/color_023.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/heads/seq-02/depth_023.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/heads/seq-02/pose_023.txt"
+  },
+  "gt": [
+   [
+    0.9868740979161181,
+    -0.07284956059676591,
+    -0.1441889154536875,
+    -0.5531299683351106
+   ],
+   [
+    0.0749539019923722,
+    0.9971512819084363,
+    0.009303246369178442,
+    -0.5198825765125991
+   ],
+   [
+    0.14308814805156095,
+    -0.019989343550338958,
+    0.9895138234627515,
+    -0.232798246044161
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ]
+ },
+ {
+  "scene": "heads",
+  "source": {
+   "seq": "seq-01",
+   "idx": "007",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/heads/seq-01/color_007.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/heads/seq-01/depth_007.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/heads/seq-01/pose_007.txt"
+  },
+  "target": {
+   "seq": "seq-01",
+   "idx": "022",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/heads/seq-01/color_022.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/heads/seq-01/depth_022.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/heads/seq-01/pose_022.txt"
+  },
+  "gt": [
+   [
+    0.8568427819557554,
+    -0.3758797275695698,
+    0.35299183191894934,
+    0.3625432806102747
+   ],
+   [
+    0.2767803795637981,
+    0.9128813188740824,
+    0.3001593653127748,
+    -0.13699383976284873
+   ],
+   [
+    -0.4350563263552176,
+    -0.15949702367382734,
+    0.8861888273832862,
+    0.18524725524393137
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ]
+ },
+ {
+  "scene": "heads",
+  "source": {
+   "seq": "seq-02",
+   "idx": "012",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/heads/seq-02/color_012.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/heads/seq-02/depth_012.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/heads/seq-02/pose_012.txt"
+  },
+  "target": {
+   "seq": "seq-02",
+   "idx": "017",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/heads/seq-02/color_017.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/heads/seq-02/depth_017.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/heads/seq-02/pose_017.txt"
+  },
+  "gt": [
+   [
+    0.9222202477489981,
+    0.3270164330853232,
+    -0.2063820318126324,
+    0.6875592810361939
+   ],
+   [
+    -0.35475091462362485,
+    0.9278498648580226,
+    -0.1150779185456052,
+    -0.22889909022198224
+   ],
+   [
+    0.15386824214529074,
+    0.17934623036882463,
+    0.9716970446010738,
+    0.3613875629734624
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ]
+ },
+ {
+  "scene": "heads",
+  "source": {
+   "seq": "seq-01",
+   "idx": "015",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/heads/seq-01/color_015.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/heads/seq-01/depth_015.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/heads/seq-01/pose_015.txt"
+  },
+  "target": {
+   "seq": "seq-01",
+   "idx": "025",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/heads/seq-01/color_025.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/heads/seq-01/depth_025.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/heads/seq-01/pose_025.txt"
+  },
+  "gt": [
+   [
+    0.9098941488291543,
+    0.2689371617673403,
+    -0.31589581369553393,
+    1.0605447162472164
+   ],
+   [
+    -0.06626568291457757,
+    0.8459139071896193,
+    0.5292307746457486,
+    -0.6418889868740432
+   ],
+   [
+    0.4095471631952668,
+    -0.4606583602918611,
+    0.7874540994908297,
+    0.1637374243727115
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ]
+ },
+ {
+  "scene": "heads",
+  "source": {
+   "seq": "seq-01",
+   "idx": "004",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/heads/seq-01/color_004.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/heads/seq-01/depth_004.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/heads/seq-01/pose_004.txt"
+  },
+  "target": {
+   "seq": "seq-01",
+   "idx": "014",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/heads/seq-01/color_014.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/heads/seq-01/depth_014.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/heads/seq-01/pose_014.txt"
+  },
+  "gt": [
+   [
+    0.11319261010925744,
+    -0.7108022633607763,
+    0.6942759403458785,
+    -0.7820404747948002
+   ],
+   [
+    0.825883360566841,
+    0.4557414727322468,
+    0.3319291709029329,
+    -0.5769032648061045
+   ],
+   [
+    -0.5523722984968797,
+    0.5358720871741269,
+    0.6386202951347899,
+    0.9955290597649336
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ]
+ },
+ {
+  "scene": "heads",
+  "source": {
+   "seq": "seq-02",
+   "idx": "028",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/heads/seq-02/color_028.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/heads/seq-02/depth_028.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/heads/seq-02/pose_028.txt"
+  },
+  "target": {
+   "seq": "seq-02",
+   "idx": "038",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/heads/seq-02/color_038.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/heads/seq-02/depth_038.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/heads/seq-02/pose_038.txt"
+  },
+  "gt": [
+   [
+    -0.22838052618331978,
+    -0.6007202957989259,
+    0.7661732760113099,
+    0.24021360177374118
+   ],
+   [
+    0.4904542830559103,
+    0.6088328753855476,
+    0.6235438345571217,
+    -0.011135054721824689
+   ],
+   [
+    -0.8410196519116713,
+    0.5181627365537261,
+    0.15557703072970042,
+    0.05805425214622695
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ]
+ },
+ {
+  "scene": "heads",
+  "source": {
+   "seq": "seq-02",
+   "idx": "011",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/heads/seq-02/color_011.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/heads/seq-02/depth_011.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/heads/seq-02/pose_011.txt"
+  },
+  "target": {
+   "seq": "seq-02",
+   "idx": "026",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/heads/seq-02/color_026.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/heads/seq-02/depth_026.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/heads/seq-02/pose_026.txt"
+  },
+  "gt": [
+   [
+    0.9465417410896865,
+    0.1909156365791753,
+    -0.2601479685680866,
+    -0.27781969923351646
+   ],
+   [
+    -0.2220939860004379,
+    0.9703089641848756,
+    -0.09600738861484812,
+    -0.15743488471254363
+   ],
+   [
+    0.23408871190172786,
+    0.14864985777467107,
+    0.9608209538493345,
+    0.11684606478289827
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ]
+ },
+ {
+  "scene": "heads",
+  "source": {
+   "seq": "seq-01",
+   "idx": "022",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/heads/seq-01/color_022.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/heads/seq-01/depth_022.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/heads/seq-01/pose_022.txt"
+  },
+  "target": {
+   "seq": "seq-01",
+   "idx": "027",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/heads/seq-01/color_027.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/heads/seq-01/depth_027.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/heads/seq-01/pose_027.txt"
+  },
+  "gt": [
+   [
+    0.8002168573347537,
+    0.16327869317427443,
+    -0.577068657217089,
+    -0.43450505401059913
+   ],
+   [
+    -0.2273729190348415,
+    0.9729954485315476,
+    -0.03998373634588951,
+    -0.1707634279126594
+   ],
+   [
+    0.5549515050483281,
+    0.16320441715665188,
+    0.815731723085022,
+    -0.13061755352508136
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ]
+ },
+ {
+  "scene": "heads",
+  "source": {
+   "seq": "seq-01",
+   "idx": "024",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/heads/seq-01/color_024.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/heads/seq-01/depth_024.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/heads/seq-01/pose_024.txt"
+  },
+  "target": {
+   "seq": "seq-01",
+   "idx": "034",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/heads/seq-01/color_034.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/heads/seq-01/depth_034.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/heads/seq-01/pose_034.txt"
+  },
+  "gt": [
+   [
+    0.9515179480850812,
+    0.11346516124834291,
+    -0.28597128810841643,
+    0.017955332183622302
+   ],
+   [
+    -0.12910731655749377,
+    0.9909817249162161,
+    -0.036387483312468036,
+    0.3295343148472131
+   ],
+   [
+    0.2792580199481075,
+    0.07154358060074131,
+    0.9575708861796525,
+    -0.36264815144584284
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ]
+ },
+ {
+  "scene": "heads",
+  "source": {
+   "seq": "seq-01",
+   "idx": "024",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/heads/seq-01/color_024.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/heads/seq-01/depth_024.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/heads/seq-01/pose_024.txt"
+  },
+  "target": {
+   "seq": "seq-01",
+   "idx": "039",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/heads/seq-01/color_039.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/heads/seq-01/depth_039.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/heads/seq-01/pose_039.txt"
+  },
+  "gt": [
+   [
+    0.6335372788251196,
+    0.4307125126260343,
+    -0.6427809076235953,
+    0.8237335223679497
+   ],
+   [
+    -0.5147561879185752,
+    0.8548615380186377,
+    0.06542925883906418,
+    0.1386036638593899
+   ],
+   [
+    0.5776643525755475,
+    0.28943000000239033,
+    0.7632862834121142,
+    -0.061615310844955765
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ]
+ },
+ {
+  "scene": "heads",
+  "source": {
+   "seq": "seq-01",
+   "idx": "019",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/heads/seq-01/color_019.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/heads/seq-01/depth_019.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/heads/seq-01/pose_019.txt"
+  },
+  "target": {
+   "seq": "seq-01",
+   "idx": "034",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/heads/seq-01/color_034.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/heads/seq-01/depth_034.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/heads/seq-01/pose_034.txt"
+  },
+  "gt": [
+   [
+    0.9774667939941277,
+    -0.09894280404864719,
+    0.18662690756831996,
+    0.5531926712542368
+   ],
+   [
+    0.08453497202358264,
+    0.9929326029343698,
+    0.0836464690638097,
+    0.00783723953270897
+   ],
+   [
+    -0.19358005491405983,
+    -0.06598848394556892,
+    0.9788870579574421,
+    -0.2953358135012435
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ]
+ },
+ {
+  "scene": "heads",
+  "source": {
+   "seq": "seq-01",
+   "idx": "034",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/heads/seq-01/color_034.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/heads/seq-01/depth_034.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/heads/seq-01/pose_034.txt"
+  },
+  "target": {
+   "seq": "seq-01",
+   "idx": "039",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/heads/seq-01/color_039.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/heads/seq-01/depth_039.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/heads/seq-01/pose_039.txt"
+  },
+  "gt": [
+   [
+    0.8354758106672056,
+    0.36840971279579854,
+    -0.407753950357581,
+    0.5394574180249001
+   ],
+   [
+    -0.41149683609892673,
+    0.9111958576971679,
+    -0.019936798039572396,
+    -0.16150811936859907
+   ],
+   [
+    0.36420658454139143,
+    0.184457762709966,
+    0.9128837101355283,
+    0.20211566645893453
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ]
+ },
+ {
+  "scene": "heads",
+  "source": {
+   "seq": "seq-02",
+   "idx": "013",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/heads/seq-02/color_013.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/heads/seq-02/depth_013.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/heads/seq-02/pose_013.txt"
+  },
+  "target": {
+   "seq": "seq-02",
+   "idx": "023",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/heads/seq-02/color_023.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/heads/seq-02/depth_023.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/heads/seq-02/pose_023.txt"
+  },
+  "gt": [
+   [
+    0.8522171492939707,
+    0.2444412062715655,
+    -0.4626180157012008,
+    -0.113400658456287
+   ],
+   [
+    -0.32301809836349715,
+    0.9413494299174294,
+    -0.09764934413231766,
+    -0.5405352847138593
+   ],
+   [
+    0.4116053060968322,
+    0.2326518927064912,
+    0.8811931716514391,
+    0.14327136573665786
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ]
+ },
+ {
+  "scene": "heads",
+  "source": {
+   "seq": "seq-01",
+   "idx": "006",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/heads/seq-01/color_006.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/heads/seq-01/depth_006.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/heads/seq-01/pose_006.txt"
+  },
+  "target": {
+   "seq": "seq-01",
+   "idx": "011",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/heads/seq-01/color_011.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/heads/seq-01/depth_011.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/heads/seq-01/pose_011.txt"
+  },
+  "gt": [
+   [
+    0.9941454871405193,
+    -0.1051295783872645,
+    -0.025572985085955447,
+    -0.7103754881562332
+   ],
+   [
+    0.10745252213091022,
+    0.932058037279043,
+    0.3460601515074786,
+    0.0526856516920888
+   ],
+   [
+    -0.012545522008990548,
+    -0.34681143163322753,
+    0.9378546692225953,
+    0.14818875290493003
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ]
+ },
+ {
+  "scene": "heads",
+  "source": {
+   "seq": "seq-01",
+   "idx": "014",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/heads/seq-01/color_014.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/heads/seq-01/depth_014.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/heads/seq-01/pose_014.txt"
+  },
+  "target": {
+   "seq": "seq-01",
+   "idx": "029",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/heads/seq-01/color_029.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/heads/seq-01/depth_029.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/heads/seq-01/pose_029.txt"
+  },
+  "gt": [
+   [
+    0.2915273344942373,
+    0.5376985739730449,
+    -0.7911663341069498,
+    0.579621444340288
+   ],
+   [
+    -0.3791445335492506,
+    0.8243224248208784,
+    0.42047602080456636,
+    -0.4106828765462908
+   ],
+   [
+    0.8782437424222472,
+    0.17736796697663879,
+    0.44415516848153386,
+    0.2889984246198506
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ]
+ },
+ {
+  "scene": "heads",
+  "source": {
+   "seq": "seq-01",
+   "idx": "002",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/heads/seq-01/color_002.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/heads/seq-01/depth_002.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/heads/seq-01/pose_002.txt"
+  },
+  "target": {
+   "seq": "seq-01",
+   "idx": "017",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/heads/seq-01/color_017.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/heads/seq-01/depth_017.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/heads/seq-01/pose_017.txt"
+  },
+  "gt": [
+   [
+    0.9809809329197292,
+    0.01830317937340711,
+    -0.19341587434265023,
+    -0.9506674176501917
+   ],
+   [
+    0.004124706231911745,
+    0.9933990458120534,
+    0.11495890784358802,
+    0.16916933040162468
+   ],
+   [
+    0.19423488691536503,
+    -0.11358430160907977,
+    0.974388069989247,
+    0.3741149377726167
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ]
+ },
+ {
+  "scene": "heads",
+  "source": {
+   "seq": "seq-02",
+   "idx": "015",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/heads/seq-02/color_015.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/heads/seq-02/depth_015.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/heads/seq-02/pose_015.txt"
+  },
+  "target": {
+   "seq": "seq-02",
+   "idx": "020",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/heads/seq-02/color_020.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/heads/seq-02/depth_020.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/heads/seq-02/pose_020.txt"
+  },
+  "gt": [
+   [
+    0.9784036354042587,
+    0.16599933651600524,
+    -0.12325637979010183,
+    -0.026827618574051304
+   ],
+   [
+    -0.14336273740989433,
+    0.9742589721056101,
+    0.17405418809743067,
+    -0.24223753412587096
+   ],
+   [
+    0.14897626819722917,
+    -0.1526289872827163,
+    0.9769911771510221,
+    0.08919112020066569
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ]
+ },
+ {
+  "scene": "heads",
+  "source": {
+   "seq": "seq-02",
+   "idx": "001",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/heads/seq-02/color_001.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/heads/seq-02/depth_001.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/heads/seq-02/pose_001.txt"
+  },
+  "target": {
+   "seq": "seq-02",
+   "idx": "011",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/heads/seq-02/color_011.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/heads/seq-02/depth_011.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/heads/seq-02/pose_011.txt"
+  },
+  "gt": [
+   [
+    0.928207844599356,
+    -0.030718913015112082,
+    -0.3708594015862024,
+    0.018172129838224367
+   ],
+   [
+    0.01121181041848292,
+    0.9984637103119496,
+    -0.05459279696604522,
+    0.1512193827307289
+   ],
+   [
+    0.37194012389809816,
+    0.04651050084419553,
+    0.9271112054538472,
+    -0.20248176514488844
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ]
+ },
+ {
+  "scene": "heads",
+  "source": {
+   "seq": "seq-02",
+   "idx": "000",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/heads/seq-02/color_000.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/heads/seq-02/depth_000.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/heads/seq-02/pose_000.txt"
+  },
+  "target": {
+   "seq": "seq-02",
+   "idx": "015",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/heads/seq-02/color_015.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/heads/seq-02/depth_015.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/heads/seq-02/pose_015.txt"
+  },
+  "gt": [
+   [
+    0.9881421948790579,
+    -0.09788101124517257,
+    0.11856427778863361,
+    0.4993165776876217
+   ],
+   [
+    0.11784278073777242,
+    0.977479381890578,
+    -0.17518630795341267,
+    0.12238672367545152
+   ],
+   [
+    -0.09874509190770378,
+    0.18707669296933352,
+    0.9774116630075927,
+    0.04929103950384073
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ]
+ },
+ {
+  "scene": "heads",
+  "source": {
+   "seq": "seq-02",
+   "idx": "032",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/heads/seq-02/color_032.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/heads/seq-02/depth_032.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/heads/seq-02/pose_032.txt"
+  },
+  "target": {
+   "seq": "seq-02",
+   "idx": "037",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/heads/seq-02/color_037.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/heads/seq-02/depth_037.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/heads/seq-02/pose_037.txt"
+  },
+  "gt": [
+   [
+    0.9114816075050856,
+    -0.3648522675163557,
+    0.18999484297639016,
+    -0.007211287671948896
+   ],
+   [
+    0.2739345824231525,
+    0.8829636167786362,
+    0.38127237460040914,
+    -0.1169125925612011
+   ],
+   [
+    -0.30686529166161414,
+    -0.29548881361872253,
+    0.9047122708461831,
+    -0.2507886373755038
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ]
+ },
+ {
+  "scene": "heads",
+  "source": {
+   "seq": "seq-01",
+   "idx": "012",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/heads/seq-01/color_012.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/heads/seq-01/depth_012.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/heads/seq-01/pose_012.txt"
+  },
+  "target": {
+   "seq": "seq-01",
+   "idx": "022",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/heads/seq-01/color_022.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/heads/seq-01/depth_022.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/heads/seq-01/pose_022.txt"
+  },
+  "gt": [
+   [
+    0.9917342685067413,
+    -0.12096154992510538,
+    0.043229089690156604,
+    0.9812096523879614
+   ],
+   [
+    0.1190968323175013,
+    0.9919587061819617,
+    0.043165063911596566,
+    -0.0631849195506736
+   ],
+   [
+    -0.048106357182776956,
+    -0.037664003489564536,
+    0.9981479258056386,
+    -0.16971421455575186
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ]
+ },
+ {
+  "scene": "heads",
+  "source": {
+   "seq": "seq-01",
+   "idx": "027",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/heads/seq-01/color_027.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/heads/seq-01/depth_027.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/heads/seq-01/pose_027.txt"
+  },
+  "target": {
+   "seq": "seq-01",
+   "idx": "037",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/heads/seq-01/color_037.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/heads/seq-01/depth_037.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/heads/seq-01/pose_037.txt"
+  },
+  "gt": [
+   [
+    0.9699306391061951,
+    -0.07633259299872172,
+    0.2311884287664314,
+    0.9214673044877146
+   ],
+   [
+    0.02167782181661212,
+    0.9729063714555869,
+    0.2302927265978879,
+    0.18109108414477706
+   ],
+   [
+    -0.24249378218866585,
+    -0.21837167970910767,
+    0.9452668396118346,
+    -0.23341803881227974
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ]
+ },
+ {
+  "scene": "heads",
+  "source": {
+   "seq": "seq-02",
+   "idx": "024",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/heads/seq-02/color_024.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/heads/seq-02/depth_024.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/heads/seq-02/pose_024.txt"
+  },
+  "target": {
+   "seq": "seq-02",
+   "idx": "039",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/heads/seq-02/color_039.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/heads/seq-02/depth_039.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/heads/seq-02/pose_039.txt"
+  },
+  "gt": [
+   [
+    0.4737307690707992,
+    -0.6124475642915898,
+    0.6328880595710643,
+    -0.10889462528937659
+   ],
+   [
+    0.47433038117337073,
+    0.7829392273501097,
+    0.40257790286099226,
+    0.4245691923414122
+   ],
+   [
+    -0.7420428663811598,
+    0.10947412639246794,
+    0.6613786325154076,
+    -0.16039447422024505
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ]
+ },
+ {
+  "scene": "office",
+  "source": {
+   "seq": "seq-06",
+   "idx": "023",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/office/seq-06/color_023.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/office/seq-06/depth_023.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/office/seq-06/pose_023.txt"
+  },
+  "target": {
+   "seq": "seq-06",
+   "idx": "038",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/office/seq-06/color_038.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/office/seq-06/depth_038.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/office/seq-06/pose_038.txt"
+  },
+  "gt": [
+   [
+    -0.10868216786298084,
+    -0.38548365425167536,
+    0.9163153191417278,
+    -0.5608323816922852
+   ],
+   [
+    0.582134579824881,
+    0.7225221910932419,
+    0.37302385138703903,
+    -0.45037624086318884
+   ],
+   [
+    -0.8058560014625298,
+    0.5739456877319947,
+    0.1458737888302266,
+    0.8885689602083788
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ]
+ },
+ {
+  "scene": "office",
+  "source": {
+   "seq": "seq-10",
+   "idx": "016",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/office/seq-10/color_016.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/office/seq-10/depth_016.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/office/seq-10/pose_016.txt"
+  },
+  "target": {
+   "seq": "seq-10",
+   "idx": "031",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/office/seq-10/color_031.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/office/seq-10/depth_031.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/office/seq-10/pose_031.txt"
+  },
+  "gt": [
+   [
+    0.8731965455704541,
+    0.03210488834592274,
+    -0.48637842653173374,
+    -0.8930195184049665
+   ],
+   [
+    -0.004547850253331196,
+    0.9983593051130113,
+    0.05773346509184366,
+    0.10473117498649143
+   ],
+   [
+    0.4874189423014893,
+    -0.04819836195011068,
+    0.8718748578775328,
+    -0.09753504219834619
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ]
+ },
+ {
+  "scene": "office",
+  "source": {
+   "seq": "seq-07",
+   "idx": "028",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/office/seq-07/color_028.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/office/seq-07/depth_028.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/office/seq-07/pose_028.txt"
+  },
+  "target": {
+   "seq": "seq-07",
+   "idx": "033",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/office/seq-07/color_033.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/office/seq-07/depth_033.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/office/seq-07/pose_033.txt"
+  },
+  "gt": [
+   [
+    0.6531286798901875,
+    -0.3578336879975725,
+    0.6673746006593965,
+    -0.8078861062028881
+   ],
+   [
+    0.41411528225653216,
+    0.9066373382666543,
+    0.08084257830683624,
+    0.46988252779301576
+   ],
+   [
+    -0.6339971406230699,
+    0.22356969573700614,
+    0.7403290446306939,
+    0.09667553497543116
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ]
+ },
+ {
+  "scene": "office",
+  "source": {
+   "seq": "seq-01",
+   "idx": "021",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/office/seq-01/color_021.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/office/seq-01/depth_021.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/office/seq-01/pose_021.txt"
+  },
+  "target": {
+   "seq": "seq-01",
+   "idx": "036",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/office/seq-01/color_036.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/office/seq-01/depth_036.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/office/seq-01/pose_036.txt"
+  },
+  "gt": [
+   [
+    -0.41989991734502974,
+    -0.09431436001890663,
+    0.9026836856465675,
+    -1.054147842104769
+   ],
+   [
+    0.5236857083509755,
+    0.7871649741558434,
+    0.32584250687203214,
+    0.01468007719554143
+   ],
+   [
+    -0.7412917613256941,
+    0.6095313957918436,
+    -0.2811225349679487,
+    0.5452176965644332
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ]
+ },
+ {
+  "scene": "office",
+  "source": {
+   "seq": "seq-03",
+   "idx": "024",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/office/seq-03/color_024.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/office/seq-03/depth_024.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/office/seq-03/pose_024.txt"
+  },
+  "target": {
+   "seq": "seq-03",
+   "idx": "039",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/office/seq-03/color_039.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/office/seq-03/depth_039.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/office/seq-03/pose_039.txt"
+  },
+  "gt": [
+   [
+    -0.06782643869782501,
+    -0.521627549383589,
+    0.8504996163826668,
+    0.7709878570355244
+   ],
+   [
+    0.38171141418961474,
+    0.7740490128079746,
+    0.5051803540403815,
+    -0.2507546667558618
+   ],
+   [
+    -0.9218317213595797,
+    0.35890699612004334,
+    0.14659019042601612,
+    -0.3681985975607572
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ]
+ },
+ {
+  "scene": "office",
+  "source": {
+   "seq": "seq-08",
+   "idx": "010",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/office/seq-08/color_010.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/office/seq-08/depth_010.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/office/seq-08/pose_010.txt"
+  },
+  "target": {
+   "seq": "seq-08",
+   "idx": "015",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/office/seq-08/color_015.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/office/seq-08/depth_015.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/office/seq-08/pose_015.txt"
+  },
+  "gt": [
+   [
+    0.08185785361555739,
+    -0.17154200729133734,
+    0.9817819294573573,
+    0.38949841917069017
+   ],
+   [
+    -0.04765663993554596,
+    0.9832897102144357,
+    0.17577608721885746,
+    0.06249674737788691
+   ],
+   [
+    -0.995515146701271,
+    -0.061179805728120346,
+    0.07231263856321364,
+    -0.5121118561170948
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ]
+ },
+ {
+  "scene": "office",
+  "source": {
+   "seq": "seq-06",
+   "idx": "003",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/office/seq-06/color_003.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/office/seq-06/depth_003.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/office/seq-06/pose_003.txt"
+  },
+  "target": {
+   "seq": "seq-06",
+   "idx": "008",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/office/seq-06/color_008.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/office/seq-06/depth_008.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/office/seq-06/pose_008.txt"
+  },
+  "gt": [
+   [
+    0.7505590816964822,
+    0.4969909307347895,
+    -0.43551205098136353,
+    -0.15568624113888652
+   ],
+   [
+    -0.28648682352251886,
+    0.8386480369051996,
+    0.4632809236609208,
+    0.4167702552482888
+   ],
+   [
+    0.5954886731935413,
+    -0.22295976066572512,
+    0.7718168876784823,
+    -0.7395850323315092
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ]
+ },
+ {
+  "scene": "office",
+  "source": {
+   "seq": "seq-04",
+   "idx": "002",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/office/seq-04/color_002.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/office/seq-04/depth_002.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/office/seq-04/pose_002.txt"
+  },
+  "target": {
+   "seq": "seq-04",
+   "idx": "012",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/office/seq-04/color_012.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/office/seq-04/depth_012.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/office/seq-04/pose_012.txt"
+  },
+  "gt": [
+   [
+    0.32545159792825856,
+    -0.5436533579485352,
+    0.7736540152502539,
+    0.6176871235851671
+   ],
+   [
+    0.4820498117154939,
+    0.7992954454868767,
+    0.35887175345673417,
+    0.30612092704661786
+   ],
+   [
+    -0.8134897971657474,
+    0.25614201845777596,
+    0.5221909190581123,
+    -0.33171291135181
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ]
+ },
+ {
+  "scene": "office",
+  "source": {
+   "seq": "seq-02",
+   "idx": "000",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/office/seq-02/color_000.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/office/seq-02/depth_000.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/office/seq-02/pose_000.txt"
+  },
+  "target": {
+   "seq": "seq-02",
+   "idx": "010",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/office/seq-02/color_010.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/office/seq-02/depth_010.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/office/seq-02/pose_010.txt"
+  },
+  "gt": [
+   [
+    0.8810284847429997,
+    -0.1402615402565028,
+    0.4518323549961295,
+    0.5306455301271559
+   ],
+   [
+    0.21495259282237747,
+    0.9694656950962875,
+    -0.11818702054213194,
+    0.22169760078527223
+   ],
+   [
+    -0.4214557842796789,
+    0.2012476280721468,
+    0.8842572680827537,
+    -0.19974095961225452
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ]
+ },
+ {
+  "scene": "office",
+  "source": {
+   "seq": "seq-08",
+   "idx": "031",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/office/seq-08/color_031.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/office/seq-08/depth_031.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/office/seq-08/pose_031.txt"
+  },
+  "target": {
+   "seq": "seq-08",
+   "idx": "036",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/office/seq-08/color_036.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/office/seq-08/depth_036.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/office/seq-08/pose_036.txt"
+  },
+  "gt": [
+   [
+    0.9195272714442166,
+    -0.11287470347813655,
+    0.3765186713098334,
+    0.2751730196248876
+   ],
+   [
+    0.2410670350311382,
+    0.9185438125877368,
+    -0.3133667057670394,
+    0.4815139218625281
+   ],
+   [
+    -0.31046798210091664,
+    0.3789071339967138,
+    0.8718286214372787,
+    0.436340505816737
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ]
+ },
+ {
+  "scene": "office",
+  "source": {
+   "seq": "seq-09",
+   "idx": "021",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/office/seq-09/color_021.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/office/seq-09/depth_021.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/office/seq-09/pose_021.txt"
+  },
+  "target": {
+   "seq": "seq-09",
+   "idx": "026",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/office/seq-09/color_026.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/office/seq-09/depth_026.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/office/seq-09/pose_026.txt"
+  },
+  "gt": [
+   [
+    0.9896266283095083,
+    -0.004996231863838696,
+    -0.14365377999018883,
+    -1.2238958390420915
+   ],
+   [
+    -0.002031354479954231,
+    0.99882076356448,
+    -0.048731799871772404,
+    -0.15962716412545075
+   ],
+   [
+    0.14373232302035643,
+    0.04851845151963792,
+    0.9884395707013979,
+    1.2233744504207187
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ]
+ },
+ {
+  "scene": "office",
+  "source": {
+   "seq": "seq-02",
+   "idx": "014",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/office/seq-02/color_014.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/office/seq-02/depth_014.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/office/seq-02/pose_014.txt"
+  },
+  "target": {
+   "seq": "seq-02",
+   "idx": "029",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/office/seq-02/color_029.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/office/seq-02/depth_029.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/office/seq-02/pose_029.txt"
+  },
+  "gt": [
+   [
+    0.529281745331295,
+    0.48162635695990114,
+    -0.698542035078243,
+    -1.8788591932502599
+   ],
+   [
+    -0.6557901506143289,
+    0.7546183311290827,
+    0.023393080268577247,
+    0.9297099294549682
+   ],
+   [
+    0.5383973181986246,
+    0.44569885918429575,
+    0.7152370476690721,
+    -0.38968709773038546
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ]
+ },
+ {
+  "scene": "office",
+  "source": {
+   "seq": "seq-07",
+   "idx": "014",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/office/seq-07/color_014.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/office/seq-07/depth_014.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/office/seq-07/pose_014.txt"
+  },
+  "target": {
+   "seq": "seq-07",
+   "idx": "029",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/office/seq-07/color_029.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/office/seq-07/depth_029.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/office/seq-07/pose_029.txt"
+  },
+  "gt": [
+   [
+    0.8734061252137242,
+    -0.08550621404827087,
+    0.47949925770799706,
+    -0.12102532241190211
+   ],
+   [
+    0.20960060755058108,
+    0.9546605924895529,
+    -0.21155074709508812,
+    0.24988426357004334
+   ],
+   [
+    -0.43965895137725836,
+    0.2852638571874602,
+    0.8517037760545558,
+    -1.3815115799557487
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ]
+ },
+ {
+  "scene": "office",
+  "source": {
+   "seq": "seq-05",
+   "idx": "009",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/office/seq-05/color_009.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/office/seq-05/depth_009.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/office/seq-05/pose_009.txt"
+  },
+  "target": {
+   "seq": "seq-05",
+   "idx": "024",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/office/seq-05/color_024.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/office/seq-05/depth_024.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/office/seq-05/pose_024.txt"
+  },
+  "gt": [
+   [
+    0.34034389820059824,
+    0.0890118313135021,
+    0.9360932290162146,
+    2.028159437528183
+   ],
+   [
+    0.08627624204216175,
+    0.9883779607159221,
+    -0.12534569914243415,
+    -0.2122947422556385
+   ],
+   [
+    -0.9363732455435643,
+    0.12341910887891205,
+    0.32870757380937055,
+    -1.2358679439897657
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ]
+ },
+ {
+  "scene": "office",
+  "source": {
+   "seq": "seq-03",
+   "idx": "005",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/office/seq-03/color_005.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/office/seq-03/depth_005.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/office/seq-03/pose_005.txt"
+  },
+  "target": {
+   "seq": "seq-03",
+   "idx": "010",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/office/seq-03/color_010.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/office/seq-03/depth_010.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/office/seq-03/pose_010.txt"
+  },
+  "gt": [
+   [
+    0.9935977854229745,
+    0.10756852495439555,
+    0.03482452335000071,
+    -0.6212682106432958
+   ],
+   [
+    -0.10793441724415162,
+    0.9941282203979072,
+    0.008820981715752733,
+    0.3577499320232088
+   ],
+   [
+    -0.03367113404740201,
+    -0.01252435921980068,
+    0.9993649652527972,
+    -1.168172463762673
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ]
+ },
+ {
+  "scene": "office",
+  "source": {
+   "seq": "seq-02",
+   "idx": "023",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/office/seq-02/color_023.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/office/seq-02/depth_023.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/office/seq-02/pose_023.txt"
+  },
+  "target": {
+   "seq": "seq-02",
+   "idx": "028",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/office/seq-02/color_028.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/office/seq-02/depth_028.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/office/seq-02/pose_028.txt"
+  },
+  "gt": [
+   [
+    -0.028541993059680464,
+    0.6424837689369247,
+    -0.7657775371830252,
+    -1.122204866462251
+   ],
+   [
+    -0.5631578821343224,
+    0.6226142064790684,
+    0.5433394413301127,
+    0.08302720813671427
+   ],
+   [
+    0.8258783704777275,
+    0.44675907297656836,
+    0.34405456046819416,
+    0.25682872284930236
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ]
+ },
+ {
+  "scene": "office",
+  "source": {
+   "seq": "seq-06",
+   "idx": "007",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/office/seq-06/color_007.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/office/seq-06/depth_007.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/office/seq-06/pose_007.txt"
+  },
+  "target": {
+   "seq": "seq-06",
+   "idx": "022",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/office/seq-06/color_022.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/office/seq-06/depth_022.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/office/seq-06/pose_022.txt"
+  },
+  "gt": [
+   [
+    0.02403866531116744,
+    0.5761519752811348,
+    -0.8170212806115055,
+    -0.08732497143372431
+   ],
+   [
+    -0.4642275703715512,
+    0.7302576604794366,
+    0.501292201588252,
+    0.18480555914835495
+   ],
+   [
+    0.8854370373974358,
+    0.36720422644661055,
+    0.2850091312346634,
+    -0.2001234403680056
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ]
+ },
+ {
+  "scene": "office",
+  "source": {
+   "seq": "seq-04",
+   "idx": "001",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/office/seq-04/color_001.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/office/seq-04/depth_001.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/office/seq-04/pose_001.txt"
+  },
+  "target": {
+   "seq": "seq-04",
+   "idx": "006",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/office/seq-04/color_006.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/office/seq-04/depth_006.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/office/seq-04/pose_006.txt"
+  },
+  "gt": [
+   [
+    0.9646529584814231,
+    -0.13581722110778788,
+    0.22586658386166125,
+    -0.22956559917961916
+   ],
+   [
+    0.11668916270474172,
+    0.9885251626363201,
+    0.0960376790310774,
+    0.5578799232347398
+   ],
+   [
+    -0.23632183299068424,
+    -0.06629343880305752,
+    0.96942234668257,
+    -0.8290103606839073
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ]
+ },
+ {
+  "scene": "office",
+  "source": {
+   "seq": "seq-01",
+   "idx": "005",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/office/seq-01/color_005.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/office/seq-01/depth_005.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/office/seq-01/pose_005.txt"
+  },
+  "target": {
+   "seq": "seq-01",
+   "idx": "010",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/office/seq-01/color_010.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/office/seq-01/depth_010.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/office/seq-01/pose_010.txt"
+  },
+  "gt": [
+   [
+    0.37172954874316183,
+    -0.24324685655110634,
+    0.895911108796907,
+    -1.0716164637374588
+   ],
+   [
+    0.4469030285746845,
+    0.8927731682055059,
+    0.05696665974989065,
+    0.11751635530072724
+   ],
+   [
+    -0.8137044617786977,
+    0.3792103242398988,
+    0.44057854990378204,
+    0.4145340841396876
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ]
+ },
+ {
+  "scene": "office",
+  "source": {
+   "seq": "seq-09",
+   "idx": "010",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/office/seq-09/color_010.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/office/seq-09/depth_010.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/office/seq-09/pose_010.txt"
+  },
+  "target": {
+   "seq": "seq-09",
+   "idx": "025",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/office/seq-09/color_025.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/office/seq-09/depth_025.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/office/seq-09/pose_025.txt"
+  },
+  "gt": [
+   [
+    0.5967168265170448,
+    -0.24145963203799167,
+    0.7653043584053448,
+    -0.01895478765983505
+   ],
+   [
+    0.07890483303127287,
+    0.96672597739688,
+    0.24348534436970548,
+    0.04261473059013247
+   ],
+   [
+    -0.7986131949473464,
+    -0.0849047256541495,
+    0.5958947286148295,
+    0.028229527025259826
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ]
+ },
+ {
+  "scene": "office",
+  "source": {
+   "seq": "seq-05",
+   "idx": "010",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/office/seq-05/color_010.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/office/seq-05/depth_010.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/office/seq-05/pose_010.txt"
+  },
+  "target": {
+   "seq": "seq-05",
+   "idx": "025",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/office/seq-05/color_025.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/office/seq-05/depth_025.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/office/seq-05/pose_025.txt"
+  },
+  "gt": [
+   [
+    0.46086742283943205,
+    0.053106369270626085,
+    0.8858963151556287,
+    1.9639765157730058
+   ],
+   [
+    0.20606333572636773,
+    0.9645483737543408,
+    -0.16501397667374043,
+    0.08102254512821605
+   ],
+   [
+    -0.8632556624092218,
+    0.2585955111816875,
+    0.4335818639782465,
+    -1.3616263455490736
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ]
+ },
+ {
+  "scene": "office",
+  "source": {
+   "seq": "seq-05",
+   "idx": "022",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/office/seq-05/color_022.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/office/seq-05/depth_022.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/office/seq-05/pose_022.txt"
+  },
+  "target": {
+   "seq": "seq-05",
+   "idx": "037",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/office/seq-05/color_037.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/office/seq-05/depth_037.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/office/seq-05/pose_037.txt"
+  },
+  "gt": [
+   [
+    0.799920347398984,
+    0.10382110334339607,
+    -0.591101720877916,
+    -2.4226806806862013
+   ],
+   [
+    -0.1689397562988285,
+    0.9840750554604423,
+    -0.05576907635256769,
+    -0.4413569543355942
+   ],
+   [
+    0.5758975486382077,
+    0.14446891423211028,
+    0.8046960353676731,
+    1.4502361996448725
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ]
+ },
+ {
+  "scene": "office",
+  "source": {
+   "seq": "seq-07",
+   "idx": "032",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/office/seq-07/color_032.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/office/seq-07/depth_032.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/office/seq-07/pose_032.txt"
+  },
+  "target": {
+   "seq": "seq-07",
+   "idx": "037",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/office/seq-07/color_037.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/office/seq-07/depth_037.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/office/seq-07/pose_037.txt"
+  },
+  "gt": [
+   [
+    0.9945322477221791,
+    0.006043381701483199,
+    0.1043257986419337,
+    -0.22473844841125845
+   ],
+   [
+    -0.00424242945893815,
+    0.999847532231299,
+    -0.017471251587966304,
+    -0.41134315818927325
+   ],
+   [
+    -0.10441555044492942,
+    0.016933220280787965,
+    0.9943980027907107,
+    -0.10791154986545042
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ]
+ },
+ {
+  "scene": "office",
+  "source": {
+   "seq": "seq-01",
+   "idx": "030",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/office/seq-01/color_030.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/office/seq-01/depth_030.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/office/seq-01/pose_030.txt"
+  },
+  "target": {
+   "seq": "seq-01",
+   "idx": "035",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/office/seq-01/color_035.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/office/seq-01/depth_035.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/office/seq-01/pose_035.txt"
+  },
+  "gt": [
+   [
+    0.03527312843767489,
+    -0.19057531982108078,
+    0.9810409467641056,
+    -0.476892825070073
+   ],
+   [
+    0.43812400074237007,
+    0.8852456127159936,
+    0.15621127166341625,
+    -0.08402429002551814
+   ],
+   [
+    -0.8982424181067304,
+    0.42430301326549535,
+    0.1147378372022772,
+    0.29128214495007154
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ]
+ },
+ {
+  "scene": "office",
+  "source": {
+   "seq": "seq-07",
+   "idx": "000",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/office/seq-07/color_000.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/office/seq-07/depth_000.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/office/seq-07/pose_000.txt"
+  },
+  "target": {
+   "seq": "seq-07",
+   "idx": "005",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/office/seq-07/color_005.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/office/seq-07/depth_005.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/office/seq-07/pose_005.txt"
+  },
+  "gt": [
+   [
+    0.971522415162405,
+    -0.053236456547232566,
+    0.2309418947205693,
+    -1.2798474796550934
+   ],
+   [
+    0.03410495471784395,
+    0.9957150190706747,
+    0.0860571812643819,
+    0.22904865656150553
+   ],
+   [
+    -0.23453306706927093,
+    -0.07573006453079911,
+    0.9691658002542808,
+    -1.1800000022703627
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ]
+ },
+ {
+  "scene": "office",
+  "source": {
+   "seq": "seq-06",
+   "idx": "010",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/office/seq-06/color_010.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/office/seq-06/depth_010.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/office/seq-06/pose_010.txt"
+  },
+  "target": {
+   "seq": "seq-06",
+   "idx": "015",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/office/seq-06/color_015.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/office/seq-06/depth_015.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/office/seq-06/pose_015.txt"
+  },
+  "gt": [
+   [
+    0.9774341374781783,
+    -0.18271184273925353,
+    -0.10612430654835263,
+    -1.0583896007820828
+   ],
+   [
+    0.10341602615107637,
+    0.8516620305191388,
+    -0.5137890638092828,
+    -0.6269579709214712
+   ],
+   [
+    0.1842476004644773,
+    0.49121834729984626,
+    0.8513477204176253,
+    0.48492281853416164
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ]
+ },
+ {
+  "scene": "office",
+  "source": {
+   "seq": "seq-02",
+   "idx": "003",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/office/seq-02/color_003.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/office/seq-02/depth_003.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/office/seq-02/pose_003.txt"
+  },
+  "target": {
+   "seq": "seq-02",
+   "idx": "013",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/office/seq-02/color_013.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/office/seq-02/depth_013.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/office/seq-02/pose_013.txt"
+  },
+  "gt": [
+   [
+    0.30783797861565154,
+    -0.4104443942209404,
+    0.8583703385282332,
+    1.4929233810828804
+   ],
+   [
+    0.3854639396825211,
+    0.8786315342964544,
+    0.2818890021896982,
+    0.23844816399015134
+   ],
+   [
+    -0.8698853766656585,
+    0.24409513072227051,
+    0.4286761683219092,
+    -0.2595348506619494
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ]
+ },
+ {
+  "scene": "office",
+  "source": {
+   "seq": "seq-06",
+   "idx": "009",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/office/seq-06/color_009.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/office/seq-06/depth_009.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/office/seq-06/pose_009.txt"
+  },
+  "target": {
+   "seq": "seq-06",
+   "idx": "024",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/office/seq-06/color_024.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/office/seq-06/depth_024.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/office/seq-06/pose_024.txt"
+  },
+  "gt": [
+   [
+    -0.26804020084845676,
+    0.3569222085502025,
+    -0.894887948844143,
+    0.16432896253992402
+   ],
+   [
+    -0.3267047472578405,
+    0.8401790886115165,
+    0.43294906013241935,
+    -0.06548782103430162
+   ],
+   [
+    0.9063698630240867,
+    0.4083719840736535,
+    -0.10859017232960083,
+    -0.17500786979261584
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ]
+ },
+ {
+  "scene": "office",
+  "source": {
+   "seq": "seq-04",
+   "idx": "000",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/office/seq-04/color_000.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/office/seq-04/depth_000.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/office/seq-04/pose_000.txt"
+  },
+  "target": {
+   "seq": "seq-04",
+   "idx": "015",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/office/seq-04/color_015.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/office/seq-04/depth_015.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/office/seq-04/pose_015.txt"
+  },
+  "gt": [
+   [
+    -0.6307090180445631,
+    -0.3273558013712828,
+    0.7036258247650669,
+    -0.8212158488994188
+   ],
+   [
+    0.3016634956550737,
+    0.7319888064517833,
+    0.6109320275818237,
+    0.14980340878389908
+   ],
+   [
+    -0.715040350445544,
+    0.597570098267127,
+    -0.3629154463691839,
+    -0.08002240879851064
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ]
+ },
+ {
+  "scene": "office",
+  "source": {
+   "seq": "seq-04",
+   "idx": "004",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/office/seq-04/color_004.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/office/seq-04/depth_004.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/office/seq-04/pose_004.txt"
+  },
+  "target": {
+   "seq": "seq-04",
+   "idx": "014",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/office/seq-04/color_014.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/office/seq-04/depth_014.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/office/seq-04/pose_014.txt"
+  },
+  "gt": [
+   [
+    -0.4936307951017949,
+    -0.5398608360426194,
+    0.6818393164772737,
+    0.40445018488895523
+   ],
+   [
+    0.3887831594566174,
+    0.5643501500115239,
+    0.7282718697649645,
+    0.5863402840476448
+   ],
+   [
+    -0.7779704443472214,
+    0.6245873990663307,
+    -0.06869287771551454,
+    -0.7826791973961105
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ]
+ },
+ {
+  "scene": "office",
+  "source": {
+   "seq": "seq-09",
+   "idx": "011",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/office/seq-09/color_011.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/office/seq-09/depth_011.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/office/seq-09/pose_011.txt"
+  },
+  "target": {
+   "seq": "seq-09",
+   "idx": "016",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/office/seq-09/color_016.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/office/seq-09/depth_016.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/office/seq-09/pose_016.txt"
+  },
+  "gt": [
+   [
+    0.4303735281028859,
+    -0.13293491754808584,
+    0.8928169446634091,
+    -0.37458565592420967
+   ],
+   [
+    0.015315471515707202,
+    0.990041823913858,
+    0.14002810041582603,
+    0.10385613763803686
+   ],
+   [
+    -0.9025421156282432,
+    -0.04659082562642478,
+    0.42811803996448433,
+    -1.4631743365769547
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ]
+ },
+ {
+  "scene": "office",
+  "source": {
+   "seq": "seq-01",
+   "idx": "000",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/office/seq-01/color_000.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/office/seq-01/depth_000.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/office/seq-01/pose_000.txt"
+  },
+  "target": {
+   "seq": "seq-01",
+   "idx": "005",
+   "color": "/home/data/return/paper_exam/datasets/7Scenes/data/office/seq-01/color_005.png",
+   "depth": "/home/data/return/paper_exam/datasets/7Scenes/data/office/seq-01/depth_005.png",
+   "pose": "/home/data/return/paper_exam/datasets/7Scenes/data/office/seq-01/pose_005.txt"
+  },
+  "gt": [
+   [
+    0.9123223610478042,
+    -0.10819683943379434,
+    0.39493712146008325,
+    -0.8311565473852348
+   ],
+   [
+    0.20261951725806057,
+    0.9574019481950429,
+    -0.20576542504123405,
+    0.30017604661424646
+   ],
+   [
+    -0.35585074579028275,
+    0.2677480695206776,
+    0.8953747039306125,
+    0.10777105033082857
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ]
+ }
+]

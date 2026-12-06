@@ -1,0 +1,84 @@
+# Research Wiki Log
+
+_Append-only timeline._
+- `2026-11-29T10:10:47Z` Wiki initialized
+- `2026-11-29T10:30:04Z` ingest_paper: ingested paper:wang2026_flashvggt_efficient_scalable (arxiv:2512.01540)
+- `2026-11-29T10:30:04Z` ingest_paper: ingested paper:an2026_hgi2p_bridging_modalities (arxiv:2603.27969)
+- `2026-11-29T10:30:04Z` ingest_paper: ingested paper:han2026_imagetopoint_cloud_feature (arxiv:)
+- `2026-11-29T10:30:04Z` ingest_paper: ingested paper:yue2026_litept_lighter_yet (arxiv:2512.13689)
+- `2026-11-29T10:30:04Z` ingest_paper: ingested paper:zhu2026_when_lines_meet (arxiv:)
+- `2026-11-29T10:30:04Z` ingest_paper: ingested paper:zhong2026_meanflow_onestep_point (arxiv:)
+- `2026-11-29T10:30:04Z` ingest_paper: ingested paper:xu2026_pointdit_pixelspace_diffusion (arxiv:)
+- `2026-11-29T10:30:04Z` ingest_paper: ingested paper:li2026_splattn_bridging_gaussian (arxiv:)
+- `2026-11-29T10:30:04Z` ingest_paper: ingested paper:zhang2026_utonia_toward_one (arxiv:)
+- `2026-11-29T10:30:04Z` ingest_paper: ingested paper:deng2026_simple_framework_2dto3d (arxiv:)
+- `2026-11-29T10:30:04Z` ingest_paper: ingested paper:chang2026_invaria_learning_scale (arxiv:2605.15923)
+- `2026-11-29T10:30:04Z` ingest_paper: ingested paper:li2026_wovenanchor_matcher_specialized (arxiv:2610.30799)
+- `2026-11-29T14:16:45Z` ingest_paper: ingested paper:conneau2017_word_translation_without (arxiv:1710.04087)
+- `2026-11-29T14:16:46Z` ingest_paper: ingested paper:wang2023_freereg_imagetopoint_cloud (arxiv:2310.03420)
+- `2026-11-29T14:16:47Z` ingest_paper: ingested paper:li2023_2d3dmatr_2d3d_matching (arxiv:2308.05667)
+- `2026-11-29T14:16:48Z` ingest_paper: ingested paper:wu2025_diffreg_diffusionbased_matching (arxiv:2503.04127)
+- `2026-11-29T14:16:49Z` ingest_paper: ingested paper:yu2026_sparsegraphi2p_consistencyguided_hypothesis (arxiv:2611.04591)
+- `2026-11-29T14:29:37Z` ingest_paper: ingested paper:tang2023_emergent_correspondence_from (arxiv:2306.03881)
+- `2026-11-29T14:29:37Z` ingest_paper: ingested paper:zuo2025_fuse2match_trainingfree_fusion (arxiv:)
+- `2026-11-29T14:42:16Z` ingest_paper: ingested paper:al2025_rare_refine_any (arxiv:)
+- `2026-11-29T14:43:29Z` upsert_idea: added idea:freereg-direct-depth-latent [stage=piloted outcome=pending]
+- `2026-11-29T14:50:06Z` upsert_idea: updated idea:freereg-direct-depth-latent [stage=piloted outcome=mixed]
+- `2026-11-30T03:24:42Z` ingest_paper: ingested paper:chen2022_sc2pcr_second_order (arxiv:2203.14453)
+- `2026-11-30T03:24:43Z` ingest_paper: ingested paper:shi2020_robin_graphtheoretic_approach (arxiv:2011.03659)
+- `2026-11-30T03:24:44Z` ingest_paper: ingested paper:yang2020_teaser_fast_certifiable (arxiv:2001.07715)
+- `2026-11-30T03:24:45Z` ingest_paper: ingested paper:cavalli2020_adalam_revisiting_handcrafted (arxiv:2006.04250)
+- `2026-11-30T03:24:46Z` ingest_paper: ingested paper:zhang2023_registration_maximal_cliques (arxiv:2305.10854)
+- `2026-11-30T03:24:47Z` ingest_paper: ingested paper:bhat2023_zoedepth_zeroshot_transfer (arxiv:2302.12288)
+- `2026-11-30T03:24:48Z` ingest_paper: ingested paper:li2017_naturalness_dark_matter (arxiv:1704.05584)
+- `2026-11-30T03:24:48Z` ingest_paper: ingested paper:ma2019_locality_preserving_matching (arxiv:)
+- `2026-11-30T03:25:38Z` ingest_paper: ingested paper:bian2017_gms_gridbased_motion (arxiv:)
+- `2026-11-30T03:25:38Z` corrected GMS ingestion: removed unrelated arXiv:1704.05584 record after title mismatch; use DOI 10.1109/CVPR.2017.445
+- `2026-11-30T03:31:17Z` ingest_paper: ingested paper:drost2010_model_globally_match (arxiv:)
+- `2026-11-30T03:31:17Z` ingest_paper: ingested paper:guo2013_rotational_projection_statistics (arxiv:)
+- `2026-11-30T03:34:55Z` ingest_paper: ingested paper:zheng2025_gmor_lightweight_robust (arxiv:2508.17427)
+- `2026-11-30T03:34:56Z` ingest_paper: ingested paper:zhang2026_dpai2p_depthguided_projective (arxiv:2608.26589)
+- `2026-11-30T03:34:57Z` ingest_paper: ingested paper:cheng2026_mask_2d3d_adaptive (arxiv:2609.18088)
+- `2026-11-30T03:34:58Z` ingest_paper: ingested paper:yao2023_quantityaware_coarsetofine_correspondence (arxiv:2307.07142)
+- `2026-11-30T03:38:29Z` upsert_idea: added idea:freereg-missing-geometry-mask [stage=proposed outcome=pending]
+- `2026-11-30T03:38:29Z` upsert_idea: added idea:freereg-sc2-compatibility-control [stage=proposed outcome=pending]
+- `2026-11-30T03:38:29Z` upsert_idea: added idea:freereg-handcrafted-local-geometry [stage=proposed outcome=pending]
+- `2026-11-30T03:38:29Z` literature-only review recorded 3 non-stacked candidates; no experiment launched
+- `2026-11-30T04:17:52Z` ingest_paper: ingested paper:lin2025_depth_anything_recovering (arxiv:2511.10647)
+- `2026-11-30T06:31:59Z` ingest_paper: ingested paper:bie2025_graphi2p_imagetopoint_cloud (arxiv:)
+- `2026-11-30T06:31:59Z` ingest_paper: ingested paper:li2025_implicit_correspondence_learning (arxiv:)
+- `2026-11-30T06:31:59Z` ingest_paper: ingested paper:mu2025_diff2i2p_differentiable_imagetopoint (arxiv:)
+- `2026-11-30T06:31:59Z` ingest_paper: ingested paper:an2025_enhance_imagetopointcloud_registration (arxiv:)
+- `2026-11-30T06:31:59Z` ingest_paper: ingested paper:cheng2025_cai2p_channeladaptive_registration (arxiv:)
+- `2026-11-30T06:31:59Z` ingest_paper: ingested paper:tabata2026_imagetopoint_cloud_registration (arxiv:)
+- `2026-11-30T06:31:59Z` ingest_paper: ingested paper:li2026_zil_zeroshot_imagetolidar (arxiv:)
+- `2026-11-30T06:31:59Z` ingest_paper: ingested paper:slimani2026_grip_gaussian_rendering (arxiv:)
+- `2026-11-30T06:31:59Z` ingest_paper: ingested paper:an2026_oca_odedriven_crossattention (arxiv:)
+- `2026-11-30T06:31:59Z` ingest_paper: ingested paper:haitman2026_cgenreg_trainingfree_point (arxiv:)
+- `2026-11-30T06:31:59Z` ingest_paper: ingested paper:al2026_rayi2p_learning_rays (arxiv:)
+- `2026-11-30T06:31:59Z` ingest_paper: ingested paper:li2026_pgcr_posegeometry_coupled (arxiv:)
+- `2026-11-30T06:31:59Z` ingest_paper: ingested paper:hu2026_semantic_guided_imagetopoint (arxiv:)
+- `2026-12-03T11:47:49Z` ingest_paper: ingested paper:refine2026_refiner_splatting (manual, 2026-12-03 survey)
+- `2026-12-03T11:47:49Z` ingest_paper: ingested paper:dvpmvs2024_visibility_prior (manual, 2026-12-03 survey)
+- `2026-12-03T11:47:49Z` ingest_paper: ingested paper:magsacpp2019_marginalizing (manual, 2026-12-03 survey)
+- `2026-12-03T11:47:49Z` ingest_paper: ingested paper:goicp2016_global_registration (manual, 2026-12-03 survey)
+- `2026-12-03T11:47:49Z` ingest_paper: ingested paper:partialtransport2023_registration (manual, 2026-12-03 survey)
+- `2026-12-03T11:47:49Z` ingest_paper: ingested paper:cegc2025_overlap_confidence (manual, 2026-12-03 survey)
+- `2026-12-03T11:47:49Z` ingest_paper: ingested paper:ransac_scoring2025_reality_check (manual, 2026-12-03 survey)
+- `2026-12-03T11:47:49Z` ingest_paper: ingested paper:vfuse2023_volumetric_depth_fusion (manual, 2026-12-03 survey)
+- `2026-12-04T07:42:26Z` ingest_paper: ingested paper:goswami2026_unicorrn_unified_correspondence (arxiv:2605.04044)
+- `2026-12-04T07:42:32Z` ingest_paper: ingested paper:authors2026_glass_geometryaware_local (arxiv:)
+- `2026-12-04T09:55:04Z` literature scan: 精读本地 PDF 库 71 篇（CVPR/ICML/NeurIPS 2026、I2P 2025–2026）
+- `2026-12-04T09:55:04Z` venue scan: 光学/ISPRS/SIAM JIS/IPI/JMIV/Inventiones 入选 22 篇，15 篇全文精读 + 7 篇摘要级笔记
+- `2026-12-04T09:55:04Z` 补全 5 篇近期 stub（GLASS/GMOR/UniCorrn/Diff-Reg v2/DepthAnything3）
+- `2026-12-04T09:55:04Z` rebuild_index: 138 papers；删除 2 个重复 stub 页面（C-GenReg、DepthI2P）
+- `2026-12-04T09:58:10Z` 补全 RayI2P（ICLR 2026）全文精读笔记
+- `2026-12-04T10:00:11Z` ingest_paper: ingested paper:seo2025_bufferx_towards_zeroshot (arxiv:2503.07940)
+- `2026-12-04T10:47:00Z` literature scan: BUFFER-X 专题（6 组 arXiv 查询，86 条去重）；补全 BUFFER-X 精读，新增 Cross-Coordinate/TeaMatch 摘要级笔记；专题 `lit/zero-shot-local-geometry/README.md`
+- `2026-12-04T11:02:00Z` review: gpt-6-astra(max) BUFFER-X 方向与合规审计，thread `01a240a7-cfce-7381-bf03-cb61ff346cdf`，verdict PROCEED WITH CAUTION（只放行 36 对描述子诊断）；回执 `.aris/traces/idea-discovery/bufferx-direction-20261204/review1.md`；修正球度方向、共享体素/半径、KITTI 体素 0.3 m、关键点来源、C−B 归因、Cross-Coordinate/TeaMatch 笔记
+- `2026-12-04T11:08:00Z` weights: BUFFER-X 3DMatch Desc `daf910b6…16eef`、KITTI Desc `663e3c60…87d7` 下载并固定
+- `2026-12-04T11:35:00Z` review 2: gpt-6-astra(max) v2 复审，thread `01a240b8-be5e-75e0-932d-e7659d72897c`，PROCEED WITH CAUTION（允许诊断代码，36 对需补齐 5 项）；回执 `review2.md`
+- `2026-12-04T19:30:00Z` code: `freereg_bufferx/` 建成（完整 pipeline + 官方模型子集 + torch shim）；test_ops 通过；3 对冒烟提取/评测跑通；两进程重载 max_abs=0
+- `2026-12-04T20:05:00Z` result: 36 对 BUFFER-X 诊断（measured 融合臂）3DMatch 困难 A 0.186/0.425/0.789、C 0.145/0.471/0.691；ScanNet 困难 A 0.229/0.491/0.811、C 0.122/0.436/0.681；补充集 C 也低于 A；C 相对 C-zero/C-shuffle 无稳定优势 → 本固定迁移配置阴性停止，不进入 48 对/全量。结果 `refine-logs/EXPERIMENT_RESULTS_20261204_bufferx_diag.md`
+- `2026-12-04T21:10:00Z` result: UniCorrn 原生查询解码/坐标回归前置核查 3 对——权重/代码锁定通过；同输入重复不稳定，真值隔离 cannot_judge；两进程重载未通过（3DMatch 16.76°/0.919 m、ScanNet 8.94°/0.161 m、KITTI 0.028°/0.017 m）→ STOP，不跑配准小试/48 对/全量。结果 `refine-logs/EXPERIMENT_RESULTS_20261204_unicorrn_native_precheck.md`
+- `2026-12-05T04:54:35Z` add_experiment: added exp:freereg-loststage-20261205 [verdict=no confidence=high]

@@ -1,0 +1,326 @@
+[
+ {
+  "key": "3dmatch|sun3d-home_at-home_at_scan1_2013_jan_1|16|45",
+  "ds": "3dmatch",
+  "scene": "sun3d-home_at-home_at_scan1_2013_jan_1",
+  "q": "16",
+  "t": "45",
+  "group": "hard",
+  "source": "48_pool_missing"
+ },
+ {
+  "key": "3dmatch|sun3d-home_md-home_md_scan9_2012_sep_30|26|42",
+  "ds": "3dmatch",
+  "scene": "sun3d-home_md-home_md_scan9_2012_sep_30",
+  "q": "26",
+  "t": "42",
+  "group": "hard",
+  "source": "48_pool_missing"
+ },
+ {
+  "key": "3dmatch|sun3d-hotel_uc-scan3|27|49",
+  "ds": "3dmatch",
+  "scene": "sun3d-hotel_uc-scan3",
+  "q": "27",
+  "t": "49",
+  "group": "hard",
+  "source": "48_pool_missing"
+ },
+ {
+  "key": "3dmatch|sun3d-hotel_umd-maryland_hotel1|23|29",
+  "ds": "3dmatch",
+  "scene": "sun3d-hotel_umd-maryland_hotel1",
+  "q": "23",
+  "t": "29",
+  "group": "hard",
+  "source": "48_pool_missing"
+ },
+ {
+  "key": "3dmatch|sun3d-hotel_umd-maryland_hotel3|32|33",
+  "ds": "3dmatch",
+  "scene": "sun3d-hotel_umd-maryland_hotel3",
+  "q": "32",
+  "t": "33",
+  "group": "hard",
+  "source": "48_pool_missing"
+ },
+ {
+  "key": "3dmatch|sun3d-mit_76_studyroom-76-1studyroom2|20|65",
+  "ds": "3dmatch",
+  "scene": "sun3d-mit_76_studyroom-76-1studyroom2",
+  "q": "20",
+  "t": "65",
+  "group": "hard",
+  "source": "48_pool_missing"
+ },
+ {
+  "key": "3dmatch|sun3d-mit_lab_hj-lab_hj_tea_nov_2_2012_scan1_erika|18|20",
+  "ds": "3dmatch",
+  "scene": "sun3d-mit_lab_hj-lab_hj_tea_nov_2_2012_scan1_erika",
+  "q": "18",
+  "t": "20",
+  "group": "hard",
+  "source": "48_pool_missing"
+ },
+ {
+  "key": "3dmatch|sun3d-home_at-home_at_scan1_2013_jan_1|20|43",
+  "ds": "3dmatch",
+  "scene": "sun3d-home_at-home_at_scan1_2013_jan_1",
+  "q": "20",
+  "t": "43",
+  "group": "hard",
+  "source": "48_pool_missing"
+ },
+ {
+  "key": "3dmatch|7-scenes-redkitchen|12|29",
+  "ds": "3dmatch",
+  "scene": "7-scenes-redkitchen",
+  "q": "12",
+  "t": "29",
+  "group": "hard",
+  "source": "24_hard"
+ },
+ {
+  "key": "3dmatch|7-scenes-redkitchen|13|26",
+  "ds": "3dmatch",
+  "scene": "7-scenes-redkitchen",
+  "q": "13",
+  "t": "26",
+  "group": "hard",
+  "source": "24_hard"
+ },
+ {
+  "key": "3dmatch|7-scenes-redkitchen|25|38",
+  "ds": "3dmatch",
+  "scene": "7-scenes-redkitchen",
+  "q": "25",
+  "t": "38",
+  "group": "hard",
+  "source": "24_hard"
+ },
+ {
+  "key": "3dmatch|7-scenes-redkitchen|25|54",
+  "ds": "3dmatch",
+  "scene": "7-scenes-redkitchen",
+  "q": "25",
+  "t": "54",
+  "group": "hard",
+  "source": "24_hard"
+ },
+ {
+  "key": "scannet|scene0025_01|0|27",
+  "ds": "scannet",
+  "scene": "scene0025_01",
+  "q": "0",
+  "t": "27",
+  "group": "hard",
+  "source": "48_pool_missing"
+ },
+ {
+  "key": "scannet|scene0030_02|14|18",
+  "ds": "scannet",
+  "scene": "scene0030_02",
+  "q": "14",
+  "t": "18",
+  "group": "hard",
+  "source": "48_pool_missing"
+ },
+ {
+  "key": "scannet|scene0057_01|19|28",
+  "ds": "scannet",
+  "scene": "scene0057_01",
+  "q": "19",
+  "t": "28",
+  "group": "hard",
+  "source": "48_pool_missing"
+ },
+ {
+  "key": "scannet|scene0146_02|0|6",
+  "ds": "scannet",
+  "scene": "scene0146_02",
+  "q": "0",
+  "t": "6",
+  "group": "hard",
+  "source": "48_pool_missing"
+ },
+ {
+  "key": "scannet|scene0197_01|4|7",
+  "ds": "scannet",
+  "scene": "scene0197_01",
+  "q": "4",
+  "t": "7",
+  "group": "hard",
+  "source": "48_pool_missing"
+ },
+ {
+  "key": "scannet|scene0208_00|18|20",
+  "ds": "scannet",
+  "scene": "scene0208_00",
+  "q": "18",
+  "t": "20",
+  "group": "hard",
+  "source": "48_pool_missing"
+ },
+ {
+  "key": "scannet|scene0224_00|8|11",
+  "ds": "scannet",
+  "scene": "scene0224_00",
+  "q": "8",
+  "t": "11",
+  "group": "hard",
+  "source": "48_pool_missing"
+ },
+ {
+  "key": "scannet|scene0229_01|4|22",
+  "ds": "scannet",
+  "scene": "scene0229_01",
+  "q": "4",
+  "t": "22",
+  "group": "hard",
+  "source": "48_pool_missing"
+ },
+ {
+  "key": "scannet|scene0025_01|7|11",
+  "ds": "scannet",
+  "scene": "scene0025_01",
+  "q": "7",
+  "t": "11",
+  "group": "hard",
+  "source": "24_hard"
+ },
+ {
+  "key": "scannet|scene0146_02|1|7",
+  "ds": "scannet",
+  "scene": "scene0146_02",
+  "q": "1",
+  "t": "7",
+  "group": "hard",
+  "source": "24_hard"
+ },
+ {
+  "key": "scannet|scene0208_00|16|18",
+  "ds": "scannet",
+  "scene": "scene0208_00",
+  "q": "16",
+  "t": "18",
+  "group": "hard",
+  "source": "24_hard"
+ },
+ {
+  "key": "scannet|scene0286_02|0|17",
+  "ds": "scannet",
+  "scene": "scene0286_02",
+  "q": "0",
+  "t": "17",
+  "group": "hard",
+  "source": "24_hard"
+ },
+ {
+  "key": "3dmatch|sun3d-home_at-home_at_scan1_2013_jan_1|11|12",
+  "ds": "3dmatch",
+  "scene": "sun3d-home_at-home_at_scan1_2013_jan_1",
+  "q": "11",
+  "t": "12",
+  "group": "control",
+  "source": "scene_supplement"
+ },
+ {
+  "key": "3dmatch|sun3d-home_md-home_md_scan9_2012_sep_30|2|7",
+  "ds": "3dmatch",
+  "scene": "sun3d-home_md-home_md_scan9_2012_sep_30",
+  "q": "2",
+  "t": "7",
+  "group": "control",
+  "source": "scene_supplement"
+ },
+ {
+  "key": "3dmatch|sun3d-hotel_uc-scan3|0|10",
+  "ds": "3dmatch",
+  "scene": "sun3d-hotel_uc-scan3",
+  "q": "0",
+  "t": "10",
+  "group": "control",
+  "source": "scene_supplement"
+ },
+ {
+  "key": "3dmatch|sun3d-hotel_umd-maryland_hotel1|0|9",
+  "ds": "3dmatch",
+  "scene": "sun3d-hotel_umd-maryland_hotel1",
+  "q": "0",
+  "t": "9",
+  "group": "control",
+  "source": "scene_supplement"
+ },
+ {
+  "key": "scannet|scene0025_01|0|1",
+  "ds": "scannet",
+  "scene": "scene0025_01",
+  "q": "0",
+  "t": "1",
+  "group": "control",
+  "source": "scene_supplement"
+ },
+ {
+  "key": "scannet|scene0030_02|1|3",
+  "ds": "scannet",
+  "scene": "scene0030_02",
+  "q": "1",
+  "t": "3",
+  "group": "control",
+  "source": "scene_supplement"
+ },
+ {
+  "key": "scannet|scene0057_01|4|6",
+  "ds": "scannet",
+  "scene": "scene0057_01",
+  "q": "4",
+  "t": "6",
+  "group": "control",
+  "source": "scene_supplement"
+ },
+ {
+  "key": "scannet|scene0146_02|0|4",
+  "ds": "scannet",
+  "scene": "scene0146_02",
+  "q": "0",
+  "t": "4",
+  "group": "control",
+  "source": "scene_supplement"
+ },
+ {
+  "key": "kitti|2011_09_26_drive_0005_sync|18|20",
+  "ds": "kitti",
+  "scene": "2011_09_26_drive_0005_sync",
+  "q": "18",
+  "t": "20",
+  "group": "kitti",
+  "source": "48_kitti"
+ },
+ {
+  "key": "kitti|2011_09_26_drive_0020_sync|16|19",
+  "ds": "kitti",
+  "scene": "2011_09_26_drive_0020_sync",
+  "q": "16",
+  "t": "19",
+  "group": "kitti",
+  "source": "48_kitti"
+ },
+ {
+  "key": "kitti|2011_09_26_drive_0079_sync|21|23",
+  "ds": "kitti",
+  "scene": "2011_09_26_drive_0079_sync",
+  "q": "21",
+  "t": "23",
+  "group": "kitti",
+  "source": "48_kitti"
+ },
+ {
+  "key": "kitti|2011_09_26_drive_0113_sync|15|18",
+  "ds": "kitti",
+  "scene": "2011_09_26_drive_0113_sync",
+  "q": "15",
+  "t": "18",
+  "group": "kitti",
+  "source": "48_kitti"
+ }
+]

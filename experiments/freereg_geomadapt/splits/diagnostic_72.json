@@ -1,0 +1,362 @@
+[
+ {
+  "ds": "3dmatch",
+  "key": "3dmatch|7-scenes-redkitchen|24|39",
+  "label": "pool_missing"
+ },
+ {
+  "ds": "3dmatch",
+  "key": "3dmatch|7-scenes-redkitchen|24|55",
+  "label": "pool_missing"
+ },
+ {
+  "ds": "3dmatch",
+  "key": "3dmatch|7-scenes-redkitchen|39|54",
+  "label": "pool_missing"
+ },
+ {
+  "ds": "3dmatch",
+  "key": "3dmatch|7-scenes-redkitchen|8|56",
+  "label": "pool_missing"
+ },
+ {
+  "ds": "3dmatch",
+  "key": "3dmatch|sun3d-hotel_umd-maryland_hotel1|7|18",
+  "label": "pool_missing"
+ },
+ {
+  "ds": "3dmatch",
+  "key": "3dmatch|sun3d-home_at-home_at_scan1_2013_jan_1|18|44",
+  "label": "pool_missing"
+ },
+ {
+  "ds": "3dmatch",
+  "key": "3dmatch|sun3d-home_md-home_md_scan9_2012_sep_30|20|58",
+  "label": "pool_missing"
+ },
+ {
+  "ds": "3dmatch",
+  "key": "3dmatch|sun3d-home_md-home_md_scan9_2012_sep_30|20|55",
+  "label": "pool_missing"
+ },
+ {
+  "ds": "3dmatch",
+  "key": "3dmatch|sun3d-home_at-home_at_scan1_2013_jan_1|16|43",
+  "label": "pool_missing"
+ },
+ {
+  "ds": "3dmatch",
+  "key": "3dmatch|sun3d-home_md-home_md_scan9_2012_sep_30|18|58",
+  "label": "pool_missing"
+ },
+ {
+  "ds": "3dmatch",
+  "key": "3dmatch|7-scenes-redkitchen|19|26",
+  "label": "pool_missing"
+ },
+ {
+  "ds": "3dmatch",
+  "key": "3dmatch|sun3d-hotel_uc-scan3|31|47",
+  "label": "pool_missing"
+ },
+ {
+  "ds": "3dmatch",
+  "key": "3dmatch|7-scenes-redkitchen|12|19",
+  "label": "baseline_success"
+ },
+ {
+  "ds": "3dmatch",
+  "key": "3dmatch|7-scenes-redkitchen|5|11",
+  "label": "baseline_success"
+ },
+ {
+  "ds": "3dmatch",
+  "key": "3dmatch|sun3d-hotel_umd-maryland_hotel1|50|54",
+  "label": "baseline_success"
+ },
+ {
+  "ds": "3dmatch",
+  "key": "3dmatch|sun3d-home_at-home_at_scan1_2013_jan_1|12|13",
+  "label": "baseline_success"
+ },
+ {
+  "ds": "3dmatch",
+  "key": "3dmatch|7-scenes-redkitchen|5|48",
+  "label": "baseline_success"
+ },
+ {
+  "ds": "3dmatch",
+  "key": "3dmatch|sun3d-mit_76_studyroom-76-1studyroom2|50|53",
+  "label": "baseline_success"
+ },
+ {
+  "ds": "3dmatch",
+  "key": "3dmatch|sun3d-hotel_uc-scan3|40|41",
+  "label": "baseline_success"
+ },
+ {
+  "ds": "3dmatch",
+  "key": "3dmatch|7-scenes-redkitchen|44|45",
+  "label": "baseline_success"
+ },
+ {
+  "ds": "3dmatch",
+  "key": "3dmatch|7-scenes-redkitchen|18|55",
+  "label": "baseline_success"
+ },
+ {
+  "ds": "3dmatch",
+  "key": "3dmatch|sun3d-mit_76_studyroom-76-1studyroom2|8|52",
+  "label": "baseline_success"
+ },
+ {
+  "ds": "3dmatch",
+  "key": "3dmatch|7-scenes-redkitchen|0|40",
+  "label": "baseline_success"
+ },
+ {
+  "ds": "3dmatch",
+  "key": "3dmatch|sun3d-mit_76_studyroom-76-1studyroom2|2|8",
+  "label": "baseline_success"
+ },
+ {
+  "ds": "scannet",
+  "key": "scannet|scene0575_02|6|16",
+  "label": "pool_missing"
+ },
+ {
+  "ds": "scannet",
+  "key": "scannet|scene0493_01|21|24",
+  "label": "pool_missing"
+ },
+ {
+  "ds": "scannet",
+  "key": "scannet|scene0265_02|24|28",
+  "label": "pool_missing"
+ },
+ {
+  "ds": "scannet",
+  "key": "scannet|scene0493_01|18|24",
+  "label": "pool_missing"
+ },
+ {
+  "ds": "scannet",
+  "key": "scannet|scene0701_01|20|25",
+  "label": "pool_missing"
+ },
+ {
+  "ds": "scannet",
+  "key": "scannet|scene0030_02|14|17",
+  "label": "pool_missing"
+ },
+ {
+  "ds": "scannet",
+  "key": "scannet|scene0493_01|18|28",
+  "label": "pool_missing"
+ },
+ {
+  "ds": "scannet",
+  "key": "scannet|scene0701_01|20|22",
+  "label": "pool_missing"
+ },
+ {
+  "ds": "scannet",
+  "key": "scannet|scene0224_00|13|15",
+  "label": "pool_missing"
+ },
+ {
+  "ds": "scannet",
+  "key": "scannet|scene0493_01|8|11",
+  "label": "pool_missing"
+ },
+ {
+  "ds": "scannet",
+  "key": "scannet|scene0661_00|26|29",
+  "label": "pool_missing"
+ },
+ {
+  "ds": "scannet",
+  "key": "scannet|scene0334_02|26|28",
+  "label": "pool_missing"
+ },
+ {
+  "ds": "scannet",
+  "key": "scannet|scene0353_00|1|7",
+  "label": "baseline_success"
+ },
+ {
+  "ds": "scannet",
+  "key": "scannet|scene0223_00|26|29",
+  "label": "baseline_success"
+ },
+ {
+  "ds": "scannet",
+  "key": "scannet|scene0286_02|5|13",
+  "label": "baseline_success"
+ },
+ {
+  "ds": "scannet",
+  "key": "scannet|scene0694_00|1|4",
+  "label": "baseline_success"
+ },
+ {
+  "ds": "scannet",
+  "key": "scannet|scene0676_01|6|13",
+  "label": "baseline_success"
+ },
+ {
+  "ds": "scannet",
+  "key": "scannet|scene0569_00|11|12",
+  "label": "baseline_success"
+ },
+ {
+  "ds": "scannet",
+  "key": "scannet|scene0335_02|22|26",
+  "label": "baseline_success"
+ },
+ {
+  "ds": "scannet",
+  "key": "scannet|scene0575_02|8|10",
+  "label": "baseline_success"
+ },
+ {
+  "ds": "scannet",
+  "key": "scannet|scene0575_02|13|29",
+  "label": "baseline_success"
+ },
+ {
+  "ds": "scannet",
+  "key": "scannet|scene0569_00|26|28",
+  "label": "baseline_success"
+ },
+ {
+  "ds": "scannet",
+  "key": "scannet|scene0676_01|12|14",
+  "label": "baseline_success"
+ },
+ {
+  "ds": "scannet",
+  "key": "scannet|scene0223_00|1|2",
+  "label": "baseline_success"
+ },
+ {
+  "ds": "kitti",
+  "key": "kitti|2011_09_26_drive_0005_sync|5|7",
+  "label": "baseline_success"
+ },
+ {
+  "ds": "kitti",
+  "key": "kitti|2011_09_26_drive_0005_sync|8|10",
+  "label": "baseline_success"
+ },
+ {
+  "ds": "kitti",
+  "key": "kitti|2011_09_26_drive_0005_sync|18|19",
+  "label": "baseline_success"
+ },
+ {
+  "ds": "kitti",
+  "key": "kitti|2011_09_26_drive_0005_sync|29|31",
+  "label": "baseline_success"
+ },
+ {
+  "ds": "kitti",
+  "key": "kitti|2011_09_26_drive_0005_sync|36|37",
+  "label": "baseline_success"
+ },
+ {
+  "ds": "kitti",
+  "key": "kitti|2011_09_26_drive_0005_sync|16|18",
+  "label": "baseline_success"
+ },
+ {
+  "ds": "kitti",
+  "key": "kitti|2011_09_26_drive_0020_sync|10|11",
+  "label": "baseline_success"
+ },
+ {
+  "ds": "kitti",
+  "key": "kitti|2011_09_26_drive_0020_sync|6|7",
+  "label": "baseline_success"
+ },
+ {
+  "ds": "kitti",
+  "key": "kitti|2011_09_26_drive_0020_sync|18|21",
+  "label": "baseline_success"
+ },
+ {
+  "ds": "kitti",
+  "key": "kitti|2011_09_26_drive_0020_sync|12|13",
+  "label": "baseline_success"
+ },
+ {
+  "ds": "kitti",
+  "key": "kitti|2011_09_26_drive_0020_sync|4|6",
+  "label": "baseline_success"
+ },
+ {
+  "ds": "kitti",
+  "key": "kitti|2011_09_26_drive_0020_sync|21|22",
+  "label": "baseline_success"
+ },
+ {
+  "ds": "kitti",
+  "key": "kitti|2011_09_26_drive_0079_sync|25|26",
+  "label": "baseline_success"
+ },
+ {
+  "ds": "kitti",
+  "key": "kitti|2011_09_26_drive_0079_sync|19|22",
+  "label": "baseline_success"
+ },
+ {
+  "ds": "kitti",
+  "key": "kitti|2011_09_26_drive_0079_sync|4|6",
+  "label": "baseline_success"
+ },
+ {
+  "ds": "kitti",
+  "key": "kitti|2011_09_26_drive_0079_sync|23|25",
+  "label": "baseline_success"
+ },
+ {
+  "ds": "kitti",
+  "key": "kitti|2011_09_26_drive_0079_sync|14|15",
+  "label": "baseline_success"
+ },
+ {
+  "ds": "kitti",
+  "key": "kitti|2011_09_26_drive_0079_sync|11|13",
+  "label": "baseline_success"
+ },
+ {
+  "ds": "kitti",
+  "key": "kitti|2011_09_26_drive_0113_sync|5|7",
+  "label": "baseline_success"
+ },
+ {
+  "ds": "kitti",
+  "key": "kitti|2011_09_26_drive_0113_sync|14|16",
+  "label": "baseline_success"
+ },
+ {
+  "ds": "kitti",
+  "key": "kitti|2011_09_26_drive_0113_sync|3|6",
+  "label": "baseline_success"
+ },
+ {
+  "ds": "kitti",
+  "key": "kitti|2011_09_26_drive_0113_sync|6|7",
+  "label": "baseline_success"
+ },
+ {
+  "ds": "kitti",
+  "key": "kitti|2011_09_26_drive_0113_sync|16|17",
+  "label": "baseline_success"
+ },
+ {
+  "ds": "kitti",
+  "key": "kitti|2011_09_26_drive_0113_sync|17|20",
+  "label": "baseline_success"
+ }
+]

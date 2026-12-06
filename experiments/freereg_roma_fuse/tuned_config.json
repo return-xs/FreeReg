@@ -1,0 +1,54 @@
+{
+  "name": "strict_fusion_retuned",
+  "frozen_at": "2026-12-01",
+  "input": {
+    "source": "source RGB",
+    "target": "target measured depth only; target-frame RGB is never read (strict extraction)",
+    "target_image": "ControlNet depth condition image (2-85 percentile, inverted, 512 short side), no generation"
+  },
+  "fixes": [
+    "ROMA raw certainty kept (no >0.05 -> 1 rewrite)",
+    "zero-support MA arm is dropped entirely before solving and refinement",
+    "weighted nonlinear least squares at every refinement stage when enabled",
+    "baselines use the same weighted RANSAC sampler and refinement as fusion",
+    "support_gamma=0 means no support scaling",
+    "strict target extraction: target-only frames have no RGB features",
+    "pipeline.py reads this file"
+  ],
+  "tuned_on": "ScanNet scene0265_02, 0309_00, 0334_02, 0474_01, 0477_01, 0493_01, 0569_00 (28 pairs)",
+  "holdout": "ScanNet scene0578_01, 0588_02, 0642_02, 0661_00, 0694_00, 0701_01 (24 pairs)",
+  "reference": "previous 44 pairs; historical development data, regression only",
+  "roma": {
+    "model": "matchanything_roma",
+    "conf": 0.1,
+    "cap": 500,
+    "r_src": 16.0,
+    "r_tgt": 20.0,
+    "budget": 0.75,
+    "support_gamma": 1.0,
+    "bonus": 1.5,
+    "penalty": 0.7,
+    "weighted_refine": false,
+    "iters": 2000,
+    "seed": 0
+  },
+  "eloftr": {
+    "model": "matchanything_eloftr",
+    "conf": 0.05,
+    "cap": 200,
+    "r_src": 12.0,
+    "r_tgt": 15.0,
+    "budget": 1.0,
+    "support_gamma": 0.5,
+    "bonus": 1.5,
+    "penalty": 0.7,
+    "weighted_refine": true,
+    "iters": 2000,
+    "seed": 0
+  },
+  "solver": {
+    "ransac": "weighted 6-point EPNP hypotheses, weighted inlier-mass score",
+    "refine": "hierarchical 20 -> 10 -> 5 px; weighted nonlinear least squares (TRF) when enabled",
+    "target_geometry": "target measured depth backprojection"
+  }
+}

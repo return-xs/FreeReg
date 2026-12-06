@@ -1,0 +1,288 @@
+{
+ "occl": [
+  {
+   "title": "FReSH: Feed-Forward Joint Reconstruction of Scene-Hand from Uncalibrated Sparse Videos",
+   "published": "2026-11-27",
+   "id": "2611.36957v1",
+   "abs": "Reconstructing hand motion and scene geometry from video in a shared world frame provides valuable information about how people perform manipulation tasks in their surroundings. Collecting such 3D data has often relied on dense arrays of calibrated cameras, restricting where recordings can be made a"
+  },
+  {
+   "title": "Synchronizing Cameras via 3D Object Relationships",
+   "published": "2026-11-24",
+   "id": "2611.33387v1",
+   "abs": "In this paper, we synchronize multiple videos of the same dynamic event through object relationships. Driven by dynamic reconstruction and novel view synthesis, many recent synchronization methods rely on pixel-level evidence, such as point correspondences across views or the photometric losses of a"
+  },
+  {
+   "title": "COHERE4D: Training-Free Dense Surface Alignment for Coherent Metric 4D Human-Scene Reconstruction",
+   "published": "2026-11-24",
+   "id": "2611.32482v1",
+   "abs": "Human and scene foundation models offer complementary strengths for monocular 4D reconstruction: human models recover metric-scale body meshes but lack scene grounding, whereas scene models estimate globally consistent 3D geometry and camera motion without reliable metric scale. Crucially, both mode"
+  },
+  {
+   "title": "WildAnySplat: Feed-Forward 3D Gaussian Splatting in the Wild",
+   "published": "2026-11-23",
+   "id": "2611.31023v1",
+   "abs": "We present WildAnySplat, a feed-forward 3D Gaussian Splatting framework that enables robust novel-view synthesis from in-the-wild multi-view images. Unlike controlled captures, real-world images often contain multi-view inconsistencies caused by transient occluders, illumination changes, and camera "
+  },
+  {
+   "title": "DfD-GS: Defocus Image Prior for Metric-Scale Single-View Depth Estimation and View Synthesis",
+   "published": "2026-11-19",
+   "id": "2611.26072v1",
+   "abs": "Recovering metric-scale geometry from observations at a single viewpoint remains fundamentally ill-posed, limiting the reliability of novel view synthesis. Recent methods rely on learned monocular depth priors, which provide strong structural estimates but can suffer from scale ambiguity and dataset"
+  },
+  {
+   "title": "VoxSAOR: Semantic-Aware Occupancy Robustification via Aleatoric Uncertainty Modeling",
+   "published": "2026-11-16",
+   "id": "2611.20507v1",
+   "abs": "Vision-based 3D occupancy prediction provides a dense semantic representation of scenes for autonomous driving and embodied perception, yet remains vulnerable to occlusion, depth ambiguity, and projection errors that induce spatially varying reliability in voxel features. Existing methods typically "
+  }
+ ],
+ "illum": [
+  {
+   "title": "Per-Light Reshading Learned from Single Images",
+   "published": "2026-11-29",
+   "id": "2611.39225v1",
+   "abs": "To relight a room, you act on lights: switch on a ceiling light, dim a lamp and so on. Relighting a photograph should be the same. Given a single still image, we propose a model that produces a per-light decomposition: it recovers the parameters of each luminaire (light-emitting object, windows incl"
+  },
+  {
+   "title": "ActListen: Acoustic World Models for 3D LiDAR Sound-Source Segmentation",
+   "published": "2026-11-28",
+   "id": "2611.38645v1",
+   "abs": "Sound source grounding connects acoustic observations to the physical objects producing them. LiDAR provides precise 3D geometry, wide spatial coverage, and illumination-independent sensing, yet its potential for sound source grounding remains largely unexplored. To address this gap, we introduce Au"
+  },
+  {
+   "title": "Learning Video Exposure Correction:Large-Scale Real-World Dataset and Method",
+   "published": "2026-11-27",
+   "id": "2611.36853v1",
+   "abs": "Exposure correction aims to enhance visual data degraded by improper exposures, thereby improving perceptual quality. While substantial progress has been achieved in single-image exposure correction, its extension to videos remains largely underexplored. Applying frame-wise correction methods to vid"
+  },
+  {
+   "title": "Supervision, Not Architecture: A Controlled Study of Transformer Backbones for Local Feature Learning",
+   "published": "2026-11-26",
+   "id": "2611.36414v1",
+   "abs": "Learned local feature detectors and descriptors remain predominantly convolutional, even as transformers have displaced convolutional backbones across dense prediction more broadly. The strongest published transformer result for local features couples a deformable-attention architecture with a chang"
+  },
+  {
+   "title": "GeomSat: Learning Geometric-Aware Representations for Very High Resolution Satellite Imagery",
+   "published": "2026-11-26",
+   "id": "2611.35769v1",
+   "abs": "Very-high-resolution (VHR) satellite imagery enables applications such as disaster management or environmental monitoring. Using these observations effectively requires recovering the geometry of the scene despite variations in viewpoint, illumination, and atmospheric conditions. Existing satellite "
+  },
+  {
+   "title": "Towards Closing the Performance Gap in Cross-Modal Place Recognition",
+   "published": "2026-11-25",
+   "id": "2611.34877v1",
+   "abs": "Cross-modal place recognition (CMPR) matches natural language descriptions against databases of geo-tagged reference images, enabling localization without visual queries. Despite its potential for language-guided navigation, existing vision-language models lag far behind visual place recognition (VP"
+  }
+ ],
+ "i2p": [
+  {
+   "title": "Complete3D: Unified 3D Scene Reconstruction and Completion",
+   "published": "2026-12-02",
+   "id": "2612.03578v1",
+   "abs": "Robot simulation and embodied AI require complete, faithful 3D environments, yet occlusions and limited viewpoint coverage leave real-world captures incomplete. Reconstruction methods recover observed surfaces but offer limited completion, while completion methods risk altering observed geometry. We"
+  },
+  {
+   "title": "InterScenes: A Multimodal Interaction-Evolution Dataset for VLA Evaluation and Safety Validation in Automated Driving",
+   "published": "2026-11-28",
+   "id": "2611.38619v1",
+   "abs": "Understanding and responding to dynamic interactions is fundamental to automated driving systems (ADSs), particularly end-to-end and vision-language-action (VLA) models. However, many existing interaction-oriented datasets primarily support short-horizon motion forecasting and rarely characterize th"
+  },
+  {
+   "title": "Decompose, Verify, Evolve: Physically Grounded Shape Decomposition",
+   "published": "2026-11-24",
+   "id": "2611.31924v1",
+   "abs": "Shape decomposition represents 3D objects as a compact set of geometric primitives for interpretable modeling and simulation. However, existing decomposition methods are trained primarily for geometric fidelity, without explicit constraints on physical plausibility, and can therefore produce disconn"
+  },
+  {
+   "title": "Exteroceptive Sensor Faults in Autonomous Vehicles: A Cross-Modal Taxonomy and Fault Injection Toolkit",
+   "published": "2026-11-23",
+   "id": "2611.31667v1",
+   "abs": "Autonomous vehicles rely on cameras, LiDAR, and radar to perceive their surroundings, yet these exteroceptive sensors can be degraded by hardware aging, environmental interference, miscalibration, embedded software errors, and combinations of these causes, with direct consequences for perception qua"
+  },
+  {
+   "title": "Fuse Before Reconstruct: A Novel Reconstruction Paradigm for Multimodal Industrial Anomaly Detection",
+   "published": "2026-11-18",
+   "id": "2611.24541v1",
+   "abs": "Industrial anomaly detection plays a pivotal role in precision manufacturing, where joint analysis of multimodal data emerges as a critical approach to enhance detection accuracy. Feature reconstruction, a dominant paradigm for such joint analysis, is primarily implemented through intra-modal and cr"
+  },
+  {
+   "title": "TetraCoder: Adaptive Tetrahedral Encoding for Neural Fields",
+   "published": "2026-11-13",
+   "id": "2611.18267v3",
+   "abs": "Implicit and explicit representations of geometry are central in computer graphics applications and come with their pros and cons. With surface sampling being faster on explicit representations and spatial queries being faster on implicit representations, finding efficient conversions between them i"
+  }
+ ],
+ "dynamic_reg": [
+  {
+   "title": "Delaunay-Based Nearest Neighbor Search with Grid-Accelerated Queries and Parallel Construction",
+   "published": "2026-11-11",
+   "id": "2611.15320v1",
+   "abs": "Nearest-neighbor search is a fundamental primitive in computer graphics, with applications in distance field computation, surface reconstruction, and point cloud registration. In many graphics applications, data points lie on a surface manifold embedded in 3D space, whereas queries are distributed t"
+  },
+  {
+   "title": "MemReg: Streaming Outdoor LiDAR Point Cloud Registration with Hybrid Memory Buffers",
+   "published": "2026-10-08",
+   "id": "2610.12624v2",
+   "abs": "Prior outdoor LiDAR registration works are commonly limited by the pair-wise input paradigm, which neglects temporal correlations inherent within streaming sequences. In this paper, we propose a novel multi-frame outdoor point cloud registration network for streaming LiDAR scans enhanced with pose-r"
+  },
+  {
+   "title": "FS-I2P:A Hierarchical Focus-Sweep Registration Network with Dynamically Allocated Depth",
+   "published": "2026-05-08",
+   "id": "2605.07607v2",
+   "abs": "Image-to-point cloud registration is often challenged by viewpoint changes, cross-modal discrepancies, and repetitive textures, which induce scale ambiguity and consequently lead to erroneous correspondences. Recent detection-free methods alleviate this issue by leveraging multi-scale features and t"
+  },
+  {
+   "title": "Point Cloud Registration via Probabilistic Self-Update Local Correspondence and Line Vector Sets",
+   "published": "2026-04-29",
+   "id": "2604.26318v1",
+   "abs": "Point cloud registration (PCR) is a fundamental task for integrating 3D observations in remote sensing applications. This paper proposes a fast and effective PCR algorithm utilizing probabilistic self-updating local correspondence and line vector sets. Our dual RANSAC interaction model comprises a g"
+  },
+  {
+   "title": "End-to-End LiDAR optimization for 3D point cloud registration",
+   "published": "2026-02-11",
+   "id": "2602.10492v1",
+   "abs": "LiDAR sensors are a key modality for 3D perception, yet they are typically designed independently of downstream tasks such as point cloud registration. Conventional registration operates on pre-acquired datasets with fixed LiDAR configurations, leading to suboptimal data collection and significant c"
+  },
+  {
+   "title": "Subsecond 3D Mesh Generation for Robot Manipulation",
+   "published": "2025-12-30",
+   "id": "2512.24428v1",
+   "abs": "3D meshes are a fundamental representation widely used in computer science and engineering. In robotics, they are particularly valuable because they capture objects in a form that aligns directly with how robots interact with the physical world, enabling core capabilities such as predicting stable g"
+  }
+ ],
+ "uncert": [
+  {
+   "title": "BINDER: A Latent Variable Model for Probabilistic Medical Image Registration",
+   "published": "2026-09-17",
+   "id": "2609.19875v1",
+   "abs": "We propose a new probabilistic model for general-purpose medical image registration that builds upon the mutual information registration criterion. It centers around a spatial interpolation technique that assumes latent voxel-wise correspondences between the images being registered. By exploiting th"
+  },
+  {
+   "title": "Robot Aware Computational Design of Object Specific Passive Grippers for Additive Manufacturing",
+   "published": "2026-09-03",
+   "id": "2609.03761v1",
+   "abs": "This paper presents an end-to-end computational pipeline that converts a selected object mesh, a measured object state, and a selected six-axis robot into an object-specific, unactuated, additively manufacturable gripper. The method couples exact-mesh RGB-D/ICP pose registration, deterministic surfa"
+  },
+  {
+   "title": "LoDA: A Level of Detection Aware Method and a Multimodal Sensing Benchmark for Object Level Change Detection",
+   "published": "2026-08-05",
+   "id": "2608.05356v2",
+   "abs": "High-definition 3D LiDAR maps are important for autonomous driving and smart-city services, which require reliable detection of object-level changes in multi-temporal urban LiDAR to keep digital maps aligned with the physical world. Existing approaches from raster height differencing to depth image "
+  },
+  {
+   "title": "Coarse-to-Fine Registration of Jawbone CT and Intraoral Scan Data Using GeDi and ICP with Pseudo-IOS Ground Truth",
+   "published": "2026-08-03",
+   "id": "2608.07564v1",
+   "abs": "In digital dentistry and oral surgery, the registration of jawbone CT and intraoral scanner (IOS) data is essential for integrating internal bone structure with high-resolution dental surface geometry. However, this registration is challenging because the two modalities share only a limited region i"
+  },
+  {
+   "title": "RaDiVe: Robust 4D Radar Odometry with Distance-Bounded NDT and Velocity-Discrepancy Point Uncertainty",
+   "published": "2026-07-30",
+   "id": "2607.28045v2",
+   "abs": "Recent advances in 4D radar enable robust perception in adverse weather; however, the inherent sparsity, noise, and limited positional precision of radar point clouds pose significant challenges for registration-based odometry. In this letter, we propose RaDiVe, a 4D radar odometry framework that im"
+  },
+  {
+   "title": "From Raw Segmentations to Simulation-Ready Cardiac Meshes: An Automated Framework for Anatomical Reconstruction and Virtual Cohort Generation",
+   "published": "2026-06-29",
+   "id": "2607.02564v1",
+   "abs": "Computational models of the human heart are widely used to study electromechanical and fluid-dynamical cardiac function and to support applications such as in silico clinical trials. However, most studies remain limited to single or patient-specific anatomies, restricting the inclusion of population"
+  }
+ ],
+ "ot": [
+  {
+   "title": "Accelerated Algorithm for Sparse Regularized Partial Optimal Transport",
+   "published": "2026-09-30",
+   "id": "2609.40075v3",
+   "abs": "Partial Optimal Transport (POT) extends the classical optimal transport problem by relaxing the strict mass conservation constraint, enabling its use in a wide range of real-world applications. In many of these settings, sparse transport plans are preferred for their interpretability and computation"
+  },
+  {
+   "title": "DrainSinkhorn: Instance-Resident Batched Entropic Optimal Transport on GPUs",
+   "published": "2026-07-27",
+   "id": "2607.24741v4",
+   "abs": "Many learning pipelines call entropic optimal transport (OT) inside a loop, and each call is a batch of small, independent problems: one per image in detection label assignment, per patch pair in point-cloud registration, per frame pair in tracking, and per tile in domain decomposition. General GPU "
+  },
+  {
+   "title": "Sinkhorn-CPD: Robust point cloud registration via unbalanced entropic optimal transport",
+   "published": "2026-06-15",
+   "id": "2606.16672v1",
+   "abs": "Coherent Point Drift (CPD) is widely used for rigid point cloud registration because of its soft correspondences and closed-form parameter updates. However, CPD's target-side marginal constraint forces every observation, including outliers, to receive exactly unit probability mass. This assumption d"
+  },
+  {
+   "title": "AvAtar: Learning to Align via Active Optimal Transport",
+   "published": "2026-05-23",
+   "id": "2605.24395v2",
+   "abs": "Alignment plays a fundamental role in many machine learning problems, such as multi-network analysis, multimodal learning, and point cloud registration. Recent works increasingly leverage optimal transport (OT) for distributional alignment, whose effectiveness largely depends on sparse supervision t"
+  },
+  {
+   "title": "RegFormer++: An Efficient Large-Scale 3D LiDAR Point Registration Network with Projection-Aware 2D Transformer",
+   "published": "2026-03-15",
+   "id": "2603.14290v1",
+   "abs": "Although point cloud registration has achieved remarkable advances in object-level and indoor scenes, large-scale LiDAR registration methods has been rarely explored before. Challenges mainly arise from the huge point scale, complex point distribution, and numerous outliers within outdoor LiDAR scan"
+  },
+  {
+   "title": "Unidimensional semi-discrete partial optimal transport",
+   "published": "2025-09-10",
+   "id": "2509.08799v1",
+   "abs": "We study the semi-discrete formulation of one-dimensional partial optimal transport with quadratic cost, where a probability density is partially transported to a finite sum of Dirac masses of smaller total mass. This problem arises naturally in applications such as risk management, the modeling of "
+  }
+ ],
+ "freq_pc": [
+  {
+   "title": "On Maximum Clique and Maximum Consensus Formulations in Point Cloud Registration",
+   "published": "2026-10-19",
+   "id": "2610.27275v2",
+   "abs": "Maximum clique and maximum consensus are widely used formulations for robust point cloud registration. Maximum consensus seeks one transformation that aligns as many matches as possible, while maximum clique selects matches through pairwise distance tests. Maximum clique is often used as a substitut"
+  },
+  {
+   "title": "GeoNLF: Geometry guided Pose-Free Neural LiDAR Fields",
+   "published": "2024-07-08",
+   "id": "2407.05597v1",
+   "abs": "Although recent efforts have extended Neural Radiance Fields (NeRF) into LiDAR point cloud synthesis, the majority of existing works exhibit a strong dependence on precomputed poses. However, point cloud registration methods struggle to achieve precise global pose estimation, whereas previous pose-f"
+  },
+  {
+   "title": "FastMAC: Stochastic Spectral Sampling of Correspondence Graph",
+   "published": "2024-03-13",
+   "id": "2403.08770v1",
+   "abs": "3D correspondence, i.e., a pair of 3D points, is a fundamental concept in computer vision. A set of 3D correspondences, when equipped with compatibility edges, forms a correspondence graph. This graph is a critical component in several state-of-the-art 3D point cloud registration approaches, e.g., t"
+  }
+ ],
+ "photogram": [
+  {
+   "title": "Arctic-SAR: A Cross-Sensor RADARSAT Constellation Mission and Sentinel-1 Dataset and Fusion Benchmark for Multi-Task Sea Ice Mapping",
+   "published": "2026-11-04",
+   "id": "2611.08533v2",
+   "abs": "Current sea ice mapping benchmarks are mostly built around single-sensor SAR products, limiting the evaluation of cross-sensor variability and the effectiveness of combining observations from different SAR platforms. Models trained on such datasets may be sensitive to sensor-specific artifacts, radi"
+  },
+  {
+   "title": "ChangeJEPA: Predict Before You Compare for Remote Sensing Change Detection",
+   "published": "2026-11-03",
+   "id": "2611.05570v1",
+   "abs": "Remote sensing change detection is typically formulated as Siamese feature comparison, where two images are encoded independently and a decoder determines which discrepancies correspond to meaningful change. This is challenging because the encoders preserve both true scene changes and nuisance varia"
+  },
+  {
+   "title": "Beyond Direct Imaging: Quantum Measurement Design for Small-Target Detection in UAV Hyperspectral Sensing",
+   "published": "2026-10-29",
+   "id": "2610.39226v1",
+   "abs": "Small mineral patches can be spectrally distinct yet difficult to detect when diffraction mixes their light with the surrounding rock. Conventional hyperspectral detectors analyze recorded intensities, leaving an opportunity to recover target evidence through the optical measurement itself. We devel"
+  },
+  {
+   "title": "Daylight-Referenced Efficiency (DRE): A Radiometric Measure of Electric Light Source Efficiency",
+   "published": "2026-10-26",
+   "id": "2610.35746v1",
+   "abs": "Photopic luminous efficacy (lm/W) weights optical power strictly against human eye sensitivity V (lambda), creating a systemic metrological penalty for electric light sources engineered with broad spectral output in the ultraviolet (280-380 nm) or infrared (780-4000 nm) bands. Similarly, metrics eva"
+  },
+  {
+   "title": "TIRMamba: A Thermal-Prior-Modulated State-Space Network for Sub-Million-Parameter Infrared Image Super-Resolution",
+   "published": "2026-10-04",
+   "id": "2610.05182v1",
+   "abs": "Infrared image super-resolution is currently led by Mamba-based networks with 26 to 37 million parameters, which are difficult to deploy on the airborne and handheld platforms where thermal imaging is most needed. This paper presents TIRMamba, a network with 896K to 910K parameters for single-channe"
+  },
+  {
+   "title": "Stellar flares with Ariel: detection prospects and impacts on exoplanet spectroscopy",
+   "published": "2026-09-23",
+   "id": "2609.28001v1",
+   "abs": "Stellar flares are important tracers of magnetic activity and can significantly influence the characterization of exoplanet host stars by introducing time-dependent astrophysical variability. ESA's Ariel mission, designed for atmospheric characterization of exoplanets, will include the VISPhot instr"
+  }
+ ]
+}

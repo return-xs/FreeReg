@@ -22,6 +22,8 @@
 
 # File author: Shariq Farooq Bhat
 
+import os
+
 import torch
 import torch.nn as nn
 import numpy as np
@@ -342,8 +344,9 @@ class MidasCore(nn.Module):
         #                        pretrained=use_pretrained_midas, force_reload=force_reload)
         # midas = torch.hub.load("/mnt/proj/SOTAs/ZoeDepth-main/pkgs/intel-isl_MiDaS_master", midas_model_type,
         #                         pretrained=use_pretrained_midas, source='local') 
-        midas = torch.hub.load("/home/data/return/MiDaS", midas_model_type,
-                                pretrained=use_pretrained_midas, source='local') 
+        midas_dir = os.environ.get("MIDAS_DIR", "/home/data/return/paper_exam/MiDaS")
+        midas = torch.hub.load(midas_dir, midas_model_type,
+                                pretrained=use_pretrained_midas, source='local')
         kwargs.update({'keep_aspect_ratio': force_keep_ar})
         midas_core = MidasCore(midas, trainable=train_midas, fetch_features=fetch_features,
                                freeze_bn=freeze_bn, img_size=img_size, **kwargs)

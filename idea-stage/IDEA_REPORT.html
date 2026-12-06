@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>近两年 I2P：论文库与 FreeReg 融合小试</title>
+
+<meta name="generator" content="ARIS render-html (academic, v1)">
+<meta name="aris:source-path" content="idea-stage/IDEA_REPORT.md">
+<meta name="aris:source-sha256" content="b191821299c463185de44a7a9e9e7e660c0fef984363bd4e41a50a14be216610">
+<meta name="aris:generated-at" content="2026-11-30 06:40 UTC">
+
+<!-- offline mode: MathJax + highlight.js skipped; math and code blocks render as plain text -->
+
+<style>
+:root {
+  --bg: #fdfcf7;
+  --bg-soft: #f4f1ea;
+  --bg-code: #f8f5ec;
+  --ink: #1a1a1a;
+  --ink-soft: #4a4a4a;
+  --ink-muted: #6b6b6b;
+  --primary: #1a4a8c;
+  --primary-soft: #2d6cb8;
+  --accent: #b8390e;
+  --warn: #b45309;
+  --warn-bg: #fef3c7;
+  --info-bg: #dbeafe;
+  --good-bg: #d1fae5;
+  --good: #065f46;
+  --bad-bg: #fee2e2;
+  --bad: #991b1b;
+  --border: #d6d0c0;
+  --border-soft: #e8e3d5;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: "Source Serif Pro", "Source Serif 4", "Crimson Pro", "Georgia", "Songti SC", "STSong", serif;
+  line-height: 1.65;
+  color: var(--ink);
+  background: var(--bg);
+  margin: 0;
+  padding: 0;
+  font-size: 16px;
+}
+
+.layout {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 48px;
+  padding: 40px 32px;
+}
+
+nav.toc {
+  position: sticky;
+  top: 24px;
+  align-self: start;
+  font-size: 13px;
+  max-height: calc(100vh - 48px);
+  overflow-y: auto;
+  border-right: 1px solid var(--border-soft);
+  padding-right: 16px;
+}
+nav.toc h3 {
+  margin: 0 0 12px;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-muted);
+  font-weight: 600;
+}
+nav.toc ol { list-style: none; padding: 0; margin: 0; counter-reset: toc; }
+nav.toc ol li { margin: 5px 0; counter-increment: toc; }
+nav.toc ol li::before { content: counter(toc) ". "; color: var(--ink-muted); margin-right: 4px; }
+nav.toc a {
+  color: var(--ink-soft);
+  text-decoration: none;
+  border-bottom: 1px dotted transparent;
+}
+nav.toc a:hover { color: var(--primary); border-bottom-color: var(--primary); }
+nav.toc ul { list-style: none; padding-left: 14px; margin: 3px 0; font-size: 12px; }
+nav.toc ul li::before { content: "→ "; color: var(--border); }
+
+main { min-width: 0; }
+
+header.hero {
+  border-bottom: 3px double var(--primary);
+  padding-bottom: 24px;
+  margin-bottom: 32px;
+}
+header.hero .eyebrow {
+  color: var(--accent);
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+body.aris-blog header.hero .eyebrow {
+  font-family: inherit;
+  color: var(--ink-muted);
+  text-transform: none;
+  letter-spacing: 0.01em;
+  font-weight: 400;
+}
+header.hero h1 {
+  font-size: 32px;
+  line-height: 1.2;
+  margin: 0 0 12px;
+  color: var(--ink);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+header.hero .subtitle {
+  font-size: 16px;
+  color: var(--ink-soft);
+  margin: 0 0 8px;
+  font-style: italic;
+}
+header.hero .byline {
+  font-size: 14px;
+  color: var(--ink-soft);
+  margin: 0 0 20px;
+}
+header.hero .byline strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+header.hero .meta {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  color: var(--ink-muted);
+  border-top: 1px solid var(--border-soft);
+  padding-top: 14px;
+}
+header.hero .meta span strong { color: var(--ink-soft); }
+header.hero .meta code {
+  font-family: "JetBrains Mono", "SF Mono", "Menlo", "Consolas", monospace;
+  font-size: 11px;
+  background: var(--bg-soft);
+  padding: 1px 5px;
+  border-radius: 3px;
+  border: 1px solid var(--border-soft);
+}
+
+h2 {
+  font-size: 24px;
+  margin: 44px 0 14px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+  color: var(--ink);
+  font-weight: 700;
+}
+h2 .num { color: var(--primary); font-weight: 600; margin-right: 8px; }
+h3 { font-size: 19px; margin: 28px 0 10px; color: var(--primary); font-weight: 600; }
+h4 { font-size: 16px; margin: 20px 0 8px; color: var(--ink); font-weight: 600; }
+
+p { margin: 10px 0; }
+ul, ol { padding-left: 22px; margin: 10px 0; }
+ul li, ol li { margin: 4px 0; }
+ul li::marker { color: var(--primary); }
+
+strong { color: var(--accent); font-weight: 600; }
+em { color: var(--ink-soft); }
+
+a { color: var(--primary); }
+a:hover { color: var(--accent); }
+
+code:not(.hljs) {
+  font-family: "JetBrains Mono", "SF Mono", "Menlo", "Consolas", monospace;
+  font-size: 0.86em;
+  background: var(--bg-code);
+  padding: 1px 5px;
+  border-radius: 3px;
+  border: 1px solid var(--border-soft);
+  color: var(--accent);
+}
+
+pre {
+  background: #fafaf6;
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--primary);
+  padding: 0;
+  overflow-x: auto;
+  border-radius: 4px;
+  margin: 14px 0;
+}
+pre code, pre code.hljs {
+  background: transparent !important;
+  display: block;
+  padding: 14px 18px !important;
+  font-size: 13px;
+  line-height: 1.55;
+  font-family: "JetBrains Mono", "SF Mono", "Menlo", monospace;
+  color: var(--ink);
+}
+pre.diagram {
+  background: #f9f6ed;
+  border-left: 4px solid var(--accent);
+  font-size: 12.5px;
+  line-height: 1.4;
+}
+
+.callout {
+  margin: 16px 0;
+  padding: 12px 16px;
+  border-radius: 4px;
+  border-left: 4px solid;
+  font-size: 15px;
+}
+.callout-title {
+  font-weight: 600;
+  margin-bottom: 6px;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.callout-info { background: var(--info-bg); border-left-color: var(--primary); }
+.callout-info .callout-title { color: var(--primary); }
+.callout-warn { background: var(--warn-bg); border-left-color: var(--warn); }
+.callout-warn .callout-title { color: var(--warn); }
+.callout-good { background: var(--good-bg); border-left-color: var(--good); }
+.callout-good .callout-title { color: var(--good); }
+.callout-bad { background: var(--bad-bg); border-left-color: var(--bad); }
+.callout-bad .callout-title { color: var(--bad); }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 16px 0;
+  font-size: 14px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  overflow: hidden;
+}
+thead { background: var(--primary); color: white; }
+th, td {
+  text-align: left;
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--border-soft);
+  vertical-align: top;
+}
+th { font-weight: 600; font-size: 13px; letter-spacing: 0.02em; }
+tr:last-child td { border-bottom: none; }
+tbody tr:nth-child(even) { background: var(--bg-soft); }
+
+details.qa, details {
+  background: white;
+  border: 1px solid var(--border-soft);
+  border-radius: 6px;
+  margin: 10px 0;
+  padding: 0;
+}
+details summary {
+  cursor: pointer;
+  padding: 10px 14px;
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--primary);
+  list-style: none;
+  user-select: none;
+}
+details summary::-webkit-details-marker { display: none; }
+details summary::before {
+  content: "▸ ";
+  margin-right: 4px;
+  display: inline-block;
+  transition: transform 0.15s;
+}
+details[open] summary::before { transform: rotate(90deg); }
+details[open] summary { border-bottom: 1px solid var(--border-soft); }
+details > :not(summary) { padding: 10px 14px; }
+details p:first-of-type { margin-top: 8px; }
+
+mjx-container[display="true"] { margin: 12px 0 !important; }
+
+footer.aris-footer {
+  margin-top: 60px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+footer.aris-footer a { color: var(--ink-muted); border-bottom: 1px dotted var(--border); }
+
+@media (max-width: 900px) {
+  .layout { grid-template-columns: 1fr; gap: 20px; padding: 20px 16px; }
+  nav.toc {
+    position: static;
+    max-height: none;
+    border-right: none;
+    border-bottom: 1px solid var(--border-soft);
+    padding-right: 0;
+    padding-bottom: 14px;
+  }
+  header.hero h1 { font-size: 24px; }
+  h2 { font-size: 20px; }
+}
+@media print {
+  nav.toc { display: none; }
+  .layout { grid-template-columns: 1fr; padding: 0; }
+  body { background: white; }
+  header.hero { border-bottom-color: var(--ink); }
+  #cite-pop, dialog.lightbox { display: none !important; }
+}
+
+/* --- P0 polish: TOC scrollspy active state ---------------------------- */
+nav.toc a.active {
+  color: var(--accent);
+  font-weight: 600;
+  border-bottom-color: var(--accent);
+}
+
+/* --- P0 polish: Long-code auto-collapse ------------------------------- */
+details.code-card {
+  margin: 14px 0;
+  background: #fafaf6;
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--primary);
+  border-radius: 4px;
+}
+details.code-card > summary {
+  cursor: pointer;
+  padding: 8px 14px;
+  color: var(--ink-soft);
+  font-size: 13px;
+  font-family: "JetBrains Mono", "SF Mono", monospace;
+  list-style: none;
+  user-select: none;
+}
+details.code-card > summary::-webkit-details-marker { display: none; }
+details.code-card > summary::before { content: none; }
+details.code-card > pre {
+  margin: 0;
+  padding: 0;
+  border: none;
+  border-left: none;
+  border-radius: 0;
+}
+@media print {
+  details.code-card { border: 1px solid #ccc; background: white; }
+  details.code-card > summary { display: none !important; }
+  details.code-card > pre { border: 1px solid #ddd; border-radius: 4px; background: white; }
+}
+
+/* --- P0 polish: Paper popover ([[ref]] popups) ------------------------ */
+[data-ref] {
+  color: var(--primary);
+  border-bottom: 1px dotted var(--primary);
+  cursor: pointer;
+  white-space: nowrap;
+}
+[data-ref]:hover { background: rgba(26, 74, 140, 0.08); }
+#cite-pop {
+  position: fixed;
+  width: 360px;
+  max-width: calc(100vw - 32px);
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 14px 16px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  font-size: 13px;
+  line-height: 1.5;
+  z-index: 1000;
+}
+#cite-pop[hidden] { display: none; }
+#cite-pop .cp-title {
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 4px;
+  padding-right: 24px;
+}
+#cite-pop .cp-meta {
+  color: var(--ink-muted);
+  font-size: 12px;
+  margin-bottom: 6px;
+}
+#cite-pop .cp-key {
+  color: var(--accent);
+  font-style: italic;
+  margin-bottom: 8px;
+}
+#cite-pop .cp-link {
+  display: inline-block;
+  color: var(--primary);
+  font-weight: 500;
+}
+#cite-pop .cp-close {
+  position: absolute;
+  top: 6px;
+  right: 10px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 16px;
+  color: var(--ink-muted);
+}
+
+/* --- P0 polish: Figure lightbox (native <dialog>) --------------------- */
+dialog.lightbox {
+  border: none;
+  padding: 0;
+  background: rgba(0, 0, 0, 0.92);
+  width: 96vw;
+  height: 96vh;
+  max-width: 96vw;
+  max-height: 96vh;
+}
+dialog.lightbox::backdrop { background: rgba(0, 0, 0, 0.92); }
+dialog.lightbox .lb-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  gap: 16px;
+  position: relative;
+}
+dialog.lightbox img {
+  max-width: 90vw;
+  max-height: 84vh;
+  object-fit: contain;
+  cursor: zoom-out;
+}
+dialog.lightbox figcaption {
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 14px;
+  text-align: center;
+  max-width: 700px;
+}
+dialog.lightbox .lb-close {
+  position: absolute;
+  top: 16px;
+  right: 20px;
+  background: none;
+  border: none;
+  color: white;
+  font-size: 28px;
+  cursor: pointer;
+}
+
+/* --- P0 polish: blog/talk mode active-H2 highlight (opt-in) ----------- */
+body.aris-blog h2 { scroll-margin-top: 24px; }
+body.aris-blog h2.aris-active-h2 {
+  background: linear-gradient(to right, rgba(26, 74, 140, 0.06), transparent);
+  border-radius: 4px;
+  padding-left: 12px;
+  margin-left: -12px;
+}
+</style>
+</head>
+<body class="">
+<div class="layout">
+
+<nav class="toc">
+  <h3>Contents</h3>
+  <ol>
+<li><a href="#literature-landscape">Literature Landscape</a>
+</li>
+<li><a href="#ranked-ideas">Ranked Ideas</a>
+<ul>
+<li><a href="#三库-32-对开发重放">三库 32 对开发重放</a></li>
+</ul>
+</li>
+<li><a href="#novelty-verification">Novelty Verification</a>
+</li>
+<li><a href="#external-critical-review">External Critical Review</a>
+</li>
+<li><a href="#refined-proposal">Refined Proposal</a>
+</li>
+<li><a href="#evidence-gate">Evidence Gate</a>
+</li>
+</ol>
+</nav>
+
+<main>
+<header class="hero">
+  
+  <h1>近两年 I2P：论文库与 FreeReg 融合小试</h1>
+  
+  
+  <div class="meta">
+    <span><strong>Source:</strong> <code>idea-stage/IDEA_REPORT.md</code></span>
+    <span><strong>SHA256:</strong> <code>b191821299c4</code></span>
+    <span><strong>Rendered:</strong> 2026-11-30 06:40 UTC</span>
+    
+  </div>
+</header>
+
+<h1 id="近两年-i2p论文库与-freereg-融合小试">近两年 I2P：论文库与 FreeReg 融合小试</h1>
+<p><strong>范围：2024-11-30 至 2026-11-30，首次公开或正式发表落在窗口内。</strong> 本轮形成 20 条有来源的条目：<strong>14 篇新下载 PDF，1 篇复用已验证 PDF，5 条未取得全文</strong>；15 篇有全文的条目中，13 篇属于图像到点云配准及其细化，2 篇是相邻的两点云配准。三种免训练融合都未通过原版 FreeReg 的开发对照；保留负结果，不开确认集。上一轮<a href="../refine-logs/EXPERIMENT_RESULTS_20261130_geometry_fusion.md">几何有效性融合结果</a>不重复。</p>
+<h2 id="literature-landscape">Literature Landscape</h2>
+<p>检索覆盖论文官网、网页索引、arXiv 确切编号、Crossref 和原有知识库；不宣称穷尽。日期过滤及宽关键词 arXiv 请求超时，改用主办方与精确标识。Gemini 未安装。正式发表与预印本按来源区分，预印本的上传日期不代表录用。已下载文件通过 PDF 格式、页数及前两页题名检查，记录 SHA-256；<a href="../research-wiki/pdf-library/I2P-2024-11-to-2026-11/index.tsv">文献清单</a>给出作者、版本、链接、路径与状态。十个编号另经<a href="../.aris/verify-papers/recent-i2p-20261130/verified-arxiv.json">书目工具验证</a>；全条目自动交叉验证批次超时，未把未拿到的回执写成通过。以下方法来自本地全文，除明确标注只有摘要者。</p>
+<table><thead><tr><th>论文</th><th>取用情况与机制边界</th></tr></thead><tbody><tr><td>Bie 等 GraphI2P（CVPR 2025）</td><td>已下载；由图像构建虚拟点云来桥接模态，图网络学习筛选。</td></tr><tr><td>Li 等 Implicit Correspondence Learning（CVPR 2025）</td><td>已下载；学习重叠和隐式对应，回归位姿；不是固定分数融合。</td></tr><tr><td>Mu 等 Diff²I2P（ICCV 2025）</td><td>已下载；扩散先验通过训练蒸馏到两路提取器，另有可微求解。</td></tr><tr><td>Cheng 等 CA-I2P（ICCV 2025）</td><td>已下载；跨模态通道筛选和全局最优选择，原过滤分支依赖损失训练。</td></tr><tr><td>An 等 Flow-I2P（IJCV 2025）</td><td>已下载；跨模态流形交互和法向特征，作者采用两阶段训练。</td></tr><tr><td>An 等 Hg-I2P（CVPR 2026）</td><td>复用全文；学习异构区域图、特征交互及投影一致性。</td></tr><tr><td>Tabata 等 LiDAR Upsampling（arXiv 2026）</td><td>已下载；将稀疏强度图插补后交给预训练匹配器；没有成对相机–激光训练数据，但插补有训练。</td></tr><tr><td>Zhang 等 DPA-I2P（arXiv 2026）</td><td>已下载；深度引导视觉提升及查询筛选，学习式。</td></tr><tr><td>Cheng 等 Mask 2D-3D（arXiv 2026）</td><td>已下载；训练式跨模态掩码自编码，不等于手工缺失掩码。</td></tr><tr><td>Li 等 ZIL（arXiv 2026）</td><td>已下载；零样本是测试协议，论文用七个数据集训练。</td></tr><tr><td>Slimani 等 GRIP（arXiv 2026）</td><td>已下载；从已有粗位姿渲染，再做训练式细化，不符合只改一次匹配的约束。</td></tr><tr><td>An 等 OCA（arXiv 2026）</td><td>已下载；用常微分方程驱动跨注意力，不是对现成分数做固定代数融合。</td></tr><tr><td>Yu 等 SparseGraph-I2P（arXiv 2026）</td><td>已下载；预测深度先校准；冻结的是 2D3D-MATR 主干，图评分训练、细描述子解码蒸馏仍存在（正文 §3.5）。</td></tr><tr><td>Haitman 等 <a href="https://arxiv.org/abs/2604.16680">C-GenReg</a>（CVPR 2026）</td><td>已下载；两点云任务。原文分别打分并用条件独立假设融合赔率，不是这里的算术求和。</td></tr><tr><td>Zheng 等 RARE（ICCV 2025）</td><td>已下载；已有初始位姿的两点云精修，不是直接图像到点云配对。</td></tr><tr><td>RayI2P（ICLR 2026）、PGCR（ECCV 2026）、π²（NeurIPS 2026）</td><td>只有可核会议/出版社条目，未取得核验的全文。PGCR 某个活动 PDF 指向另一论文，拒收。</td></tr><tr><td>Zuo 等 <a href="https://proceedings.neurips.cc/paper_files/paper/2025/hash/159511050630689045bf5593e74b13cc-Abstract-Conference.html">Fuse2Match</a>（NeurIPS 2025）、Hu 等 Semantic Guided Image-to-Point Localization（JVCIR 2026）</td><td>只有可核公开条目/摘要。前者是二维语义对应的免训练逐查询融合；不是本试验的熵权重。后者定位到预建地图并需要地图区域检索。</td></tr></tbody></table>
+<p>RayI2P 和 Fuse2Match 的公开 PDF 尝试超时/被服务器拒绝，项目代理的重试权限未放行；未绕开。新增书目已纳入<a href="../research-wiki/index.md">知识库</a>。未拉第三方代码或权重。本轮仅参考机制；若未来要复现 C-GenReg / Fuse2Match，项目旁没找到两个原仓库，<a href="https://github.com/yuvalH9/CGenReg">C-GenReg</a> / <a href="https://github.com/panda7777777/fuse2match">Fuse2Match</a> 是作者公开入口，届时再拉取、核实所需权重。</p>
+<h2 id="ranked-ideas">Ranked Ideas</h2>
+<p>这里只按本轮证据排优先级，不把未跑的候选排成实证胜者。原版拆件点是融合与互选之间；新代码从原 <code>pipeline/</code> 复制，不继承缺失或边缘掩码、CSLS、一步深度、区域锚点。</p>
+<ol><li><strong>未跑：先做邻域支持诊断。</strong> 在原分数相近的候选中检查同一对局部邻域的匹配支持是否能区分真假。只有实证支持，才考虑单次邻域重打分；它不是再调两路权重。</li><li><strong>已跑：倒数名次融合。</strong> 分别排序，固定参数 60 后合并。内点率大致保住、部分位姿均值较低，但三库正确配对都少，KITTI-DC 少成功一对，不推进。</li><li><strong>已跑：候选分布等权混合／按集中度混合。</strong> 双向使用相同候选集合上的两路 softmax，原温度固定，无温度扫描；两种都停止。</li><li><strong>纸面备选，不进入实现：</strong> 原两路分数线性固定权重（尺度控制）；C-GenReg 后验赔率（近邻复现）；边对边邻域支持（需诊断）；同侧跨分支邻域排序一致性（互补也会被误罚）；保留距离差的候选歧义分层（先审计，不把峰当可靠性）；分层候选路由（可能重回先选候选的混杂）。这些不是同一个方法的堆叠。本轮不为它们报实验成绩。</li></ol>
+<h3 id="三库-32-对开发重放">三库 32 对开发重放</h3>
+<p>每库 12 / 8 / 12 对，输入来自上一轮实际提取的同一批冻结特征，三路基于同一次联合降维、同关键点、同深度范围、同原位姿求解。预测保存后由独立进程按数据集真值评分；无训练，无新端到端结果。使用 <code>rank-*</code> 中同次包含四臂的结果；另一次只含算术混合的运行验证匹配指标相同，随机位姿的误差均值可能不同。<a href="../output/freereg_evidence_fusion/">逐对结果</a>。</p>
+<table><thead><tr><th>数据</th><th>方法</th><th style="text-align:right">内点率</th><th style="text-align:right">特征匹配召回</th><th style="text-align:right">成功</th><th style="text-align:right">旋转误差</th><th style="text-align:right">平移误差</th><th style="text-align:right">正确配对</th></tr></thead><tbody><tr><td>3DMatch</td><td>原版</td><td style="text-align:right">72.89%</td><td style="text-align:right">100%</td><td style="text-align:right">11/12</td><td style="text-align:right">6.63°</td><td style="text-align:right">0.333 m</td><td style="text-align:right">1687</td></tr><tr><td></td><td>等权混合</td><td style="text-align:right">65.07%</td><td style="text-align:right">100%</td><td style="text-align:right">10/12</td><td style="text-align:right">18.98°</td><td style="text-align:right">0.396 m</td><td style="text-align:right">1476</td></tr><tr><td></td><td>集中度混合</td><td style="text-align:right">65.65%</td><td style="text-align:right">100%</td><td style="text-align:right">10/12</td><td style="text-align:right">10.95°</td><td style="text-align:right">0.388 m</td><td style="text-align:right">1498</td></tr><tr><td></td><td>名次融合</td><td style="text-align:right">72.90%</td><td style="text-align:right">100%</td><td style="text-align:right">11/12</td><td style="text-align:right">6.58°</td><td style="text-align:right">0.323 m</td><td style="text-align:right">1418</td></tr><tr><td>KITTI-DC</td><td>原版</td><td style="text-align:right">80.14%</td><td style="text-align:right">100%</td><td style="text-align:right">8/8</td><td style="text-align:right">3.76°</td><td style="text-align:right">1.709 m</td><td style="text-align:right">1693</td></tr><tr><td></td><td>等权混合</td><td style="text-align:right">75.48%</td><td style="text-align:right">100%</td><td style="text-align:right">7/8</td><td style="text-align:right">4.70°</td><td style="text-align:right">2.071 m</td><td style="text-align:right">1707</td></tr><tr><td></td><td>集中度混合</td><td style="text-align:right">75.10%</td><td style="text-align:right">100%</td><td style="text-align:right">7/8</td><td style="text-align:right">4.63°</td><td style="text-align:right">2.108 m</td><td style="text-align:right">1715</td></tr><tr><td></td><td>名次融合</td><td style="text-align:right">78.78%</td><td style="text-align:right">100%</td><td style="text-align:right">7/8</td><td style="text-align:right">4.28°</td><td style="text-align:right">1.794 m</td><td style="text-align:right">1358</td></tr><tr><td>ScanNet</td><td>原版</td><td style="text-align:right">65.40%</td><td style="text-align:right">100%</td><td style="text-align:right">8/12</td><td style="text-align:right">12.21°</td><td style="text-align:right">0.711 m</td><td style="text-align:right">1935</td></tr><tr><td></td><td>等权混合</td><td style="text-align:right">55.80%</td><td style="text-align:right">83.33%</td><td style="text-align:right">8/12</td><td style="text-align:right">40.36°</td><td style="text-align:right">1.215 m</td><td style="text-align:right">1664</td></tr><tr><td></td><td>集中度混合</td><td style="text-align:right">55.83%</td><td style="text-align:right">83.33%</td><td style="text-align:right">8/12</td><td style="text-align:right">42.67°</td><td style="text-align:right">1.179 m</td><td style="text-align:right">1669</td></tr><tr><td></td><td>名次融合</td><td style="text-align:right">65.65%</td><td style="text-align:right">100%</td><td style="text-align:right">8/12</td><td style="text-align:right">8.52°</td><td style="text-align:right">0.348 m</td><td style="text-align:right">1652</td></tr></tbody></table>
+<p>KITTI-DC 三种均在同一帧对观测到退步；分布混合 KITTI 的真配对总数略增，不能说三库都下降。名次融合在 ScanNet 的旋转和平移均值较好，也不能忽略真配对损失。未固定 Open3D 内部随机数，不从单次误差均值归因。当前证据否定这些特定计算规则的推广，不否定所有后融合，也无法区分温度、分数相关性或求解稳定性各占多少。</p>
+<h2 id="novelty-verification">Novelty Verification</h2>
+<p>C-GenReg 的后融合和 Fuse2Match 的逐查询融合说明大方向已有明确近邻。常温且固定权重的对数概率加和还可能简化为距离加权和；本轮测的是算术混合，不以重写等价式充当新模块。倒数名次是 <a href="https://doi.org/10.1145/1571941.1572114">Cormack 等</a> 的已有方法。本轮无算法首创主张。未来邻域备选有 <a href="https://arxiv.org/abs/1810.10510">Neighbourhood Consensus Networks</a> 和 SparseGraph-I2P 等结构近邻；若两路同用一个线性邻域算子，等权融合前后可交换，不能写成新的双路交互。局部支持需先诊断，未测、未验收。</p>
+<h2 id="external-critical-review">External Critical Review</h2>
+<p>项目指定 DeepSeek Flash 审查了含研究动机的设计及真实负结果，同意不扫温度、不打开确认集、不推广。重点风险：分支各自尖锐也可能共同错；名次丢弃距离差；邻域容易把密度误当支持。配置的正式 Codex 路由要求更新客户端，未返回实际身份和有效裁决；项目评审不替代正式创新/关键评审收据。见<a href="../.aris/traces/idea-discovery/freereg-recent-i2p-fusion-20261130/review-record.md">评审记录</a>。</p>
+<h2 id="refined-proposal">Refined Proposal</h2>
+<ul><li><a href="../refine-logs/FINAL_PROPOSAL.md">保留的诊断问题及流程</a> · <a href="../refine-logs/EXPERIMENT_PLAN.md">本次实验计划和停止条件</a> · <a href="../refine-logs/EXPERIMENT_TRACKER.md">进度</a></li><li><a href="../freereg_evidence_fusion/">小试代码</a> · <a href="../实验树.md">实验树</a></li><li>三个已试候选无可推进版本，原版默认不变。未从原图重新取特征，也未确认整链延迟是否满足三倍要求；不创建一个已获推荐的研究约定。</li></ul>
+<p>&lt;!-- ARIS_IDEA_DISCOVERY_EVIDENCE_GATE:START --&gt;</p>
+<h2 id="evidence-gate">Evidence Gate</h2>
+<p><strong>Status:</strong> BLOCKED</p>
+<p>The workflow is not complete. Required stage evidence is missing:</p>
+<ul><li>BLOCKED: novelty-check review evidence missing (status=done)</li><li>BLOCKED: research-review review evidence missing (status=done)</li></ul>
+<p>&lt;!-- ARIS_IDEA_DISCOVERY_EVIDENCE_GATE:END --&gt;</p>
+
+<footer class="aris-footer">
+  Generated by <a href="https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep/blob/main/skills/render-html/SKILL.md">ARIS <code>/render-html</code></a> ·
+  source path <code>idea-stage/IDEA_REPORT.md</code> ·
+  SHA256 <code>b191821299c4</code> ·
+  generated at 2026-11-30 06:40 UTC.
+  This is a generated view — edit the source Markdown, then re-render.
+</footer>
+</main>
+
+</div>
+
+<!-- P0 polish: paper popover host (populated by IIFE below) -->
+<div id="cite-pop" hidden role="dialog" aria-labelledby="cite-pop-title">
+  <button class="cp-close" type="button" aria-label="Close">×</button>
+  <div class="cp-content"></div>
+</div>
+
+<!-- P0 polish: figure lightbox (native <dialog>, graceful fallback) -->
+<dialog class="lightbox" id="figure-lightbox" aria-label="Figure detail">
+  <div class="lb-inner">
+    <button class="lb-close" type="button" aria-label="Close">×</button>
+    <img alt="" />
+    <figcaption></figcaption>
+  </div>
+</dialog>
+
+<!-- P0 polish: paper registry sidecar, embedded by render_html.py (--papers) -->
+<script>window.PAPER_REGISTRY = {};</script>
+
+<!-- P0 polish: interactive enhancements (TOC scrollspy, code-card auto-collapse,
+     paper popovers, figure lightbox, print-restore for <details>, blog-mode H2). -->
+<script>
+(function () {
+  "use strict";
+
+  function escapeHtml(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"})[c];
+    });
+  }
+
+  // --- Feature 5: Print degradation fix ---------------------------------
+  // Force every <details> open during print, restore the pre-print state after.
+  var _stashOpen = [];
+  var _printing = false;
+  window.addEventListener("beforeprint", function () {
+    if (_printing) return;  // guard against multi-fire (Chrome print preview)
+    _printing = true;
+    _stashOpen = [];
+    document.querySelectorAll("details:not([open])").forEach(function (d) {
+      _stashOpen.push(d);
+      d.open = true;
+    });
+  });
+  window.addEventListener("afterprint", function () {
+    _stashOpen.forEach(function (d) { if (d.isConnected) d.open = false; });
+    _stashOpen = [];
+    _printing = false;
+  });
+
+  // --- Feature 3: TOC scrollspy -----------------------------------------
+  var tocLinks = [].slice.call(document.querySelectorAll("nav.toc a"));
+  var headings = tocLinks.map(function (a) {
+    var id = a.getAttribute("href").replace(/^#/, "");
+    return document.getElementById(id);
+  }).filter(Boolean);
+  if (headings.length && typeof IntersectionObserver !== "undefined") {
+    var linkById = new Map();
+    headings.forEach(function (h, i) { linkById.set(h.id, tocLinks[i]); });
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        tocLinks.forEach(function (l) { l.classList.remove("active"); });
+        var lk = linkById.get(en.target.id);
+        if (lk) lk.classList.add("active");
+      });
+    }, { rootMargin: "-15% 0px -75% 0px" });
+    headings.forEach(function (h) { io.observe(h); });
+  }
+
+  // --- Feature 1: Long-code auto-collapse -------------------------------
+  var COLLAPSE_THRESHOLD = 30;
+
+  function wrapCodeCard(pre, openByDefault) {
+    if (!pre || pre.closest("details.code-card")) return;
+    var code = pre.querySelector("code");
+    if (!code) return;
+    var lines = code.textContent.replace(/\n+$/, "").split("\n").length;
+    var det = document.createElement("details");
+    det.className = "code-card";
+    det.open = openByDefault;
+    var sum = document.createElement("summary");
+    function updateSummary() {
+      sum.textContent = (det.open ? "▾ Collapse code · " : "▸ Expand code · ") + lines + " lines";
+    }
+    updateSummary();
+    det.addEventListener("toggle", updateSummary);
+    pre.parentNode.insertBefore(det, pre);
+    det.appendChild(sum);
+    det.appendChild(pre);
+  }
+
+  // Honor explicit per-block flags first.
+  document.querySelectorAll("pre[data-collapse]").forEach(function (pre) {
+    var flag = pre.getAttribute("data-collapse");
+    if (flag === "collapsed") wrapCodeCard(pre, false);
+    // "open" → leave fully expanded, do not wrap.
+  });
+  // Then auto-wrap long unflagged blocks.
+  document.querySelectorAll("pre > code").forEach(function (code) {
+    var pre = code.closest("pre");
+    if (!pre || pre.closest("details") || pre.hasAttribute("data-collapse")) return;
+    var lines = code.textContent.replace(/\n+$/, "").split("\n").length;
+    if (lines >= COLLAPSE_THRESHOLD) wrapCodeCard(pre, false);
+  });
+
+  // --- Feature 10: Figure lightbox --------------------------------------
+  var lightbox = document.getElementById("figure-lightbox");
+  if (lightbox) {
+    var lbImg = lightbox.querySelector("img");
+    var lbCap = lightbox.querySelector("figcaption");
+    var lbClose = lightbox.querySelector(".lb-close");
+    function openLightbox(srcImg) {
+      lbImg.src = srcImg.src;
+      lbImg.alt = srcImg.alt || "";
+      var cap = srcImg.closest("figure") ? srcImg.closest("figure").querySelector("figcaption") : null;
+      lbCap.textContent = cap ? cap.textContent : "";
+      lbCap.hidden = !cap;
+      if (typeof lightbox.showModal === "function") lightbox.showModal();
+      else lightbox.hidden = false;
+    }
+    function closeLightbox() {
+      if (typeof lightbox.close === "function") lightbox.close();
+      else lightbox.hidden = true;
+    }
+    document.querySelectorAll("main figure img, main > p > img").forEach(function (img) {
+      if (img.closest("dialog")) return;
+      img.style.cursor = "zoom-in";
+      img.addEventListener("click", function () { openLightbox(img); });
+    });
+    if (lbClose) lbClose.addEventListener("click", closeLightbox);
+    lightbox.addEventListener("click", function (e) {
+      // Backdrop click closes; clicks inside .lb-inner do not bubble here.
+      if (e.target === lightbox) closeLightbox();
+    });
+  }
+
+  // --- Feature 2: Paper popover -----------------------------------------
+  var PAPERS = window.PAPER_REGISTRY || {};
+  var pop = document.getElementById("cite-pop");
+  var popContent = pop ? pop.querySelector(".cp-content") : null;
+  var popClose = pop ? pop.querySelector(".cp-close") : null;
+  var popTrigger = null;
+
+  function showPopover(el) {
+    var key = el.dataset.ref;
+    var info = PAPERS[key];
+    if (!info || !pop || !popContent) return;
+    popContent.innerHTML =
+      '<div class="cp-title" id="cite-pop-title">' + escapeHtml(info.title || key) + '</div>' +
+      (info.authors
+        ? '<div class="cp-meta">' + escapeHtml(info.authors) +
+            (info.date ? ' · ' + escapeHtml(info.date) : '') +
+            (info.inst ? ' · ' + escapeHtml(info.inst) : '') + '</div>'
+        : '') +
+      (info.key ? '<div class="cp-key">' + escapeHtml(info.key) + '</div>' : '') +
+      (info.arxiv
+        ? '<a class="cp-link" href="https://arxiv.org/abs/' + encodeURIComponent(info.arxiv) +
+          '" target="_blank" rel="noopener">arXiv ' + escapeHtml(info.arxiv) + ' ↗</a>'
+        : '');
+    var r = el.getBoundingClientRect();
+    pop.hidden = false;  // unhide first so offsetHeight is measurable
+    var margin = 16;
+    var popWidth = Math.min(360, Math.max(0, window.innerWidth - margin * 2));
+    var popHeight = Math.min(pop.offsetHeight || 200, Math.max(0, window.innerHeight - margin * 2));
+    pop.style.left = Math.max(margin, Math.min(r.left, window.innerWidth - popWidth - margin)) + "px";
+    pop.style.top = Math.max(margin, Math.min(r.bottom + 8, window.innerHeight - popHeight - margin)) + "px";
+    popTrigger = el;
+    if (popClose) popClose.focus();
+  }
+  function hidePopover() {
+    if (pop) pop.hidden = true;
+    if (popTrigger) popTrigger.focus();
+    popTrigger = null;
+  }
+  document.querySelectorAll("[data-ref]").forEach(function (el) {
+    el.setAttribute("tabindex", "0");
+    el.setAttribute("role", "button");
+    el.addEventListener("click", function (e) { e.stopPropagation(); showPopover(el); });
+    el.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); showPopover(el); }
+    });
+  });
+  if (popClose) popClose.addEventListener("click", hidePopover);
+  document.addEventListener("click", function (e) {
+    if (pop && !pop.hidden && !pop.contains(e.target) && !e.target.matches("[data-ref]")) hidePopover();
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && pop && !pop.hidden) hidePopover();
+  });
+
+  // --- Feature 7: Blog-mode active-H2 highlight (opt-in) ----------------
+  if (document.body.classList.contains("aris-blog")) {
+    var h2s = [].slice.call(document.querySelectorAll("main h2"));
+    if (h2s.length && typeof IntersectionObserver !== "undefined") {
+      var io2 = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (en.isIntersecting) {
+            h2s.forEach(function (h) { h.classList.remove("aris-active-h2"); });
+            en.target.classList.add("aris-active-h2");
+          }
+        });
+      }, { rootMargin: "-15% 0px -75% 0px" });
+      h2s.forEach(function (h) { io2.observe(h); });
+    }
+  }
+})();
+</script>
+</body>
+</html>

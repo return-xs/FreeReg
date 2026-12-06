@@ -1,0 +1,6 @@
+{
+ "depth_threshold": 1.2,
+ "render_quality_threshold": 0.14,
+ "quality_gate": false,
+ "calibration": "depth_threshold swept on scene-disjoint train split of the full-dataset pilot (log median monocular depth, 1.2 ~ 3.3 m); no test-scene data used"
+}

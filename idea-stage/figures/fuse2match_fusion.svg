@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" width="1200" height="760" font-family="DejaVu Sans">
+  <rect width="1200" height="760" fill="#FFFFFF"/>
+  <defs>
+    <marker id="arrow-default" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto" markerUnits="strokeWidth">
+      <polygon points="0 0, 8 4, 0 8" fill="#555555"/>
+    </marker>
+    <marker id="arrow-c0" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto" markerUnits="strokeWidth">
+      <polygon points="0 0, 8 4, 0 8" fill="#2563EB"/>
+    </marker>
+    <marker id="arrow-c1" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto" markerUnits="strokeWidth">
+      <polygon points="0 0, 8 4, 0 8" fill="#10B981"/>
+    </marker>
+    <marker id="arrow-c2" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto" markerUnits="strokeWidth">
+      <polygon points="0 0, 8 4, 0 8" fill="#7C3AED"/>
+    </marker>
+    <marker id="arrow-c3" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto" markerUnits="strokeWidth">
+      <polygon points="0 0, 8 4, 0 8" fill="#EA580C"/>
+    </marker>
+    <marker id="arrow-c4" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto" markerUnits="strokeWidth">
+      <polygon points="0 0, 8 4, 0 8" fill="#C62828"/>
+    </marker>
+    <marker id="arrow-c5" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto" markerUnits="strokeWidth">
+      <polygon points="0 0, 8 4, 0 8" fill="#0D47A1"/>
+    </marker>
+    <marker id="arrow-c6" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto" markerUnits="strokeWidth">
+      <polygon points="0 0, 8 4, 0 8" fill="#1B5E20"/>
+    </marker>
+    <marker id="arrow-c7" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto" markerUnits="strokeWidth">
+      <polygon points="0 0, 8 4, 0 8" fill="#4A148C"/>
+    </marker>
+    <marker id="arrow-c8" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto" markerUnits="strokeWidth">
+      <polygon points="0 0, 8 4, 0 8" fill="#BF360C"/>
+    </marker>
+    <marker id="arrow-c9" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto" markerUnits="strokeWidth">
+      <polygon points="0 0, 8 4, 0 8" fill="#37474F"/>
+    </marker>
+  </defs>
+  <path d="M 289.5,225.0 L 340.0,255.0" stroke="#2563EB" stroke-width="2" fill="none" marker-end="url(#arrow-c0)"/>
+  <rect x="299.9" y="222.0" width="29.6" height="16" fill="#FFFFFF" rx="3" opacity="0.85"/>
+  <text x="314.7" y="234.0" font-size="9" fill="#777777" text-anchor="middle">E_FR</text>
+  <path d="M 310.0,344.1 L 340.0,345.0" stroke="#EA580C" stroke-width="2" fill="none" marker-end="url(#arrow-c3)"/>
+  <rect x="310.2" y="326.5" width="29.6" height="16" fill="#FFFFFF" rx="3" opacity="0.85"/>
+  <text x="325.0" y="338.5" font-size="9" fill="#777777" text-anchor="middle">E_MA</text>
+  <path d="M 500.0,195.0 L 500.0,250.0" stroke="#16A34A" stroke-width="2" fill="none" marker-end="url(#arrow-default)" stroke-dasharray="8,4"/>
+  <rect x="487.9" y="204.5" width="24.2" height="16" fill="#FFFFFF" rx="3" opacity="0.85"/>
+  <text x="500.0" y="216.5" font-size="9" fill="#777777" text-anchor="middle">s_i</text>
+  <path d="M 660.0,270.0 L 720.0,240.0" stroke="#16A34A" stroke-width="2" fill="none" marker-end="url(#arrow-default)"/>
+  <rect x="675.2" y="237.0" width="29.6" height="16" fill="#FFFFFF" rx="3" opacity="0.85"/>
+  <text x="690.0" y="249.0" font-size="9" fill="#777777" text-anchor="middle">E, w</text>
+  <path d="M 850.0,245.0 L 850.0,300.0" stroke="#7C3AED" stroke-width="2" fill="none" marker-end="url(#arrow-c2)"/>
+  <rect x="805.5" y="254.5" width="89.0" height="16" fill="#FFFFFF" rx="3" opacity="0.85"/>
+  <text x="850.0" y="266.5" font-size="9" fill="#777777" text-anchor="middle">6-point samples</text>
+  <path d="M 850.0,480.0 L 850.0,520.0" stroke="#7C3AED" stroke-width="2" fill="none" marker-end="url(#arrow-c2)"/>
+  <rect x="805.5" y="482.0" width="89.0" height="16" fill="#FFFFFF" rx="3" opacity="0.85"/>
+  <text x="850.0" y="494.0" font-size="9" fill="#777777" text-anchor="middle">best hypothesis</text>
+  <path d="M 850.0,630.0 L 850.0,662.5" stroke="#7C3AED" stroke-width="2" fill="none" marker-end="url(#arrow-c2)"/>
+  <rect x="843.3" y="628.2" width="13.4" height="16" fill="#FFFFFF" rx="3" opacity="0.85"/>
+  <text x="850.0" y="640.2" font-size="9" fill="#777777" text-anchor="middle">T</text>
+  <rect x="50.0" y="95.0" width="260.0" height="130.0" fill="#DBEAFE" stroke="#60A5FA" stroke-width="2" rx="8"/>
+  <text x="180.0" y="143.2" font-size="12" fill="#333333" text-anchor="middle" font-weight="bold">FreeReg edges  E_FR</text>
+  <text x="180.0" y="157.2" font-size="12" fill="#333333" text-anchor="middle" font-weight="bold">n_FR correspondences</text>
+  <text x="180.0" y="171.2" font-size="12" fill="#333333" text-anchor="middle" font-weight="bold">source uv | target uv | X_FR</text>
+  <text x="180.0" y="185.2" font-size="12" fill="#333333" text-anchor="middle" font-weight="bold">w_FR = 1</text>
+  <rect x="50.0" y="265.0" width="260.0" height="150.0" fill="#FFEDD5" stroke="#FB923C" stroke-width="2" rx="8"/>
+  <text x="180.0" y="316.2" font-size="12" fill="#333333" text-anchor="middle" font-weight="bold">Matcher edges  E_MA</text>
+  <text x="180.0" y="330.2" font-size="12" fill="#333333" text-anchor="middle" font-weight="bold">RoMa / EfficientLoFTR</text>
+  <text x="180.0" y="344.2" font-size="12" fill="#333333" text-anchor="middle" font-weight="bold">&lt;= cap correspondences</text>
+  <text x="180.0" y="358.2" font-size="12" fill="#333333" text-anchor="middle" font-weight="bold">source u0 | target u1 | X_MA</text>
+  <text x="180.0" y="372.2" font-size="12" fill="#333333" text-anchor="middle" font-weight="bold">confidence c_i</text>
+  <rect x="350.0" y="65.0" width="300.0" height="130.0" fill="#DCFCE7" stroke="#4ADE80" stroke-width="2" rx="8"/>
+  <text x="500.0" y="101.3" font-size="11" fill="#333333" text-anchor="middle" font-weight="bold">Cross-source support</text>
+  <text x="500.0" y="114.3" font-size="11" fill="#333333" text-anchor="middle" font-weight="bold">KD-tree on E_FR source uv</text>
+  <text x="500.0" y="127.3" font-size="11" fill="#333333" text-anchor="middle" font-weight="bold">for each MA edge i:</text>
+  <text x="500.0" y="140.3" font-size="11" fill="#333333" text-anchor="middle" font-weight="bold">  any j with ||u_i - u_j|| &lt;= r_src</text>
+  <text x="500.0" y="153.3" font-size="11" fill="#333333" text-anchor="middle" font-weight="bold">  and ||v_i - v_j|| &lt;= r_tgt</text>
+  <text x="500.0" y="166.3" font-size="11" fill="#333333" text-anchor="middle" font-weight="bold">s_i = 1 if yes, else 0</text>
+  <rect x="340.0" y="250.0" width="320.0" height="200.0" fill="#DCFCE7" stroke="#4ADE80" stroke-width="2" rx="8"/>
+  <text x="500.0" y="301.9" font-size="11" fill="#333333" text-anchor="middle" font-weight="bold">Weight construction</text>
+  <text x="500.0" y="314.9" font-size="11" fill="#333333" text-anchor="middle" font-weight="bold">w_FR = 1</text>
+  <text x="500.0" y="327.9" font-size="11" fill="#333333" text-anchor="middle" font-weight="bold">w_MA,i = clip( c_i / median(c)</text>
+  <text x="500.0" y="340.9" font-size="11" fill="#333333" text-anchor="middle" font-weight="bold">  x (1.5 if s_i else 0.7), 0.1, 3.0 )</text>
+  <text x="500.0" y="353.9" font-size="11" fill="#333333" text-anchor="middle" font-weight="bold">S = mean(s_i)</text>
+  <text x="500.0" y="366.9" font-size="11" fill="#333333" text-anchor="middle" font-weight="bold">cap = budget * sum(w_FR) * max(S^gamma, floor)</text>
+  <text x="500.0" y="379.9" font-size="11" fill="#333333" text-anchor="middle" font-weight="bold">if sum(w_MA) &gt; cap:</text>
+  <text x="500.0" y="392.9" font-size="11" fill="#333333" text-anchor="middle" font-weight="bold">  w_MA &lt;- w_MA * cap / sum(w_MA)</text>
+  <text x="500.0" y="405.9" font-size="11" fill="#333333" text-anchor="middle" font-weight="bold">if sum(w_MA) = 0: drop E_MA</text>
+  <rect x="720.0" y="105.0" width="260.0" height="140.0" fill="#E9D5FF" stroke="#A78BFA" stroke-width="2" rx="8"/>
+  <text x="850.0" y="158.2" font-size="12" fill="#333333" text-anchor="middle" font-weight="bold">Edge union</text>
+  <text x="850.0" y="172.2" font-size="12" fill="#333333" text-anchor="middle" font-weight="bold">E = E_FR union E_MA</text>
+  <text x="850.0" y="186.2" font-size="12" fill="#333333" text-anchor="middle" font-weight="bold">w = [1, ..., w_MA]</text>
+  <text x="850.0" y="200.2" font-size="12" fill="#333333" text-anchor="middle" font-weight="bold">source/target uv and 3D X</text>
+  <rect x="705.0" y="300.0" width="290.0" height="180.0" fill="#E9D5FF" stroke="#A78BFA" stroke-width="2" rx="8"/>
+  <text x="850.0" y="354.9" font-size="11" fill="#333333" text-anchor="middle" font-weight="bold">Weighted RANSAC</text>
+  <text x="850.0" y="367.9" font-size="11" fill="#333333" text-anchor="middle" font-weight="bold">2000 iterations</text>
+  <text x="850.0" y="380.9" font-size="11" fill="#333333" text-anchor="middle" font-weight="bold">sample 6 edges proportional to w</text>
+  <text x="850.0" y="393.9" font-size="11" fill="#333333" text-anchor="middle" font-weight="bold">PnP (EPnP)</text>
+  <text x="850.0" y="406.9" font-size="11" fill="#333333" text-anchor="middle" font-weight="bold">score = sum_i w_i * 1[err_i &lt; 20 px]</text>
+  <text x="850.0" y="419.9" font-size="11" fill="#333333" text-anchor="middle" font-weight="bold">keep max score</text>
+  <text x="850.0" y="432.9" font-size="11" fill="#333333" text-anchor="middle" font-weight="bold">require &gt;= 6 inliers</text>
+  <rect x="705.0" y="520.0" width="290.0" height="110.0" fill="#E9D5FF" stroke="#A78BFA" stroke-width="2" rx="8"/>
+  <text x="850.0" y="558.2" font-size="12" fill="#333333" text-anchor="middle" font-weight="bold">Hierarchical PnP refinement</text>
+  <text x="850.0" y="572.2" font-size="12" fill="#333333" text-anchor="middle" font-weight="bold">20 -&gt; 10 -&gt; 5 px</text>
+  <text x="850.0" y="586.2" font-size="12" fill="#333333" text-anchor="middle" font-weight="bold">weighted NLS if enabled</text>
+  <text x="850.0" y="600.2" font-size="12" fill="#333333" text-anchor="middle" font-weight="bold">T_source-&gt;target</text>
+  <rect x="705.0" y="662.5" width="290.0" height="75.0" fill="#F3F4F6" stroke="#9CA3AF" stroke-width="2" rx="8"/>
+  <text x="850.0" y="690.9" font-size="11" fill="#333333" text-anchor="middle" font-weight="bold">fuse_roma / fuse_eloftr</text>
+  <text x="850.0" y="703.9" font-size="11" fill="#333333" text-anchor="middle" font-weight="bold">4 RANSAC seeds each</text>
+  <text x="850.0" y="716.9" font-size="11" fill="#333333" text-anchor="middle" font-weight="bold">candidate pose T</text>
+  <rect x="40.0" y="545.0" width="280.0" height="90.0" fill="#FFFBEB" stroke="#FCD34D" stroke-width="2" rx="8"/>
+  <text x="180.0" y="574.4" font-size="11" fill="#333333" text-anchor="middle" font-weight="bold">Design intent</text>
+  <text x="180.0" y="587.4" font-size="11" fill="#333333" text-anchor="middle" font-weight="bold">A small reliable MA set can help;</text>
+  <text x="180.0" y="600.4" font-size="11" fill="#333333" text-anchor="middle" font-weight="bold">a large confident-but-wrong set</text>
+  <text x="180.0" y="613.4" font-size="11" fill="#333333" text-anchor="middle" font-weight="bold">cannot outvote FreeReg edges.</text>
+  <text x="600.0" y="30.0" font-size="22" fill="#111827" text-anchor="middle">Matching-level fusion of FreeReg and matcher correspondences</text>
+  <text x="600.0" y="58.0" font-size="12" fill="#4B5563" text-anchor="middle">Confidence and cross-source support weighting; weighted RANSAC with PnP refinement (no training)</text>
+  <text x="40.0" y="660.0" font-size="11" fill="#111827" text-anchor="start">Frozen parameters (strict target: measured depth only)</text>
+  <text x="40.0" y="685.0" font-size="10" fill="#374151" text-anchor="start">RoMa: conf 0.10 | cap 500 | r_src/r_tgt 16/20 px | budget 0.75 | gamma 1.0</text>
+  <text x="40.0" y="707.0" font-size="10" fill="#374151" text-anchor="start">EfficientLoFTR: conf 0.05 | cap 200 | r_src/r_tgt 12/15 px | budget 1.00 | gamma 0.5</text>
+  <text x="40.0" y="729.0" font-size="10" fill="#374151" text-anchor="start">Weighted refinement: RoMa no, EfficientLoFTR yes</text>
+</svg>

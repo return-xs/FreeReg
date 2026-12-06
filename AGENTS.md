@@ -7,6 +7,19 @@
 
 每次进行新的 idea 实验，需要在文件 FreeReg/实验树.md 内，建立一个新的树形关系，记录实验的子实验，记录子实验的子实验，以此类推。
 
+# Git 保存策略
+
+仓库只保存**代码 + 文字记录**，避免仓库膨胀：
+
+- 保存：源码（含 `experiments/` 下所有实验代码）、`refine-logs/**/*.md`、`idea-stage/**/*.md` 与脚本、`research-wiki/**/*.md`（论文笔记、idea、实验记录、索引）、`research-wiki/LITERATURE_RETRIEVAL.md`、`config/`、`实验树.md`。
+- 不保存：`output/`、`logs/`、`.aris/`、`.github/`、`.scratch_lit/`、`research/`（外部仓库）、`tale_features*/`、`data/`（只保留 `data/demo/`）、`research-wiki/pdf-library/`、所有 `*.pdf`、`*.png/jpg` 等图片、权重与压缩包。
+- 图表以 Markdown 里的文字描述和可重跑脚本为准；需要看图时按脚本重新生成 PNG，不把大图提交进仓库。
+- 每次检索文献，在 `research-wiki/LITERATURE_RETRIEVAL.md` 追加一行（日期、渠道、查询式、结果落盘）。
+
+# 开发环境
+
+conda: return-freereg
+
 # 评测数据集
 
 3dmatch, kitti_dc, scannet
@@ -28,7 +41,7 @@
 - 论文创新不一定要开发新算法，能优化已有算法、工程变体等等，都是可行的创新点。
 - 每当完成一次方向设计、实验方案设计、代码编写，都要使用使用 mcp 提交评审。内容中必须包含“研究动机”。
 - 每当进行新实验之前，必须在某个文档中能画出本次实验的模型结构图，要画出本次训练、推理的实际模型流程图，生成对应的 png 文件。
-- 任何新方法，都要构建一个 freereg_xxx 的目录，保存完整的模型结构代码。也就是你得先从 FreeReg/pipeline 复制一份到 freereg_xxx 目录下，然后在 freereg_xxx 目录下修改代码。
+- 任何新方法，都要在 `experiments/` 下构建一个 `freereg_xxx` 的目录，保存完整的模型结构代码。也就是你得先从 `FreeReg/pipeline` 复制一份到 `experiments/freereg_xxx/` 下，然后在 `experiments/freereg_xxx/` 下修改代码。所有实验目录统一收在 `experiments/`，不要在项目根目录新建 `freereg_*` 文件夹。
 - 任何引入新模块的实验，应该在 smoke 阶段就加一步"训练→保存→评测加载"的闭环检查，而不是只跑通训练，否则可能在评测时与训练时的模型不一致。
 - 使用 GPU 前，通过 `nvidia-smi` 挑选最空闲的 GPU，优先低利用率。
 
