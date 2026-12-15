@@ -1,0 +1,335 @@
+[
+  {
+    "tag": "sun3d_gen_mit_76_studyroom_color_295",
+    "n_instances": 6,
+    "instances": [
+      {
+        "cls": "floor",
+        "score": 0.78125,
+        "pixels": 122068
+      },
+      {
+        "cls": "wall",
+        "score": 0.95703125,
+        "pixels": 65281
+      },
+      {
+        "cls": "whiteboard",
+        "score": 0.9453125,
+        "pixels": 39550
+      },
+      {
+        "cls": "trash can",
+        "score": 0.97265625,
+        "pixels": 27069
+      },
+      {
+        "cls": "trash can",
+        "score": 0.96875,
+        "pixels": 18547
+      },
+      {
+        "cls": "door",
+        "score": 0.9296875,
+        "pixels": 13197
+      }
+    ],
+    "n_lifted": 5,
+    "n_object_anchors": 62,
+    "n_contact": 9,
+    "n_contacts": 6,
+    "n_junctions": 0,
+    "n_contact_vertices": 26,
+    "n_struct_3d": 16,
+    "dir": "idea-stage/pilots/viz_steps/sun3d_gen_mit_76_studyroom_color_295"
+  },
+  {
+    "tag": "sun3d_gen_hotel_umd_color_435",
+    "n_instances": 5,
+    "instances": [
+      {
+        "cls": "wall",
+        "score": 0.91015625,
+        "pixels": 69045
+      },
+      {
+        "cls": "wall",
+        "score": 0.9140625,
+        "pixels": 66191
+      },
+      {
+        "cls": "wall",
+        "score": 0.91796875,
+        "pixels": 35837
+      },
+      {
+        "cls": "towel",
+        "score": 0.80859375,
+        "pixels": 4856
+      },
+      {
+        "cls": "towel",
+        "score": 0.91015625,
+        "pixels": 4812
+      }
+    ],
+    "n_lifted": 5,
+    "n_object_anchors": 27,
+    "n_contact": 0,
+    "n_contacts": 3,
+    "n_junctions": 0,
+    "n_contact_vertices": 12,
+    "n_struct_3d": 4,
+    "dir": "idea-stage/pilots/viz_steps/sun3d_gen_hotel_umd_color_435"
+  },
+  {
+    "tag": "sun3d_gen_brown_cogsci_1_color_264",
+    "n_instances": 7,
+    "instances": [
+      {
+        "cls": "table",
+        "score": 0.94921875,
+        "pixels": 103681
+      },
+      {
+        "cls": "wall",
+        "score": 0.86328125,
+        "pixels": 85349
+      },
+      {
+        "cls": "wall",
+        "score": 0.8515625,
+        "pixels": 61738
+      },
+      {
+        "cls": "chair",
+        "score": 0.95703125,
+        "pixels": 6883
+      },
+      {
+        "cls": "chair",
+        "score": 0.90625,
+        "pixels": 2399
+      },
+      {
+        "cls": "chair",
+        "score": 0.91015625,
+        "pixels": 2018
+      },
+      {
+        "cls": "chair",
+        "score": 0.9453125,
+        "pixels": 1878
+      }
+    ],
+    "n_lifted": 7,
+    "n_object_anchors": 74,
+    "n_contact": 0,
+    "n_contacts": 11,
+    "n_junctions": 7,
+    "n_contact_vertices": 34,
+    "n_struct_3d": 21,
+    "dir": "idea-stage/pilots/viz_steps/sun3d_gen_brown_cogsci_1_color_264"
+  },
+  {
+    "tag": "sun3d_gen_brown_cs_2_color_395",
+    "n_instances": 9,
+    "instances": [
+      {
+        "cls": "table",
+        "score": 0.8671875,
+        "pixels": 79240
+      },
+      {
+        "cls": "wall",
+        "score": 0.6015625,
+        "pixels": 66320
+      },
+      {
+        "cls": "wall",
+        "score": 0.66015625,
+        "pixels": 25337
+      },
+      {
+        "cls": "door",
+        "score": 0.625,
+        "pixels": 11290
+      },
+      {
+        "cls": "wall",
+        "score": 0.57421875,
+        "pixels": 10531
+      },
+      {
+        "cls": "table",
+        "score": 0.84765625,
+        "pixels": 8858
+      },
+      {
+        "cls": "monitor",
+        "score": 0.85546875,
+        "pixels": 8351
+      },
+      {
+        "cls": "chair",
+        "score": 0.92578125,
+        "pixels": 4856
+      },
+      {
+        "cls": "monitor",
+        "score": 0.875,
+        "pixels": 4230
+      }
+    ],
+    "n_lifted": 8,
+    "n_object_anchors": 98,
+    "n_contact": 0,
+    "n_contacts": 14,
+    "n_junctions": 5,
+    "n_contact_vertices": 47,
+    "n_struct_3d": 34,
+    "dir": "idea-stage/pilots/viz_steps/sun3d_gen_brown_cs_2_color_395"
+  },
+  {
+    "tag": "sun3d_gen_hotel_umd_color_409",
+    "n_instances": 8,
+    "instances": [
+      {
+        "cls": "floor",
+        "score": 0.8828125,
+        "pixels": 111538
+      },
+      {
+        "cls": "door",
+        "score": 0.91015625,
+        "pixels": 95675
+      },
+      {
+        "cls": "wall",
+        "score": 0.94140625,
+        "pixels": 23922
+      },
+      {
+        "cls": "wall",
+        "score": 0.546875,
+        "pixels": 7183
+      },
+      {
+        "cls": "wall",
+        "score": 0.75390625,
+        "pixels": 5480
+      },
+      {
+        "cls": "wall",
+        "score": 0.609375,
+        "pixels": 4248
+      },
+      {
+        "cls": "door",
+        "score": 0.69140625,
+        "pixels": 3874
+      },
+      {
+        "cls": "floor",
+        "score": 0.72265625,
+        "pixels": 2446
+      }
+    ],
+    "n_lifted": 8,
+    "n_object_anchors": 42,
+    "n_contact": 6,
+    "n_contacts": 8,
+    "n_junctions": 2,
+    "n_contact_vertices": 20,
+    "n_struct_3d": 4,
+    "dir": "idea-stage/pilots/viz_steps/sun3d_gen_hotel_umd_color_409"
+  },
+  {
+    "tag": "scannet_gen_scene0457_01_color_023",
+    "n_instances": 7,
+    "instances": [
+      {
+        "cls": "bed",
+        "score": 0.91796875,
+        "pixels": 58280
+      },
+      {
+        "cls": "floor",
+        "score": 0.96875,
+        "pixels": 37876
+      },
+      {
+        "cls": "wall",
+        "score": 0.80078125,
+        "pixels": 34426
+      },
+      {
+        "cls": "dresser",
+        "score": 0.9453125,
+        "pixels": 31241
+      },
+      {
+        "cls": "wall",
+        "score": 0.79296875,
+        "pixels": 10310
+      },
+      {
+        "cls": "wall",
+        "score": 0.53515625,
+        "pixels": 6073
+      },
+      {
+        "cls": "wall",
+        "score": 0.6328125,
+        "pixels": 1338
+      }
+    ],
+    "n_lifted": 4,
+    "n_object_anchors": 42,
+    "n_contact": 6,
+    "n_contacts": 7,
+    "n_junctions": 1,
+    "n_contact_vertices": 22,
+    "n_struct_3d": 20,
+    "dir": "idea-stage/pilots/viz_steps/scannet_gen_scene0457_01_color_023"
+  },
+  {
+    "tag": "scannet_gen_scene0457_01_color_022",
+    "n_instances": 5,
+    "instances": [
+      {
+        "cls": "floor",
+        "score": 0.96875,
+        "pixels": 61153
+      },
+      {
+        "cls": "wall",
+        "score": 0.81640625,
+        "pixels": 40057
+      },
+      {
+        "cls": "dresser",
+        "score": 0.94140625,
+        "pixels": 27008
+      },
+      {
+        "cls": "bed",
+        "score": 0.78125,
+        "pixels": 18722
+      },
+      {
+        "cls": "wall",
+        "score": 0.83203125,
+        "pixels": 9501
+      }
+    ],
+    "n_lifted": 5,
+    "n_object_anchors": 33,
+    "n_contact": 6,
+    "n_contacts": 5,
+    "n_junctions": 0,
+    "n_contact_vertices": 15,
+    "n_struct_3d": 49,
+    "dir": "idea-stage/pilots/viz_steps/scannet_gen_scene0457_01_color_022"
+  }
+]

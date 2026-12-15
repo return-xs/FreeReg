@@ -1,0 +1,168 @@
+{
+  "pair": 5,
+  "planes": [
+    {
+      "k": 0,
+      "support": 1691,
+      "render": {
+        "npx": 1691,
+        "angle_free": 0.57
+      },
+      "da3": {
+        "npx": 1691,
+        "angle_free": 7.95
+      }
+    },
+    {
+      "k": 1,
+      "support": 2706,
+      "render": {
+        "npx": 2706,
+        "angle_free": 0.05
+      },
+      "da3": {
+        "npx": 2706,
+        "angle_free": 2.19
+      }
+    },
+    {
+      "k": 2,
+      "support": 1640,
+      "render": {
+        "npx": 1640,
+        "angle_free": 0.42
+      },
+      "da3": {
+        "npx": 1640,
+        "angle_free": 6.02
+      }
+    },
+    {
+      "k": 3,
+      "support": 706,
+      "render": {
+        "npx": 706,
+        "angle_free": 0.35
+      },
+      "da3": {
+        "npx": 706,
+        "angle_free": 1.21
+      }
+    },
+    {
+      "k": 4,
+      "support": 0,
+      "fail": "support"
+    },
+    {
+      "k": 5,
+      "support": 682,
+      "render": {
+        "npx": 682,
+        "angle_free": 0.05
+      },
+      "da3": {
+        "npx": 682,
+        "angle_free": 2.5
+      }
+    }
+  ],
+  "cells": {
+    "render_gt": {
+      "n": 5,
+      "cond": 31.7,
+      "s": 0.9995,
+      "centre_err": [
+        -0.003,
+        -0.0,
+        0.002
+      ],
+      "centre_err_norm": 0.004,
+      "resident_rms": 0.0001,
+      "resid_max": 0.0001
+    },
+    "render_est": {
+      "n": 5,
+      "cond": 33.69,
+      "s": 1.0728,
+      "centre_err": [
+        0.054,
+        0.07,
+        -0.158
+      ],
+      "centre_err_norm": 0.181,
+      "resident_rms": 0.0019,
+      "resid_max": 0.003
+    },
+    "da3_gt": {
+      "n": 5,
+      "cond": 26.51,
+      "s": 1.5189,
+      "centre_err": [
+        0.034,
+        0.01,
+        -0.125
+      ],
+      "centre_err_norm": 0.13,
+      "resident_rms": 0.0019,
+      "resid_max": 0.003
+    },
+    "da3_est": {
+      "n": 5,
+      "cond": 28.25,
+      "s": 1.6326,
+      "centre_err": [
+        0.096,
+        0.085,
+        -0.297
+      ],
+      "centre_err_norm": 0.324,
+      "resident_rms": 0.0,
+      "resid_max": 0.0
+    }
+  },
+  "Rest_rre": 2.48,
+  "effects": {
+    "depth_at_gt": {
+      "norm": 0.133,
+      "vec": [
+        0.037,
+        0.01,
+        -0.127
+      ]
+    },
+    "depth_at_est": {
+      "norm": 0.146,
+      "vec": [
+        0.042,
+        0.015,
+        -0.139
+      ]
+    },
+    "R_on_render": {
+      "norm": 0.184,
+      "vec": [
+        0.057,
+        0.07,
+        -0.16
+      ]
+    },
+    "R_on_da3": {
+      "norm": 0.198,
+      "vec": [
+        0.062,
+        0.075,
+        -0.172
+      ]
+    },
+    "interaction": {
+      "norm": 0.014,
+      "vec": [
+        0.005,
+        0.005,
+        -0.012
+      ]
+    },
+    "shared_R": true
+  }
+}

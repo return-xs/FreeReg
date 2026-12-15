@@ -1,0 +1,12 @@
+{
+  "size_px": {
+    "LB": 90.6,
+    "RB": 67.9
+  },
+  "ratio": 1.335,
+  "z_left": 1.865,
+  "z_right_est": 2.489,
+  "z_right_true": 2.2,
+  "pos_err": 0.305,
+  "dist_err": 0.29
+}

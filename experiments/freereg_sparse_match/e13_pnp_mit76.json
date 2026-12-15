@@ -1,0 +1,20 @@
+{
+  "pair": 0,
+  "n_pairs": 8,
+  "reproj_mean": 5.77,
+  "assign_left": [
+    3,
+    -1
+  ],
+  "assign_right": [
+    0,
+    1
+  ],
+  "depth_ratio": 0.168,
+  "mirror_rejected": 49,
+  "n_candidates": 64,
+  "rre": 10.13,
+  "rte_center": 0.387,
+  "rte_t": 0.31,
+  "pass_": false
+}

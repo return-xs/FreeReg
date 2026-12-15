@@ -1,0 +1,72 @@
+[
+  {
+    "pair": 0,
+    "tag": "sun3d_gen_mit_76_studyroom_color_295.png",
+    "n_img_edge": 2082,
+    "n_img_seg": 21,
+    "n_cloud_edge": 981,
+    "n_cloud_seg": 19,
+    "align5": 0.18269230769230768,
+    "align10": 0.3317307692307692
+  },
+  {
+    "pair": 1,
+    "tag": "sun3d_gen_hotel_umd_color_435.png",
+    "n_img_edge": 1342,
+    "n_img_seg": 16,
+    "n_cloud_edge": 332,
+    "n_cloud_seg": 8,
+    "align5": 0.060810810810810814,
+    "align10": 0.22635135135135134
+  },
+  {
+    "pair": 2,
+    "tag": "sun3d_gen_brown_cogsci_1_color_264.png",
+    "n_img_edge": 2863,
+    "n_img_seg": 32,
+    "n_cloud_edge": 703,
+    "n_cloud_seg": 10,
+    "align5": 0.43386243386243384,
+    "align10": 0.5952380952380952
+  },
+  {
+    "pair": 3,
+    "tag": "sun3d_gen_brown_cs_2_color_395.png",
+    "n_img_edge": 3552,
+    "n_img_seg": 32,
+    "n_cloud_edge": 823,
+    "n_cloud_seg": 10,
+    "align5": 0.14968553459119496,
+    "align10": 0.28176100628930817
+  },
+  {
+    "pair": 4,
+    "tag": "sun3d_gen_hotel_umd_color_409.png",
+    "n_img_edge": 585,
+    "n_img_seg": 7,
+    "n_cloud_edge": 281,
+    "n_cloud_seg": 3,
+    "align5": 0.1450980392156863,
+    "align10": 0.30196078431372547
+  },
+  {
+    "pair": 5,
+    "tag": "scannet_gen_scene0457_01_color_023.png",
+    "n_img_edge": 2594,
+    "n_img_seg": 17,
+    "n_cloud_edge": 916,
+    "n_cloud_seg": 15,
+    "align5": 0.04434250764525994,
+    "align10": 0.08409785932721713
+  },
+  {
+    "pair": 6,
+    "tag": "scannet_gen_scene0457_01_color_022.png",
+    "n_img_edge": 1916,
+    "n_img_seg": 14,
+    "n_cloud_edge": 1030,
+    "n_cloud_seg": 17,
+    "align5": 0.031067961165048542,
+    "align10": 0.06796116504854369
+  }
+]

@@ -1,0 +1,41 @@
+{
+  "n_planes": 48,
+  "regimes": {
+    "none": {
+      "auc_arm1": 1.0,
+      "auc_arm2": 1.0,
+      "delta_auc": 0.0,
+      "delta_ci": [
+        0.0,
+        0.0
+      ]
+    },
+    "drop": {
+      "auc_arm1": 0.9498,
+      "auc_arm2": 0.9498,
+      "delta_auc": 0.0,
+      "delta_ci": [
+        -0.0048,
+        0.0043
+      ]
+    },
+    "noise": {
+      "auc_arm1": 0.9679,
+      "auc_arm2": 0.9472,
+      "delta_auc": -0.0207,
+      "delta_ci": [
+        -0.0324,
+        -0.0107
+      ]
+    },
+    "both": {
+      "auc_arm1": 0.9098,
+      "auc_arm2": 0.8669,
+      "delta_auc": -0.0429,
+      "delta_ci": [
+        -0.0638,
+        -0.0238
+      ]
+    }
+  }
+}

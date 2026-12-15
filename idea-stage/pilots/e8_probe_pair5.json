@@ -1,0 +1,38 @@
+[
+  {
+    "pair": 5,
+    "stage": "feats_x1",
+    "n_src": 1200,
+    "n_tgt": 460,
+    "acc10": 0.015,
+    "intensity_acc10": 0.0125,
+    "chance10": 0.02423913043478261
+  },
+  {
+    "pair": 5,
+    "stage": "feats_x2",
+    "n_src": 1200,
+    "n_tgt": 460,
+    "acc10": 0.004166666666666667,
+    "intensity_acc10": 0.0125,
+    "chance10": 0.02423913043478261
+  },
+  {
+    "pair": 5,
+    "stage": "feats_c",
+    "n_src": 1200,
+    "n_tgt": 460,
+    "acc10": 0.07083333333333333,
+    "intensity_acc10": 0.0125,
+    "chance10": 0.02423913043478261
+  },
+  {
+    "pair": 5,
+    "stage": "coarse_refined",
+    "n_src": 1200,
+    "n_tgt": 460,
+    "acc10": 0.0008333333333333334,
+    "intensity_acc10": 0.0125,
+    "chance10": 0.02423913043478261
+  }
+]

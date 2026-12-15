@@ -1,0 +1,39 @@
+{
+  "tag": "scannet_gen_scene0457_01_color_022",
+  "n_instances": 5,
+  "instances": [
+    {
+      "cls": "floor",
+      "score": 0.96875,
+      "pixels": 61153
+    },
+    {
+      "cls": "wall",
+      "score": 0.81640625,
+      "pixels": 40057
+    },
+    {
+      "cls": "dresser",
+      "score": 0.94140625,
+      "pixels": 27008
+    },
+    {
+      "cls": "bed",
+      "score": 0.78125,
+      "pixels": 18722
+    },
+    {
+      "cls": "wall",
+      "score": 0.83203125,
+      "pixels": 9501
+    }
+  ],
+  "n_lifted": 5,
+  "n_object_anchors": 33,
+  "n_contact": 6,
+  "n_contacts": 5,
+  "n_junctions": 0,
+  "n_contact_vertices": 15,
+  "n_struct_3d": 49,
+  "dir": "idea-stage/pilots/viz_steps/scannet_gen_scene0457_01_color_022"
+}

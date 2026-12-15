@@ -1,0 +1,123 @@
+[
+  {
+    "view": "gt",
+    "method": "A_native_all",
+    "seconds": 0.4126387471333146,
+    "nmatch": 5,
+    "inliers": 0
+  },
+  {
+    "view": "gt",
+    "method": "B_native_struct",
+    "seconds": 0.4126387471333146,
+    "nmatch": 0,
+    "inliers": 0
+  },
+  {
+    "view": "gt",
+    "method": "C_own_uniform",
+    "seconds": 0.07742613088339567,
+    "nmatch": 16,
+    "inliers": 7,
+    "rre": 66.17569326212637,
+    "rte": 2.6206458707872184,
+    "rte_t": 2.7374126710749476
+  },
+  {
+    "view": "gt",
+    "method": "D_own_struct",
+    "seconds": 0.13473881362006068,
+    "nmatch": 0,
+    "inliers": 0
+  },
+  {
+    "view": "rotx5",
+    "method": "A_native_all",
+    "seconds": 0.03840445727109909,
+    "nmatch": 4,
+    "inliers": 0
+  },
+  {
+    "view": "rotx5",
+    "method": "B_native_struct",
+    "seconds": 0.03840445727109909,
+    "nmatch": 0,
+    "inliers": 0
+  },
+  {
+    "view": "rotx5",
+    "method": "C_own_uniform",
+    "seconds": 0.07635278534144163,
+    "nmatch": 17,
+    "inliers": 6,
+    "rre": 56.59010297039523,
+    "rte": 0.6383167662335308,
+    "rte_t": 0.5120959758793666
+  },
+  {
+    "view": "rotx5",
+    "method": "D_own_struct",
+    "seconds": 0.1096206340007484,
+    "nmatch": 0,
+    "inliers": 0
+  },
+  {
+    "view": "roty5",
+    "method": "A_native_all",
+    "seconds": 0.06862929603084922,
+    "nmatch": 0,
+    "inliers": 0
+  },
+  {
+    "view": "roty5",
+    "method": "B_native_struct",
+    "seconds": 0.06862929603084922,
+    "nmatch": 0,
+    "inliers": 0
+  },
+  {
+    "view": "roty5",
+    "method": "C_own_uniform",
+    "seconds": 0.0950323878787458,
+    "nmatch": 18,
+    "inliers": 5,
+    "rre": 160.95173905701483,
+    "rte": 3.8016116310242585,
+    "rte_t": 4.08255987299998
+  },
+  {
+    "view": "roty5",
+    "method": "D_own_struct",
+    "seconds": 0.12127613322809339,
+    "nmatch": 3,
+    "inliers": 0
+  },
+  {
+    "view": "t0_0.1",
+    "method": "A_native_all",
+    "seconds": 0.07059183996170759,
+    "nmatch": 0,
+    "inliers": 0
+  },
+  {
+    "view": "t0_0.1",
+    "method": "B_native_struct",
+    "seconds": 0.07059183996170759,
+    "nmatch": 0,
+    "inliers": 0
+  },
+  {
+    "view": "t0_0.1",
+    "method": "C_own_uniform",
+    "seconds": 0.10048800008371472,
+    "nmatch": 23,
+    "inliers": 0
+  },
+  {
+    "view": "t0_0.1",
+    "method": "D_own_struct",
+    "seconds": 0.12712606694549322,
+    "nmatch": 1,
+    "inliers": 0
+  }
+]

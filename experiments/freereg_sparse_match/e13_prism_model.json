@@ -1,0 +1,24 @@
+{
+  "left": {
+    "method": "side-plane prism",
+    "h_rim": -0.682,
+    "corners": [
+      0.058,
+      0.042,
+      0.06,
+      0.116
+    ],
+    "mean": 0.069
+  },
+  "right": {
+    "method": "2D element + shared rim height",
+    "h_rim": -0.682,
+    "corners": [
+      0.14,
+      0.098,
+      0.078,
+      0.122
+    ],
+    "mean": 0.11
+  }
+}

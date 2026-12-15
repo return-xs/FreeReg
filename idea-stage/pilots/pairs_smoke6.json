@@ -1,0 +1,44 @@
+[
+  {
+    "ds": "3dmatch",
+    "scene": "7-scenes-redkitchen",
+    "q": "0",
+    "d": "1",
+    "overlap": 0.8243920849733111
+  },
+  {
+    "ds": "3dmatch",
+    "scene": "sun3d-home_at-home_at_scan1_2013_jan_1",
+    "q": "0",
+    "d": "1",
+    "overlap": 0.6132617739528089
+  },
+  {
+    "ds": "3dmatch",
+    "scene": "sun3d-home_md-home_md_scan9_2012_sep_30",
+    "q": "3",
+    "d": "4",
+    "overlap": 0.6399540855369441
+  },
+  {
+    "ds": "3dmatch",
+    "scene": "sun3d-hotel_uc-scan3",
+    "q": "0",
+    "d": "1",
+    "overlap": 0.9173018137354799
+  },
+  {
+    "ds": "3dmatch",
+    "scene": "sun3d-hotel_umd-maryland_hotel1",
+    "q": "0",
+    "d": "14",
+    "overlap": 0.818292077843321
+  },
+  {
+    "ds": "3dmatch",
+    "scene": "sun3d-hotel_umd-maryland_hotel3",
+    "q": "0",
+    "d": "13",
+    "overlap": 0.5154562515491661
+  }
+]

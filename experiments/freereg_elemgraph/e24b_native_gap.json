@@ -1,0 +1,5 @@
+{
+  "acc_native": 0.25,
+  "acc_3dproj": 0.5,
+  "note": "image LSD vs cloud silhouettes (native) / vs 3D-projected polygon"
+}

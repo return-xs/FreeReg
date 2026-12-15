@@ -1,0 +1,148 @@
+[
+  {
+    "view": "gt",
+    "n": 235,
+    "n_correct": 77,
+    "correct_frac": 0.328,
+    "R1": {
+      "rre": 8.53,
+      "rte_t": 0.417,
+      "pass_": false
+    },
+    "R2": {
+      "n_cand": 2,
+      "any_ok": false,
+      "best_rre": 19.85,
+      "best_rte": 0.917
+    },
+    "R3": {
+      "top": {
+        "s": 0.10786025888603257,
+        "cov": 0.37418294270833335,
+        "ok": false,
+        "rre": 40.69,
+        "rte_t": 1.527
+      },
+      "top_ok": false,
+      "margin": 0.0073,
+      "rank_best_ok": null,
+      "scores": [
+        0.1079,
+        0.1152
+      ],
+      "oks": [
+        false,
+        false
+      ]
+    }
+  },
+  {
+    "view": "rotx5",
+    "n": 140,
+    "n_correct": 79,
+    "correct_frac": 0.564,
+    "R1": {
+      "rre": 8.14,
+      "rte_t": 0.344,
+      "pass_": false
+    },
+    "R2": {
+      "n_cand": 2,
+      "any_ok": false,
+      "best_rre": 60.82,
+      "best_rte": 2.309
+    },
+    "R3": {
+      "top": {
+        "s": 0.2114225908884668,
+        "cov": 0.42994140625,
+        "ok": false,
+        "rre": 60.82,
+        "rte_t": 2.309
+      },
+      "top_ok": false,
+      "margin": Infinity,
+      "rank_best_ok": null,
+      "scores": [
+        0.2114,
+        Infinity
+      ],
+      "oks": [
+        false,
+        false
+      ]
+    }
+  },
+  {
+    "view": "roty5",
+    "n": 510,
+    "n_correct": 0,
+    "correct_frac": 0.0,
+    "R1": {
+      "fail": "few_correct"
+    },
+    "R2": {
+      "n_cand": 2,
+      "any_ok": false,
+      "best_rre": 3.44,
+      "best_rte": 1.247
+    },
+    "R3": {
+      "top": {
+        "s": 0.05384314273254074,
+        "cov": 0.27596354166666665,
+        "ok": false,
+        "rre": 3.44,
+        "rte_t": 1.247
+      },
+      "top_ok": false,
+      "margin": 0.0034,
+      "rank_best_ok": null,
+      "scores": [
+        0.0538,
+        0.0572
+      ],
+      "oks": [
+        false,
+        false
+      ]
+    }
+  },
+  {
+    "view": "t0_0.1",
+    "n": 884,
+    "n_correct": 19,
+    "correct_frac": 0.021,
+    "R1": {
+      "rre": 2.51,
+      "rte_t": 0.64,
+      "pass_": false
+    },
+    "R2": {
+      "n_cand": 2,
+      "any_ok": false,
+      "best_rre": 5.06,
+      "best_rte": 1.003
+    },
+    "R3": {
+      "top": {
+        "s": 0.04832690736981745,
+        "cov": 0.3438541666666667,
+        "ok": false,
+        "rre": 11.91,
+        "rte_t": 1.003
+      },
+      "top_ok": false,
+      "margin": 0.0109,
+      "rank_best_ok": null,
+      "scores": [
+        0.0483,
+        0.0593
+      ],
+      "oks": [
+        false,
+        false
+      ]
+    }
+  }
+]

@@ -1,0 +1,24 @@
+{
+  "pair": 0,
+  "model": "element = lid plane + vertical-edge anchor + (a,b) fitted jointly",
+  "a": 0.22,
+  "b": 0.56,
+  "assign": [
+    0,
+    1
+  ],
+  "reproj_mean": 0.1,
+  "n_branch_rejected": 2240,
+  "n_grid": 4480,
+  "rre": 91.26,
+  "rte_center": 2.751,
+  "rte_t": 3.119,
+  "corner_err_to_anno": [
+    0.249,
+    0.033,
+    0.266,
+    0.345
+  ],
+  "corner_err_mean": 0.223,
+  "pass_": false
+}

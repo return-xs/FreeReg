@@ -1,0 +1,54 @@
+{
+  "tag": "sun3d_gen_hotel_umd_color_409",
+  "n_instances": 8,
+  "instances": [
+    {
+      "cls": "floor",
+      "score": 0.8828125,
+      "pixels": 111538
+    },
+    {
+      "cls": "door",
+      "score": 0.91015625,
+      "pixels": 95675
+    },
+    {
+      "cls": "wall",
+      "score": 0.94140625,
+      "pixels": 23922
+    },
+    {
+      "cls": "wall",
+      "score": 0.546875,
+      "pixels": 7183
+    },
+    {
+      "cls": "wall",
+      "score": 0.75390625,
+      "pixels": 5480
+    },
+    {
+      "cls": "wall",
+      "score": 0.609375,
+      "pixels": 4248
+    },
+    {
+      "cls": "door",
+      "score": 0.69140625,
+      "pixels": 3874
+    },
+    {
+      "cls": "floor",
+      "score": 0.72265625,
+      "pixels": 2446
+    }
+  ],
+  "n_lifted": 8,
+  "n_object_anchors": 42,
+  "n_contact": 6,
+  "n_contacts": 8,
+  "n_junctions": 2,
+  "n_contact_vertices": 20,
+  "n_struct_3d": 4,
+  "dir": "idea-stage/pilots/viz_steps/sun3d_gen_hotel_umd_color_409"
+}

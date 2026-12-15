@@ -1,0 +1,49 @@
+{
+  "A_left7": {
+    "pnp": 3.93,
+    "rre": 8.33,
+    "rte": 0.272,
+    "base_cen": 0.059,
+    "base_cen4": 0.128,
+    "base_corner": 0.067,
+    "top_cen": 0.178,
+    "top_corner": 0.182
+  },
+  "B_left7+base_centroid(0.3)": {
+    "pnp": 4.2,
+    "rre": 7.48,
+    "rte": 0.239,
+    "base_cen": 0.036,
+    "base_cen4": 0.105,
+    "base_corner": 0.047,
+    "top_cen": 0.138,
+    "top_corner": 0.143
+  },
+  "C_left7+wallcorner": {
+    "pnp": 4.69,
+    "rre": 6.08,
+    "rte": 0.216,
+    "base_cen": 0.065,
+    "base_cen4": 0.135,
+    "base_corner": 0.073,
+    "top_cen": 0.189,
+    "top_corner": 0.193
+  },
+  "D_left7+wallcorner+base_centroid(0.3)": {
+    "pnp": 4.67,
+    "rre": 5.79,
+    "rte": 0.199,
+    "base_cen": 0.047,
+    "base_cen4": 0.116,
+    "base_corner": 0.056,
+    "top_cen": 0.158,
+    "top_corner": 0.162
+  },
+  "oracle": {
+    "base_cen": 0.056,
+    "base_cen4": 0.044,
+    "base_corner": 0.062,
+    "top_cen": 0.039,
+    "top_corner": 0.053
+  }
+}

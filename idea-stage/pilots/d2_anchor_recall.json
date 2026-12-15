@@ -1,0 +1,128 @@
+[
+  {
+    "tag": "sun3d_gen_mit_76_studyroom_color_295",
+    "n_img": 75,
+    "n_3d": 16,
+    "n_matched": 0,
+    "n_matched20": 0,
+    "n_matched30": 0,
+    "median_d": 149.55946487645602,
+    "types": {
+      "C": 9,
+      "B": 66,
+      "J": 0
+    },
+    "hit_types": [],
+    "n_noncollinear": 0,
+    "best_triangle_area": 0.0
+  },
+  {
+    "tag": "sun3d_gen_hotel_umd_color_435",
+    "n_img": 17,
+    "n_3d": 4,
+    "n_matched": 0,
+    "n_matched20": 0,
+    "n_matched30": 0,
+    "median_d": 51.252918728054645,
+    "types": {
+      "C": 0,
+      "B": 17,
+      "J": 0
+    },
+    "hit_types": [],
+    "n_noncollinear": 0,
+    "best_triangle_area": 0.0
+  },
+  {
+    "tag": "sun3d_gen_brown_cogsci_1_color_264",
+    "n_img": 54,
+    "n_3d": 21,
+    "n_matched": 3,
+    "n_matched20": 4,
+    "n_matched30": 4,
+    "median_d": 50.508875083783984,
+    "types": {
+      "C": 0,
+      "B": 47,
+      "J": 7
+    },
+    "hit_types": [
+      "line",
+      "triple"
+    ],
+    "n_noncollinear": 0,
+    "best_triangle_area": 194.3750343322754
+  },
+  {
+    "tag": "sun3d_gen_brown_cs_2_color_395",
+    "n_img": 74,
+    "n_3d": 34,
+    "n_matched": 1,
+    "n_matched20": 4,
+    "n_matched30": 11,
+    "median_d": 61.54045553988243,
+    "types": {
+      "C": 0,
+      "B": 69,
+      "J": 5
+    },
+    "hit_types": [
+      "line"
+    ],
+    "n_noncollinear": 0,
+    "best_triangle_area": 0.0
+  },
+  {
+    "tag": "sun3d_gen_hotel_umd_color_409",
+    "n_img": 27,
+    "n_3d": 4,
+    "n_matched": 0,
+    "n_matched20": 0,
+    "n_matched30": 1,
+    "median_d": 30.391140856317833,
+    "types": {
+      "C": 6,
+      "B": 19,
+      "J": 2
+    },
+    "hit_types": [],
+    "n_noncollinear": 0,
+    "best_triangle_area": 0.0
+  },
+  {
+    "tag": "scannet_gen_scene0457_01_color_023",
+    "n_img": 44,
+    "n_3d": 20,
+    "n_matched": 5,
+    "n_matched20": 8,
+    "n_matched30": 9,
+    "median_d": 27.352501327698857,
+    "types": {
+      "C": 6,
+      "B": 37,
+      "J": 1
+    },
+    "hit_types": [
+      "triple"
+    ],
+    "n_noncollinear": 0,
+    "best_triangle_area": 0.0
+  },
+  {
+    "tag": "scannet_gen_scene0457_01_color_022",
+    "n_img": 21,
+    "n_3d": 49,
+    "n_matched": 0,
+    "n_matched20": 1,
+    "n_matched30": 3,
+    "median_d": 94.62715922192913,
+    "types": {
+      "C": 6,
+      "B": 15,
+      "J": 0
+    },
+    "hit_types": [],
+    "n_noncollinear": 0,
+    "best_triangle_area": 0.0
+  }
+]

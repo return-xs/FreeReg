@@ -1,0 +1,33 @@
+{
+  "sil_px": 2831,
+  "crease_px": 10879,
+  "union_px": 12034,
+  "identity_acc": 0.25,
+  "dist": [
+    [
+      0.15,
+      0.57,
+      9.0,
+      0.71
+    ],
+    [
+      0.33,
+      0.5,
+      9.0,
+      0.83
+    ],
+    [
+      0.51,
+      0.31,
+      9.0,
+      0.29
+    ],
+    [
+      9.0,
+      9.0,
+      9.0,
+      9.0
+    ]
+  ],
+  "note": "mask for the cloud side uses the GT projection (evaluation only)"
+}

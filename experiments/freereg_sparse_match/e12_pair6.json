@@ -1,0 +1,466 @@
+[
+  {
+    "view": "gt",
+    "topn": 20,
+    "n": 20,
+    "n_correct": 0,
+    "correct_frac": 0.0,
+    "R1": {
+      "fail": "few_correct"
+    },
+    "R2": {
+      "n_cand": 2,
+      "any_ok": false,
+      "best_rre": 94.03,
+      "best_rte": 2.474
+    },
+    "R3": {
+      "n": 2,
+      "top": {
+        "s": 9.9,
+        "cov": 0.0,
+        "ok": false,
+        "rre": 166.10552371189937,
+        "rte_t": 26.7582963482531
+      },
+      "top_ok": false,
+      "margin": Infinity,
+      "rank_best_ok": null,
+      "scores": [
+        9.9,
+        Infinity
+      ],
+      "oks": [
+        false,
+        false
+      ]
+    }
+  },
+  {
+    "view": "gt",
+    "topn": 50,
+    "n": 50,
+    "n_correct": 8,
+    "correct_frac": 0.16,
+    "R1": {
+      "rre": 21.3,
+      "rte_t": 0.991,
+      "pass_": false
+    },
+    "R2": {
+      "n_cand": 2,
+      "any_ok": false,
+      "best_rre": 18.76,
+      "best_rte": 0.967
+    },
+    "R3": {
+      "n": 2,
+      "top": {
+        "s": 0.10852087811084209,
+        "cov": 0.67072265625,
+        "ok": false,
+        "rre": 18.759037289599757,
+        "rte_t": 0.966902600929449
+      },
+      "top_ok": false,
+      "margin": 9.7915,
+      "rank_best_ok": null,
+      "scores": [
+        0.1085,
+        9.9
+      ],
+      "oks": [
+        false,
+        false
+      ]
+    }
+  },
+  {
+    "view": "gt",
+    "topn": 100,
+    "n": 100,
+    "n_correct": 21,
+    "correct_frac": 0.21,
+    "R1": {
+      "rre": 5.61,
+      "rte_t": 0.285,
+      "pass_": false
+    },
+    "R2": {
+      "n_cand": 3,
+      "any_ok": false,
+      "best_rre": 2.58,
+      "best_rte": 0.143
+    },
+    "R3": {
+      "n": 3,
+      "top": {
+        "s": 0.043185463327582274,
+        "cov": 0.7268717447916667,
+        "ok": false,
+        "rre": 2.5844663403824186,
+        "rte_t": 0.1430143603494306
+      },
+      "top_ok": false,
+      "margin": 0.057,
+      "rank_best_ok": null,
+      "scores": [
+        0.0432,
+        0.1002,
+        0.1226
+      ],
+      "oks": [
+        false,
+        false,
+        false
+      ]
+    }
+  },
+  {
+    "view": "rotx5",
+    "topn": 20,
+    "n": 20,
+    "n_correct": 1,
+    "correct_frac": 0.05,
+    "R1": {
+      "fail": "few_correct"
+    },
+    "R2": {
+      "n_cand": 2,
+      "any_ok": false,
+      "best_rre": 101.77,
+      "best_rte": 2.512
+    },
+    "R3": {
+      "n": 2,
+      "top": {
+        "s": Infinity,
+        "cov": 0.19966471354166668,
+        "ok": false,
+        "rre": 101.76662751502333,
+        "rte_t": 2.5115245957815118
+      },
+      "top_ok": false,
+      "margin": NaN,
+      "rank_best_ok": null,
+      "scores": [
+        Infinity,
+        Infinity
+      ],
+      "oks": [
+        false,
+        false
+      ]
+    }
+  },
+  {
+    "view": "rotx5",
+    "topn": 50,
+    "n": 50,
+    "n_correct": 8,
+    "correct_frac": 0.16,
+    "R1": {
+      "rre": 18.13,
+      "rte_t": 0.869,
+      "pass_": false
+    },
+    "R2": {
+      "n_cand": 2,
+      "any_ok": false,
+      "best_rre": 23.08,
+      "best_rte": 1.17
+    },
+    "R3": {
+      "n": 2,
+      "top": {
+        "s": 0.12340946448396475,
+        "cov": 0.6492838541666667,
+        "ok": false,
+        "rre": 23.083960283118255,
+        "rte_t": 1.1699535560042862
+      },
+      "top_ok": false,
+      "margin": 9.7766,
+      "rank_best_ok": null,
+      "scores": [
+        0.1234,
+        9.9
+      ],
+      "oks": [
+        false,
+        false
+      ]
+    }
+  },
+  {
+    "view": "rotx5",
+    "topn": 100,
+    "n": 100,
+    "n_correct": 25,
+    "correct_frac": 0.25,
+    "R1": {
+      "rre": 5.85,
+      "rte_t": 0.282,
+      "pass_": false
+    },
+    "R2": {
+      "n_cand": 2,
+      "any_ok": false,
+      "best_rre": 14.39,
+      "best_rte": 0.48
+    },
+    "R3": {
+      "n": 2,
+      "top": {
+        "s": 0.09290072514501312,
+        "cov": 0.6718196614583334,
+        "ok": false,
+        "rre": 14.390849019900692,
+        "rte_t": 0.48045847119523977
+      },
+      "top_ok": false,
+      "margin": 0.027,
+      "rank_best_ok": null,
+      "scores": [
+        0.0929,
+        0.1199
+      ],
+      "oks": [
+        false,
+        false
+      ]
+    }
+  },
+  {
+    "view": "roty5",
+    "topn": 20,
+    "n": 20,
+    "n_correct": 1,
+    "correct_frac": 0.05,
+    "R1": {
+      "fail": "few_correct"
+    },
+    "R2": {
+      "n_cand": 3,
+      "any_ok": false,
+      "best_rre": 25.46,
+      "best_rte": 2.502
+    },
+    "R3": {
+      "n": 3,
+      "top": {
+        "s": 9.9,
+        "cov": 0.0,
+        "ok": false,
+        "rre": 176.06796990087975,
+        "rte_t": 91.95359683598761
+      },
+      "top_ok": false,
+      "margin": 0.0,
+      "rank_best_ok": null,
+      "scores": [
+        9.9,
+        9.9,
+        Infinity
+      ],
+      "oks": [
+        false,
+        false,
+        false
+      ]
+    }
+  },
+  {
+    "view": "roty5",
+    "topn": 50,
+    "n": 50,
+    "n_correct": 8,
+    "correct_frac": 0.16,
+    "R1": {
+      "rre": 11.84,
+      "rte_t": 0.578,
+      "pass_": false
+    },
+    "R2": {
+      "n_cand": 2,
+      "any_ok": false,
+      "best_rre": 12.43,
+      "best_rte": 0.529
+    },
+    "R3": {
+      "n": 2,
+      "top": {
+        "s": 0.05548643882991553,
+        "cov": 0.6531640625,
+        "ok": false,
+        "rre": 12.427490470961356,
+        "rte_t": 0.5292611199064529
+      },
+      "top_ok": false,
+      "margin": 0.0575,
+      "rank_best_ok": null,
+      "scores": [
+        0.0555,
+        0.113
+      ],
+      "oks": [
+        false,
+        false
+      ]
+    }
+  },
+  {
+    "view": "roty5",
+    "topn": 100,
+    "n": 100,
+    "n_correct": 19,
+    "correct_frac": 0.19,
+    "R1": {
+      "rre": 3.89,
+      "rte_t": 0.184,
+      "pass_": false
+    },
+    "R2": {
+      "n_cand": 2,
+      "any_ok": false,
+      "best_rre": 11.65,
+      "best_rte": 0.339
+    },
+    "R3": {
+      "n": 2,
+      "top": {
+        "s": 0.04697249094016524,
+        "cov": 0.677060546875,
+        "ok": false,
+        "rre": 11.648513550974169,
+        "rte_t": 0.33869697494346473
+      },
+      "top_ok": false,
+      "margin": 0.0588,
+      "rank_best_ok": null,
+      "scores": [
+        0.047,
+        0.1058
+      ],
+      "oks": [
+        false,
+        false
+      ]
+    }
+  },
+  {
+    "view": "t0_0.1",
+    "topn": 20,
+    "n": 20,
+    "n_correct": 0,
+    "correct_frac": 0.0,
+    "R1": {
+      "fail": "few_correct"
+    },
+    "R2": {
+      "n_cand": 2,
+      "any_ok": false,
+      "best_rre": 104.22,
+      "best_rte": 3.006
+    },
+    "R3": {
+      "n": 2,
+      "top": {
+        "s": 0.3478854358274176,
+        "cov": 0.3186263020833333,
+        "ok": false,
+        "rre": 104.22214400560786,
+        "rte_t": 3.006489782038018
+      },
+      "top_ok": false,
+      "margin": Infinity,
+      "rank_best_ok": null,
+      "scores": [
+        0.3479,
+        Infinity
+      ],
+      "oks": [
+        false,
+        false
+      ]
+    }
+  },
+  {
+    "view": "t0_0.1",
+    "topn": 50,
+    "n": 50,
+    "n_correct": 8,
+    "correct_frac": 0.16,
+    "R1": {
+      "rre": 15.48,
+      "rte_t": 0.744,
+      "pass_": false
+    },
+    "R2": {
+      "n_cand": 2,
+      "any_ok": false,
+      "best_rre": 9.94,
+      "best_rte": 0.313
+    },
+    "R3": {
+      "n": 2,
+      "top": {
+        "s": 0.04443177285009139,
+        "cov": 0.681962890625,
+        "ok": false,
+        "rre": 9.939772051380755,
+        "rte_t": 0.3134308724049564
+      },
+      "top_ok": false,
+      "margin": 0.0157,
+      "rank_best_ok": null,
+      "scores": [
+        0.0444,
+        0.0601
+      ],
+      "oks": [
+        false,
+        false
+      ]
+    }
+  },
+  {
+    "view": "t0_0.1",
+    "topn": 100,
+    "n": 100,
+    "n_correct": 18,
+    "correct_frac": 0.18,
+    "R1": {
+      "rre": 5.52,
+      "rte_t": 0.278,
+      "pass_": false
+    },
+    "R2": {
+      "n_cand": 2,
+      "any_ok": false,
+      "best_rre": 9.37,
+      "best_rte": 0.269
+    },
+    "R3": {
+      "n": 2,
+      "top": {
+        "s": 0.03894381161855652,
+        "cov": 0.6869596354166667,
+        "ok": false,
+        "rre": 9.372967338623292,
+        "rte_t": 0.26905922874230687
+      },
+      "top_ok": false,
+      "margin": 0.0445,
+      "rank_best_ok": null,
+      "scores": [
+        0.0389,
+        0.0834
+      ],
+      "oks": [
+        false,
+        false
+      ]
+    }
+  }
+]

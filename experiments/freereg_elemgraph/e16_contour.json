@@ -1,0 +1,106 @@
+{
+  "LB": {
+    "n": 4,
+    "plane_rms": 0.001,
+    "cycle_crossings": 0,
+    "cycle_length": 1.424,
+    "cycle": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        0
+      ]
+    ],
+    "all_pairs_crossings": 1,
+    "anno_edges_n": 3
+  },
+  "RB": {
+    "n": 4,
+    "plane_rms": 0.0039,
+    "cycle_crossings": 0,
+    "cycle_length": 1.276,
+    "cycle": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        0
+      ]
+    ],
+    "all_pairs_crossings": 1,
+    "anno_edges_n": 3
+  },
+  "LW": {
+    "n": 4,
+    "plane_rms": 0.0,
+    "cycle_crossings": 0,
+    "cycle_length": 1.292,
+    "cycle": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        0
+      ]
+    ],
+    "all_pairs_crossings": 1,
+    "anno_edges_n": 3
+  },
+  "RW": {
+    "n": 3,
+    "plane_rms": 0.0,
+    "cycle_crossings": 0,
+    "cycle_length": 1.128,
+    "cycle": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        0
+      ]
+    ],
+    "all_pairs_crossings": 0,
+    "anno_edges_n": 2
+  },
+  "WC": {
+    "n": 1,
+    "skipped": "fewer than 3 points (no contour)"
+  }
+}

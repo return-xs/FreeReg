@@ -1,0 +1,150 @@
+[
+  {
+    "view": "gt",
+    "n": 1204,
+    "n_correct": 223,
+    "correct_frac": 0.185,
+    "R1": {
+      "rre": 1.36,
+      "rte_t": 0.072,
+      "pass_": true
+    },
+    "R2": {
+      "n_cand": 2,
+      "any_ok": false,
+      "best_rre": 3.7,
+      "best_rte": 0.178
+    },
+    "R3": {
+      "top": {
+        "s": 0.0232545263083994,
+        "cov": 0.6990559895833334,
+        "ok": false,
+        "rre": 3.7,
+        "rte_t": 0.178
+      },
+      "top_ok": false,
+      "margin": 0.0105,
+      "rank_best_ok": null,
+      "scores": [
+        0.0233,
+        0.0338
+      ],
+      "oks": [
+        false,
+        false
+      ]
+    }
+  },
+  {
+    "view": "rotx5",
+    "n": 1232,
+    "n_correct": 75,
+    "correct_frac": 0.061,
+    "R1": {
+      "rre": 2.66,
+      "rte_t": 0.093,
+      "pass_": true
+    },
+    "R2": {
+      "n_cand": 2,
+      "any_ok": false,
+      "best_rre": 8.86,
+      "best_rte": 0.177
+    },
+    "R3": {
+      "top": {
+        "s": 0.03972583086309439,
+        "cov": 0.668515625,
+        "ok": false,
+        "rre": 8.86,
+        "rte_t": 0.177
+      },
+      "top_ok": false,
+      "margin": 0.0727,
+      "rank_best_ok": null,
+      "scores": [
+        0.0397,
+        0.1124
+      ],
+      "oks": [
+        false,
+        false
+      ]
+    }
+  },
+  {
+    "view": "roty5",
+    "n": 3858,
+    "n_correct": 307,
+    "correct_frac": 0.08,
+    "R1": {
+      "rre": 1.16,
+      "rte_t": 0.037,
+      "pass_": true
+    },
+    "R2": {
+      "n_cand": 2,
+      "any_ok": true,
+      "best_rre": 4.14,
+      "best_rte": 0.072
+    },
+    "R3": {
+      "top": {
+        "s": 0.020167902029344563,
+        "cov": 0.6986881510416667,
+        "ok": false,
+        "rre": 4.87,
+        "rte_t": 0.141
+      },
+      "top_ok": false,
+      "margin": 0.0013,
+      "rank_best_ok": 2,
+      "scores": [
+        0.0202,
+        0.0215
+      ],
+      "oks": [
+        false,
+        true
+      ]
+    }
+  },
+  {
+    "view": "t0_0.1",
+    "n": 3327,
+    "n_correct": 98,
+    "correct_frac": 0.029,
+    "R1": {
+      "rre": 1.06,
+      "rte_t": 0.033,
+      "pass_": true
+    },
+    "R2": {
+      "n_cand": 2,
+      "any_ok": false,
+      "best_rre": 5.23,
+      "best_rte": 0.169
+    },
+    "R3": {
+      "top": {
+        "s": 0.02152987522738884,
+        "cov": 0.6935416666666666,
+        "ok": false,
+        "rre": 5.23,
+        "rte_t": 0.169
+      },
+      "top_ok": false,
+      "margin": 0.0017,
+      "rank_best_ok": null,
+      "scores": [
+        0.0215,
+        0.0233
+      ],
+      "oks": [
+        false,
+        false
+      ]
+    }
+  }
+]

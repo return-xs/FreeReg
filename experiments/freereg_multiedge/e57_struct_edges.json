@@ -1,0 +1,18 @@
+[
+ {
+  "pair": 0,
+  "planes": 6,
+  "side_px": 71785,
+  "label_px": 3477,
+  "skeleton_px": 4897,
+  "seconds": 19.4
+ },
+ {
+  "pair": 5,
+  "planes": 8,
+  "side_px": 99909,
+  "label_px": 5405,
+  "skeleton_px": 8166,
+  "seconds": 27.4
+ }
+]

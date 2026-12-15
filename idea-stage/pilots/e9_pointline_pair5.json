@@ -1,0 +1,50 @@
+[
+  {
+    "view": "gt",
+    "cfg": "A",
+    "nmatch": 0,
+    "fail": "match"
+  },
+  {
+    "view": "gt",
+    "cfg": "A+L",
+    "nmatch": 0,
+    "fail": "match"
+  },
+  {
+    "view": "rotx5",
+    "cfg": "A",
+    "nmatch": 1,
+    "fail": "match"
+  },
+  {
+    "view": "rotx5",
+    "cfg": "A+L",
+    "nmatch": 1,
+    "fail": "match"
+  },
+  {
+    "view": "roty5",
+    "cfg": "A",
+    "nmatch": 1,
+    "fail": "match"
+  },
+  {
+    "view": "roty5",
+    "cfg": "A+L",
+    "nmatch": 1,
+    "fail": "match"
+  },
+  {
+    "view": "t0_0.1",
+    "cfg": "A",
+    "nmatch": 1,
+    "fail": "match"
+  },
+  {
+    "view": "t0_0.1",
+    "cfg": "A+L",
+    "nmatch": 1,
+    "fail": "match"
+  }
+]

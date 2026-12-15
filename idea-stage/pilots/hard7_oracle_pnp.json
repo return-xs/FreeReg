@@ -1,0 +1,294 @@
+[
+  {
+    "pair": {
+      "ds": "sun3d_gen",
+      "scene": "mit_76_studyroom",
+      "image": "color_295.png",
+      "cloud": "cloud_305.npy",
+      "overlap": 0.5238
+    },
+    "nplanes": 7,
+    "npoints": 30,
+    "n_visible": 4,
+    "n3": {
+      "attempts": 100,
+      "valid": 100,
+      "success": 69,
+      "rate": 0.69,
+      "rre_med": 3.3799452937836416,
+      "rte_med": 0.15864936391547957
+    },
+    "n4": {
+      "attempts": 100,
+      "valid": 99,
+      "success": 60,
+      "rate": 0.6,
+      "rre_med": 3.866456067820494,
+      "rte_med": 0.1944055525723836
+    }
+  },
+  {
+    "pair": {
+      "ds": "sun3d_gen",
+      "scene": "hotel_umd",
+      "image": "color_435.png",
+      "cloud": "cloud_472.npy",
+      "overlap": 0.5372
+    },
+    "nplanes": 4,
+    "npoints": 20,
+    "n_visible": 17,
+    "n3": {
+      "attempts": 100,
+      "valid": 96,
+      "success": 86,
+      "rate": 0.86,
+      "rre_med": 6.015422151840456,
+      "rte_med": 0.14337895436385933
+    },
+    "n4": {
+      "attempts": 100,
+      "valid": 91,
+      "success": 74,
+      "rate": 0.74,
+      "rre_med": 6.116993437943145,
+      "rte_med": 0.15498447797699288
+    },
+    "n6": {
+      "attempts": 100,
+      "valid": 95,
+      "success": 89,
+      "rate": 0.89,
+      "rre_med": 2.7996470634055184,
+      "rte_med": 0.0798779420300491
+    },
+    "n8": {
+      "attempts": 100,
+      "valid": 100,
+      "success": 98,
+      "rate": 0.98,
+      "rre_med": 2.230968130878148,
+      "rte_med": 0.05645061889222978
+    }
+  },
+  {
+    "pair": {
+      "ds": "sun3d_gen",
+      "scene": "brown_cogsci_1",
+      "image": "color_264.png",
+      "cloud": "cloud_265.npy",
+      "overlap": 0.7802
+    },
+    "nplanes": 7,
+    "npoints": 110,
+    "n_visible": 73,
+    "n3": {
+      "attempts": 100,
+      "valid": 96,
+      "success": 44,
+      "rate": 0.44,
+      "rre_med": 7.993166085158907,
+      "rte_med": 0.5389929113488783
+    },
+    "n4": {
+      "attempts": 100,
+      "valid": 98,
+      "success": 48,
+      "rate": 0.48,
+      "rre_med": 9.054195230868556,
+      "rte_med": 0.5155145161968735
+    },
+    "n6": {
+      "attempts": 100,
+      "valid": 93,
+      "success": 79,
+      "rate": 0.79,
+      "rre_med": 1.6231046746819657,
+      "rte_med": 0.10632890925715614
+    },
+    "n8": {
+      "attempts": 100,
+      "valid": 100,
+      "success": 93,
+      "rate": 0.93,
+      "rre_med": 1.1691200200616474,
+      "rte_med": 0.0758647077314947
+    }
+  },
+  {
+    "pair": {
+      "ds": "sun3d_gen",
+      "scene": "brown_cs_2",
+      "image": "color_395.png",
+      "cloud": "cloud_396.npy",
+      "overlap": 0.5928
+    },
+    "nplanes": 10,
+    "npoints": 348,
+    "n_visible": 317,
+    "n3": {
+      "attempts": 100,
+      "valid": 99,
+      "success": 46,
+      "rate": 0.46,
+      "rre_med": 9.253802629801932,
+      "rte_med": 0.7831193206121713
+    },
+    "n4": {
+      "attempts": 100,
+      "valid": 100,
+      "success": 45,
+      "rate": 0.45,
+      "rre_med": 7.480406740555299,
+      "rte_med": 0.6255709308723132
+    },
+    "n6": {
+      "attempts": 100,
+      "valid": 88,
+      "success": 67,
+      "rate": 0.67,
+      "rre_med": 1.7267923894734194,
+      "rte_med": 0.15207570431392237
+    },
+    "n8": {
+      "attempts": 100,
+      "valid": 100,
+      "success": 87,
+      "rate": 0.87,
+      "rre_med": 1.0871033011355151,
+      "rte_med": 0.08163282077279346
+    }
+  },
+  {
+    "pair": {
+      "ds": "sun3d_gen",
+      "scene": "hotel_umd",
+      "image": "color_409.png",
+      "cloud": "cloud_410.npy",
+      "overlap": 0.7506
+    },
+    "nplanes": 5,
+    "npoints": 22,
+    "n_visible": 14,
+    "n3": {
+      "attempts": 100,
+      "valid": 76,
+      "success": 55,
+      "rate": 0.55,
+      "rre_med": 9.692710905221713,
+      "rte_med": 0.28661682021482665
+    },
+    "n4": {
+      "attempts": 100,
+      "valid": 87,
+      "success": 35,
+      "rate": 0.35,
+      "rre_med": 23.362535629109782,
+      "rte_med": 0.6774177998005124
+    },
+    "n6": {
+      "attempts": 100,
+      "valid": 77,
+      "success": 49,
+      "rate": 0.49,
+      "rre_med": 6.11386935289314,
+      "rte_med": 0.1961864574943647
+    },
+    "n8": {
+      "attempts": 100,
+      "valid": 98,
+      "success": 53,
+      "rate": 0.53,
+      "rre_med": 10.798079154775571,
+      "rte_med": 0.3588430087629028
+    }
+  },
+  {
+    "pair": {
+      "ds": "scannet_gen",
+      "scene": "scene0457_01",
+      "image": "color_023.png",
+      "cloud": "cloud_025.npy",
+      "overlap": 0.537578231292517
+    },
+    "nplanes": 7,
+    "npoints": 32,
+    "n_visible": 28,
+    "n3": {
+      "attempts": 100,
+      "valid": 73,
+      "success": 24,
+      "rate": 0.24,
+      "rre_med": 22.32859347019607,
+      "rte_med": 0.9773252510757755
+    },
+    "n4": {
+      "attempts": 100,
+      "valid": 87,
+      "success": 16,
+      "rate": 0.16,
+      "rre_med": 31.50680125910324,
+      "rte_med": 1.4266341241625384
+    },
+    "n6": {
+      "attempts": 100,
+      "valid": 75,
+      "success": 20,
+      "rate": 0.2,
+      "rre_med": 33.46227053714553,
+      "rte_med": 1.6013378718103055
+    },
+    "n8": {
+      "attempts": 100,
+      "valid": 100,
+      "success": 44,
+      "rate": 0.44,
+      "rre_med": 16.742084621330697,
+      "rte_med": 0.7524532031676914
+    }
+  },
+  {
+    "pair": {
+      "ds": "scannet_gen",
+      "scene": "scene0457_01",
+      "image": "color_022.png",
+      "cloud": "cloud_023.npy",
+      "overlap": 0.9589115155883943
+    },
+    "nplanes": 8,
+    "npoints": 65,
+    "n_visible": 52,
+    "n3": {
+      "attempts": 100,
+      "valid": 91,
+      "success": 54,
+      "rate": 0.54,
+      "rre_med": 7.4658450138942385,
+      "rte_med": 0.3532859211970844
+    },
+    "n4": {
+      "attempts": 100,
+      "valid": 99,
+      "success": 47,
+      "rate": 0.47,
+      "rre_med": 11.573752209052007,
+      "rte_med": 0.5422889031516797
+    },
+    "n6": {
+      "attempts": 100,
+      "valid": 84,
+      "success": 73,
+      "rate": 0.73,
+      "rre_med": 3.8529610743855773,
+      "rte_med": 0.18121139819916793
+    },
+    "n8": {
+      "attempts": 100,
+      "valid": 100,
+      "success": 95,
+      "rate": 0.95,
+      "rre_med": 2.8020915144582927,
+      "rte_med": 0.13325780377163937
+    }
+  }
+]

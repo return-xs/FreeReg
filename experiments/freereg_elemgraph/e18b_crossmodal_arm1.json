@@ -1,0 +1,7 @@
+{
+  "n_pos": 47,
+  "n_neg": 286,
+  "auc_crossmodal_arm1": 0.993,
+  "auc_normal_tokens": 0.7471,
+  "note": "same pairs; arm1 now image-side, cross-modal"
+}

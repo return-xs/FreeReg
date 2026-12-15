@@ -1,0 +1,122 @@
+[
+  {
+    "view": "gt",
+    "cfg": "A",
+    "nmatch": 22,
+    "inliers": 13,
+    "rre": 2.063654783988269,
+    "rte": 0.07811583969887788,
+    "rte_t": 0.07290456526713456
+  },
+  {
+    "view": "gt",
+    "cfg": "A+F",
+    "nmatch": 1,
+    "inliers": 0,
+    "fail": "match"
+  },
+  {
+    "view": "gt",
+    "cfg": "A+J",
+    "nmatch": 1,
+    "inliers": 0,
+    "fail": "match"
+  },
+  {
+    "view": "gt",
+    "cfg": "A+F+J",
+    "nmatch": 1,
+    "inliers": 0,
+    "fail": "match"
+  },
+  {
+    "view": "rotx5",
+    "cfg": "A",
+    "nmatch": 27,
+    "inliers": 14,
+    "rre": 1.8900657003144046,
+    "rte": 0.08058603578928833,
+    "rte_t": 0.0748652900918087
+  },
+  {
+    "view": "rotx5",
+    "cfg": "A+F",
+    "nmatch": 0,
+    "inliers": 0,
+    "fail": "match"
+  },
+  {
+    "view": "rotx5",
+    "cfg": "A+J",
+    "nmatch": 0,
+    "inliers": 0,
+    "fail": "match"
+  },
+  {
+    "view": "rotx5",
+    "cfg": "A+F+J",
+    "nmatch": 0,
+    "inliers": 0,
+    "fail": "match"
+  },
+  {
+    "view": "roty5",
+    "cfg": "A",
+    "nmatch": 14,
+    "inliers": 6,
+    "rre": 4.033568596052743,
+    "rte": 0.30106763921732416,
+    "rte_t": 0.2911524257807597
+  },
+  {
+    "view": "roty5",
+    "cfg": "A+F",
+    "nmatch": 0,
+    "inliers": 0,
+    "fail": "match"
+  },
+  {
+    "view": "roty5",
+    "cfg": "A+J",
+    "nmatch": 0,
+    "inliers": 0,
+    "fail": "match"
+  },
+  {
+    "view": "roty5",
+    "cfg": "A+F+J",
+    "nmatch": 0,
+    "inliers": 0,
+    "fail": "match"
+  },
+  {
+    "view": "t0_0.1",
+    "cfg": "A",
+    "nmatch": 22,
+    "inliers": 12,
+    "rre": 3.7975571574252753,
+    "rte": 0.4346203301737505,
+    "rte_t": 0.4336784333433355
+  },
+  {
+    "view": "t0_0.1",
+    "cfg": "A+F",
+    "nmatch": 1,
+    "inliers": 0,
+    "fail": "match"
+  },
+  {
+    "view": "t0_0.1",
+    "cfg": "A+J",
+    "nmatch": 1,
+    "inliers": 0,
+    "fail": "match"
+  },
+  {
+    "view": "t0_0.1",
+    "cfg": "A+F+J",
+    "nmatch": 1,
+    "inliers": 0,
+    "fail": "match"
+  }
+]

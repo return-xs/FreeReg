@@ -1,0 +1,92 @@
+[
+  {
+    "frac": 1.0,
+    "noise": 0.0,
+    "trials": 40,
+    "correct_wins": 40,
+    "ambiguous": 40,
+    "mean_err_correct": 0.1594260665738288,
+    "mean_err_swap": 0.15942606657399477,
+    "mean_gap": 1.6602552666000747e-13
+  },
+  {
+    "frac": 1.0,
+    "noise": 3.0,
+    "trials": 40,
+    "correct_wins": 21,
+    "ambiguous": 40,
+    "mean_err_correct": 0.06152320179907855,
+    "mean_err_swap": 0.06152320179910766,
+    "mean_gap": 2.910305460165907e-14
+  },
+  {
+    "frac": 1.0,
+    "noise": 5.0,
+    "trials": 40,
+    "correct_wins": 25,
+    "ambiguous": 40,
+    "mean_err_correct": 0.06587913532493057,
+    "mean_err_swap": 0.06587913532501792,
+    "mean_gap": 8.735275957433286e-14
+  },
+  {
+    "frac": 0.5,
+    "noise": 0.0,
+    "trials": 40,
+    "correct_wins": 29,
+    "ambiguous": 40,
+    "mean_err_correct": 0.08994032250912268,
+    "mean_err_swap": 0.08994032250921044,
+    "mean_gap": 8.776554786746327e-14
+  },
+  {
+    "frac": 0.5,
+    "noise": 3.0,
+    "trials": 40,
+    "correct_wins": 24,
+    "ambiguous": 40,
+    "mean_err_correct": 0.06792881794198558,
+    "mean_err_swap": 0.0679288179420246,
+    "mean_gap": 3.901602348491129e-14
+  },
+  {
+    "frac": 0.5,
+    "noise": 5.0,
+    "trials": 40,
+    "correct_wins": 22,
+    "ambiguous": 40,
+    "mean_err_correct": 0.07807984340556091,
+    "mean_err_swap": 0.07807984340554816,
+    "mean_gap": -1.274837033897816e-14
+  },
+  {
+    "frac": 0.25,
+    "noise": 0.0,
+    "trials": 40,
+    "correct_wins": 23,
+    "ambiguous": 40,
+    "mean_err_correct": 0.08853994218086585,
+    "mean_err_swap": 0.0885399421808872,
+    "mean_gap": 2.1359758579919674e-14
+  },
+  {
+    "frac": 0.25,
+    "noise": 3.0,
+    "trials": 40,
+    "correct_wins": 23,
+    "ambiguous": 40,
+    "mean_err_correct": 0.07258231957156348,
+    "mean_err_swap": 0.07258231957160413,
+    "mean_gap": 4.0641391619265775e-14
+  },
+  {
+    "frac": 0.25,
+    "noise": 5.0,
+    "trials": 40,
+    "correct_wins": 23,
+    "ambiguous": 40,
+    "mean_err_correct": 0.059994679179291244,
+    "mean_err_swap": 0.05999467917934718,
+    "mean_gap": 5.594262303832559e-14
+  }
+]

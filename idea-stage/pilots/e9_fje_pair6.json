@@ -1,0 +1,156 @@
+[
+  {
+    "view": "gt",
+    "cfg": "A",
+    "nmatch": 9,
+    "inliers": 6,
+    "rre": 13.854060298525294,
+    "rte": 0.5881569954206105,
+    "rte_t": 0.5972815396436122
+  },
+  {
+    "view": "gt",
+    "cfg": "B",
+    "nmatch": 2,
+    "inliers": 0,
+    "fail": "match"
+  },
+  {
+    "view": "gt",
+    "cfg": "C",
+    "nmatch": 0,
+    "inliers": 0,
+    "fail": "match"
+  },
+  {
+    "view": "gt",
+    "cfg": "D",
+    "nmatch": 2,
+    "inliers": 0,
+    "fail": "match"
+  },
+  {
+    "view": "gt",
+    "cfg": "E",
+    "nmatch": 17,
+    "inliers": 10,
+    "rre": 16.237778038924784,
+    "rte": 0.989914228021096,
+    "rte_t": 1.0142422976150174
+  },
+  {
+    "view": "rotx5",
+    "cfg": "A",
+    "nmatch": 4,
+    "inliers": 0,
+    "fail": "match"
+  },
+  {
+    "view": "rotx5",
+    "cfg": "B",
+    "nmatch": 0,
+    "inliers": 0,
+    "fail": "match"
+  },
+  {
+    "view": "rotx5",
+    "cfg": "C",
+    "nmatch": 0,
+    "inliers": 0,
+    "fail": "match"
+  },
+  {
+    "view": "rotx5",
+    "cfg": "D",
+    "nmatch": 0,
+    "inliers": 0,
+    "fail": "match"
+  },
+  {
+    "view": "rotx5",
+    "cfg": "E",
+    "nmatch": 9,
+    "inliers": 6,
+    "rre": 24.04166483805255,
+    "rte": 1.310102718218134,
+    "rte_t": 1.3231400821861796
+  },
+  {
+    "view": "roty5",
+    "cfg": "A",
+    "nmatch": 7,
+    "inliers": 5,
+    "rre": 36.6869202103186,
+    "rte": 1.6048615782983235,
+    "rte_t": 1.670954871604268
+  },
+  {
+    "view": "roty5",
+    "cfg": "B",
+    "nmatch": 0,
+    "inliers": 0,
+    "fail": "match"
+  },
+  {
+    "view": "roty5",
+    "cfg": "C",
+    "nmatch": 0,
+    "inliers": 0,
+    "fail": "match"
+  },
+  {
+    "view": "roty5",
+    "cfg": "D",
+    "nmatch": 1,
+    "inliers": 0,
+    "fail": "match"
+  },
+  {
+    "view": "roty5",
+    "cfg": "E",
+    "nmatch": 19,
+    "inliers": 12,
+    "rre": 8.681307967222363,
+    "rte": 0.7727349629397279,
+    "rte_t": 0.750884358367143
+  },
+  {
+    "view": "t0_0.1",
+    "cfg": "A",
+    "nmatch": 6,
+    "inliers": 6,
+    "rre": 38.432947923829005,
+    "rte": 1.706217639838341,
+    "rte_t": 1.7807411751844435
+  },
+  {
+    "view": "t0_0.1",
+    "cfg": "B",
+    "nmatch": 1,
+    "inliers": 0,
+    "fail": "match"
+  },
+  {
+    "view": "t0_0.1",
+    "cfg": "C",
+    "nmatch": 0,
+    "inliers": 0,
+    "fail": "match"
+  },
+  {
+    "view": "t0_0.1",
+    "cfg": "D",
+    "nmatch": 1,
+    "inliers": 0,
+    "fail": "match"
+  },
+  {
+    "view": "t0_0.1",
+    "cfg": "E",
+    "nmatch": 12,
+    "inliers": 8,
+    "rre": 22.278096233174626,
+    "rte": 1.2111134520479796,
+    "rte_t": 1.2143162356865285
+  }
+]

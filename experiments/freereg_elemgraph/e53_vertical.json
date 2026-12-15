@@ -1,0 +1,6 @@
+{
+  "initial_rre": 17.4,
+  "refined_rre": 17.430172225784453,
+  "refined_rte": 0.5770574675852281,
+  "note": "image-side vertical edges OK; cloud-side vertical edges from the ring rectangle are NOT the body silhouette -> the line term degrades the pose"
+}

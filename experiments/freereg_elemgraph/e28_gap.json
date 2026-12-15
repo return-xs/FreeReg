@@ -1,0 +1,12 @@
+{
+  "n": 26,
+  "acc_g": 0.269,
+  "acc_s": 0.5,
+  "best_single": 0.5,
+  "oracle": 0.577,
+  "gap": 0.077,
+  "both_correct": 5,
+  "g_only": 2,
+  "s_only": 8,
+  "neither": 11
+}

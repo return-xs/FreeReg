@@ -1,0 +1,30 @@
+[
+  {
+    "ds": "3dmatch",
+    "scene": "7-scenes-redkitchen",
+    "q": "0",
+    "d": "1",
+    "overlap": 0.8243920849733111
+  },
+  {
+    "ds": "3dmatch",
+    "scene": "sun3d-home_at-home_at_scan1_2013_jan_1",
+    "q": "0",
+    "d": "1",
+    "overlap": 0.6132617739528089
+  },
+  {
+    "ds": "scannet",
+    "scene": "scene0025_01",
+    "q": "0",
+    "d": "1",
+    "overlap": 0.804833797706214
+  },
+  {
+    "ds": "scannet",
+    "scene": "scene0030_02",
+    "q": "0",
+    "d": "1",
+    "overlap": 0.9102354057083728
+  }
+]

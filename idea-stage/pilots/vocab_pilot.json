@@ -1,0 +1,318 @@
+[
+  {
+    "tag": "sun3d_gen_mit_76_studyroom_color_295",
+    "fixed": {
+      "n": 6,
+      "cov": 0.19144856770833332,
+      "classes": [
+        "door",
+        "floor",
+        "trash can",
+        "wall",
+        "whiteboard"
+      ]
+    },
+    "broad": {
+      "n": 6,
+      "cov": 0.191337890625,
+      "obj": 3,
+      "classes": [
+        "door",
+        "trash can"
+      ]
+    },
+    "new_classes": [],
+    "llm": {
+      "n": 8,
+      "cov": 0.23356770833333335,
+      "obj": 5,
+      "classes": [
+        "baseboard",
+        "door",
+        "door frame",
+        "trash can"
+      ]
+    },
+    "llm_new": [
+      "baseboard",
+      "door frame"
+    ],
+    "union": {
+      "n": 8,
+      "cov": 0.23356770833333335,
+      "obj": 5
+    },
+    "union_vocab": 53
+  },
+  {
+    "tag": "sun3d_gen_hotel_umd_color_435",
+    "fixed": {
+      "n": 5,
+      "cov": 0.03147135416666667,
+      "classes": [
+        "towel",
+        "wall"
+      ]
+    },
+    "broad": {
+      "n": 10,
+      "cov": 0.16925130208333333,
+      "obj": 7,
+      "classes": [
+        "lamp",
+        "mirror",
+        "picture",
+        "towel"
+      ]
+    },
+    "new_classes": [
+      "lamp",
+      "mirror",
+      "picture"
+    ],
+    "llm": {
+      "n": 7,
+      "cov": 0.05061197916666667,
+      "obj": 3,
+      "classes": [
+        "light fixture",
+        "towel"
+      ]
+    },
+    "llm_new": [
+      "light fixture"
+    ],
+    "union": {
+      "n": 11,
+      "cov": 0.16939778645833334,
+      "obj": 7
+    },
+    "union_vocab": 53
+  },
+  {
+    "tag": "sun3d_gen_brown_cogsci_1_color_264",
+    "fixed": {
+      "n": 7,
+      "cov": 0.380400390625,
+      "classes": [
+        "chair",
+        "table",
+        "wall"
+      ]
+    },
+    "broad": {
+      "n": 8,
+      "cov": 0.4491015625,
+      "obj": 6,
+      "classes": [
+        "chair",
+        "desk",
+        "television"
+      ]
+    },
+    "new_classes": [
+      "desk",
+      "television"
+    ],
+    "llm": {
+      "n": 7,
+      "cov": 0.380400390625,
+      "obj": 5,
+      "classes": [
+        "chair",
+        "table"
+      ]
+    },
+    "llm_new": [],
+    "union": {
+      "n": 8,
+      "cov": 0.4491015625,
+      "obj": 6
+    },
+    "union_vocab": 53
+  },
+  {
+    "tag": "sun3d_gen_brown_cs_2_color_395",
+    "fixed": {
+      "n": 9,
+      "cov": 0.3802897135416667,
+      "classes": [
+        "chair",
+        "door",
+        "monitor",
+        "table",
+        "wall"
+      ]
+    },
+    "broad": {
+      "n": 10,
+      "cov": 0.379169921875,
+      "obj": 6,
+      "classes": [
+        "chair",
+        "desk",
+        "door",
+        "monitor",
+        "television"
+      ]
+    },
+    "new_classes": [
+      "desk",
+      "television"
+    ],
+    "llm": {
+      "n": 10,
+      "cov": 0.38772135416666664,
+      "obj": 7,
+      "classes": [
+        "baseboard",
+        "chair",
+        "door",
+        "monitor",
+        "table"
+      ]
+    },
+    "llm_new": [
+      "baseboard"
+    ],
+    "union": {
+      "n": 11,
+      "cov": 0.3866015625,
+      "obj": 7
+    },
+    "union_vocab": 52
+  },
+  {
+    "tag": "sun3d_gen_hotel_umd_color_409",
+    "fixed": {
+      "n": 8,
+      "cov": 0.324052734375,
+      "classes": [
+        "door",
+        "floor",
+        "wall"
+      ]
+    },
+    "broad": {
+      "n": 8,
+      "cov": 0.324052734375,
+      "obj": 2,
+      "classes": [
+        "door"
+      ]
+    },
+    "new_classes": [],
+    "llm": {
+      "n": 12,
+      "cov": 0.46608072916666665,
+      "obj": 6,
+      "classes": [
+        "baseboard",
+        "door",
+        "door frame"
+      ]
+    },
+    "llm_new": [
+      "baseboard",
+      "door frame"
+    ],
+    "union": {
+      "n": 12,
+      "cov": 0.46608072916666665,
+      "obj": 6
+    },
+    "union_vocab": 54
+  },
+  {
+    "tag": "scannet_gen_scene0457_01_color_023",
+    "fixed": {
+      "n": 7,
+      "cov": 0.2914095052083333,
+      "classes": [
+        "bed",
+        "dresser",
+        "floor",
+        "wall"
+      ]
+    },
+    "broad": {
+      "n": 11,
+      "cov": 0.5901009114583333,
+      "obj": 6,
+      "classes": [
+        "bed",
+        "door",
+        "dresser",
+        "picture"
+      ]
+    },
+    "new_classes": [
+      "door",
+      "picture"
+    ],
+    "llm": {
+      "n": 7,
+      "cov": 0.197509765625,
+      "obj": 2,
+      "classes": [
+        "baseboard",
+        "bed"
+      ]
+    },
+    "llm_new": [
+      "baseboard"
+    ],
+    "union": {
+      "n": 12,
+      "cov": 0.5978971354166667,
+      "obj": 7
+    },
+    "union_vocab": 53
+  },
+  {
+    "tag": "scannet_gen_scene0457_01_color_022",
+    "fixed": {
+      "n": 5,
+      "cov": 0.14886067708333334,
+      "classes": [
+        "bed",
+        "dresser",
+        "floor",
+        "wall"
+      ]
+    },
+    "broad": {
+      "n": 9,
+      "cov": 0.49576497395833335,
+      "obj": 6,
+      "classes": [
+        "bed",
+        "door",
+        "dresser",
+        "picture"
+      ]
+    },
+    "new_classes": [
+      "door",
+      "picture"
+    ],
+    "llm": {
+      "n": 5,
+      "cov": 0.069970703125,
+      "obj": 2,
+      "classes": [
+        "baseboard",
+        "bed"
+      ]
+    },
+    "llm_new": [
+      "baseboard"
+    ],
+    "union": {
+      "n": 10,
+      "cov": 0.5047916666666666,
+      "obj": 7
+    },
+    "union_vocab": 53
+  }
+]

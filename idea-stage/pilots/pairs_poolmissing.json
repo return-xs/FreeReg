@@ -1,0 +1,114 @@
+[
+  {
+    "ds": "3dmatch",
+    "scene": "sun3d-home_at-home_at_scan1_2013_jan_1",
+    "q": "20",
+    "d": "43",
+    "overlap": 0.0
+  },
+  {
+    "ds": "3dmatch",
+    "scene": "sun3d-home_md-home_md_scan9_2012_sep_30",
+    "q": "33",
+    "d": "36",
+    "overlap": 0.0
+  },
+  {
+    "ds": "3dmatch",
+    "scene": "7-scenes-redkitchen",
+    "q": "25",
+    "d": "54",
+    "overlap": 0.0
+  },
+  {
+    "ds": "3dmatch",
+    "scene": "sun3d-home_md-home_md_scan9_2012_sep_30",
+    "q": "17",
+    "d": "56",
+    "overlap": 0.0
+  },
+  {
+    "ds": "3dmatch",
+    "scene": "sun3d-home_md-home_md_scan9_2012_sep_30",
+    "q": "30",
+    "d": "50",
+    "overlap": 0.0
+  },
+  {
+    "ds": "3dmatch",
+    "scene": "sun3d-home_at-home_at_scan1_2013_jan_1",
+    "q": "21",
+    "d": "43",
+    "overlap": 0.0
+  },
+  {
+    "ds": "3dmatch",
+    "scene": "sun3d-home_at-home_at_scan1_2013_jan_1",
+    "q": "22",
+    "d": "44",
+    "overlap": 0.0
+  },
+  {
+    "ds": "3dmatch",
+    "scene": "7-scenes-redkitchen",
+    "q": "16",
+    "d": "35",
+    "overlap": 0.0
+  },
+  {
+    "ds": "scannet",
+    "scene": "scene0262_01",
+    "q": "2",
+    "d": "12",
+    "overlap": 0.0
+  },
+  {
+    "ds": "scannet",
+    "scene": "scene0208_00",
+    "q": "16",
+    "d": "18",
+    "overlap": 0.0
+  },
+  {
+    "ds": "scannet",
+    "scene": "scene0334_02",
+    "q": "10",
+    "d": "12",
+    "overlap": 0.0
+  },
+  {
+    "ds": "scannet",
+    "scene": "scene0694_00",
+    "q": "1",
+    "d": "8",
+    "overlap": 0.0
+  },
+  {
+    "ds": "scannet",
+    "scene": "scene0457_01",
+    "q": "22",
+    "d": "26",
+    "overlap": 0.0
+  },
+  {
+    "ds": "scannet",
+    "scene": "scene0575_02",
+    "q": "3",
+    "d": "11",
+    "overlap": 0.0
+  },
+  {
+    "ds": "scannet",
+    "scene": "scene0493_01",
+    "q": "16",
+    "d": "17",
+    "overlap": 0.0
+  },
+  {
+    "ds": "scannet",
+    "scene": "scene0493_01",
+    "q": "21",
+    "d": "24",
+    "overlap": 0.0
+  }
+]

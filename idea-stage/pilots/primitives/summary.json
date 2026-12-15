@@ -1,0 +1,86 @@
+[
+  {
+    "ds": "sun3d_gen",
+    "scene": "mit_76_studyroom",
+    "image": "color_295.png",
+    "cloud": "cloud_305.npy",
+    "npts": 13628,
+    "nplanes": 10,
+    "nlines": 35,
+    "npoints": 42,
+    "image_out": "idea-stage/pilots/primitives/sun3d_gen_mit_76_studyroom_color_295_primitives.png",
+    "cloud_out": "idea-stage/pilots/primitives/sun3d_gen_mit_76_studyroom_color_295_cloud.png"
+  },
+  {
+    "ds": "sun3d_gen",
+    "scene": "hotel_umd",
+    "image": "color_435.png",
+    "cloud": "cloud_472.npy",
+    "npts": 4337,
+    "nplanes": 5,
+    "nlines": 8,
+    "npoints": 1,
+    "image_out": "idea-stage/pilots/primitives/sun3d_gen_hotel_umd_color_435_primitives.png",
+    "cloud_out": "idea-stage/pilots/primitives/sun3d_gen_hotel_umd_color_435_cloud.png"
+  },
+  {
+    "ds": "sun3d_gen",
+    "scene": "brown_cogsci_1",
+    "image": "color_264.png",
+    "cloud": "cloud_265.npy",
+    "npts": 29321,
+    "nplanes": 10,
+    "nlines": 39,
+    "npoints": 43,
+    "image_out": "idea-stage/pilots/primitives/sun3d_gen_brown_cogsci_1_color_264_primitives.png",
+    "cloud_out": "idea-stage/pilots/primitives/sun3d_gen_brown_cogsci_1_color_264_cloud.png"
+  },
+  {
+    "ds": "sun3d_gen",
+    "scene": "brown_cs_2",
+    "image": "color_395.png",
+    "cloud": "cloud_396.npy",
+    "npts": 60717,
+    "nplanes": 10,
+    "nlines": 37,
+    "npoints": 54,
+    "image_out": "idea-stage/pilots/primitives/sun3d_gen_brown_cs_2_color_395_primitives.png",
+    "cloud_out": "idea-stage/pilots/primitives/sun3d_gen_brown_cs_2_color_395_cloud.png"
+  },
+  {
+    "ds": "sun3d_gen",
+    "scene": "hotel_umd",
+    "image": "color_409.png",
+    "cloud": "cloud_410.npy",
+    "npts": 5508,
+    "nplanes": 5,
+    "nlines": 9,
+    "npoints": 5,
+    "image_out": "idea-stage/pilots/primitives/sun3d_gen_hotel_umd_color_409_primitives.png",
+    "cloud_out": "idea-stage/pilots/primitives/sun3d_gen_hotel_umd_color_409_cloud.png"
+  },
+  {
+    "ds": "scannet_gen",
+    "scene": "scene0457_01",
+    "image": "color_023.png",
+    "cloud": "cloud_025.npy",
+    "npts": 12031,
+    "nplanes": 7,
+    "nlines": 20,
+    "npoints": 20,
+    "image_out": "idea-stage/pilots/primitives/scannet_gen_scene0457_01_color_023_primitives.png",
+    "cloud_out": "idea-stage/pilots/primitives/scannet_gen_scene0457_01_color_023_cloud.png"
+  },
+  {
+    "ds": "scannet_gen",
+    "scene": "scene0457_01",
+    "image": "color_022.png",
+    "cloud": "cloud_023.npy",
+    "npts": 14592,
+    "nplanes": 10,
+    "nlines": 38,
+    "npoints": 55,
+    "image_out": "idea-stage/pilots/primitives/scannet_gen_scene0457_01_color_022_primitives.png",
+    "cloud_out": "idea-stage/pilots/primitives/scannet_gen_scene0457_01_color_022_cloud.png"
+  }
+]

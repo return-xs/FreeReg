@@ -1,0 +1,988 @@
+[
+  {
+    "pair": "pair_00173341d8e99c58917f79f7",
+    "scene": "redkitchen",
+    "positive": true,
+    "n_clusters": 11,
+    "n_clusters_ge4": 0,
+    "total_detected_vertices": 4,
+    "top": [
+      {
+        "cluster": 10,
+        "npts": 247,
+        "visible": 191,
+        "bbox_corners_in": 4,
+        "corners_detected": 0,
+        "bbox_extent": [
+          0.2045573421701164,
+          0.5438189694483658,
+          0.145495426510303
+        ]
+      },
+      {
+        "cluster": 11,
+        "npts": 172,
+        "visible": 172,
+        "bbox_corners_in": 8,
+        "corners_detected": 0,
+        "bbox_extent": [
+          0.20146735268976612,
+          0.31908418576473124,
+          0.23353275669337292
+        ]
+      },
+      {
+        "cluster": 0,
+        "npts": 181,
+        "visible": 170,
+        "bbox_corners_in": 6,
+        "corners_detected": 0,
+        "bbox_extent": [
+          0.33919667304760054,
+          0.21873795255096662,
+          0.19907748758610722
+        ]
+      },
+      {
+        "cluster": 7,
+        "npts": 170,
+        "visible": 170,
+        "bbox_corners_in": 8,
+        "corners_detected": 1,
+        "bbox_extent": [
+          0.43888163963724147,
+          0.15986019651861588,
+          0.19336788182452014
+        ]
+      },
+      {
+        "cluster": 1,
+        "npts": 118,
+        "visible": 118,
+        "bbox_corners_in": 8,
+        "corners_detected": 0,
+        "bbox_extent": [
+          0.1651799415920888,
+          0.15035954778863925,
+          0.26965038096628824
+        ]
+      },
+      {
+        "cluster": 9,
+        "npts": 277,
+        "visible": 109,
+        "bbox_corners_in": 2,
+        "corners_detected": 1,
+        "bbox_extent": [
+          0.48073987185962463,
+          0.37873475443425214,
+          0.1739681964617681
+        ]
+      },
+      {
+        "cluster": 20,
+        "npts": 107,
+        "visible": 107,
+        "bbox_corners_in": 8,
+        "corners_detected": 0,
+        "bbox_extent": [
+          0.22640260535683226,
+          0.16278188854884013,
+          0.13249281125101176
+        ]
+      },
+      {
+        "cluster": 14,
+        "npts": 85,
+        "visible": 85,
+        "bbox_corners_in": 8,
+        "corners_detected": 1,
+        "bbox_extent": [
+          0.17052844307083626,
+          0.12866237060242852,
+          0.1391765964734586
+        ]
+      }
+    ]
+  },
+  {
+    "pair": "pair_001a2da673f0c26e01123091",
+    "scene": "fire",
+    "positive": true,
+    "n_clusters": 10,
+    "n_clusters_ge4": 0,
+    "total_detected_vertices": 7,
+    "top": [
+      {
+        "cluster": 1,
+        "npts": 394,
+        "visible": 394,
+        "bbox_corners_in": 7,
+        "corners_detected": 0,
+        "bbox_extent": [
+          0.2987981312309675,
+          0.5185811425214504,
+          0.4078922454337164
+        ]
+      },
+      {
+        "cluster": 0,
+        "npts": 300,
+        "visible": 300,
+        "bbox_corners_in": 7,
+        "corners_detected": 0,
+        "bbox_extent": [
+          0.28977400113216056,
+          0.3915562900397161,
+          0.37788237373499367
+        ]
+      },
+      {
+        "cluster": 2,
+        "npts": 228,
+        "visible": 228,
+        "bbox_corners_in": 8,
+        "corners_detected": 0,
+        "bbox_extent": [
+          0.27285092414284773,
+          0.3534365676054736,
+          0.24301175169003741
+        ]
+      },
+      {
+        "cluster": 5,
+        "npts": 125,
+        "visible": 125,
+        "bbox_corners_in": 8,
+        "corners_detected": 0,
+        "bbox_extent": [
+          0.18981222246629992,
+          0.19199057838131886,
+          0.15486339843743036
+        ]
+      },
+      {
+        "cluster": 17,
+        "npts": 67,
+        "visible": 67,
+        "bbox_corners_in": 8,
+        "corners_detected": 2,
+        "bbox_extent": [
+          0.14455957646289685,
+          0.10770765785955018,
+          0.16180994764297152
+        ]
+      },
+      {
+        "cluster": 21,
+        "npts": 64,
+        "visible": 64,
+        "bbox_corners_in": 8,
+        "corners_detected": 3,
+        "bbox_extent": [
+          0.14095260389755748,
+          0.15580352832117023,
+          0.09604843800748952
+        ]
+      },
+      {
+        "cluster": 7,
+        "npts": 62,
+        "visible": 62,
+        "bbox_corners_in": 8,
+        "corners_detected": 0,
+        "bbox_extent": [
+          0.20736862890483374,
+          0.12292089754774776,
+          0.07594869020906603
+        ]
+      },
+      {
+        "cluster": 15,
+        "npts": 57,
+        "visible": 57,
+        "bbox_corners_in": 8,
+        "corners_detected": 2,
+        "bbox_extent": [
+          0.10904610152279721,
+          0.12857100382599707,
+          0.11489086374215884
+        ]
+      }
+    ]
+  },
+  {
+    "pair": "pair_001d2d4b08d8a54b611b882e",
+    "scene": "chess",
+    "positive": true,
+    "n_clusters": 40,
+    "n_clusters_ge4": 1,
+    "total_detected_vertices": 34,
+    "top": [
+      {
+        "cluster": 1,
+        "npts": 2251,
+        "visible": 2251,
+        "bbox_corners_in": 8,
+        "corners_detected": 0,
+        "bbox_extent": [
+          0.7559999999999998,
+          1.1467633838424776,
+          1.2070511375567325
+        ]
+      },
+      {
+        "cluster": 4,
+        "npts": 1061,
+        "visible": 857,
+        "bbox_corners_in": 4,
+        "corners_detected": 1,
+        "bbox_extent": [
+          0.7953380738584079,
+          0.7526669490928436,
+          0.4451557265129611
+        ]
+      },
+      {
+        "cluster": 3,
+        "npts": 492,
+        "visible": 492,
+        "bbox_corners_in": 8,
+        "corners_detected": 0,
+        "bbox_extent": [
+          0.24274490042392394,
+          0.3155932426214936,
+          0.2952679540540064
+        ]
+      },
+      {
+        "cluster": 10,
+        "npts": 484,
+        "visible": 484,
+        "bbox_corners_in": 8,
+        "corners_detected": 0,
+        "bbox_extent": [
+          0.3668422995307229,
+          0.4511329585883249,
+          0.6005118499694642
+        ]
+      },
+      {
+        "cluster": 24,
+        "npts": 461,
+        "visible": 461,
+        "bbox_corners_in": 8,
+        "corners_detected": 1,
+        "bbox_extent": [
+          0.32359480614372393,
+          0.5158922549196452,
+          0.6595588021427141
+        ]
+      },
+      {
+        "cluster": 5,
+        "npts": 393,
+        "visible": 393,
+        "bbox_corners_in": 8,
+        "corners_detected": 1,
+        "bbox_extent": [
+          0.33530100468304436,
+          0.4140534165900398,
+          0.8189752898416072
+        ]
+      },
+      {
+        "cluster": 34,
+        "npts": 228,
+        "visible": 228,
+        "bbox_corners_in": 8,
+        "corners_detected": 1,
+        "bbox_extent": [
+          0.5280252860019372,
+          0.11794519647572645,
+          0.1597979776220213
+        ]
+      },
+      {
+        "cluster": 15,
+        "npts": 205,
+        "visible": 205,
+        "bbox_corners_in": 8,
+        "corners_detected": 3,
+        "bbox_extent": [
+          0.41300000000000003,
+          0.1369295087984909,
+          0.17807338192585975
+        ]
+      }
+    ]
+  },
+  {
+    "pair": "pair_0058dc83656ae8fcb9f49c37",
+    "scene": "stairs",
+    "positive": true,
+    "n_clusters": 14,
+    "n_clusters_ge4": 0,
+    "total_detected_vertices": 9,
+    "top": [
+      {
+        "cluster": 0,
+        "npts": 1909,
+        "visible": 1909,
+        "bbox_corners_in": 8,
+        "corners_detected": 0,
+        "bbox_extent": [
+          1.6584167367398883,
+          0.31460551387444524,
+          0.344929559060974
+        ]
+      },
+      {
+        "cluster": 3,
+        "npts": 506,
+        "visible": 506,
+        "bbox_corners_in": 8,
+        "corners_detected": 1,
+        "bbox_extent": [
+          0.25169188366075645,
+          0.7175882122217533,
+          0.36424426531287923
+        ]
+      },
+      {
+        "cluster": 2,
+        "npts": 410,
+        "visible": 410,
+        "bbox_corners_in": 8,
+        "corners_detected": 2,
+        "bbox_extent": [
+          0.2522128263170574,
+          0.7455493315454791,
+          0.35173943570874444
+        ]
+      },
+      {
+        "cluster": 17,
+        "npts": 153,
+        "visible": 153,
+        "bbox_corners_in": 8,
+        "corners_detected": 0,
+        "bbox_extent": [
+          0.045486510523807644,
+          0.16725690477267102,
+          0.38114120675500374
+        ]
+      },
+      {
+        "cluster": 4,
+        "npts": 148,
+        "visible": 148,
+        "bbox_corners_in": 8,
+        "corners_detected": 0,
+        "bbox_extent": [
+          0.42621620795958903,
+          0.09827763024372838,
+          0.1161494817653943
+        ]
+      },
+      {
+        "cluster": 6,
+        "npts": 125,
+        "visible": 125,
+        "bbox_corners_in": 8,
+        "corners_detected": 1,
+        "bbox_extent": [
+          0.07199999999999995,
+          0.16553351560195173,
+          0.37418248243024754
+        ]
+      },
+      {
+        "cluster": 7,
+        "npts": 110,
+        "visible": 110,
+        "bbox_corners_in": 8,
+        "corners_detected": 0,
+        "bbox_extent": [
+          0.04854531648021276,
+          0.2295168919069922,
+          0.2559595115001789
+        ]
+      },
+      {
+        "cluster": 12,
+        "npts": 103,
+        "visible": 103,
+        "bbox_corners_in": 8,
+        "corners_detected": 1,
+        "bbox_extent": [
+          0.059404568046599104,
+          0.16807557379546423,
+          0.2812526410431828
+        ]
+      }
+    ]
+  },
+  {
+    "pair": "pair_00d01ae9b9969b597860dbb1",
+    "scene": "office",
+    "positive": true,
+    "n_clusters": 30,
+    "n_clusters_ge4": 0,
+    "total_detected_vertices": 6,
+    "top": [
+      {
+        "cluster": 3,
+        "npts": 523,
+        "visible": 523,
+        "bbox_corners_in": 8,
+        "corners_detected": 1,
+        "bbox_extent": [
+          0.24618528413656526,
+          0.6641875591552182,
+          0.37383871084587605
+        ]
+      },
+      {
+        "cluster": 7,
+        "npts": 405,
+        "visible": 325,
+        "bbox_corners_in": 4,
+        "corners_detected": 0,
+        "bbox_extent": [
+          0.7698974477250198,
+          0.37756905532634355,
+          0.17772409785188326
+        ]
+      },
+      {
+        "cluster": 15,
+        "npts": 312,
+        "visible": 312,
+        "bbox_corners_in": 8,
+        "corners_detected": 0,
+        "bbox_extent": [
+          0.4078514065879738,
+          0.34447312344772896,
+          0.18558384526045257
+        ]
+      },
+      {
+        "cluster": 1,
+        "npts": 288,
+        "visible": 283,
+        "bbox_corners_in": 7,
+        "corners_detected": 0,
+        "bbox_extent": [
+          0.18428670390887536,
+          0.4306627734982954,
+          0.24425328362265697
+        ]
+      },
+      {
+        "cluster": 20,
+        "npts": 279,
+        "visible": 279,
+        "bbox_corners_in": 8,
+        "corners_detected": 0,
+        "bbox_extent": [
+          0.23401551381457464,
+          0.35963185187526236,
+          0.22428421781357155
+        ]
+      },
+      {
+        "cluster": 4,
+        "npts": 223,
+        "visible": 223,
+        "bbox_corners_in": 8,
+        "corners_detected": 0,
+        "bbox_extent": [
+          0.6782147236090895,
+          0.19368502819991495,
+          0.12849894390947725
+        ]
+      },
+      {
+        "cluster": 23,
+        "npts": 196,
+        "visible": 196,
+        "bbox_corners_in": 8,
+        "corners_detected": 0,
+        "bbox_extent": [
+          0.14929043044911294,
+          0.3409331088102232,
+          0.2802034261500066
+        ]
+      },
+      {
+        "cluster": 25,
+        "npts": 181,
+        "visible": 181,
+        "bbox_corners_in": 8,
+        "corners_detected": 0,
+        "bbox_extent": [
+          0.25302113975991175,
+          0.2656342459309412,
+          0.2262511853773126
+        ]
+      }
+    ]
+  },
+  {
+    "pair": "pair_01339e561dd233203cbf9551",
+    "scene": "pumpkin",
+    "positive": true,
+    "n_clusters": 11,
+    "n_clusters_ge4": 0,
+    "total_detected_vertices": 6,
+    "top": [
+      {
+        "cluster": 5,
+        "npts": 437,
+        "visible": 437,
+        "bbox_corners_in": 8,
+        "corners_detected": 1,
+        "bbox_extent": [
+          0.6320641324224874,
+          0.3004113793930053,
+          0.31645861488714844
+        ]
+      },
+      {
+        "cluster": 7,
+        "npts": 213,
+        "visible": 213,
+        "bbox_corners_in": 8,
+        "corners_detected": 1,
+        "bbox_extent": [
+          0.36371983117641693,
+          0.2145969592335542,
+          0.21948432439301868
+        ]
+      },
+      {
+        "cluster": 6,
+        "npts": 119,
+        "visible": 119,
+        "bbox_corners_in": 8,
+        "corners_detected": 0,
+        "bbox_extent": [
+          0.2984656406686748,
+          0.08533941615007756,
+          0.1637622846203861
+        ]
+      },
+      {
+        "cluster": 13,
+        "npts": 94,
+        "visible": 94,
+        "bbox_corners_in": 8,
+        "corners_detected": 1,
+        "bbox_extent": [
+          0.08080192512529105,
+          0.24999346452319698,
+          0.15255185541238747
+        ]
+      },
+      {
+        "cluster": 17,
+        "npts": 87,
+        "visible": 87,
+        "bbox_corners_in": 8,
+        "corners_detected": 0,
+        "bbox_extent": [
+          0.25279662813207504,
+          0.13310561966860546,
+          0.10624844868294825
+        ]
+      },
+      {
+        "cluster": 10,
+        "npts": 75,
+        "visible": 75,
+        "bbox_corners_in": 8,
+        "corners_detected": 1,
+        "bbox_extent": [
+          0.22595397609581452,
+          0.1284767571784407,
+          0.09749517097243432
+        ]
+      },
+      {
+        "cluster": 8,
+        "npts": 73,
+        "visible": 73,
+        "bbox_corners_in": 8,
+        "corners_detected": 0,
+        "bbox_extent": [
+          0.09000316950725806,
+          0.18288742194803537,
+          0.1539899860971019
+        ]
+      },
+      {
+        "cluster": 18,
+        "npts": 61,
+        "visible": 61,
+        "bbox_corners_in": 8,
+        "corners_detected": 1,
+        "bbox_extent": [
+          0.1485212852893042,
+          0.09358734125346241,
+          0.1207007118745329
+        ]
+      }
+    ]
+  },
+  {
+    "pair": "pair_0fe9760e02845d3b32087ccc",
+    "scene": "heads",
+    "positive": true,
+    "n_clusters": 3,
+    "n_clusters_ge4": 1,
+    "total_detected_vertices": 4,
+    "top": [
+      {
+        "cluster": 0,
+        "npts": 97,
+        "visible": 97,
+        "bbox_corners_in": 8,
+        "corners_detected": 4,
+        "bbox_extent": [
+          0.19987946507713378,
+          0.12094881139779166,
+          0.18373383242486496
+        ]
+      },
+      {
+        "cluster": 1,
+        "npts": 64,
+        "visible": 64,
+        "bbox_corners_in": 8,
+        "corners_detected": 0,
+        "bbox_extent": [
+          0.18910187875131682,
+          0.10370833218437789,
+          0.11879379466206563
+        ]
+      },
+      {
+        "cluster": 2,
+        "npts": 56,
+        "visible": 56,
+        "bbox_corners_in": 8,
+        "corners_detected": 0,
+        "bbox_extent": [
+          0.1296932252757543,
+          0.15085726310332923,
+          0.10394963518308997
+        ]
+      }
+    ]
+  },
+  {
+    "pair": "",
+    "scene": "heads",
+    "positive": false,
+    "n_clusters": 1,
+    "n_clusters_ge4": 0,
+    "total_detected_vertices": 0,
+    "top": [
+      {
+        "cluster": 0,
+        "npts": 90,
+        "visible": 52,
+        "bbox_corners_in": 6,
+        "corners_detected": 0,
+        "bbox_extent": [
+          0.17699999999999994,
+          0.12319917962730723,
+          0.1825129859706598
+        ]
+      }
+    ]
+  },
+  {
+    "pair": "",
+    "scene": "stairs",
+    "positive": false,
+    "n_clusters": 11,
+    "n_clusters_ge4": 0,
+    "total_detected_vertices": 0,
+    "top": [
+      {
+        "cluster": 0,
+        "npts": 1909,
+        "visible": 1909,
+        "bbox_corners_in": 8,
+        "corners_detected": 0,
+        "bbox_extent": [
+          1.6584167367398883,
+          0.31460551387444524,
+          0.344929559060974
+        ]
+      },
+      {
+        "cluster": 3,
+        "npts": 506,
+        "visible": 506,
+        "bbox_corners_in": 8,
+        "corners_detected": 0,
+        "bbox_extent": [
+          0.25169188366075645,
+          0.7175882122217533,
+          0.36424426531287923
+        ]
+      },
+      {
+        "cluster": 17,
+        "npts": 153,
+        "visible": 153,
+        "bbox_corners_in": 8,
+        "corners_detected": 0,
+        "bbox_extent": [
+          0.045486510523807644,
+          0.16725690477267102,
+          0.38114120675500374
+        ]
+      },
+      {
+        "cluster": 4,
+        "npts": 148,
+        "visible": 148,
+        "bbox_corners_in": 8,
+        "corners_detected": 0,
+        "bbox_extent": [
+          0.42621620795958903,
+          0.09827763024372838,
+          0.1161494817653943
+        ]
+      },
+      {
+        "cluster": 6,
+        "npts": 125,
+        "visible": 125,
+        "bbox_corners_in": 6,
+        "corners_detected": 0,
+        "bbox_extent": [
+          0.07199999999999995,
+          0.16553351560195173,
+          0.37418248243024754
+        ]
+      },
+      {
+        "cluster": 2,
+        "npts": 410,
+        "visible": 118,
+        "bbox_corners_in": 3,
+        "corners_detected": 0,
+        "bbox_extent": [
+          0.2522128263170574,
+          0.7455493315454791,
+          0.35173943570874444
+        ]
+      },
+      {
+        "cluster": 7,
+        "npts": 110,
+        "visible": 110,
+        "bbox_corners_in": 8,
+        "corners_detected": 0,
+        "bbox_extent": [
+          0.04854531648021276,
+          0.2295168919069922,
+          0.2559595115001789
+        ]
+      },
+      {
+        "cluster": 1,
+        "npts": 87,
+        "visible": 87,
+        "bbox_corners_in": 8,
+        "corners_detected": 0,
+        "bbox_extent": [
+          0.1289748194031246,
+          0.10771791839817461,
+          0.18201451941537572
+        ]
+      }
+    ]
+  },
+  {
+    "pair": "",
+    "scene": "pumpkin",
+    "positive": false,
+    "n_clusters": 21,
+    "n_clusters_ge4": 2,
+    "total_detected_vertices": 19,
+    "top": [
+      {
+        "cluster": 1,
+        "npts": 367,
+        "visible": 367,
+        "bbox_corners_in": 8,
+        "corners_detected": 0,
+        "bbox_extent": [
+          0.41768273262749833,
+          0.5820000000000001,
+          0.14086964951327374
+        ]
+      },
+      {
+        "cluster": 5,
+        "npts": 270,
+        "visible": 264,
+        "bbox_corners_in": 6,
+        "corners_detected": 1,
+        "bbox_extent": [
+          0.30213482810047176,
+          0.2556638148132323,
+          0.38138683991132005
+        ]
+      },
+      {
+        "cluster": 6,
+        "npts": 238,
+        "visible": 238,
+        "bbox_corners_in": 5,
+        "corners_detected": 1,
+        "bbox_extent": [
+          0.16927162391975548,
+          0.511363945172082,
+          0.1690446724109549
+        ]
+      },
+      {
+        "cluster": 13,
+        "npts": 230,
+        "visible": 227,
+        "bbox_corners_in": 6,
+        "corners_detected": 2,
+        "bbox_extent": [
+          0.29958299561700524,
+          0.41242104721352646,
+          0.13601601808293484
+        ]
+      },
+      {
+        "cluster": 9,
+        "npts": 169,
+        "visible": 169,
+        "bbox_corners_in": 8,
+        "corners_detected": 4,
+        "bbox_extent": [
+          0.26302703922000825,
+          0.13066649138857,
+          0.2596467876040025
+        ]
+      },
+      {
+        "cluster": 12,
+        "npts": 119,
+        "visible": 119,
+        "bbox_corners_in": 8,
+        "corners_detected": 1,
+        "bbox_extent": [
+          0.24895016874298803,
+          0.1949492869484437,
+          0.12741985493326569
+        ]
+      },
+      {
+        "cluster": 28,
+        "npts": 102,
+        "visible": 102,
+        "bbox_corners_in": 8,
+        "corners_detected": 0,
+        "bbox_extent": [
+          0.17784119001999515,
+          0.25755167791150835,
+          0.1211380445631498
+        ]
+      },
+      {
+        "cluster": 8,
+        "npts": 107,
+        "visible": 100,
+        "bbox_corners_in": 6,
+        "corners_detected": 1,
+        "bbox_extent": [
+          0.15899999999999992,
+          0.3223806928861215,
+          0.08601228109318804
+        ]
+      }
+    ]
+  },
+  {
+    "pair": "",
+    "scene": "fire",
+    "positive": false,
+    "n_clusters": 5,
+    "n_clusters_ge4": 0,
+    "total_detected_vertices": 1,
+    "top": [
+      {
+        "cluster": 3,
+        "npts": 224,
+        "visible": 189,
+        "bbox_corners_in": 6,
+        "corners_detected": 0,
+        "bbox_extent": [
+          0.2897176274904522,
+          0.31457408220664584,
+          0.3395446844241352
+        ]
+      },
+      {
+        "cluster": 5,
+        "npts": 80,
+        "visible": 80,
+        "bbox_corners_in": 8,
+        "corners_detected": 0,
+        "bbox_extent": [
+          0.18541225222412577,
+          0.14183766969200123,
+          0.14573504852443508
+        ]
+      },
+      {
+        "cluster": 9,
+        "npts": 74,
+        "visible": 74,
+        "bbox_corners_in": 8,
+        "corners_detected": 0,
+        "bbox_extent": [
+          0.19542402118548907,
+          0.16682409977404764,
+          0.11652419901782896
+        ]
+      },
+      {
+        "cluster": 18,
+        "npts": 51,
+        "visible": 51,
+        "bbox_corners_in": 8,
+        "corners_detected": 1,
+        "bbox_extent": [
+          0.10804696015502863,
+          0.12299793771597417,
+          0.11035334933856444
+        ]
+      },
+      {
+        "cluster": 2,
+        "npts": 50,
+        "visible": 50,
+        "bbox_corners_in": 8,
+        "corners_detected": 0,
+        "bbox_extent": [
+          0.09371942946841677,
+          0.13895986188011294,
+          0.12916146892160607
+        ]
+      }
+    ]
+  }
+]

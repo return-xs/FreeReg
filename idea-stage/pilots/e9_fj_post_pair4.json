@@ -1,0 +1,128 @@
+[
+  {
+    "view": "gt",
+    "cfg": "A",
+    "nmatch": 14,
+    "inliers": 10,
+    "rre": 74.55269583778214,
+    "rte": 1.9618246845167713,
+    "rte_t": 1.940298853687609
+  },
+  {
+    "view": "gt",
+    "cfg": "A+F",
+    "nmatch": 3,
+    "inliers": 0,
+    "fail": "match"
+  },
+  {
+    "view": "gt",
+    "cfg": "A+J",
+    "nmatch": 1,
+    "inliers": 0,
+    "fail": "match"
+  },
+  {
+    "view": "gt",
+    "cfg": "A+F+J",
+    "nmatch": 1,
+    "inliers": 0,
+    "fail": "match"
+  },
+  {
+    "view": "rotx5",
+    "cfg": "A",
+    "nmatch": 20,
+    "inliers": 13,
+    "rre": 26.07707526095475,
+    "rte": 0.8149877676167399,
+    "rte_t": 0.802043902341184
+  },
+  {
+    "view": "rotx5",
+    "cfg": "A+F",
+    "nmatch": 5,
+    "inliers": 0,
+    "fail": "match"
+  },
+  {
+    "view": "rotx5",
+    "cfg": "A+J",
+    "nmatch": 4,
+    "inliers": 0,
+    "fail": "match"
+  },
+  {
+    "view": "rotx5",
+    "cfg": "A+F+J",
+    "nmatch": 4,
+    "inliers": 0,
+    "fail": "match"
+  },
+  {
+    "view": "roty5",
+    "cfg": "A",
+    "nmatch": 13,
+    "inliers": 11,
+    "rre": 21.358967355534553,
+    "rte": 0.6634672605579927,
+    "rte_t": 0.6580441636570038
+  },
+  {
+    "view": "roty5",
+    "cfg": "A+F",
+    "nmatch": 6,
+    "inliers": 5,
+    "rre": 19.810793599398142,
+    "rte": 0.6250442673447412,
+    "rte_t": 0.6209943348987875
+  },
+  {
+    "view": "roty5",
+    "cfg": "A+J",
+    "nmatch": 6,
+    "inliers": 5,
+    "rre": 19.810793599398142,
+    "rte": 0.6250442673447412,
+    "rte_t": 0.6209943348987875
+  },
+  {
+    "view": "roty5",
+    "cfg": "A+F+J",
+    "nmatch": 6,
+    "inliers": 5,
+    "rre": 19.810793599398142,
+    "rte": 0.6250442673447412,
+    "rte_t": 0.6209943348987875
+  },
+  {
+    "view": "t0_0.1",
+    "cfg": "A",
+    "nmatch": 7,
+    "inliers": 6,
+    "rre": 25.092107283215885,
+    "rte": 0.7811359004170991,
+    "rte_t": 0.7696152502410241
+  },
+  {
+    "view": "t0_0.1",
+    "cfg": "A+F",
+    "nmatch": 2,
+    "inliers": 0,
+    "fail": "match"
+  },
+  {
+    "view": "t0_0.1",
+    "cfg": "A+J",
+    "nmatch": 2,
+    "inliers": 0,
+    "fail": "match"
+  },
+  {
+    "view": "t0_0.1",
+    "cfg": "A+F+J",
+    "nmatch": 2,
+    "inliers": 0,
+    "fail": "match"
+  }
+]

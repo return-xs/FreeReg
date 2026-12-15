@@ -1,0 +1,37 @@
+{
+  "n_planes": 48,
+  "none": {
+    "arm1": {
+      "auc_all": 1.0,
+      "auc_hard": 1.0
+    },
+    "arm2": {
+      "auc_all": 1.0,
+      "auc_hard": 1.0
+    },
+    "delta_hard": {
+      "mean": 0.0,
+      "ci": [
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "both": {
+    "arm1": {
+      "auc_all": 0.908,
+      "auc_hard": 0.8799
+    },
+    "arm2": {
+      "auc_all": 0.8738,
+      "auc_hard": 0.8359
+    },
+    "delta_hard": {
+      "mean": -0.0444,
+      "ci": [
+        -0.062,
+        -0.0278
+      ]
+    }
+  }
+}

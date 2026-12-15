@@ -1,0 +1,81 @@
+[
+  {
+    "pair": 0,
+    "ok": true,
+    "n_img": 2,
+    "n_cld": 2,
+    "cands": 128,
+    "reproj": 9.2,
+    "rre": 175.15,
+    "rte": 1.278,
+    "rce": 2.243,
+    "t_img": 4.04,
+    "t_cld": 0.37,
+    "t": 4.69,
+    "pass_": false,
+    "assign": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        1
+      ]
+    ]
+  },
+  {
+    "pair": 1,
+    "ok": false,
+    "n_img": 1,
+    "n_cld": 0,
+    "t_img": 4.58,
+    "t_cld": 0.26,
+    "t": 4.93
+  },
+  {
+    "pair": 2,
+    "ok": false,
+    "n_img": 0,
+    "n_cld": 0,
+    "t_img": 5.22,
+    "t_cld": 0.83,
+    "t": 6.6
+  },
+  {
+    "pair": 3,
+    "ok": false,
+    "n_img": 0,
+    "n_cld": 1,
+    "t_img": 4.34,
+    "t_cld": 0.44,
+    "t": 5.38
+  },
+  {
+    "pair": 4,
+    "ok": false,
+    "n_img": 1,
+    "n_cld": 0,
+    "t_img": 3.17,
+    "t_cld": 0.15,
+    "t": 3.46
+  },
+  {
+    "pair": 5,
+    "ok": false,
+    "n_img": 0,
+    "n_cld": 0,
+    "t_img": 3.47,
+    "t_cld": 0.17,
+    "t": 3.77
+  },
+  {
+    "pair": 6,
+    "ok": false,
+    "n_img": 0,
+    "n_cld": 0,
+    "t_img": 3.0,
+    "t_cld": 0.17,
+    "t": 3.55
+  }
+]

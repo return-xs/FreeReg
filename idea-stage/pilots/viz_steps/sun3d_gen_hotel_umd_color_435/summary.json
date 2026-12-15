@@ -1,0 +1,39 @@
+{
+  "tag": "sun3d_gen_hotel_umd_color_435",
+  "n_instances": 5,
+  "instances": [
+    {
+      "cls": "wall",
+      "score": 0.91015625,
+      "pixels": 69045
+    },
+    {
+      "cls": "wall",
+      "score": 0.9140625,
+      "pixels": 66191
+    },
+    {
+      "cls": "wall",
+      "score": 0.91796875,
+      "pixels": 35837
+    },
+    {
+      "cls": "towel",
+      "score": 0.80859375,
+      "pixels": 4856
+    },
+    {
+      "cls": "towel",
+      "score": 0.91015625,
+      "pixels": 4812
+    }
+  ],
+  "n_lifted": 5,
+  "n_object_anchors": 27,
+  "n_contact": 0,
+  "n_contacts": 3,
+  "n_junctions": 0,
+  "n_contact_vertices": 12,
+  "n_struct_3d": 4,
+  "dir": "idea-stage/pilots/viz_steps/sun3d_gen_hotel_umd_color_435"
+}

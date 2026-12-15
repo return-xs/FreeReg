@@ -1,0 +1,14 @@
+{
+  "prior": [
+    0.399,
+    0.447
+  ],
+  "right": {
+    "n_clean": 699,
+    "fit": null
+  },
+  "left": {
+    "n_clean": 1294,
+    "fit": null
+  }
+}

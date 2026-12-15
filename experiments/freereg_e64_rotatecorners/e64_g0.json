@@ -1,0 +1,234 @@
+[
+ {
+  "obj": "LB",
+  "arm": "A_raw",
+  "n_pts": 933,
+  "n_planes": 5,
+  "n_corners": 2,
+  "correct": 1,
+  "fp": 1,
+  "median_err": 0.08291737713460891,
+  "extension_only": 0,
+  "plane_inl": [
+   254,
+   229,
+   162,
+   106,
+   73
+  ],
+  "plane_rms": [
+   0.0087,
+   0.0066,
+   0.0082,
+   0.0072,
+   0.0062
+  ]
+ },
+ {
+  "obj": "LB",
+  "arm": "B_native",
+  "n_pts": 933,
+  "n_planes": 3,
+  "n_corners": 0,
+  "correct": 0,
+  "fp": 0,
+  "median_err": NaN,
+  "extension_only": 0,
+  "plane_inl": [
+   312,
+   230,
+   236
+  ],
+  "plane_rms": [
+   0.0113,
+   0.0103,
+   0.0129
+  ]
+ },
+ {
+  "obj": "LB",
+  "arm": "C_rotate",
+  "n_pts": 933,
+  "n_planes": 18,
+  "n_corners": 34,
+  "correct": 1,
+  "fp": 33,
+  "median_err": 0.15333015057514654,
+  "extension_only": 7,
+  "plane_inl": [
+   264,
+   216,
+   303,
+   97,
+   290,
+   90,
+   240,
+   186,
+   82,
+   88,
+   216,
+   57,
+   59,
+   52,
+   213,
+   146,
+   186,
+   67
+  ],
+  "plane_rms": [
+   0.0074,
+   0.0084,
+   0.0126,
+   0.0068,
+   0.0114,
+   0.0084,
+   0.0181,
+   0.0069,
+   0.0063,
+   0.0079,
+   0.0069,
+   0.0052,
+   0.0074,
+   0.0055,
+   0.0083,
+   0.0077,
+   0.007,
+   0.0057
+  ]
+ },
+ {
+  "obj": "LB",
+  "arm": "D_repeat",
+  "n_pts": 933,
+  "n_planes": 3,
+  "n_corners": 0,
+  "correct": 0,
+  "fp": 0,
+  "median_err": NaN,
+  "extension_only": 0,
+  "plane_inl": [
+   312,
+   230,
+   236
+  ],
+  "plane_rms": [
+   0.0113,
+   0.0103,
+   0.0129
+  ]
+ },
+ {
+  "obj": "RB",
+  "arm": "A_raw",
+  "n_pts": 764,
+  "n_planes": 4,
+  "n_corners": 0,
+  "correct": 0,
+  "fp": 0,
+  "median_err": NaN,
+  "extension_only": 0,
+  "plane_inl": [
+   225,
+   213,
+   171,
+   70
+  ],
+  "plane_rms": [
+   0.0066,
+   0.0068,
+   0.0064,
+   0.0072
+  ]
+ },
+ {
+  "obj": "RB",
+  "arm": "B_native",
+  "n_pts": 764,
+  "n_planes": 4,
+  "n_corners": 0,
+  "correct": 0,
+  "fp": 0,
+  "median_err": NaN,
+  "extension_only": 0,
+  "plane_inl": [
+   276,
+   247,
+   165,
+   52
+  ],
+  "plane_rms": [
+   0.0105,
+   0.0091,
+   0.0123,
+   0.0135
+  ]
+ },
+ {
+  "obj": "RB",
+  "arm": "C_rotate",
+  "n_pts": 764,
+  "n_planes": 15,
+  "n_corners": 0,
+  "correct": 0,
+  "fp": 0,
+  "median_err": NaN,
+  "extension_only": 0,
+  "plane_inl": [
+   224,
+   278,
+   209,
+   67,
+   56,
+   91,
+   53,
+   74,
+   235,
+   130,
+   124,
+   73,
+   54,
+   84,
+   51
+  ],
+  "plane_rms": [
+   0.0073,
+   0.0123,
+   0.0074,
+   0.0062,
+   0.0076,
+   0.0092,
+   0.0072,
+   0.007,
+   0.0072,
+   0.0073,
+   0.0068,
+   0.0079,
+   0.0066,
+   0.0077,
+   0.0072
+  ]
+ },
+ {
+  "obj": "RB",
+  "arm": "D_repeat",
+  "n_pts": 764,
+  "n_planes": 4,
+  "n_corners": 0,
+  "correct": 0,
+  "fp": 0,
+  "median_err": NaN,
+  "extension_only": 0,
+  "plane_inl": [
+   276,
+   247,
+   165,
+   52
+  ],
+  "plane_rms": [
+   0.0105,
+   0.0091,
+   0.0123,
+   0.0135
+  ]
+ }
+]

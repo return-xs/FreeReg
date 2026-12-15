@@ -1,0 +1,139 @@
+[
+  {
+    "view": "gt",
+    "cfg": "A",
+    "nmatch": 0,
+    "inliers": 0,
+    "fail": "match"
+  },
+  {
+    "view": "gt",
+    "cfg": "B",
+    "nmatch": 0,
+    "inliers": 0,
+    "fail": "match"
+  },
+  {
+    "view": "gt",
+    "cfg": "C",
+    "nmatch": 0,
+    "inliers": 0,
+    "fail": "few"
+  },
+  {
+    "view": "gt",
+    "cfg": "D",
+    "nmatch": 0,
+    "inliers": 0,
+    "fail": "match"
+  },
+  {
+    "view": "gt",
+    "cfg": "E",
+    "nmatch": 5,
+    "inliers": 0,
+    "fail": "match"
+  },
+  {
+    "view": "rotx5",
+    "cfg": "A",
+    "nmatch": 1,
+    "inliers": 0,
+    "fail": "match"
+  },
+  {
+    "view": "rotx5",
+    "cfg": "B",
+    "nmatch": 0,
+    "inliers": 0,
+    "fail": "match"
+  },
+  {
+    "view": "rotx5",
+    "cfg": "C",
+    "nmatch": 0,
+    "inliers": 0,
+    "fail": "few"
+  },
+  {
+    "view": "rotx5",
+    "cfg": "D",
+    "nmatch": 0,
+    "inliers": 0,
+    "fail": "match"
+  },
+  {
+    "view": "rotx5",
+    "cfg": "E",
+    "nmatch": 6,
+    "inliers": 0
+  },
+  {
+    "view": "roty5",
+    "cfg": "A",
+    "nmatch": 1,
+    "inliers": 0,
+    "fail": "match"
+  },
+  {
+    "view": "roty5",
+    "cfg": "B",
+    "nmatch": 0,
+    "inliers": 0,
+    "fail": "match"
+  },
+  {
+    "view": "roty5",
+    "cfg": "C",
+    "nmatch": 0,
+    "inliers": 0,
+    "fail": "few"
+  },
+  {
+    "view": "roty5",
+    "cfg": "D",
+    "nmatch": 0,
+    "inliers": 0,
+    "fail": "match"
+  },
+  {
+    "view": "roty5",
+    "cfg": "E",
+    "nmatch": 7,
+    "inliers": 0
+  },
+  {
+    "view": "t0_0.1",
+    "cfg": "A",
+    "nmatch": 1,
+    "inliers": 0,
+    "fail": "match"
+  },
+  {
+    "view": "t0_0.1",
+    "cfg": "B",
+    "nmatch": 0,
+    "inliers": 0,
+    "fail": "match"
+  },
+  {
+    "view": "t0_0.1",
+    "cfg": "C",
+    "nmatch": 0,
+    "inliers": 0,
+    "fail": "few"
+  },
+  {
+    "view": "t0_0.1",
+    "cfg": "D",
+    "nmatch": 0,
+    "inliers": 0,
+    "fail": "match"
+  },
+  {
+    "view": "t0_0.1",
+    "cfg": "E",
+    "nmatch": 7,
+    "inliers": 0
+  }
+]

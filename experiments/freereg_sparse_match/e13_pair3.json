@@ -1,0 +1,46 @@
+[
+  {
+    "view": "gt",
+    "n_img": 22,
+    "n_cld": 25,
+    "n_match": 5,
+    "n_verified": 5,
+    "n_used": 100,
+    "rre": 2.81,
+    "rte_t": 0.316,
+    "pass_": false
+  },
+  {
+    "view": "rotx5",
+    "n_img": 22,
+    "n_cld": 23,
+    "n_match": 3,
+    "n_verified": 3,
+    "n_used": 60,
+    "rre": 10.68,
+    "rte_t": 1.096,
+    "pass_": false
+  },
+  {
+    "view": "roty5",
+    "n_img": 22,
+    "n_cld": 25,
+    "n_match": 4,
+    "n_verified": 4,
+    "n_used": 80,
+    "rre": 6.02,
+    "rte_t": 0.241,
+    "pass_": false
+  },
+  {
+    "view": "t0_0.1",
+    "n_img": 22,
+    "n_cld": 25,
+    "n_match": 5,
+    "n_verified": 5,
+    "n_used": 100,
+    "rre": 2.81,
+    "rte_t": 0.316,
+    "pass_": false
+  }
+]

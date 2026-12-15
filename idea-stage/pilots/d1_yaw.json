@@ -1,0 +1,33 @@
+[
+  {
+    "n": 2,
+    "names": [
+      "bin4",
+      "bin5"
+    ],
+    "score_at_true": 0.0,
+    "minima": [
+      {
+        "yaw": 0.0,
+        "score": 0.0
+      }
+    ],
+    "second_gap": null
+  },
+  {
+    "n": 3,
+    "names": [
+      "bin4",
+      "bin5",
+      "corner6"
+    ],
+    "score_at_true": 0.0,
+    "minima": [
+      {
+        "yaw": 0.0,
+        "score": 0.0
+      }
+    ],
+    "second_gap": null
+  }
+]

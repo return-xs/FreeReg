@@ -1,0 +1,66 @@
+{
+  "pair": 0,
+  "n_cloud": 6,
+  "n_img": 4,
+  "n_hyp": 46,
+  "A3_auto_best": {
+    "rre": 177.79,
+    "rte": 2.559,
+    "s": 0.22,
+    "n": 4,
+    "rms": 0.0,
+    "cond": 33.28
+  },
+  "A3_auto_best_by_gt": {
+    "rre": 2.09,
+    "n_hyp": 46,
+    "rank_of_min": 5
+  },
+  "A3_auto_depth": {
+    "hyp": 11,
+    "score": 0.0744,
+    "cov": 0.255,
+    "rre": 91.05,
+    "rte_center": 1.563,
+    "rte_t": 0.097,
+    "ok": false
+  },
+  "B1_nogt": {
+    "n": 10,
+    "selected": "hyp11",
+    "sel_rre": 91.05,
+    "sel_rte_center": 1.563,
+    "sel_rte_t": 0.097,
+    "sel_ok": false,
+    "pool_has_pass": false,
+    "top": [
+      [
+        "hyp11",
+        0.0744,
+        0.255
+      ],
+      [
+        "hyp7",
+        0.0789,
+        0.265
+      ],
+      [
+        "hyp8",
+        0.1056,
+        0.25
+      ],
+      [
+        "hyp2",
+        0.1371,
+        0.321
+      ],
+      [
+        "hyp23",
+        0.1631,
+        0.399
+      ]
+    ],
+    "diag_gt_rank": 1,
+    "diag_gt_score": 0.0174
+  }
+}

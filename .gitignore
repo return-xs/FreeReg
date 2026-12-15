@@ -26,6 +26,11 @@ __pycache__/
 *.gif
 *.webp
 *.pdf
+*.ipynb
+*.html
+*.bin
+*.safetensors
+*.txt
 
 # 数据只保留 demo；其余数据集不入库
 data/*
@@ -40,7 +45,7 @@ demo/
 .aris/
 .github/
 .claude/
-.scratch_lit/
+.scratch_*/
 research/
 research-wiki/.tmp_notes/
 *.log
@@ -49,3 +54,7 @@ tale_features_odom*/
 
 # 文献：只存笔记与检索记录，不存 PDF 库
 research-wiki/pdf-library/
+
+# notebook 产物（含大图/plotly 输出，按 make_*_notebooks.py 重跑）
+idea-stage/pilots/*/notebooks/
+idea-stage/pilots/e*_notebooks/

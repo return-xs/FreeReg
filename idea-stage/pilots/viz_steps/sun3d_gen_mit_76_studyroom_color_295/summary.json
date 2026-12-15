@@ -1,0 +1,44 @@
+{
+  "tag": "sun3d_gen_mit_76_studyroom_color_295",
+  "n_instances": 6,
+  "instances": [
+    {
+      "cls": "floor",
+      "score": 0.78125,
+      "pixels": 122068
+    },
+    {
+      "cls": "wall",
+      "score": 0.95703125,
+      "pixels": 65281
+    },
+    {
+      "cls": "whiteboard",
+      "score": 0.9453125,
+      "pixels": 39550
+    },
+    {
+      "cls": "trash can",
+      "score": 0.97265625,
+      "pixels": 27069
+    },
+    {
+      "cls": "trash can",
+      "score": 0.96875,
+      "pixels": 18547
+    },
+    {
+      "cls": "door",
+      "score": 0.9296875,
+      "pixels": 13197
+    }
+  ],
+  "n_lifted": 5,
+  "n_object_anchors": 62,
+  "n_contact": 9,
+  "n_contacts": 6,
+  "n_junctions": 0,
+  "n_contact_vertices": 26,
+  "n_struct_3d": 16,
+  "dir": "idea-stage/pilots/viz_steps/sun3d_gen_mit_76_studyroom_color_295"
+}

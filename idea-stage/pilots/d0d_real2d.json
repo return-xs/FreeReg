@@ -1,0 +1,131 @@
+[
+  {
+    "pair": "mit_76_studyroom/color_295.png",
+    "n_cand": 6,
+    "detectable": 1,
+    "rate": 0.16666666666666666,
+    "mean_feat_dist": 4.820547418968136,
+    "pnp_gt2d": {
+      "n": 6,
+      "valid": 200,
+      "success": 200,
+      "rate": 1.0
+    },
+    "pnp_real2d": {
+      "n": 1,
+      "rate": 0.0,
+      "valid": 0
+    }
+  },
+  {
+    "pair": "hotel_umd/color_435.png",
+    "n_cand": 6,
+    "detectable": 1,
+    "rate": 0.16666666666666666,
+    "mean_feat_dist": 4.598645096937484,
+    "pnp_gt2d": {
+      "n": 6,
+      "valid": 200,
+      "success": 200,
+      "rate": 1.0
+    },
+    "pnp_real2d": {
+      "n": 1,
+      "rate": 0.0,
+      "valid": 0
+    }
+  },
+  {
+    "pair": "brown_cogsci_1/color_264.png",
+    "n_cand": 31,
+    "detectable": 6,
+    "rate": 0.1935483870967742,
+    "mean_feat_dist": 1.448732064700448,
+    "pnp_gt2d": {
+      "n": 31,
+      "valid": 200,
+      "success": 197,
+      "rate": 0.985
+    },
+    "pnp_real2d": {
+      "n": 6,
+      "valid": 200,
+      "success": 0,
+      "rate": 0.0
+    }
+  },
+  {
+    "pair": "brown_cs_2/color_395.png",
+    "n_cand": 102,
+    "detectable": 25,
+    "rate": 0.24509803921568626,
+    "mean_feat_dist": 3.2756934244755063,
+    "pnp_gt2d": {
+      "n": 102,
+      "valid": 200,
+      "success": 200,
+      "rate": 1.0
+    },
+    "pnp_real2d": {
+      "n": 25,
+      "valid": 200,
+      "success": 83,
+      "rate": 0.415
+    }
+  },
+  {
+    "pair": "hotel_umd/color_409.png",
+    "n_cand": 5,
+    "detectable": 3,
+    "rate": 0.6,
+    "mean_feat_dist": 3.4112292585333557,
+    "pnp_gt2d": {
+      "n": 5,
+      "valid": 200,
+      "success": 118,
+      "rate": 0.59
+    },
+    "pnp_real2d": {
+      "n": 3,
+      "rate": 0.0,
+      "valid": 0
+    }
+  },
+  {
+    "pair": "scene0457_01/color_023.png",
+    "n_cand": 20,
+    "detectable": 0,
+    "rate": 0.0,
+    "mean_feat_dist": null,
+    "pnp_gt2d": {
+      "n": 20,
+      "valid": 200,
+      "success": 193,
+      "rate": 0.965
+    },
+    "pnp_real2d": {
+      "n": 0,
+      "rate": 0.0,
+      "valid": 0
+    }
+  },
+  {
+    "pair": "scene0457_01/color_022.png",
+    "n_cand": 118,
+    "detectable": 11,
+    "rate": 0.09322033898305085,
+    "mean_feat_dist": 2.693900662894931,
+    "pnp_gt2d": {
+      "n": 118,
+      "valid": 200,
+      "success": 200,
+      "rate": 1.0
+    },
+    "pnp_real2d": {
+      "n": 11,
+      "valid": 200,
+      "success": 148,
+      "rate": 0.74
+    }
+  }
+]

@@ -1,0 +1,40 @@
+[
+  {
+    "view": "gt",
+    "n_img": 7,
+    "n_cld": 1,
+    "n_match": 0,
+    "n_verified": 0,
+    "n_used": 0,
+    "fail": "pnp"
+  },
+  {
+    "view": "rotx5",
+    "n_img": 7,
+    "n_cld": 2,
+    "n_match": 1,
+    "n_verified": 1,
+    "n_used": 20,
+    "rre": 41.73,
+    "rte_t": 1.023,
+    "pass_": false
+  },
+  {
+    "view": "roty5",
+    "n_img": 7,
+    "n_cld": 1,
+    "n_match": 0,
+    "n_verified": 0,
+    "n_used": 0,
+    "fail": "pnp"
+  },
+  {
+    "view": "t0_0.1",
+    "n_img": 7,
+    "n_cld": 1,
+    "n_match": 0,
+    "n_verified": 0,
+    "n_used": 0,
+    "fail": "pnp"
+  }
+]

@@ -1,0 +1,56 @@
+{
+  "pair": 5,
+  "view": "gt",
+  "src": "seg",
+  "rows": [
+    {
+      "name": "A mutual+ratio0.92",
+      "n": 0,
+      "prec": NaN,
+      "rre": null,
+      "rte_t": null
+    },
+    {
+      "name": "mutual only",
+      "n": 13,
+      "prec": 0.0,
+      "rre": 59.19240491517732,
+      "rte_t": 6.696511430188536
+    },
+    {
+      "name": "mutual+ratio0.98",
+      "n": 2,
+      "prec": 0.0,
+      "rre": null,
+      "rte_t": null
+    },
+    {
+      "name": "target-centric topk=1",
+      "n": 13,
+      "prec": 0.0,
+      "rre": 76.41364758109091,
+      "rte_t": 7.590303539927661
+    },
+    {
+      "name": "target-centric topk=3",
+      "n": 28,
+      "prec": 0.0,
+      "rre": 59.372378310463446,
+      "rte_t": 6.584292707962484
+    },
+    {
+      "name": "target-centric topk=5",
+      "n": 32,
+      "prec": 0.0,
+      "rre": 59.656638556124456,
+      "rte_t": 6.569937495447801
+    },
+    {
+      "name": "target-centric topk=10",
+      "n": 46,
+      "prec": 0.0,
+      "rre": 49.01659796516196,
+      "rte_t": 3.109555681558094
+    }
+  ]
+}

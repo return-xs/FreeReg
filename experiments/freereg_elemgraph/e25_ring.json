@@ -1,0 +1,6 @@
+{
+  "n": 26,
+  "acc_native_image_vs_cloud": 0.038,
+  "acc_image_vs_3dproj": 0.038,
+  "acc_cloud_vs_3dproj": 0.038
+}

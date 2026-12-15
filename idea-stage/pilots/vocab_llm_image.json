@@ -1,0 +1,200 @@
+[
+  {
+    "tag": "sun3d_gen_mit_76_studyroom_color_295",
+    "deepseek-v4.1-flash": {
+      "raw": "```json\n{\"instances\": [\"blue recycling bin\", \"blue trash can with black bag\", \"whiteboard\", \"door\", \"carpet\", \"wall\"]}\n```",
+      "err": null,
+      "instances": [
+        "blue recycling bin",
+        "blue trash can with black bag",
+        "whiteboard",
+        "door",
+        "carpet",
+        "wall"
+      ],
+      "n_masks": 5,
+      "coverage": 0.19137369791666667
+    },
+    "gpt-5.6-luna": {
+      "raw": "{\"instances\":[{\"类别\":\"蓝色垃圾桶\",\"数量\":2},{\"类别\":\"白色门\",\"数量\":1},{\"类别\":\"墙面公告板\",\"数量\":1},{\"类别\":\"地毯\",\"数量\":1}]}",
+      "err": null,
+      "instances": [],
+      "n_masks": 0,
+      "coverage": 0.0
+    }
+  },
+  {
+    "tag": "sun3d_gen_hotel_umd_color_435",
+    "deepseek-v4.1-flash": {
+      "raw": "```json\n{ \"instances\": [\"picture\", \"lamp\", \"towel\", \"towel rack\"] }\n```",
+      "err": null,
+      "instances": [
+        "picture",
+        "lamp",
+        "towel",
+        "towel rack"
+      ],
+      "n_masks": 5,
+      "coverage": 0.14450520833333333
+    },
+    "gpt-5.6-luna": {
+      "raw": "{\"instances\":[\"墙面装饰画\",\"毛巾架\",\"毛巾\",\"壁灯\",\"墙壁\",\"天花板\"]}",
+      "err": null,
+      "instances": [
+        "墙面装饰画",
+        "毛巾架",
+        "毛巾",
+        "壁灯",
+        "墙壁",
+        "天花板"
+      ],
+      "n_masks": 0,
+      "coverage": 0.0
+    }
+  },
+  {
+    "tag": "sun3d_gen_brown_cogsci_1_color_264",
+    "deepseek-v4.1-flash": {
+      "raw": "1.  **分析请求**：\n    *   角色：计算机视觉专家。\n    *   任务：识别图像中的实例 (instances)。\n    *   输出格式：一个 JSON 对象 `{\"instances\": []}`。\n\n2.  **扫描图像并识别物体**：\n    *   **前景/主要物体**：一张大木桌占据了图像的下半部分。 -> `table`, `dining table`, `conference table`。\n    *   **背景（墙壁）**：浅色/白色墙壁。 -> `wall`。\n    *   **墙壁上的物体**：\n        *   左侧：一台大的黑色平板显示器/电视。 -> `tv`, `television`, `monitor`。\n        *   左侧电视下方：一些电子设备/线缆/支架。 -> `electronics`, `cables`。\n        *   中右部：一个壁挂式控制面板（可能是恒温器或灯开关）。 -> `switch`, `control panel`。\n        *   再往右：一个深色矩形物体（可能是对讲机或另一个控制面板）。 -> `intercom`, `panel`。\n    *   **桌子周围的物体（椅子）**：\n        *   四把黑色会议椅，排成一排沿桌子远侧边缘摆放。 -> `chairs`, `office chairs`（严格来说是4个实例）。\n    *   **其他特征**：\n        *   墙壁和桌子上的反光（顶灯照明）。\n        *   右侧的垂直边缘/角落（可能是一根柱子或墙壁的转角）。 -> `wall`, `corner`。\n\n3.  **为基础实例定义类别/标签**：\n    *   Table (1)\n    *   Chairs (4) -> 我将它们列为独立实例或一个组。在标准实例分割中，每个不同的物体都是一个实例。根据可见轮廓，列出四个不同椅子的边界框/掩码是合适的。\n    *   TV/Monitor (1)\n    *   Wall (广泛背景)\n    *   墙面控制设备/面板 (2)\n\n4.  **格式化输出**：\n    *   用户要求提供 `{\"instances\": []}` 格式。\n    *   在列表中为每个实例包含其边界框（如果可能，但大致估计）和标签。\n    *   保持简单但全面。\n\n    *为 JSON 草拟实例列表：*\n    *   桌子：`{\"label\": \"table\", \"confidence\": 0.99}`\n    *   椅子 1（最左）：`{\"label\": \"chair\", \"confidence\": 0.95}`\n    *   椅子 2（中左）：`{\"label\": \"chair\", \"confidence\": 0.95}`\n    *   椅子 3（中右，略靠后）：`{\"label\": \"chair\", \"confidence\": 0.95}`\n    *   椅子 4（最右，显现更多）：`{\"label\": \"chair\", \"confidence\": 0.98}`\n    *   电视：`{\"label\": \"tv\", \"confidence\": 0.98}`\n    *   墙壁：`{\"label\": \"wall\", \"confidence\": 0.99}`\n    *   开关/面板 1：`{\"label\": \"switch",
+      "err": null,
+      "instances": [],
+      "n_masks": 0,
+      "coverage": 0.0
+    },
+    "gpt-5.6-luna": {
+      "raw": "{\"instances\":[{\"category\":\"电视机\",\"count\":1},{\"category\":\"会议桌\",\"count\":1},{\"category\":\"椅子\",\"count\":4},{\"category\":\"墙壁开关\",\"count\":1},{\"category\":\"墙面控制面板\",\"count\":1},{\"category\":\"电视机支架及线缆\",\"count\":1}]}",
+      "err": null,
+      "instances": [],
+      "n_masks": 0,
+      "coverage": 0.0
+    }
+  },
+  {
+    "tag": "sun3d_gen_brown_cs_2_color_395",
+    "deepseek-v4.1-flash": {
+      "raw": "```json\n{\n  \"instances\": [\n    \"desk\",\n    \"monitor\",\n    \"chair\",\n    \"door\",\n    \"window\",\n    \"mouse\",\n    \"mousepad\"\n  ]\n}\n```",
+      "err": null,
+      "instances": [
+        "desk",
+        "monitor",
+        "chair",
+        "door",
+        "window",
+        "mouse",
+        "mousepad"
+      ],
+      "n_masks": 7,
+      "coverage": 0.3791048177083333
+    },
+    "gpt-5.6-luna": {
+      "raw": "{\"instances\":[\"办公桌\",\"电脑显示器\",\"办公椅\",\"鼠标\",\"键盘\",\"窗户\",\"门\"]}",
+      "err": null,
+      "instances": [
+        "办公桌",
+        "电脑显示器",
+        "办公椅",
+        "鼠标",
+        "键盘",
+        "窗户",
+        "门"
+      ],
+      "n_masks": 0,
+      "coverage": 0.0
+    }
+  },
+  {
+    "tag": "sun3d_gen_hotel_umd_color_409",
+    "deepseek-v4.1-flash": {
+      "raw": "```json\n{\"instances\": [\"门\", \"地毯\", \"墙壁\"]}\n```",
+      "err": null,
+      "instances": [
+        "门",
+        "地毯",
+        "墙壁"
+      ],
+      "n_masks": 0,
+      "coverage": 0.0
+    },
+    "gpt-5.6-luna": {
+      "raw": "{\"instances\":[\"白色门\",\"黑色图案地毯\",\"白色门框\",\"门把手/门锁\",\"门铰链\",\"浅色地面\"]}",
+      "err": null,
+      "instances": [
+        "白色门",
+        "黑色图案地毯",
+        "白色门框",
+        "门把手/门锁",
+        "门铰链",
+        "浅色地面"
+      ],
+      "n_masks": 0,
+      "coverage": 0.0
+    }
+  },
+  {
+    "tag": "scannet_gen_scene0457_01_color_023",
+    "deepseek-v4.1-flash": {
+      "raw": "```json\n{\n  \"instances\": [\n    \"bed\",\n    \"dresser\",\n    \"picture frame\",\n    \"toys\",\n    \"door\",\n    \"wall\",\n    \"floor\",\n    \"cord\"\n  ]\n}\n```",
+      "err": null,
+      "instances": [
+        "bed",
+        "dresser",
+        "picture frame",
+        "toys",
+        "door",
+        "wall",
+        "floor",
+        "cord"
+      ],
+      "n_masks": 12,
+      "coverage": 0.5973307291666666
+    },
+    "gpt-5.6-luna": {
+      "raw": "{\"instances\":[\"床\",\"床上毯子\",\"五斗柜\",\"相框\",\"衣柜门\",\"房门\",\"墙壁\",\"木地板\"]}",
+      "err": null,
+      "instances": [
+        "床",
+        "床上毯子",
+        "五斗柜",
+        "相框",
+        "衣柜门",
+        "房门",
+        "墙壁",
+        "木地板"
+      ],
+      "n_masks": 0,
+      "coverage": 0.0
+    }
+  },
+  {
+    "tag": "scannet_gen_scene0457_01_color_022",
+    "deepseek-v4.1-flash": {
+      "raw": "```json\n{\"instances\": [\"抽屉柜\", \"相框\", \"双开门\", \"单开门\", \"挂布\", \"细线\", \"毯子\"]}\n```",
+      "err": null,
+      "instances": [
+        "抽屉柜",
+        "相框",
+        "双开门",
+        "单开门",
+        "挂布",
+        "细线",
+        "毯子"
+      ],
+      "n_masks": 0,
+      "coverage": 0.0
+    },
+    "gpt-5.6-luna": {
+      "raw": "{\"instances\":[\"黑色五斗柜\",\"相框\",\"双开衣柜门\",\"右侧房门\",\"木地板\",\"床\"]}",
+      "err": null,
+      "instances": [
+        "黑色五斗柜",
+        "相框",
+        "双开衣柜门",
+        "右侧房门",
+        "木地板",
+        "床"
+      ],
+      "n_masks": 0,
+      "coverage": 0.0
+    }
+  }
+]

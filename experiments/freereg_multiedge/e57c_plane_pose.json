@@ -1,0 +1,19 @@
+[
+ {
+  "pair": 0,
+  "ok": true,
+  "ncand": 1025,
+  "s": 1.352,
+  "agree": 0.569,
+  "nmatch": 5,
+  "rre": 3.28,
+  "rte": 1.87,
+  "best_rre_in_set": 1.55,
+  "pass_": false,
+  "anchors": [
+   0,
+   0
+  ],
+  "t": 22.9
+ }
+]

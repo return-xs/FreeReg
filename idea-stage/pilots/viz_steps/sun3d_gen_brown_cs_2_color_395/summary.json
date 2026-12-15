@@ -1,0 +1,59 @@
+{
+  "tag": "sun3d_gen_brown_cs_2_color_395",
+  "n_instances": 9,
+  "instances": [
+    {
+      "cls": "table",
+      "score": 0.8671875,
+      "pixels": 79240
+    },
+    {
+      "cls": "wall",
+      "score": 0.6015625,
+      "pixels": 66320
+    },
+    {
+      "cls": "wall",
+      "score": 0.66015625,
+      "pixels": 25337
+    },
+    {
+      "cls": "door",
+      "score": 0.625,
+      "pixels": 11290
+    },
+    {
+      "cls": "wall",
+      "score": 0.57421875,
+      "pixels": 10531
+    },
+    {
+      "cls": "table",
+      "score": 0.84765625,
+      "pixels": 8858
+    },
+    {
+      "cls": "monitor",
+      "score": 0.85546875,
+      "pixels": 8351
+    },
+    {
+      "cls": "chair",
+      "score": 0.92578125,
+      "pixels": 4856
+    },
+    {
+      "cls": "monitor",
+      "score": 0.875,
+      "pixels": 4230
+    }
+  ],
+  "n_lifted": 8,
+  "n_object_anchors": 98,
+  "n_contact": 0,
+  "n_contacts": 14,
+  "n_junctions": 5,
+  "n_contact_vertices": 47,
+  "n_struct_3d": 34,
+  "dir": "idea-stage/pilots/viz_steps/sun3d_gen_brown_cs_2_color_395"
+}

@@ -1,0 +1,412 @@
+[
+  {
+    "tag": "sun3d_gen_mit_76_studyroom_color_295",
+    "deepseek-v4.1-flash": {
+      "instances_orig": [
+        "blue recycling bin",
+        "blue trash can with black bag",
+        "whiteboard",
+        "door",
+        "carpet",
+        "wall"
+      ],
+      "instances_en": [
+        "blue recycling bin",
+        "blue trash can with black bag",
+        "whiteboard",
+        "door",
+        "carpet",
+        "wall"
+      ],
+      "n_masks": 5,
+      "coverage": 0.19137369791666667
+    },
+    "gpt-5.6-luna": {
+      "instances_orig": [
+        "蓝色垃圾桶",
+        "白色门",
+        "墙面公告板",
+        "地毯"
+      ],
+      "instances_en": [
+        "blue trash bin",
+        "white door",
+        "wall bulletin board",
+        "carpet"
+      ],
+      "n_masks": 3,
+      "coverage": 0.19118489583333334
+    },
+    "union": {
+      "instances_en": [
+        "blue recycling bin",
+        "blue trash can with black bag",
+        "whiteboard",
+        "door",
+        "carpet",
+        "wall",
+        "blue trash bin",
+        "white door",
+        "wall bulletin board"
+      ],
+      "n_masks": 5,
+      "coverage": 0.19150390625
+    }
+  },
+  {
+    "tag": "sun3d_gen_hotel_umd_color_435",
+    "deepseek-v4.1-flash": {
+      "instances_orig": [
+        "picture",
+        "lamp",
+        "towel",
+        "towel rack"
+      ],
+      "instances_en": [
+        "picture",
+        "lamp",
+        "towel",
+        "towel rack"
+      ],
+      "n_masks": 5,
+      "coverage": 0.14450520833333333
+    },
+    "gpt-5.6-luna": {
+      "instances_orig": [
+        "墙面装饰画",
+        "毛巾架",
+        "毛巾",
+        "壁灯",
+        "墙壁",
+        "天花板"
+      ],
+      "instances_en": [
+        "wall art",
+        "towel rack",
+        "towel",
+        "wall sconce",
+        "wall",
+        "ceiling"
+      ],
+      "n_masks": 7,
+      "coverage": 0.05053059895833333
+    },
+    "union": {
+      "instances_en": [
+        "picture",
+        "lamp",
+        "towel",
+        "towel rack",
+        "wall art",
+        "wall sconce",
+        "wall",
+        "ceiling"
+      ],
+      "n_masks": 9,
+      "coverage": 0.1445703125
+    }
+  },
+  {
+    "tag": "sun3d_gen_brown_cogsci_1_color_264",
+    "deepseek-v4.1-flash": {
+      "instances_orig": [
+        "table",
+        "chair",
+        "tv",
+        "wall"
+      ],
+      "instances_en": [
+        "table",
+        "chair",
+        "tv",
+        "wall"
+      ],
+      "n_masks": 8,
+      "coverage": 0.45288736979166666
+    },
+    "gpt-5.6-luna": {
+      "instances_orig": [
+        "电视机",
+        "会议桌",
+        "椅子",
+        "墙壁开关",
+        "墙面控制面板",
+        "电视机支架及线缆"
+      ],
+      "instances_en": [
+        "television",
+        "conference table",
+        "chair",
+        "wall switch",
+        "wall-mounted control panel",
+        "television mount and cables"
+      ],
+      "n_masks": 6,
+      "coverage": 0.4560091145833333
+    },
+    "union": {
+      "instances_en": [
+        "table",
+        "chair",
+        "tv",
+        "wall",
+        "television",
+        "conference table",
+        "wall switch",
+        "wall-mounted control panel",
+        "television mount and cables"
+      ],
+      "n_masks": 8,
+      "coverage": 0.45601236979166665
+    }
+  },
+  {
+    "tag": "sun3d_gen_brown_cs_2_color_395",
+    "deepseek-v4.1-flash": {
+      "instances_orig": [
+        "desk",
+        "monitor",
+        "chair",
+        "door",
+        "window",
+        "mouse",
+        "mousepad"
+      ],
+      "instances_en": [
+        "desk",
+        "monitor",
+        "chair",
+        "door",
+        "window",
+        "mouse",
+        "mousepad"
+      ],
+      "n_masks": 7,
+      "coverage": 0.3791048177083333
+    },
+    "gpt-5.6-luna": {
+      "instances_orig": [
+        "办公桌",
+        "电脑显示器",
+        "办公椅",
+        "鼠标",
+        "键盘",
+        "窗户",
+        "门"
+      ],
+      "instances_en": [
+        "office desk",
+        "computer monitor",
+        "office chair",
+        "mouse",
+        "keyboard",
+        "window",
+        "door"
+      ],
+      "n_masks": 7,
+      "coverage": 0.38046875
+    },
+    "union": {
+      "instances_en": [
+        "desk",
+        "monitor",
+        "chair",
+        "door",
+        "window",
+        "mouse",
+        "mousepad",
+        "office desk",
+        "computer monitor",
+        "office chair",
+        "keyboard"
+      ],
+      "n_masks": 7,
+      "coverage": 0.38045572916666665
+    }
+  },
+  {
+    "tag": "sun3d_gen_hotel_umd_color_409",
+    "deepseek-v4.1-flash": {
+      "instances_orig": [
+        "门",
+        "地毯",
+        "墙壁"
+      ],
+      "instances_en": [
+        "door",
+        "carpet",
+        "wall"
+      ],
+      "n_masks": 6,
+      "coverage": 0.324052734375
+    },
+    "gpt-5.6-luna": {
+      "instances_orig": [
+        "白色门",
+        "黑色图案地毯",
+        "白色门框",
+        "门把手/门锁",
+        "门铰链",
+        "浅色地面"
+      ],
+      "instances_en": [
+        "white door",
+        "black patterned rug",
+        "white door frame",
+        "door handle/door lock",
+        "door hinge",
+        "light-colored floor"
+      ],
+      "n_masks": 8,
+      "coverage": 0.779013671875
+    },
+    "union": {
+      "instances_en": [
+        "door",
+        "carpet",
+        "wall",
+        "white door",
+        "black patterned rug",
+        "white door frame",
+        "door handle/door lock",
+        "door hinge",
+        "light-colored floor"
+      ],
+      "n_masks": 12,
+      "coverage": 0.7783138020833333
+    }
+  },
+  {
+    "tag": "scannet_gen_scene0457_01_color_023",
+    "deepseek-v4.1-flash": {
+      "instances_orig": [
+        "bed",
+        "dresser",
+        "picture frame",
+        "toys",
+        "door",
+        "wall",
+        "floor",
+        "cord"
+      ],
+      "instances_en": [
+        "bed",
+        "dresser",
+        "picture frame",
+        "toys",
+        "door",
+        "wall",
+        "floor",
+        "cord"
+      ],
+      "n_masks": 12,
+      "coverage": 0.5973307291666666
+    },
+    "gpt-5.6-luna": {
+      "instances_orig": [
+        "床",
+        "床上毯子",
+        "五斗柜",
+        "相框",
+        "衣柜门",
+        "房门",
+        "墙壁",
+        "木地板"
+      ],
+      "instances_en": [
+        "bed",
+        "bed blanket",
+        "chest of drawers",
+        "picture frame",
+        "wardrobe door",
+        "room door",
+        "wall",
+        "wooden floor"
+      ],
+      "n_masks": 12,
+      "coverage": 0.714833984375
+    },
+    "union": {
+      "instances_en": [
+        "bed",
+        "dresser",
+        "picture frame",
+        "toys",
+        "door",
+        "wall",
+        "floor",
+        "cord",
+        "bed blanket",
+        "chest of drawers",
+        "wardrobe door",
+        "room door",
+        "wooden floor"
+      ],
+      "n_masks": 13,
+      "coverage": 0.72232421875
+    }
+  },
+  {
+    "tag": "scannet_gen_scene0457_01_color_022",
+    "deepseek-v4.1-flash": {
+      "instances_orig": [
+        "抽屉柜",
+        "相框",
+        "双开门",
+        "单开门",
+        "挂布",
+        "细线",
+        "毯子"
+      ],
+      "instances_en": [
+        "chest of drawers",
+        "picture frame",
+        "double door",
+        "single door",
+        "hanging cloth",
+        "thin thread",
+        "blanket"
+      ],
+      "n_masks": 5,
+      "coverage": 0.43373046875
+    },
+    "gpt-5.6-luna": {
+      "instances_orig": [
+        "黑色五斗柜",
+        "相框",
+        "双开衣柜门",
+        "右侧房门",
+        "木地板",
+        "床"
+      ],
+      "instances_en": [
+        "black five-drawer dresser",
+        "picture frame",
+        "double wardrobe doors",
+        "right-side room door",
+        "wooden floor",
+        "bed"
+      ],
+      "n_masks": 7,
+      "coverage": 0.696513671875
+    },
+    "union": {
+      "instances_en": [
+        "chest of drawers",
+        "picture frame",
+        "double door",
+        "single door",
+        "hanging cloth",
+        "thin thread",
+        "blanket",
+        "black five-drawer dresser",
+        "double wardrobe doors",
+        "right-side room door",
+        "wooden floor",
+        "bed"
+      ],
+      "n_masks": 8,
+      "coverage": 0.6962890625
+    }
+  }
+]

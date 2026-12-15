@@ -1,0 +1,104 @@
+{
+  "pair": 5,
+  "view": "gt",
+  "rows": [
+    {
+      "name": "A mutual+ratio0.92",
+      "n": 0,
+      "prec": NaN,
+      "rre": null,
+      "rte_t": null
+    },
+    {
+      "name": "mutual only",
+      "n": 21,
+      "prec": 0.0,
+      "rre": 141.95768086779267,
+      "rte_t": 3.496960055588465
+    },
+    {
+      "name": "mutual+ratio0.98",
+      "n": 7,
+      "prec": 0.0,
+      "rre": null,
+      "rte_t": null
+    },
+    {
+      "name": "target-centric topk=1",
+      "n": 21,
+      "prec": 0.0,
+      "rre": 138.97006468478955,
+      "rte_t": 3.3613949614634535
+    },
+    {
+      "name": "target-centric topk=3",
+      "n": 34,
+      "prec": 0.0,
+      "rre": 32.053641706187385,
+      "rte_t": 1.9470985590310725
+    },
+    {
+      "name": "target-centric topk=5",
+      "n": 51,
+      "prec": 0.0,
+      "rre": 143.9866313727757,
+      "rte_t": 3.5711018272483623
+    },
+    {
+      "name": "target-centric topk=10",
+      "n": 73,
+      "prec": 0.0,
+      "rre": 146.7426702595665,
+      "rte_t": 4.7969329576337705
+    },
+    {
+      "name": "target-centric topk=5 floor=0.2",
+      "n": 51,
+      "prec": 0.0,
+      "rre": 143.9866313727757,
+      "rte_t": 3.5711018272483623
+    },
+    {
+      "name": "target-centric topk=5 floor=0.3",
+      "n": 51,
+      "prec": 0.0,
+      "rre": 143.9866313727757,
+      "rte_t": 3.5711018272483623
+    },
+    {
+      "name": "target-centric topk=5 floor=0.4",
+      "n": 51,
+      "prec": 0.0,
+      "rre": 143.9866313727757,
+      "rte_t": 3.5711018272483623
+    },
+    {
+      "name": "target-centric topk=5 floor=0.5",
+      "n": 51,
+      "prec": 0.0,
+      "rre": 143.9866313727757,
+      "rte_t": 3.5711018272483623
+    },
+    {
+      "name": "target-centric topk=5 maxsrc=2",
+      "n": 68,
+      "prec": 0.0,
+      "rre": 124.16834938653774,
+      "rte_t": 3.868953125601852
+    },
+    {
+      "name": "target-centric topk=5 maxsrc=3",
+      "n": 77,
+      "prec": 0.0,
+      "rre": 138.1613546359322,
+      "rte_t": 3.295959686896175
+    },
+    {
+      "name": "target-centric topk=5 maxsrc=5",
+      "n": 80,
+      "prec": 0.0,
+      "rre": 34.97941216416852,
+      "rte_t": 1.9970058585063273
+    }
+  ]
+}

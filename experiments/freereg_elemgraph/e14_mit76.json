@@ -1,0 +1,152 @@
+{
+  "self_check": {
+    "ok": true,
+    "identity_recovered": true,
+    "residual": 1.0530428984932137e-15,
+    "s": 1.37,
+    "s_true": 1.37,
+    "rre": 0.0
+  },
+  "render": {
+    "match_identity_ok": true,
+    "refine_ablation": {
+      "fronto (cond>=0.5)": {
+        "rre": 6.66,
+        "rte": 0.21,
+        "n_corners": 0,
+        "used": [],
+        "accept": true
+      },
+      "gated (cond>=0.25)": {
+        "rre": 4.63,
+        "rte": 0.252,
+        "n_corners": 4,
+        "used": [
+          "LB"
+        ],
+        "accept": false
+      },
+      "all elements": {
+        "rre": 4.63,
+        "rte": 0.252,
+        "n_corners": 4,
+        "used": [
+          "LB"
+        ],
+        "accept": false
+      }
+    },
+    "assign": {
+      "LB": "LB",
+      "RB": "RB",
+      "LW": "LW",
+      "RW": "RW",
+      "WC": "WC"
+    },
+    "coarse": {
+      "rre": 6.66,
+      "rte": 0.21,
+      "rce": 0.242,
+      "s": 0.979,
+      "loo_m": 0.173,
+      "graph_cost": 5.9455,
+      "n_candidates": 24,
+      "pass_": false
+    },
+    "refined": {
+      "n_corners": -4,
+      "refined_elements": [
+        "LB"
+      ],
+      "rre": 6.66,
+      "rte": 0.21,
+      "rce": 0.242,
+      "s": 0.979,
+      "pass_": false
+    },
+    "whiteboard_only": {
+      "rre": 7.2,
+      "rte": 0.342,
+      "pass_": false
+    },
+    "perturbation": {
+      "n": 20,
+      "passes": 1,
+      "match_identity": 20,
+      "n_candidates": 20,
+      "median_rre": 8.38,
+      "median_rte": 0.391
+    }
+  },
+  "da3": {
+    "match_identity_ok": true,
+    "refine_ablation": {
+      "fronto (cond>=0.5)": {
+        "rre": 8.84,
+        "rte": 0.296,
+        "n_corners": 0,
+        "used": [],
+        "accept": true
+      },
+      "gated (cond>=0.25)": {
+        "rre": 8.91,
+        "rte": 0.351,
+        "n_corners": 4,
+        "used": [
+          "LB"
+        ],
+        "accept": false
+      },
+      "all elements": {
+        "rre": 8.91,
+        "rte": 0.351,
+        "n_corners": 4,
+        "used": [
+          "LB"
+        ],
+        "accept": false
+      }
+    },
+    "assign": {
+      "LB": "LB",
+      "RB": "RB",
+      "LW": "LW",
+      "RW": "RW",
+      "WC": "WC"
+    },
+    "coarse": {
+      "rre": 8.84,
+      "rte": 0.296,
+      "rce": 0.336,
+      "s": 0.649,
+      "loo_m": 0.161,
+      "graph_cost": 7.079,
+      "n_candidates": 24,
+      "pass_": false
+    },
+    "refined": {
+      "n_corners": -4,
+      "refined_elements": [
+        "LB"
+      ],
+      "rre": 8.84,
+      "rte": 0.296,
+      "rce": 0.336,
+      "s": 0.649,
+      "pass_": false
+    },
+    "whiteboard_only": {
+      "rre": 119.33,
+      "rte": 4.204,
+      "pass_": false
+    },
+    "perturbation": {
+      "n": 20,
+      "passes": 0,
+      "match_identity": 20,
+      "n_candidates": 20,
+      "median_rre": 8.47,
+      "median_rte": 0.312
+    }
+  }
+}

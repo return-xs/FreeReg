@@ -1,0 +1,65 @@
+[
+  {
+    "pair": 0,
+    "n_tok_i": 159,
+    "n_tok_r": 400,
+    "n_mutual": 25,
+    "n_good": 0,
+    "precision": 0.0,
+    "recall": 0.0
+  },
+  {
+    "pair": 1,
+    "n_tok_i": 23,
+    "n_tok_r": 400,
+    "n_mutual": 10,
+    "n_good": 0,
+    "precision": 0.0,
+    "recall": 0.0
+  },
+  {
+    "pair": 2,
+    "n_tok_i": 97,
+    "n_tok_r": 400,
+    "n_mutual": 18,
+    "n_good": 0,
+    "precision": 0.0,
+    "recall": 0.0
+  },
+  {
+    "pair": 3,
+    "n_tok_i": 256,
+    "n_tok_r": 400,
+    "n_mutual": 25,
+    "n_good": 1,
+    "precision": 0.04,
+    "recall": 0.00423728813559322
+  },
+  {
+    "pair": 4,
+    "n_tok_i": 400,
+    "n_tok_r": 400,
+    "n_mutual": 6,
+    "n_good": 2,
+    "precision": 0.3333333333333333,
+    "recall": 0.005420054200542005
+  },
+  {
+    "pair": 5,
+    "n_tok_i": 235,
+    "n_tok_r": 400,
+    "n_mutual": 14,
+    "n_good": 1,
+    "precision": 0.07142857142857142,
+    "recall": 0.003125
+  },
+  {
+    "pair": 6,
+    "n_tok_i": 105,
+    "n_tok_r": 400,
+    "n_mutual": 9,
+    "n_good": 2,
+    "precision": 0.2222222222222222,
+    "recall": 0.008097165991902834
+  }
+]

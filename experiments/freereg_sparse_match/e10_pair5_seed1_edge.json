@@ -1,0 +1,62 @@
+[
+  {
+    "view": "gt",
+    "cfg": "A_LoFTR",
+    "nmatch": 0,
+    "fail": "match"
+  },
+  {
+    "view": "gt",
+    "cfg": "B_RoMa",
+    "nmatch": 1,
+    "fail": "match",
+    "seconds": 0.3663432663306594
+  },
+  {
+    "view": "rotx5",
+    "cfg": "A_LoFTR",
+    "nmatch": 1,
+    "fail": "match"
+  },
+  {
+    "view": "rotx5",
+    "cfg": "B_RoMa",
+    "nmatch": 0,
+    "fail": "match",
+    "seconds": 0.36163005605340004
+  },
+  {
+    "view": "roty5",
+    "cfg": "A_LoFTR",
+    "nmatch": 1,
+    "fail": "match"
+  },
+  {
+    "view": "roty5",
+    "cfg": "B_RoMa",
+    "nmatch": 1,
+    "fail": "match",
+    "seconds": 0.3596003311686218
+  },
+  {
+    "view": "t0_0.1",
+    "cfg": "A_LoFTR",
+    "nmatch": 1,
+    "fail": "match"
+  },
+  {
+    "view": "t0_0.1",
+    "cfg": "B_RoMa",
+    "nmatch": 93,
+    "inliers": 90,
+    "rre": 10.178085266651262,
+    "rte": 1.079547238507761,
+    "rte_t": 1.1341736760340182,
+    "rre_ref": 9.397659232437931,
+    "rte_t_ref": 1.119971197374527,
+    "line_frac": 0.3978494623655914,
+    "rre_L": 8.969441464543745,
+    "rte_t_L": 1.1126755632762997,
+    "seconds": 0.3664190140552819
+  }
+]

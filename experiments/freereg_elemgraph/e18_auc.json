@@ -1,0 +1,31 @@
+{
+  "n_pos": 47,
+  "n_neg": 286,
+  "auc_normal": 0.7471,
+  "auc_arm1": 1.0,
+  "auc_normal_mean": 0.7686,
+  "per_pair": {
+    "0": {
+      "n_planes": 8
+    },
+    "1": {
+      "n_planes": 4
+    },
+    "2": {
+      "n_planes": 8
+    },
+    "3": {
+      "n_planes": 8
+    },
+    "4": {
+      "n_planes": 5
+    },
+    "5": {
+      "n_planes": 6
+    },
+    "6": {
+      "n_planes": 8
+    }
+  },
+  "arm1_reference": 0.9096
+}

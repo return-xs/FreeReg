@@ -1,0 +1,114 @@
+[
+  {
+    "ds": "3dmatch",
+    "scene": "7-scenes-redkitchen",
+    "q": "0",
+    "d": "1",
+    "overlap": 0.8243920849733111
+  },
+  {
+    "ds": "3dmatch",
+    "scene": "sun3d-home_at-home_at_scan1_2013_jan_1",
+    "q": "0",
+    "d": "1",
+    "overlap": 0.6132617739528089
+  },
+  {
+    "ds": "3dmatch",
+    "scene": "sun3d-home_md-home_md_scan9_2012_sep_30",
+    "q": "3",
+    "d": "4",
+    "overlap": 0.6399540855369441
+  },
+  {
+    "ds": "3dmatch",
+    "scene": "sun3d-hotel_uc-scan3",
+    "q": "0",
+    "d": "1",
+    "overlap": 0.9173018137354799
+  },
+  {
+    "ds": "3dmatch",
+    "scene": "sun3d-hotel_umd-maryland_hotel1",
+    "q": "0",
+    "d": "14",
+    "overlap": 0.818292077843321
+  },
+  {
+    "ds": "3dmatch",
+    "scene": "sun3d-hotel_umd-maryland_hotel3",
+    "q": "0",
+    "d": "13",
+    "overlap": 0.5154562515491661
+  },
+  {
+    "ds": "3dmatch",
+    "scene": "sun3d-mit_76_studyroom-76-1studyroom2",
+    "q": "3",
+    "d": "5",
+    "overlap": 0.5288104089219331
+  },
+  {
+    "ds": "3dmatch",
+    "scene": "sun3d-mit_lab_hj-lab_hj_tea_nov_2_2012_scan1_erika",
+    "q": "0",
+    "d": "1",
+    "overlap": 0.5414697799481999
+  },
+  {
+    "ds": "scannet",
+    "scene": "scene0025_01",
+    "q": "0",
+    "d": "1",
+    "overlap": 0.804833797706214
+  },
+  {
+    "ds": "scannet",
+    "scene": "scene0030_02",
+    "q": "0",
+    "d": "1",
+    "overlap": 0.9102354057083728
+  },
+  {
+    "ds": "scannet",
+    "scene": "scene0057_01",
+    "q": "0",
+    "d": "1",
+    "overlap": 0.8804586427537248
+  },
+  {
+    "ds": "scannet",
+    "scene": "scene0146_02",
+    "q": "0",
+    "d": "1",
+    "overlap": 0.7828897338403041
+  },
+  {
+    "ds": "scannet",
+    "scene": "scene0197_01",
+    "q": "0",
+    "d": "1",
+    "overlap": 0.846384681337525
+  },
+  {
+    "ds": "scannet",
+    "scene": "scene0208_00",
+    "q": "0",
+    "d": "1",
+    "overlap": 0.6742004264392324
+  },
+  {
+    "ds": "scannet",
+    "scene": "scene0223_00",
+    "q": "0",
+    "d": "1",
+    "overlap": 0.6537376751124683
+  },
+  {
+    "ds": "scannet",
+    "scene": "scene0224_00",
+    "q": "0",
+    "d": "1",
+    "overlap": 0.9512808119864669
+  }
+]

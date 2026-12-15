@@ -1,0 +1,51 @@
+[
+  {
+    "ds": "sun3d_gen",
+    "scene": "mit_76_studyroom",
+    "image": "color_295.png",
+    "cloud": "cloud_305.npy",
+    "overlap": 0.5238
+  },
+  {
+    "ds": "sun3d_gen",
+    "scene": "hotel_umd",
+    "image": "color_435.png",
+    "cloud": "cloud_472.npy",
+    "overlap": 0.5372
+  },
+  {
+    "ds": "sun3d_gen",
+    "scene": "brown_cogsci_1",
+    "image": "color_264.png",
+    "cloud": "cloud_265.npy",
+    "overlap": 0.7802
+  },
+  {
+    "ds": "sun3d_gen",
+    "scene": "brown_cs_2",
+    "image": "color_395.png",
+    "cloud": "cloud_396.npy",
+    "overlap": 0.5928
+  },
+  {
+    "ds": "sun3d_gen",
+    "scene": "hotel_umd",
+    "image": "color_409.png",
+    "cloud": "cloud_410.npy",
+    "overlap": 0.7506
+  },
+  {
+    "ds": "scannet_gen",
+    "scene": "scene0457_01",
+    "image": "color_023.png",
+    "cloud": "cloud_025.npy",
+    "overlap": 0.537578231292517
+  },
+  {
+    "ds": "scannet_gen",
+    "scene": "scene0457_01",
+    "image": "color_022.png",
+    "cloud": "cloud_023.npy",
+    "overlap": 0.9589115155883943
+  }
+]

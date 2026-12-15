@@ -1,0 +1,12 @@
+{
+  "n": 47,
+  "acc_g": 0.979,
+  "acc_s": 0.34,
+  "best_single": 0.979,
+  "oracle": 1.0,
+  "gap": 0.021,
+  "gate_accuracy": 0.617,
+  "gate_on_shuffled_s": 0.383,
+  "gate_trusts_s_frac": 0.66,
+  "gate_trusts_shuffled_frac": 0.66
+}

@@ -1,0 +1,135 @@
+[
+  {
+    "view": "gt",
+    "method": "A_native_all",
+    "seconds": 0.4363245880231261,
+    "nmatch": 7,
+    "inliers": 0
+  },
+  {
+    "view": "gt",
+    "method": "B_native_struct",
+    "seconds": 0.4363245880231261,
+    "nmatch": 2,
+    "inliers": 0
+  },
+  {
+    "view": "gt",
+    "method": "C_own_uniform",
+    "seconds": 0.14222402079030871,
+    "nmatch": 129,
+    "inliers": 43,
+    "rre": 20.9324981529369,
+    "rte": 0.613454584497303,
+    "rte_t": 0.6037762802645458
+  },
+  {
+    "view": "gt",
+    "method": "D_own_struct",
+    "seconds": 0.18966828100383282,
+    "nmatch": 18,
+    "inliers": 11,
+    "rre": 24.20876912631978,
+    "rte": 0.7282894805618371,
+    "rte_t": 0.7176795081031835
+  },
+  {
+    "view": "rotx5",
+    "method": "A_native_all",
+    "seconds": 0.06663287337869406,
+    "nmatch": 9,
+    "inliers": 0
+  },
+  {
+    "view": "rotx5",
+    "method": "B_native_struct",
+    "seconds": 0.06663287337869406,
+    "nmatch": 0,
+    "inliers": 0
+  },
+  {
+    "view": "rotx5",
+    "method": "C_own_uniform",
+    "seconds": 0.11631251079961658,
+    "nmatch": 137,
+    "inliers": 39,
+    "rre": 13.952291364158556,
+    "rte": 0.40029945439606923,
+    "rte_t": 0.39406641261030195
+  },
+  {
+    "view": "rotx5",
+    "method": "D_own_struct",
+    "seconds": 0.1630675420165062,
+    "nmatch": 16,
+    "inliers": 9,
+    "rre": 12.208361299914701,
+    "rte": 0.36026364169390357,
+    "rte_t": 0.35521509269016405
+  },
+  {
+    "view": "roty5",
+    "method": "A_native_all",
+    "seconds": 0.06053693825379014,
+    "nmatch": 3,
+    "inliers": 0
+  },
+  {
+    "view": "roty5",
+    "method": "B_native_struct",
+    "seconds": 0.06053693825379014,
+    "nmatch": 1,
+    "inliers": 0
+  },
+  {
+    "view": "roty5",
+    "method": "C_own_uniform",
+    "seconds": 0.10403329413384199,
+    "nmatch": 132,
+    "inliers": 36,
+    "rre": 7.18957689116948,
+    "rte": 0.2799296096949782,
+    "rte_t": 0.2754736637935249
+  },
+  {
+    "view": "roty5",
+    "method": "D_own_struct",
+    "seconds": 0.14070647722110152,
+    "nmatch": 14,
+    "inliers": 10,
+    "rre": 42.97603123165817,
+    "rte": 1.2319330983286152,
+    "rte_t": 1.2171775644458465
+  },
+  {
+    "view": "t0_0.1",
+    "method": "A_native_all",
+    "seconds": 0.06887263711541891,
+    "nmatch": 1,
+    "inliers": 0
+  },
+  {
+    "view": "t0_0.1",
+    "method": "B_native_struct",
+    "seconds": 0.06887263711541891,
+    "nmatch": 0,
+    "inliers": 0
+  },
+  {
+    "view": "t0_0.1",
+    "method": "C_own_uniform",
+    "seconds": 0.09263768792152405,
+    "nmatch": 94,
+    "inliers": 32,
+    "rre": 17.881614914500958,
+    "rte": 0.5430218685817977,
+    "rte_t": 0.53448290280056
+  },
+  {
+    "view": "t0_0.1",
+    "method": "D_own_struct",
+    "seconds": 0.19223568215966225,
+    "nmatch": 6,
+    "inliers": 0
+  }
+]

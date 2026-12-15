@@ -1,0 +1,322 @@
+[
+  {
+    "scene": "redkitchen",
+    "n": 8,
+    "noise": 3.0,
+    "out_frac": 0.0,
+    "cyclic": 0,
+    "attempts": 100,
+    "success": 100,
+    "rate": 1.0
+  },
+  {
+    "scene": "redkitchen",
+    "n": 8,
+    "noise": 3.0,
+    "out_frac": 0.2,
+    "cyclic": 0,
+    "attempts": 100,
+    "success": 83,
+    "rate": 0.83
+  },
+  {
+    "scene": "redkitchen",
+    "n": 8,
+    "noise": 3.0,
+    "out_frac": 0.3,
+    "cyclic": 0,
+    "attempts": 100,
+    "success": 87,
+    "rate": 0.87
+  },
+  {
+    "scene": "redkitchen",
+    "n": 8,
+    "noise": 3.0,
+    "out_frac": 0.4,
+    "cyclic": 0,
+    "attempts": 100,
+    "success": 53,
+    "rate": 0.53
+  },
+  {
+    "scene": "redkitchen",
+    "n": 8,
+    "noise": 3.0,
+    "out_frac": 0.0,
+    "cyclic": 1,
+    "attempts": 100,
+    "success": 0,
+    "rate": 0.0
+  },
+  {
+    "scene": "redkitchen",
+    "n": 8,
+    "noise": 3.0,
+    "out_frac": 0.0,
+    "cyclic": 2,
+    "attempts": 100,
+    "success": 0,
+    "rate": 0.0
+  },
+  {
+    "scene": "redkitchen",
+    "n": 8,
+    "noise": 3.0,
+    "out_frac": 0.0,
+    "cyclic": 3,
+    "attempts": 100,
+    "success": 0,
+    "rate": 0.0
+  },
+  {
+    "scene": "redkitchen",
+    "n": 8,
+    "noise": 3.0,
+    "out_frac": 0.0,
+    "cyclic": 4,
+    "attempts": 100,
+    "success": 0,
+    "rate": 0.0
+  },
+  {
+    "scene": "fire",
+    "n": 8,
+    "noise": 3.0,
+    "out_frac": 0.0,
+    "cyclic": 0,
+    "attempts": 100,
+    "success": 98,
+    "rate": 0.98
+  },
+  {
+    "scene": "fire",
+    "n": 8,
+    "noise": 3.0,
+    "out_frac": 0.2,
+    "cyclic": 0,
+    "attempts": 100,
+    "success": 85,
+    "rate": 0.85
+  },
+  {
+    "scene": "fire",
+    "n": 8,
+    "noise": 3.0,
+    "out_frac": 0.3,
+    "cyclic": 0,
+    "attempts": 100,
+    "success": 85,
+    "rate": 0.85
+  },
+  {
+    "scene": "fire",
+    "n": 8,
+    "noise": 3.0,
+    "out_frac": 0.4,
+    "cyclic": 0,
+    "attempts": 100,
+    "success": 38,
+    "rate": 0.38
+  },
+  {
+    "scene": "fire",
+    "n": 8,
+    "noise": 3.0,
+    "out_frac": 0.0,
+    "cyclic": 1,
+    "attempts": 100,
+    "success": 0,
+    "rate": 0.0
+  },
+  {
+    "scene": "fire",
+    "n": 8,
+    "noise": 3.0,
+    "out_frac": 0.0,
+    "cyclic": 2,
+    "attempts": 100,
+    "success": 0,
+    "rate": 0.0
+  },
+  {
+    "scene": "fire",
+    "n": 8,
+    "noise": 3.0,
+    "out_frac": 0.0,
+    "cyclic": 3,
+    "attempts": 100,
+    "success": 0,
+    "rate": 0.0
+  },
+  {
+    "scene": "fire",
+    "n": 8,
+    "noise": 3.0,
+    "out_frac": 0.0,
+    "cyclic": 4,
+    "attempts": 100,
+    "success": 0,
+    "rate": 0.0
+  },
+  {
+    "scene": "chess",
+    "n": 8,
+    "noise": 3.0,
+    "out_frac": 0.0,
+    "cyclic": 0,
+    "attempts": 100,
+    "success": 99,
+    "rate": 0.99
+  },
+  {
+    "scene": "chess",
+    "n": 8,
+    "noise": 3.0,
+    "out_frac": 0.2,
+    "cyclic": 0,
+    "attempts": 100,
+    "success": 88,
+    "rate": 0.88
+  },
+  {
+    "scene": "chess",
+    "n": 8,
+    "noise": 3.0,
+    "out_frac": 0.3,
+    "cyclic": 0,
+    "attempts": 100,
+    "success": 85,
+    "rate": 0.85
+  },
+  {
+    "scene": "chess",
+    "n": 8,
+    "noise": 3.0,
+    "out_frac": 0.4,
+    "cyclic": 0,
+    "attempts": 100,
+    "success": 37,
+    "rate": 0.37
+  },
+  {
+    "scene": "chess",
+    "n": 8,
+    "noise": 3.0,
+    "out_frac": 0.0,
+    "cyclic": 1,
+    "attempts": 100,
+    "success": 0,
+    "rate": 0.0
+  },
+  {
+    "scene": "chess",
+    "n": 8,
+    "noise": 3.0,
+    "out_frac": 0.0,
+    "cyclic": 2,
+    "attempts": 100,
+    "success": 0,
+    "rate": 0.0
+  },
+  {
+    "scene": "chess",
+    "n": 8,
+    "noise": 3.0,
+    "out_frac": 0.0,
+    "cyclic": 3,
+    "attempts": 100,
+    "success": 0,
+    "rate": 0.0
+  },
+  {
+    "scene": "chess",
+    "n": 8,
+    "noise": 3.0,
+    "out_frac": 0.0,
+    "cyclic": 4,
+    "attempts": 100,
+    "success": 0,
+    "rate": 0.0
+  },
+  {
+    "scene": "stairs",
+    "n": 8,
+    "noise": 3.0,
+    "out_frac": 0.0,
+    "cyclic": 0,
+    "attempts": 100,
+    "success": 97,
+    "rate": 0.97
+  },
+  {
+    "scene": "stairs",
+    "n": 8,
+    "noise": 3.0,
+    "out_frac": 0.2,
+    "cyclic": 0,
+    "attempts": 100,
+    "success": 82,
+    "rate": 0.82
+  },
+  {
+    "scene": "stairs",
+    "n": 8,
+    "noise": 3.0,
+    "out_frac": 0.3,
+    "cyclic": 0,
+    "attempts": 100,
+    "success": 84,
+    "rate": 0.84
+  },
+  {
+    "scene": "stairs",
+    "n": 8,
+    "noise": 3.0,
+    "out_frac": 0.4,
+    "cyclic": 0,
+    "attempts": 100,
+    "success": 44,
+    "rate": 0.44
+  },
+  {
+    "scene": "stairs",
+    "n": 8,
+    "noise": 3.0,
+    "out_frac": 0.0,
+    "cyclic": 1,
+    "attempts": 100,
+    "success": 0,
+    "rate": 0.0
+  },
+  {
+    "scene": "stairs",
+    "n": 8,
+    "noise": 3.0,
+    "out_frac": 0.0,
+    "cyclic": 2,
+    "attempts": 100,
+    "success": 0,
+    "rate": 0.0
+  },
+  {
+    "scene": "stairs",
+    "n": 8,
+    "noise": 3.0,
+    "out_frac": 0.0,
+    "cyclic": 3,
+    "attempts": 100,
+    "success": 0,
+    "rate": 0.0
+  },
+  {
+    "scene": "stairs",
+    "n": 8,
+    "noise": 3.0,
+    "out_frac": 0.0,
+    "cyclic": 4,
+    "attempts": 100,
+    "success": 0,
+    "rate": 0.0
+  }
+]

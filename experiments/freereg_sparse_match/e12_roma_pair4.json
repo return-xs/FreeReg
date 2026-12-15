@@ -1,0 +1,146 @@
+[
+  {
+    "view": "gt",
+    "n": 557,
+    "n_correct": 228,
+    "correct_frac": 0.409,
+    "R1": {
+      "rre": 1.54,
+      "rte_t": 0.032,
+      "pass_": true
+    },
+    "R2": {
+      "n_cand": 2,
+      "any_ok": true,
+      "best_rre": 2.28,
+      "best_rte": 0.065
+    },
+    "R3": {
+      "top": {
+        "s": 0.01780833388623137,
+        "cov": 0.32509765625,
+        "ok": true,
+        "rre": 2.28,
+        "rte_t": 0.065
+      },
+      "top_ok": true,
+      "margin": 0.0133,
+      "rank_best_ok": 1,
+      "scores": [
+        0.0178,
+        0.0311
+      ],
+      "oks": [
+        true,
+        false
+      ]
+    }
+  },
+  {
+    "view": "rotx5",
+    "n": 3729,
+    "n_correct": 1165,
+    "correct_frac": 0.312,
+    "R1": {
+      "rre": 1.9,
+      "rte_t": 0.054,
+      "pass_": true
+    },
+    "R2": {
+      "n_cand": 1,
+      "any_ok": false,
+      "best_rre": 3.59,
+      "best_rte": 0.114
+    },
+    "R3": {
+      "top": {
+        "s": 0.025072421440409397,
+        "cov": 0.3320084635416667,
+        "ok": false,
+        "rre": 3.59,
+        "rte_t": 0.114
+      },
+      "top_ok": false,
+      "margin": null,
+      "rank_best_ok": null,
+      "scores": [
+        0.0251
+      ],
+      "oks": [
+        false
+      ]
+    }
+  },
+  {
+    "view": "roty5",
+    "n": 4019,
+    "n_correct": 311,
+    "correct_frac": 0.077,
+    "R1": {
+      "rre": 0.7,
+      "rte_t": 0.051,
+      "pass_": true
+    },
+    "R2": {
+      "n_cand": 1,
+      "any_ok": true,
+      "best_rre": 2.69,
+      "best_rte": 0.056
+    },
+    "R3": {
+      "top": {
+        "s": 0.02004793465551401,
+        "cov": 0.3346256510416667,
+        "ok": true,
+        "rre": 2.69,
+        "rte_t": 0.056
+      },
+      "top_ok": true,
+      "margin": null,
+      "rank_best_ok": 1,
+      "scores": [
+        0.02
+      ],
+      "oks": [
+        true
+      ]
+    }
+  },
+  {
+    "view": "t0_0.1",
+    "n": 954,
+    "n_correct": 255,
+    "correct_frac": 0.267,
+    "R1": {
+      "rre": 2.27,
+      "rte_t": 0.146,
+      "pass_": false
+    },
+    "R2": {
+      "n_cand": 2,
+      "any_ok": false,
+      "best_rre": 5.43,
+      "best_rte": 0.208
+    },
+    "R3": {
+      "top": {
+        "s": 0.028002567127936955,
+        "cov": 0.31666666666666665,
+        "ok": false,
+        "rre": 5.43,
+        "rte_t": 0.208
+      },
+      "top_ok": false,
+      "margin": 0.0049,
+      "rank_best_ok": null,
+      "scores": [
+        0.028,
+        0.0329
+      ],
+      "oks": [
+        false,
+        false
+      ]
+    }
+  }
+]

@@ -1,0 +1,100 @@
+{
+  "chain": {
+    "pi": 0,
+    "n_pairs": 3,
+    "kinds": {
+      "top": 2,
+      "base": 1
+    },
+    "rre": 16.61,
+    "rte": 0.532,
+    "rce": 0.543,
+    "s": 0.957,
+    "pass_": false,
+    "perturb": {
+      "n": 20,
+      "passes": 0,
+      "median_rre": 18.9,
+      "median_rte": 0.911
+    }
+  },
+  "scene": [
+    {
+      "pi": 0,
+      "n_pts": 13628,
+      "ground_frac": 0.337,
+      "vert_frac": 0.663,
+      "depth_span": 1.32,
+      "big_planes": 6,
+      "indoor_score": 1.0,
+      "scene": "indoor",
+      "policy": "ground + wall + prism (prism needs >=2 sides)"
+    },
+    {
+      "pi": 1,
+      "n_pts": 4337,
+      "ground_frac": 0.0,
+      "vert_frac": 0.275,
+      "depth_span": 0.46,
+      "big_planes": 3,
+      "indoor_score": 1.0,
+      "scene": "indoor",
+      "policy": "ground + wall + prism (prism needs >=2 sides)"
+    },
+    {
+      "pi": 2,
+      "n_pts": 29321,
+      "ground_frac": 0.037,
+      "vert_frac": 0.155,
+      "depth_span": 1.61,
+      "big_planes": 9,
+      "indoor_score": 1.0,
+      "scene": "indoor",
+      "policy": "ground + wall + prism (prism needs >=2 sides)"
+    },
+    {
+      "pi": 3,
+      "n_pts": 60717,
+      "ground_frac": 0.201,
+      "vert_frac": 0.277,
+      "depth_span": 2.46,
+      "big_planes": 10,
+      "indoor_score": 1.0,
+      "scene": "indoor",
+      "policy": "ground + wall + prism (prism needs >=2 sides)"
+    },
+    {
+      "pi": 4,
+      "n_pts": 5508,
+      "ground_frac": 0.378,
+      "vert_frac": 0.0,
+      "depth_span": 0.69,
+      "big_planes": 2,
+      "indoor_score": 0.924,
+      "scene": "indoor",
+      "policy": "ground + wall + prism (prism needs >=2 sides)"
+    },
+    {
+      "pi": 5,
+      "n_pts": 12031,
+      "ground_frac": 0.292,
+      "vert_frac": 0.708,
+      "depth_span": 1.63,
+      "big_planes": 7,
+      "indoor_score": 1.0,
+      "scene": "indoor",
+      "policy": "ground + wall + prism (prism needs >=2 sides)"
+    },
+    {
+      "pi": 6,
+      "n_pts": 14592,
+      "ground_frac": 0.205,
+      "vert_frac": 0.758,
+      "depth_span": 1.38,
+      "big_planes": 8,
+      "indoor_score": 1.0,
+      "scene": "indoor",
+      "policy": "ground + wall + prism (prism needs >=2 sides)"
+    }
+  ]
+}

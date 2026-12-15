@@ -82,3 +82,38 @@ _Append-only timeline._
 - `2026-12-04T20:05:00Z` result: 36 对 BUFFER-X 诊断（measured 融合臂）3DMatch 困难 A 0.186/0.425/0.789、C 0.145/0.471/0.691；ScanNet 困难 A 0.229/0.491/0.811、C 0.122/0.436/0.681；补充集 C 也低于 A；C 相对 C-zero/C-shuffle 无稳定优势 → 本固定迁移配置阴性停止，不进入 48 对/全量。结果 `refine-logs/EXPERIMENT_RESULTS_20261204_bufferx_diag.md`
 - `2026-12-04T21:10:00Z` result: UniCorrn 原生查询解码/坐标回归前置核查 3 对——权重/代码锁定通过；同输入重复不稳定，真值隔离 cannot_judge；两进程重载未通过（3DMatch 16.76°/0.919 m、ScanNet 8.94°/0.161 m、KITTI 0.028°/0.017 m）→ STOP，不跑配准小试/48 对/全量。结果 `refine-logs/EXPERIMENT_RESULTS_20261204_unicorrn_native_precheck.md`
 - `2026-12-05T04:54:35Z` add_experiment: added exp:freereg-loststage-20261205 [verdict=no confidence=high]
+- `2026-12-06T10:24:22Z` ingest_paper: ingested paper:li2021_deepi2p_imagetopoint_cloud (arxiv:)
+- `2026-12-06T10:25:06Z` ingest_paper: ingested paper:wang2021_p2net_joint_description (arxiv:)
+- `2026-12-06T10:25:06Z` ingest_paper: ingested paper:ren2022_corri2p_deep_imagetopoint (arxiv:)
+- `2026-12-06T10:25:07Z` ingest_paper: ingested paper:zhou2023_differentiable_registration_images (arxiv:)
+- `2026-12-06T10:25:07Z` ingest_paper: ingested paper:an2025_topi2p_explore_opendomain (arxiv:)
+- `2026-12-06T10:25:07Z` ingest_paper: ingested paper:peng2025_ldfi2p_learning_discriminative (arxiv:)
+- `2026-12-06T10:25:07Z` ingest_paper: ingested paper:zeng2017_3dmatch_learning_local (arxiv:)
+- `2026-12-06T10:25:07Z` ingest_paper: ingested paper:choy2019_fully_convolutional_geometric (arxiv:)
+
+- `2026-12-06T10:40:00Z` literature scan: 前馈式 I2P 领域地图（OpenAlex 13 组 + 53 标题、arXiv 16、MedSci 8、学位论文 4）；专题 `lit/feedforward-i2p/README.md`；知识矩阵与 10 条 gap 编号 `gap_map.md`
+- `2026-12-06T10:40:00Z` ingest_paper: 8 篇（DeepI2P、P2-Net、CorrI2P、VP2P、Top-I2P、LDF-I2P、3DMatch、FCGF），均为摘要级笔记并标注证据级别
+- `2026-12-06T10:40:00Z` review: gpt-6-astra(max) 复核领域地图语料，thread `01a24acf-3dfe-7f93-a58b-be4229bb9d3f`；更正 3DMatch 语料串号；意见并入专题 §17
+- `2026-12-06T11:40:00Z` critical synthesis: 149 篇笔记跨文献比较；共识 7 条、矛盾 10 组、隐藏变量 12 项、未解释现象 8 条、五维空白 G-11–G-27、科学问题 Q1–Q10；专题 `lit/cross-paper-critique/README.md`
+- `2026-12-06T12:30:00Z` critical synthesis v2: gpt-6-astra(max) 复核 thread `01a24b34-257f-7bc0-adf3-913ca7695f94` 判“需要大修”；已改写矛盾判定（D6/D7 不构成矛盾、D8 待核、D10 表观）、隐藏变量表（补已有研究）、问题集（合并 Q1/Q4/Q7，重写 Q4/Q7/Q8，收窄 Q9/Q10）、门槛与弃配分母；`lit/cross-paper-critique/README.md`、`gap_map.md` 同步
+- `2026-12-06T13:40:00Z` 文献处理合规修正：补读 7 篇全文（DeepI2P/P2-Net/CorrI2P/VP2P/Top-I2P/3DMatch/FCGF），按 NOTE_TEMPLATE 重写模块表、失效场景、失效条件；LDF-I2P 无 OA，笔记标注仅摘要；PDF 存 `pdf-library/new-20261206/` 不入库
+- `2026-12-06T14:20:00Z` 文献处理深度修正：按 NOTE_TEMPLATE 与范文重写 7 篇（4–5.5k 字符/篇，含模块表、公式、逐模块消融、四类失效）；所有关键数字回查 PDF 文本命中；LDF-I2P 无 OA 保持摘要级；状态表见 `LITERATURE_RETRIEVAL.md`
+- `2026-12-13T11:00:00Z` experiment archive: 新建 `EXPERIMENT_LEDGER.md`（按流程 ①数据/②结构边/③匹配/④粗位姿/⑤精化 分节 + 排序）；匹配首选 E14，E57c 只保留 R 候选，E58 放弃；流程更正两条（点云自身图像平面=原生帧恒等投影；瓶颈在②b/③接口）
+- `2026-12-13T11:00:00Z` notebook: `idea-stage/pilots/e56_pipeline.ipynb` 重跑（25 单元，全部图 display 渲染；对应图 plotly + matplotlib 双版）
+- `2026-12-13T11:20:00Z` design: E61（E14 匹配器 × 检测出的结构元素）设计 + 图 `figures/e61_e14_detect.png`，判据 G0/G1/G2 预注册
+- `2026-12-13T12:40:00Z` review: gpt-6-astra(max) 复核档案与流程，thread `01a26d3c-63cf-73f1-92b0-6a42ee7ea0e2`；判定“档案需返工”：撤回 E14 1.45°（补角 bug，实为 6.66°/0.210 m）、E50 端到端 0/7、E57c 1.08° 为 top-60 过滤集
+- `2026-12-13T12:40:00Z` correction: E60 虚拟相机结论作废；`cloud_XXX.npy` 在原生相机帧，`T=inv(pose_image)@pose_cloud`（7/7，差 0），恒等投影入画 81.5–100%、像素占用 1.15–16.2% @640、17.2–72.2% @160
+- `2026-12-13T12:40:00Z` design: E62 原生视图密度—深度—边质量审计（四臂 + 六项门槛），E61 暂停
+- `2026-12-13T13:30:00Z` review round 2: gpt-6-astra(max) thread `01a26d3c-...`；裁定 C 臂退化为实现问题（1 轮 4 邻域双源一致后 C1 与 A 等价 1.43/4.85 cm）；160 维持预注册主评、320 仅敏感性；⑤ 用有符号深度/自由空间冲突分数（原生图与直接 3D 重投影代数等价，只剩缓存/速度收益）；可视化改为元素 ID 连线 + 等比例轴
+- `2026-12-13T14:20:00Z` E64: 图像侧改 1px 标签边界（1693px/0 碎片/1px 宽/精度 .084→.093），修复 structedge 边界轴 bug；点云四臂 G0：旋转不增正确角点（A/C 各 1），负对照 D=B；裁决旋转非杠杆，下一步角点生成/验证（E65）
+
+## 2026-12-15 — E0c 边交点角点 2×2 + 审计
+- 新增文献笔记：graffmatch2022_lines_planes_graph、hg_i2p2026_heterogeneous_graph、strlpose2024_dual_graph（见 LITERATURE_RETRIEVAL.md 2026-12-15）。
+- 关键发现：点 Kabsch 未去质心 bug 影响 E0b 历史结果；相邻帧 split 恒等位姿官方 RR=22/24（dev 7/8）导致 RR 饱和。
+- E0c v2 预注册判据全未过：naive 边交点真对应/IR 低于旧基元，位姿更差，FPS 不达标 → 停 naive 路线，v3.2 修订。
+- 文档：idea-stage/EVAL_AUDIT_20261215.md、E0C_RESULT_20261215.md、IDEA_REPORT_20261215_edge_intersection.md；实验树已加分支。
+
+## 2026-12-15 — 双向跨模态关键结构边缘提取方案（最终方案，未跑实验）
+- 用户意见：单侧深度图边断续；RGB 纹理/光照/阴影干扰；改为两条跨模态分支（target 深度/点云为主→帮助 RGB；RGB+DA3 为主→帮助 target 深度）并研究合并。
+- 新增文献：modot2025_occlusion_boundary_depth、twinsurface2021_occlusion_depth_completion、deepdepthcompletion2018_rgbd。
+- 方案：`idea-stage/IDEA_REPORT_20261215_bidirectional_edge.md`；流程图：`idea-stage/figures/e0c_biedge_pipeline.png`；无实验运行。

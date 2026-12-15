@@ -1,0 +1,93 @@
+[
+  {
+    "pair": 0,
+    "tag": "sun3d_gen_mit_76_studyroom_color_295.png",
+    "n_img_edge": 6833,
+    "n_cloud_edge": 1154,
+    "n_vis": 544,
+    "n_obj": 396,
+    "align5": 0.5202205882352942,
+    "align10": 0.6691176470588235,
+    "align5_obj": 0.7045454545454546,
+    "align10_obj": 0.8282828282828283,
+    "fallback": false
+  },
+  {
+    "pair": 1,
+    "tag": "sun3d_gen_hotel_umd_color_435.png",
+    "n_img_edge": 3109,
+    "n_cloud_edge": 593,
+    "n_vis": 531,
+    "n_obj": 111,
+    "align5": 0.1638418079096045,
+    "align10": 0.2391713747645951,
+    "align5_obj": 0.7747747747747747,
+    "align10_obj": 0.9369369369369369,
+    "fallback": false
+  },
+  {
+    "pair": 2,
+    "tag": "sun3d_gen_brown_cogsci_1_color_264.png",
+    "n_img_edge": 9587,
+    "n_cloud_edge": 2649,
+    "n_vis": 1997,
+    "n_obj": 304,
+    "align5": 0.13169754631947922,
+    "align10": 0.16875312969454181,
+    "align5_obj": 0.8519736842105263,
+    "align10_obj": 0.9506578947368421,
+    "fallback": false
+  },
+  {
+    "pair": 3,
+    "tag": "sun3d_gen_brown_cs_2_color_395.png",
+    "n_img_edge": 11950,
+    "n_cloud_edge": 4014,
+    "n_vis": 2319,
+    "n_obj": 487,
+    "align5": 0.14877102199223805,
+    "align10": 0.1931867184131091,
+    "align5_obj": 0.704312114989733,
+    "align10_obj": 0.8028747433264887,
+    "fallback": false
+  },
+  {
+    "pair": 4,
+    "tag": "sun3d_gen_hotel_umd_color_409.png",
+    "n_img_edge": 6717,
+    "n_cloud_edge": 811,
+    "n_vis": 625,
+    "n_obj": 0,
+    "align5": 0.2016,
+    "align10": 0.2912,
+    "align5_obj": 0.0,
+    "align10_obj": 0.0,
+    "fallback": true
+  },
+  {
+    "pair": 5,
+    "tag": "scannet_gen_scene0457_01_color_023.png",
+    "n_img_edge": 10533,
+    "n_cloud_edge": 398,
+    "n_vis": 293,
+    "n_obj": 0,
+    "align5": 0.0,
+    "align10": 0.0,
+    "align5_obj": 0.0,
+    "align10_obj": 0.0,
+    "fallback": false
+  },
+  {
+    "pair": 6,
+    "tag": "scannet_gen_scene0457_01_color_022.png",
+    "n_img_edge": 6612,
+    "n_cloud_edge": 617,
+    "n_vis": 532,
+    "n_obj": 175,
+    "align5": 0.16917293233082706,
+    "align10": 0.25375939849624063,
+    "align5_obj": 0.5085714285714286,
+    "align10_obj": 0.6,
+    "fallback": false
+  }
+]

@@ -1,0 +1,47 @@
+{
+  "left": {
+    "n_side_planes": 3,
+    "n_edges": 2,
+    "lid_offset": -0.723,
+    "edges": [
+      {
+        "ang": 82.1,
+        "top_err": 0.025,
+        "base_err": 0.043,
+        "height": 0.75,
+        "c_top": [
+          0.105,
+          -0.345,
+          2.005
+        ],
+        "c_base": [
+          0.12,
+          0.271,
+          2.44
+        ]
+      },
+      {
+        "ang": 81.3,
+        "top_err": 0.047,
+        "base_err": 0.032,
+        "height": 0.762,
+        "c_top": [
+          0.146,
+          -0.513,
+          2.287
+        ],
+        "c_base": [
+          0.154,
+          0.143,
+          2.677
+        ]
+      }
+    ]
+  },
+  "right": {
+    "n_side_planes": 1,
+    "n_edges": 0,
+    "lid_offset": -2.004,
+    "edges": []
+  }
+}

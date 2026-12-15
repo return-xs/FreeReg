@@ -1,0 +1,99 @@
+{
+  "LB(4)": {
+    "anchor": "LB(4)",
+    "n_cands": 8,
+    "pnp_reproj": 1.0,
+    "rre": 171.08,
+    "rte": 3.572,
+    "right_base_floor": 0.096,
+    "right_base_render": 0.57,
+    "right_top_floor": 0.142,
+    "right_top_render": 0.241,
+    "right_base_floor_spread": [
+      0.096,
+      2.682,
+      2.831,
+      0.123,
+      4.239,
+      0.227,
+      2.167,
+      0.272
+    ],
+    "right_top_floor_spread": [
+      0.142,
+      0.128,
+      0.136,
+      0.175,
+      0.892,
+      0.893,
+      1.08,
+      0.993
+    ]
+  },
+  "LW(3)": {
+    "anchor": "LW(3)",
+    "n_cands": 24,
+    "pnp_reproj": 0.0,
+    "rre": 166.44,
+    "rte": 2.597,
+    "right_base_floor": 1.928,
+    "right_base_render": 1.241,
+    "right_top_floor": 3.19,
+    "right_top_render": 0.854,
+    "right_base_floor_spread": [
+      1.928,
+      2.116,
+      1.467,
+      0.991,
+      0.069,
+      0.077,
+      1.11,
+      0.925
+    ],
+    "right_top_floor_spread": [
+      3.19,
+      4.354,
+      3.418,
+      2.12,
+      1.453,
+      88.588,
+      0.197,
+      3.195
+    ]
+  },
+  "LB+LW(7)": {
+    "anchor": "LB+LW(7)",
+    "n_cands": 192,
+    "pnp_reproj": 3.93,
+    "rre": 8.33,
+    "rte": 0.272,
+    "right_base_floor": 0.128,
+    "right_base_render": 0.593,
+    "right_top_floor": 0.178,
+    "right_top_render": 0.146,
+    "right_base_floor_spread": [
+      0.128,
+      0.064,
+      0.043,
+      0.115,
+      0.556,
+      0.852,
+      0.925,
+      0.045
+    ],
+    "right_top_floor_spread": [
+      0.178,
+      0.112,
+      0.072,
+      0.176,
+      0.335,
+      0.129,
+      0.099,
+      0.05
+    ]
+  },
+  "oracle_T": {
+    "right_base_floor": 0.044,
+    "right_top_floor": 0.039
+  }
+}

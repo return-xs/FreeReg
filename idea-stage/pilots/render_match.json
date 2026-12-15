@@ -1,0 +1,29 @@
+[
+  {
+    "tag": "sun3d_gen_mit_76_studyroom_color_295",
+    "grid": 37,
+    "colored": true,
+    "median_px": 50.47771785649585,
+    "pct10": 0.20333333333333334,
+    "pct25": 0.3433333333333333,
+    "chance_px": 259.0
+  },
+  {
+    "tag": "sun3d_gen_hotel_umd_color_435",
+    "grid": 37,
+    "colored": true,
+    "median_px": 122.8261802392925,
+    "pct10": 0.02666666666666667,
+    "pct25": 0.09333333333333334,
+    "chance_px": 259.0
+  },
+  {
+    "tag": "sun3d_gen_brown_cogsci_1_color_264",
+    "grid": 37,
+    "colored": true,
+    "median_px": 57.723478758647246,
+    "pct10": 0.14,
+    "pct25": 0.2633333333333333,
+    "chance_px": 259.0
+  }
+]

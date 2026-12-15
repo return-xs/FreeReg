@@ -1,0 +1,20 @@
+{
+  "n_points": 8,
+  "matched_points": 0,
+  "point_recall": 0.0,
+  "point_dist": [
+    61.5,
+    106.2,
+    52.0,
+    43.8,
+    44.0,
+    96.4,
+    82.4,
+    21.0
+  ],
+  "n_edges": 8,
+  "covered_edges": 0,
+  "edge_recall": 0.0,
+  "n_segments": 59,
+  "n_nodes": 107
+}

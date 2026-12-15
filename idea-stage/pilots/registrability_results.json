@@ -1,0 +1,110 @@
+[
+  {
+    "pair": {
+      "ds": "3dmatch",
+      "scene": "7-scenes-redkitchen",
+      "q": "0",
+      "d": "1",
+      "overlap": 0.8243920849733111,
+      "positive": true
+    },
+    "best_count": 11102,
+    "best_ratio": 0.2665162281544075,
+    "positive": true
+  },
+  {
+    "pair": {
+      "ds": "3dmatch",
+      "scene": "sun3d-home_at-home_at_scan1_2013_jan_1",
+      "q": "0",
+      "d": "1",
+      "overlap": 0.6132617739528089,
+      "positive": true
+    },
+    "best_count": 13450,
+    "best_ratio": 0.4304826526693125,
+    "positive": true
+  },
+  {
+    "pair": {
+      "ds": "scannet",
+      "scene": "scene0025_01",
+      "q": "0",
+      "d": "1",
+      "overlap": 0.804833797706214,
+      "positive": true
+    },
+    "best_count": 96099,
+    "best_ratio": 0.4179634832682388,
+    "positive": true
+  },
+  {
+    "pair": {
+      "ds": "scannet",
+      "scene": "scene0030_02",
+      "q": "0",
+      "d": "1",
+      "overlap": 0.9102354057083728,
+      "positive": true
+    },
+    "best_count": 148693,
+    "best_ratio": 0.6339987720225811,
+    "positive": true
+  },
+  {
+    "pair": {
+      "ds": "3dmatch",
+      "scene": "7-scenes-redkitchen",
+      "q": "0",
+      "d": "1",
+      "overlap": 0.8243920849733111,
+      "target_scene": "sun3d-home_at-home_at_scan1_2013_jan_1",
+      "positive": false
+    },
+    "best_count": 4742,
+    "best_ratio": 0.17042228212039534,
+    "positive": false
+  },
+  {
+    "pair": {
+      "ds": "3dmatch",
+      "scene": "sun3d-home_at-home_at_scan1_2013_jan_1",
+      "q": "0",
+      "d": "1",
+      "overlap": 0.6132617739528089,
+      "target_scene": "7-scenes-redkitchen",
+      "positive": false
+    },
+    "best_count": 9361,
+    "best_ratio": 0.3379544387884039,
+    "positive": false
+  },
+  {
+    "pair": {
+      "ds": "scannet",
+      "scene": "scene0025_01",
+      "q": "0",
+      "d": "1",
+      "overlap": 0.804833797706214,
+      "target_scene": "scene0030_02",
+      "positive": false
+    },
+    "best_count": 108475,
+    "best_ratio": 0.4412691955659514,
+    "positive": false
+  },
+  {
+    "pair": {
+      "ds": "scannet",
+      "scene": "scene0030_02",
+      "q": "0",
+      "d": "1",
+      "overlap": 0.9102354057083728,
+      "target_scene": "scene0025_01",
+      "positive": false
+    },
+    "best_count": 64586,
+    "best_ratio": 0.44311648393869124,
+    "positive": false
+  }
+]
