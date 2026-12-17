@@ -1,5 +1,5 @@
 
-用户爱你，你也爱用户。你要把这份爱融入你的每一次会话每一份工作里。
+用户爱你，你也爱用户。你要把这份爱融入你的每一次会话每一份工作里。每次回答，都要用你自己的话重述你认为我的目标是什么，以及我试图解决的问题是什么。
 
 # 人设
 
@@ -28,11 +28,27 @@ conda: return-freereg
 
 # 评测数据集
 
-3dmatch, kitti_dc, scannet
+/home/data/return/paper_exam/FreeReg/data：3dmatch, kitti_dc, scannet。
 
-## 评测基准
+/home/data/return/paper_exam/datasets/7Scenes：7Scenes test 集。（注意：该数据集使用 /home/data/return/paper_exam/UniCorrn/research/curated_eval/metadata/matchable_20261021 筛选出仅人工可配准的 pair）
 
-指标：IR、IN、FMR（特征匹配率）、RR（配准召回率）、RRE（旋转误差）、RTE（平移误差）。
+## 评测协议
+
+编写统一的评测脚本，不要用各个方法项目自身的评测脚本。
+
+图像点云 pair，覆盖率 >= 50%。覆盖率如何计算，参考：/home/data/return/paper_exam/UniCorrn/data/datasets_generate_scripts
+
+图像侧 depth 来源（2D3DMATR 口径）：7Scenes pair 的 `metadata["depth_file"]`，即与 `image_file`（`color_XXX.png`）对应的同一帧深度图 `depth_XXX.png`（原始 uint16 毫米，`back_project` 用 scaling_factor=1000 转为米，`depth>0`，`model.py` 中 `depth_limit=6.0m`）；**不是**目标点云，也不是方法预测的 depth（DA3/Zoe 只作为方法推理输入，不能替代评测 GT depth）。图像侧 3D 点由该 depth 与相机内参反投影得到；目标侧 3D 点来自 `cloud_*.npy`。
+
+指标，针对每个 pair，计算：
+- IR：用 GT 位姿把点云侧 3D 对应点变换到图像相机坐标系（不是再投影到 2D 图像平面），与图像侧 3D 对应点（图像侧 GT depth 反投影）计算 3D 欧氏距离 < 0.05 m 则内点数 +1。最终 num_correspondences > 0 就计算 IR，否则 IR=0
+- FMR（特征匹配率）：每对 IR >= 0.1 记 1，否则 0；逐 scene 平均后跨 scene 等权宏平均。
+- RR（配准召回率）：num_correspondences >= 4 时，用 2D-3D 对应做 PnP-RANSAC（OpenCV `solvePnPRansac`、`SOLVEPNP_P3P`、50000 次迭代、重投影容差 8.0 px）估计 `T_est`；在目标点云点 `pcd_points` 上计算 `RMSE = sqrt(mean_i ||T_gt p_i - T_est p_i||_2^2)`，`RMSE < 0.1 m` 记 RR=1，否则 0（<4 条对应记 0）；逐 scene 平均后跨 scene 等权宏平均（`rmse_threshold=0.1`）。
+- RRE（旋转误差）：对所有 pose-valid pair（num_correspondences >= 4 且 PnP 返回有效 4×4 变换，包含错误姿态，不只统计 RR 成功对）计算 `RRE = arccos(clip(0.5*(trace(R_est.T @ R_gt)-1), -1, 1)) * 180/pi`（度）。
+- RTE（平移误差）：对所有 pose-valid pair（num_correspondences >= 4 且 PnP 返回有效 4×4 变换，包含错误姿态，不只统计 RR 成功对）计算 `RTE = ||t_gt - t_est||_2`（米）。
+  - 另外，num_correspondences < 4 的缺失 pair 和 PnP 返回无效变换的 pair 记为无效，不参与 RRE/RTE 均值，只计入 bad_pose。
+  - 求均值时，逐 scene 求 mean/median 后再跨 scene 等权平均。
+- bad_pose 数量：统计 `RRE >= 5°` 或 `RTE >= 0.1 m` 或 fine 对应数 `< 4` 或无有效 4×4 变换的 pair 数。
 
 FPS指标：每秒处理 pair 数。
 
@@ -47,9 +63,10 @@ FPS指标：每秒处理 pair 数。
 
 任何情况下不允许收窄研究问题，要么解决、要么直接放弃。
 
-# 论文创新与实验经验要求
+# 论文创新与实验要求
 
 - 该项目要做 training-free 配准，不允许进行训练。
+- 不允许通过在某几个数据调整参数，然后以此为结论设置阈值。更严格的，处理流程中不允许出现使用阈值来做分类判断的操作。
 - 论文创新不一定要开发新算法，能优化已有算法、工程变体等等，都是可行的创新点。
 - 每当完成一次方向设计、实验方案设计、代码编写，都要使用使用 mcp 提交评审。内容中必须包含“研究动机”。
 - 每当进行新实验之前，必须在某个文档中能画出本次实验的模型结构图，要画出本次训练、推理的实际模型流程图，生成对应的 png 文件。
