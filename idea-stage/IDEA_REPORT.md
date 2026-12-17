@@ -2048,3 +2048,107 @@ IVR 内部有 5 个候选：IVR-full（主选）、IVR-layout（备选/门控）
 
 All required stage records, review receipts, artifacts, and report sections are present.
 <!-- ARIS_IDEA_DISCOVERY_EVIDENCE_GATE:END -->
+
+## EdgePX（2026-12-16）代号映射
+| 代号 | 含义 |
+|---|---|
+| `EDGEPX_MAIN` | 源 SAM3 轮廓 250 点 + 关联 DA3 结构边 250 点（8000 quick-score 3 点相似 RANSAC，full/base 双 bank，abs 法向，type compat，方向精化 .15，P0 G0 观测门控 + edge support≥8） |
+| `EDGEPX_DA3ONLY` | 源端仅 500 点 DA3 深度结构边（含 SAM3 关联标注） |
+| `EDGEPX_SAM3ONLY` | 源端仅 500 点 SAM3 mask 轮廓采样点 |
+| `EDGEPX_2PT` | 2 点+切向 proposal（8000 quick-score 预算）替代 3 点 RANSAC |
+| `EDGEPX_BOTH` | 3 点与 2 点+切向各 4000 quick-score 预算 |
+| `EDGEPX_NONORM` | 关闭法向描述子（仅 base 几何 bank） |
+| `EDGEPX_CONTEXT` | 描述子加入邻域 kind 项 |
+| `EDGEPX_NO_DIRREF` | 精化去方向项（纯点 Umeyama 旋转/尺度/平移） |
+
+## EdgePX v2（2026-12-16）代号映射
+| 代号 | 含义 |
+|---|---|
+| `EDGEPX2_MAIN` | 源/目标稠密深度图（空洞=+inf）+法向图+B/C 稠密结构边；只在结构变化处采样（源端 SAM3 简化轮廓转角≥45°+稠密事件，目标端稠密事件）；3 点相似 RANSAC(12000)+精化；双分支互助 rounds=2（对称候选+闭环+侧唯一+稳健内点+非退化 G0 提交+状态推进）；冻结 G0 门控 support≥8 |
+| `EDGEPX2_NO_MUTUAL` | 同 MAIN 前端/匹配/门控，互助 rounds=0 |
+| `EDGEPX2_ONE_ROUND` | 同 MAIN，互助 rounds=1 |
+| `EDGEPX2_DENSE_ONLY` | 消融：源端仅稠密结构变化点（匹配与互助事件均不含 SAM3 轮廓角点） |
+
+## EdgePX-CoarsePose（2026-12-16）代号映射
+| 代号 | 含义 |
+|---|---|
+| `CP_MAIN` | 新流程主配置：图像侧 RGB+DA3 预测深度（逐帧 GPT 词表 + SAM3 去重 mask；对象轮廓 B/wall-floor 边界 C/主顶点 J，DA3 法向/跳变/二面角验证与严格 3D 提升）；点云侧目标 dense 深度（空洞=+inf；25px normals、逆深度 B 边、法向不连续 C 骨架、骨架采样与 RANSAC 平面交线）；3 点相似 RANSAC 匹配；无 GT 几何验证（forward/reverse dense depth + edge alignment，val_score+0.001*support 排名，阈值弃权）选 accepted；G0 仅诊断 |
+| `CP_G0_SELECT` | 消融：同 CP_MAIN 前端与匹配，accepted 改由冻结 G0 观测门控（使用新逐帧 GPT+SAM3 mask witness）选择 |
+| `CP_RAW_CLOUD`（已移除正式配置） | 原计划：点云侧改用目标帧 raw 稀疏深度；因 raw 仅 4–6% 有效像素，与 dense-grid 结构算子不兼容（24 对 21 对 0 目标点），未进入正式结果，作为负诊断记录 |
+
+| `CP_REGION` | 点云侧 retained-regions 前端：dense depth 上区域生长+边界包含+破碎平面补全 -> retained regions -> 无向关键结构边（B 深度跳变/C 平面折线/P 平面接缝，骨架化+短边过滤）-> 边点采样（type/tangent/side normals/struct/plane id）；图像侧同 CP_MAIN（GPT+SAM3+DA3）；匹配同 CP_MAIN 3 点相似 RANSAC；无 GT 几何验证门控 |
+
+
+## 方向更新：阈值审计与鲁棒非线性特征重设计（2026-12-16）
+见 `idea-stage/ADAPTIVE_THRESHOLD_REDESIGN_20261216.md`：审计区域分割/边缘分类/匹配/门控中全部固定阈值，提出用局部深度噪声尺度归一化残差、法向不确定性归一化角度、鲁棒 F-test/图结构合并、软 B/C/P 后验、比值检验/圆形统计、以及每 pair 置换零假设门控替换绝对值阈值；关键结构边缘跨模态对应主体方向不变。
+
+
+## 自适应 5 方向原型实验（2026-12-16）
+- 子调研：`research-wiki/ADAPTIVE_THRESHOLD_SURVEY_20261216.md`
+- 探针结果：`idea-stage/ADAPTIVE_THRESHOLD_PROBE_RESULTS_20261216.md`；代码 `experiments/freereg_coarsepose/{adaptive_features.py,probe_adaptive.py}`；输出 `output/freereg_coarsepose/adaptive_probe/summary.json`。
+- 发现：固定阈值约等于 15–72×局部噪声（跨 pair 1.5×波动）；descriptor 固定距离阈值保留 97–99.8% 查询近乎无筛选，ratio 检验保留 7–11%；朴素 pair 内 z/rank 归一化门控分数反降 AUC（.762→.617/.631），需置换零分布；软边相对斜率归一化与噪声缩放区域测试已启动。
+
+| `CP_ADAPT_REGION` | CP_REGION + D1/D2 局部噪声归一化：sigma_med/sigma_ref 缩放米制区域阈值与边 B 阈值 |
+| `CP_ADAPT_RATIO` | CP_REGION + D4 描述子一/二近邻 ratio 检验匹配（ratio_thr=.85） |
+| `CP_ADAPT` | CP_ADAPT_REGION + CP_ADAPT_RATIO 组合 |
+
+
+## 方向更正：废弃阈值缩放，改为去阈值连续优化方案（2026-12-16）
+用户指出 D1–D5 不能用任何阈值（自适应缩放仍是阈值）。`CP_ADAPT*` 阈值缩放实验废弃；新方案见 `idea-stage/THRESHOLD_FREE_REDESIGN_20261216.md`：连续几何特征场（D1）、概率平面混合全局优化（D2）、连续边缘概率场（D3）、连续描述子+最优传输+GNC（D4）、连续后验/模型证据门控（D5），不使用手工几何硬阈值。
+
+
+## 去阈值连续全局配准代号映射（2026-12-17 补充）
+| 代号 | 含义 |
+|---|---|
+| `TF_GLOBAL` | D1 连续特征场 + D2 BIC 概率平面混合 + D3 tie-aware 幅度-秩连续边缘场 + D4 两阶段连续全局优化（稳健有限支撑各向异性 Welsch DE/IRLS + 固定旋转锐利平移搜索）+ D5 复合连续似然 MAP 选择（含 identity）；无训练/无 GT 推理/无手工几何硬阈值 |
+| `D4 Stage1` | 双向有符号法向、边缘权重 finite-support anisotropic Welsch（法向 σ=.15，切向 σ=.40）全局差分进化搜索 SO(3)×R³ 与连续 IRLS |
+| `D4 Stage2` | 对 Stage1 候选固定旋转，在锐利边缘权重（w_exp=2,w_floor=0）有限支撑似然下做 3D 平移 DE 优化，保留原始+精化候选（不做几何阈值去重） |
+| `D5` | 在全部候选（含 identity）中按 `sharp_score + 0.05*robust_score` 连续似然选 MAP，输出 4×4 位姿 |
+| `dev24` | 6 ScanNet 场景 ×4 相邻帧对，共24对；TF_GLOBAL RR1.000/RRE3.23°/RTE.140m |
+| `test24` | 6 ScanNet 场景 ×4 gap5 帧对，共24对；TF_GLOBAL RR.292/RRE67.9°/RTE.986m（低重叠/零共视对未解决） |
+
+
+## 评测重叠率 >=50% 筛选（2026-12-17 补充）
+| 代号 | 含义 |
+|---|---|
+| `overlap50` | 评测筛选：直接读取源 `data/scannet/<scene>/query/overlap.txt`（UniCorrn ScanNet builder 权威口径）的 overlap>=0.50；dev24 24/24、test24 3/24；manifests `scannet_{dev24,test24}_overlap50.json` |
+| `TF_GLOBAL_overlap50` | 筛选后结果：dev24 RR1.000/RRE3.23°/RTE.140m（n=24）；test24 RR1.000/RRE6.32°/RTE.078m（n=3） |
+
+
+## FreeReg 原始 ScanNet overlap≥50% 架构对比（2026-12-17 补充）
+| 代号 | 含义 |
+|---|---|
+| `scannet_original_overlap50` | 原始 `data/scannet` 31 场景，按源 `overlap.txt >= 0.50` 筛选得到 2635 对（manifest `output/freereg_coarsepose/manifests/scannet_original_overlap50.json`） |
+| `FREEREG_RAW_ORIGINAL` | FreeReg 原版架构（ZoeDepth+原版特征缓存 `tale_features`）在该 2635 对上按统一 pose-only 协议重评 |
+| `TF_GLOBAL_ORIGINAL_EVAL` | 我们的 TF_GLOBAL 连续架构（DA3 源深度+目标 dense；全量评测预算 seeds=(0,1),stage2_top=4）在该 2635 对上评测 |
+
+
+## 统一 pose-only 评测协议与 DA3+剪枝变体（2026-12-17 修正）
+| 代号 | 含义 |
+|---|---|
+| `unified_pose_eval` | 同一 2635 对、同一 `T_gt=inv(Pt)@Ps`、同一 `compute_T_err`；RR 20°/0.5m、strict RR 5°/0.2m；同时报全对与成功对 RRE/RTE；不跨架构比较 IR/IN/FMR |
+| `FREEREG_DA3_PRUNE_B` | FreeReg 变体 B：DA3 源深度 + 严格 I2P + 尺度一致性剪枝 τ=0.3 + 原版 ransacor（`idea-stage/pilots/strict_original_prune.py`；按 2635 对过滤 `output/matchanything/strict_orig_prune_scannet.json`） |
+| `TF_GLOBAL_ORIGINAL_EVAL` | 我们的 TF_GLOBAL 连续架构（DA3 源深度+目标 dense；搜索预算 seeds=(0,1),stage2_top=4）在该 2635 对上评测 |
+| `unified_compare_result` | Identity RR.6046 / raw RR.5036 / DA3+剪枝B RR.9677 / TF_GLOBAL RR.8782（strict .7416/.5104）；详见 `idea-stage/COMPARE_ORIGINAL_OVERLAP50_20261217.md` |
+
+
+## 7Scenes test 统一评测（2026-12-17 补充）
+| 代号 | 含义 |
+|---|---|
+| `7scenes_test_overlap50` | 7Scenes test，matchable_20261021 人工可配准筛选 + 源 overlap（双向 3D NN r=0.0375 取 min）>=0.50，共 2629 对（7 场景，507 源图/544 目标 cloud） |
+| `FREEREG_RAW_7SCENES` | FreeReg 原版架构：ZoeDepth 源深度 + ControlNet/FCGF 特征 + 互选 NN + 原 ransacor |
+| `FREEREG_DA3_PRUNE_7SCENES` | FreeReg 变体 B：DA3 源深度 + 严格 I2P + τ=0.3 尺度剪枝 + 原 ransacor |
+| `TF_GLOBAL_7SCENES` | 我们的 training-free 连续全局配准（DA3 源深度 + 渲染目标点云深度；seeds=(0,1), stage2_top=4） |
+| `IR_match` / `IR_pose` | 对应级内点率（仅 FreeReg 两版，排除渲染填洞像素用真实点云点）/ 统一位姿级内点率（所有方法） |
+| `7SCENES_RESULT_20261217` | n=2629：Identity RR .3317；FreeReg raw RR .8551/RRE 8.29°(valid)/8.42°(pen)/RTE .309/.316m/IR_match .7420/IR_pose .8980；DA3+剪枝B RR .9779/RRE 4.69/4.76°/.177/.181m/IR_match .9479/IR_pose .9163；TF_GLOBAL RR .9095/RRE 8.89°/RTE .266m/IR_pose .8944 |
+
+
+## AGENTS v2 统一评测协议重评（2026-12-17 补充）
+| 代号 | 含义 |
+|---|---|
+| `AGREEMENT_V2` | 按 FreeReg/AGENTS.md v2 的统一评测：GT depth=metadata depth_file uint16/1000 0<d<=6m；IR 3D<0.05m；FMR IR>=0.1；RR PnP-RANSAC(SOLVEPNP_P3P,50000,8px)+RMSE<0.1m on cloud；RRE/RTE 全 pose-valid；逐 scene 宏平均 |
+| `7SCENES_AGREEMENT_V2` | 7Scenes test matchable_20261021 overlap>=0.5，n=2629（7 场景） |
+| `SCANNET_AGREEMENT_V2` | ScanNet test matchable_20261021 overlap>=0.5，n=551（31 场景，datasets/scannet_gen test） |
+| `TF_GLOBAL_IR_NA` | TF_GLOBAL 无对应关系输出，按用户确认 IR/FMR=N/A；RR/RRE/RTE 直接用预测位姿（T_est=inv(T_ours)） |
+| `7SCENES_V2_RESULT` | raw IR .2057/FMR .7652/RR .3978/RRE 10.66°/RTE .285m；DA3+剪枝B IR .4046/.8961/.5166/7.64°/.217m；TF_GLOBAL N/A/.3130/8.71°/.241m |
+| `SCANNET_V2_RESULT` | raw IR .2834/FMR .8681/RR .5246/RRE 6.59°/RTE .237m；DA3+剪枝B IR .5322/.9622/.6218/4.85°/.182m；TF_GLOBAL N/A/.5781/6.10°/.168m |

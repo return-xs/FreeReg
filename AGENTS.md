@@ -38,12 +38,11 @@ conda: return-freereg
 
 图像点云 pair，覆盖率 >= 50%。覆盖率如何计算，参考：/home/data/return/paper_exam/UniCorrn/data/datasets_generate_scripts
 
-图像侧 depth 来源（2D3DMATR 口径）：7Scenes pair 的 `metadata["depth_file"]`，即与 `image_file`（`color_XXX.png`）对应的同一帧深度图 `depth_XXX.png`（原始 uint16 毫米，`back_project` 用 scaling_factor=1000 转为米，`depth>0`，`model.py` 中 `depth_limit=6.0m`）；**不是**目标点云，也不是方法预测的 depth（DA3/Zoe 只作为方法推理输入，不能替代评测 GT depth）。图像侧 3D 点由该 depth 与相机内参反投影得到；目标侧 3D 点来自 `cloud_*.npy`。
-
-指标，针对每个 pair，计算：
+室内场景指标，针对每个 pair，计算：
 - IR：用 GT 位姿把点云侧 3D 对应点变换到图像相机坐标系（不是再投影到 2D 图像平面），与图像侧 3D 对应点（图像侧 GT depth 反投影）计算 3D 欧氏距离 < 0.05 m 则内点数 +1。最终 num_correspondences > 0 就计算 IR，否则 IR=0
 - FMR（特征匹配率）：每对 IR >= 0.1 记 1，否则 0；逐 scene 平均后跨 scene 等权宏平均。
 - RR（配准召回率）：num_correspondences >= 4 时，用 2D-3D 对应做 PnP-RANSAC（OpenCV `solvePnPRansac`、`SOLVEPNP_P3P`、50000 次迭代、重投影容差 8.0 px）估计 `T_est`；在目标点云点 `pcd_points` 上计算 `RMSE = sqrt(mean_i ||T_gt p_i - T_est p_i||_2^2)`，`RMSE < 0.1 m` 记 RR=1，否则 0（<4 条对应记 0）；逐 scene 平均后跨 scene 等权宏平均（`rmse_threshold=0.1`）。
+  - 如果方法没有输出对应关系，直接输出位姿，那就用输出的位姿，作为 `T_est`。
 - RRE（旋转误差）：对所有 pose-valid pair（num_correspondences >= 4 且 PnP 返回有效 4×4 变换，包含错误姿态，不只统计 RR 成功对）计算 `RRE = arccos(clip(0.5*(trace(R_est.T @ R_gt)-1), -1, 1)) * 180/pi`（度）。
 - RTE（平移误差）：对所有 pose-valid pair（num_correspondences >= 4 且 PnP 返回有效 4×4 变换，包含错误姿态，不只统计 RR 成功对）计算 `RTE = ||t_gt - t_est||_2`（米）。
   - 另外，num_correspondences < 4 的缺失 pair 和 PnP 返回无效变换的 pair 记为无效，不参与 RRE/RTE 均值，只计入 bad_pose。
