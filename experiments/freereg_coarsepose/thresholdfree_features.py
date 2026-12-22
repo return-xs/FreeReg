@@ -24,7 +24,7 @@ def _norm_smooth(D, valid, sigma=1.5):
 def local_features(D, K, stride=2):
     """D1 continuous feature fields on a coarse grid."""
     D = np.asarray(D, np.float32)
-    valid = np.isfinite(D) & (D > 0.1)
+    valid = np.isfinite(D) & (D > 0.0)
     Dsm = _norm_smooth(D, valid, 1.5)
     N, _, _, Xfull = moment_normals_valid(Dsm, valid, K, win=25)
     dot = np.sum(N * Xfull, axis=2); N[(dot > 0) & valid] *= -1
@@ -91,7 +91,13 @@ def plane_mixture(feat, k_max=6, n_fit_max=3500, iters=18):
     nrm /= np.maximum(np.linalg.norm(nrm, axis=1, keepdims=True), 1e-9)
     n_all = len(pts)
     if n_all < 10:
-        return dict(K=0, resp=np.zeros((vc.sum(), 0)), maps={})
+        H, W = vc.shape
+        return dict(K=0, resp=np.zeros((vc.sum(), 0)), maps={},
+                    entropy=np.zeros(0), planes=[], pi=np.zeros(0), bic=np.nan, bic_all={},
+                    maps_resp=np.zeros((H, W, 0), np.float32),
+                    hard=np.full((H, W), -1, np.int32),
+                    ent_map=np.zeros((H, W), np.float32),
+                    post_boundary=np.zeros((H, W), np.float32))
     rng = np.random.RandomState(0)
     sub = np.sort(rng.choice(n_all, min(n_all, n_fit_max), replace=False))
     P = pts[sub]; Nn = nrm[sub]; n = len(P)
@@ -205,14 +211,14 @@ def continuous_edge_field(feat, mix):
         m = vc[:H-dy, :W-dx] & vc[dy:, dx:]
         if not m.any():
             continue
+        f_norm = 1.0 - np.abs(np.sum(Nc[:H-dy, :W-dx] * Nc[dy:, dx:], -1))
         if post is not None and post.shape[-1] > 0:
             ra = post[:H-dy, :W-dx]; rb = post[dy:, dx:]
             num = np.nansum(ra * rb, -1)
             den = np.sqrt(np.nansum(ra * ra, -1) * np.nansum(rb * rb, -1)) + 1e-9
             f_post = 1.0 - num / den
         else:
-            f_post = np.zeros_like(Dc)
-        f_norm = 1.0 - np.abs(np.sum(Nc[:H-dy, :W-dx] * Nc[dy:, dx:], -1))
+            f_post = np.zeros_like(f_norm)
         f_depth = np.abs(np.log(np.maximum(Dc[:H-dy, :W-dx], 1e-3)) -
                          np.log(np.maximum(Dc[dy:, dx:], 1e-3)))
         f_loc = np.abs(feat['normal_var'][:H-dy, :W-dx] - feat['normal_var'][dy:, dx:])

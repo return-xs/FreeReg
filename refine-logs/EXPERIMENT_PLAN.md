@@ -1,140 +1,135 @@
-# EXPERIMENT PLAN（2026-12-06）：IVR 实例-顶点免训练 I2P
+# EXPERIMENT PLAN（2026-12-18）：MP-RoMa-Pose 多峰关联保留与等预算因果 pilot
 
-> 对应提案：`refine-logs/FINAL_PROPOSAL_20261206_ivr.md`
-> 状态：方案 + P1/P2 两个 7Scenes 小 pilot；未实现完整方法、未跑 3DMatch/ScanNet/KITTI。
-> 前序：GSF 已 ABANDON；IVR 换证据（实例/顶点），不换搜索。
+> 对应提案：`refine-logs/FINAL_PROPOSAL.md`；状态：计划，**尚未实现新方法/尚未运行新 pilot**。必须人工确认后进入 `/experiment-bridge`；禁止在 RGBDv2/TUM/12Scenes 上测试。
 
-## 0. 预声明
+## 0. 研究动机与主张
 
-- 先跑 D1/D2；D2 是生死线，未过不做 D3。
-- 所有门槛跑前写定；不看结果改样本/门槛。
-- 真值只用于诊断/评测；正式方法不看真值。
-- 颜色/无色分开报；禁止用查询图像 + 真值位姿给目标点云上色。
-- 7Scenes 正对：`matchable_20261021/matchable_pair_7scenes_{val,test}.pkl`；负对：同名 `_excluded.csv` + 原始 `metadata/*-full.pkl` 中未保留的低重叠/不可配准对。
+- **动机**：TF_GLOBAL 默认 V2 全量 7S RR `.3286` / SN `.6191`，低于 FreeReg DA3+prune B 的 `.5166/.6218`；结构似然 D4/D5/TF_MIX/TF_ANCHOR 均未通过双数据集退出条件。旧严格测试显示冻结 MatchAnything-RoMa 在深度条件化目标图上是强前端（旧 60 对单源 59/60），但 RoMa 把 `gm_cls` 主峰压缩后才输出 flow；本计划验证保留原生多峰分布、推迟对应决策到共同 SE(3) 连续似然的假设。
+- **Claim（待 pilot 证实/证伪）**：在严格 source RGB + target uncolored cloud、training-free、无阈值设置下，MP-RoMa-Pose 在 7Scenes/ScanNet 的同一 90 对固定样本上相对主峰压缩与均值对应等预算基线提升 RR/RRE/RTE/bad_pose，且空间置乱对照不保留收益。
+- **非 Claim**：不说首次多峰匹配、首次 RoMa/MatchAnything I2P、通用基础模型零样本无污染；不把 DRS-VPT 当我们的方法。
 
-## 1. 资产
+## 1. Run order & milestones
 
-| 资产 | 路径/说明 |
-|---|---|
-| 7Scenes 数据 | `/home/data/return/paper_exam/datasets/7Scenes/data/<scene>/<seq>/{color,depth,cloud,pose}` |
-| 内参 | `datasets/7Scenes/data/<scene>/camera-intrinsics.txt`（585/320/240） |
-| 正对元数据 | `UniCorrn/research/curated_eval/metadata/matchable_20261021/matchable_pair_7scenes_{val,test}.pkl` |
-| 负对元数据 | 同名 `_excluded.csv`；原始 `datasets/7Scenes/metadata/test-full.pkl` |
-| 已有 pilot | `idea-stage/pilots/instance_vertex_pilot.py`（P1）、`vertex_pnp_pilot.py`（P2） |
-| 图像分割 | SAM ViT-B（待装/下载）或 DINOv2 特征聚类（权重 `UniCorrn/pretrained_models/dinov2_vitl14_pretrain.pth`） |
-| 3D 实例 | Open3D 平面/DBSCAN/超体素；语义可用冻结 3D 模型或多视渲染 + 2D VLM |
+### M0（sanity / 接口审计，≤20 分钟，不计机制结论）
+- 读取本地 `MatchAnything` 的 RoMa 原始 forward，确认 `gm_cls` 形状、source/target 坐标归一化、resize/padding 逆映射、certainty；确认可绕过 `match/sample` 阈值、`cert_clamp`、MNN、ROI 后处理；核验源/目标内参分别读取，不假设相同。
+- 单 pair 保存原始 `gm_cls` 的统计（行和、熵、主峰 vs 次峰质量、最大/均值）；检查显存与推理时间；验证空/出界 anchor 的显式表达。
+- 通过后再做 M1；接口未通过只记工程阻塞，不写机制阴性。
 
-## 1.5 D0：必要条件检查（先做，Codex 协议）
+### M1（核心因果 pilot：等预算 90 对，两预登记块）
+- 样本：`pair_id` hash 分层固定：7Scenes 每 scene 4 对（28，场景内 hash 交替 2/2 分 B0/B1），ScanNet 每 scene 2 对（62，每 scene 1/1 分 B0/B1），共 90；两互斥块各 45 对、各覆盖全部 38 scene。
+- F 因子臂（同源前向/同 certainty/null/温度/query/anchor/提案/种子/优化步数/fine 调用预算/连续求解器）：
+  - F00 = 主峰邻域提案 + 主峰对应证据（现有主峰压缩基线）；
+  - F10 = 完整分布提案 + 主峰对应证据；
+  - F01 = 主峰邻域提案 + 完整分布证据；
+  - F11 = 完整分布提案 + 完整分布证据（本方法 MP-RoMa-Pose）；
+  - F-shuffle = 保留主峰邻域/certainty/每行概率质量与熵，打乱非主峰空间位置后走 F11。
+  所有臂不用 confidence/MNN/ROI/inlier 阈值；合法固定预算采样/优化选择允许；每候选/每 induced flow fine refiner 分别重跑，不得搬用主峰残差；源内参 Ks、目标内参 Kt 分别读取或全臂用同一冻结内参预测，不能假设相等。
+- 指标：统一 v2 `eval_ours_pair`（两库逐 scene 宏平均 RR/RRE/RTE/bad_pose、无效数、净 lost/gain、IR/FMR 若输出对应、完整端到端耗时/显存）；B0/B1 分别报告，不能只看合计或删难 pair。
+- 成功判据（实验资源决策，不是方法内部阈值）：F11 相对 F00/F10/F01 在 B0/B1 方向一致，7Scenes 与 ScanNet macro RR 提升且 bad_pose 不增，F-shuffle 不保留收益，等预算成立。任一 kill（等预算无收益、仅单库、置乱相近、需调温度/null、只靠增加提案/精修）停止并记录负结果，不扫参追分。
 
-- 12 对：heads/stairs/pumpkin 各 2 保留 + 2 剔除；两个重叠率范围；排除已有 pilot 共享资源；预封 12 对复查。
-- 0–15min 冻结名单/参数；15–65min 图像/无色点云分开打乱，独立标实例和真实物理角点/固定接缝点；65–90min 锁定候选后评分程序才读真值，每对最多 8 个真实点；90–120min 同类实例整组交换、角点循环错位、随机坐标系对照。
-- 门槛：6 个确认可配准正例中至少 5 个能提供 6 个共同物理点，且给定正确关联至少 5 个达到 5°/10cm；否则停止顶点主路线；4/6 只允许封存复查。
-- 元数据：`matchable_20261021` 是抽样来源，不是准确正负标签；保留样本没有全部逐对人工确认。
-- 泄漏：自动推理只读图像/无色坐标/内参；不读真值位姿/可见性/投影裁剪/真值实例对应；真值分支标“上界”；失败/弃配留在分母。
+### M1b（P 备选 pilot，按 Codex 修正；只作条件备选）
+- 臂：P0 one-shot 合法初姿直接输出；P-fixed 固定 T0 渲染但同匹配调用/求解预算重复匹配；P-update 固定两轮 更新渲染→重匹配→连续求解；P-last 直接输出 P-update 最后一轮不经父子选择器；另做恒等投影对应审计（u_i=π(Ks T_k q_i)，仅诊断自证风险）。
+- 父子候选必须用共同固定证据（固定原生目标视角一次匹配分布、固定原目标点集/归一化/null 规则）比较；不得用各轮自身残差横比或宣称不退化保证。若坚持自身残差可比/父候选保留保证不退化版本则 ABANDON。
+- 继续：P-update 完整 90 对同时优于 P0 与 P-fixed，收益体现在 v2 pose 而非内部残差；kill：更新视角不优于固定视角重复调用、内部残差降而 RR/bad 恶化、收益依赖变化支持集/fresh certainty/孔洞填充点、只有按 GT 挑初姿好子集才成立。
+- 已知归属：ReFineR training-free 且已比较连续两次 MatchAnything（Table 3 VI）；本项只作工程迁移 pilot，不宣称首次免训练重渲染匹配；若与既有基线等价则合并。
 
-## 2. D1：实例/顶点可观测性（改进版）
+### M2（条件通过后：机制消融）
+- 仅当 M1 过：分离 (a) 完整分布似然 vs 仅多峰提案；(b) 多峰 anchor 数/query 预算固定阶梯；(c) null/certainty/温度固定敏感性（只作稳健性报告，不调参选优）；(d) 是否输出对应及 IR/FMR 定义；(e) source/target resize/归一化、深度条件图像素映射、内参独立读取。
+- 每项在固定子集与另一留出块上做，避免用全量调参。
 
-- **样本**：7 正（每场景 1，overlap≥0.5）+ 4 负（`_excluded.csv`）；后续扩 12+12。
-- **图像侧**：SAM 自动 mask（或 DINO 聚类）；每个 mask 取面积、bbox、轮廓角点、线段交点、椭圆边。
-- **点云侧**：去地面/墙 → DBSCAN/超体素；每个实例取 3D bbox、平面交线、圆柱边。
-- **配准**：用 GT 位姿把 3D 实例投影到图像；对每个 3D 实例，找图像 mask 的 IoU/包含关系；统计：
-  - 正/负对的可匹配实例数（IoU≥0.3 且语义/形状一致）；
-  - 每个实例的可见顶点数（3D 顶点投影在 mask 内且 2D 有角点/交点）；
-  - 图像侧自动 mask 与投影区域的 IoU。
-- **门槛**：正对平均 ≥3 个可匹配实例、≥12 个可见顶点；负对 ≤1 个 / ≤4 个。未过 → 实例分割/顶点定义要改。
-- **注意**：这一步用 GT 位姿只做诊断；正式方法不能看 GT。
+### M3（条件通过后：全量 7Scenes/ScanNet 评测）
+- 7Scenes test2629、ScanNet test551 统一 v2（`eval_agreement_v2.py`），与 base TGT_CONF_ADAP_V2、FreeReg DA3+prune B/raw 参照；报告 RR/RRE/RTE/bad/耗时/失败分布；不测试 RGBDv2/TUM/12Scenes。
+- 若 M3 未过双数据集退出条件：保持默认 base，不替换；记录负结果。
 
-## 3. D2：实例匹配 recall（生死线）
+## 2. Hyperparameter/budget 预注册（pilot 前冻结）
+- MatchAnything 模型权重/版本、img_resize、输入图像分辨率/深度归一化方式固定（对应旧严格设置；不读目标 RGB）。
+- `gm_cls` 完整/采样预算: query 数、每 query anchor 数/质量分位采样固定预算（非阈值）；空/出界处理、certainty 滤波器（不使用阈值）冻结。
+- null `U`、温度、K 几何核尺度、提案数、fine refiner 轮数、EM/求解轮数、种子全部记录；不在测试集上调参；若因接口必需改动则预注册后重跑全部臂。
+- 计时口径：含匹配器前向、fine refiner、提案、求解与后处理；单对延迟与并行吞吐分开；显存峰值记录。
 
-- **样本**：7Scenes 正对 12 个（每场景 1–2）；3DMatch/ScanNet 各 4（若实例数据可得）。
-- **Oracle 对应**：用 GT 位姿把 3D 实例投影到图像，按 IoU/中心距离建立实例对应。
-- **自动匹配**：用图像实例描述子（CLIP/DINO + 形状）与点云实例描述子（几何 + 语义/渲染嵌入）做匹配；可选布局图。
-- **指标**：recall@1/@3（正确实例是否在前 3）；匹配内点率；布局图 vs 单实例。
-- **门槛**：recall@3 ≥60%；布局图相对单实例 ≥+10%；否则改描述子/布局。
-- **泄漏防护**：描述子不得使用 GT 位姿/实例标签；颜色/无色分开。
+## 3. Code / 产物约定
+- 新实验代码目录：`experiments/freereg_mproma/`（开始实现时从 `FreeReg/pipeline` 复制一份再修改，先提交 Codex 代码评审；不修改 `FreeReg/pipeline` 原文件）。
+- 模型结构图：`idea-stage/figures/mproma_flow.png`。
+- 运行记录：JSON/JSONL 保存原张量摘要、配置、耗时；离线评测统一 `eval_agreement_v2.py`；结果写入 `refine-logs/EXPERIMENT_TRACKER.md` / `实验树.md` / `idea-stage/IDEA_REPORT.md`。
+- 依赖新增权重/源码需在实施前记录下载来源/哈希/许可/与评测集重叠；当前无新增下载依赖（MatchAnything-RoMa 本地已有）。
 
-## 4. D3：自动顶点对应 + PnP
+---
 
-- **样本**：D2 过的正对（目标 12 个）。
-- **顶点**：图像 mask 轮廓角点/线交点/椭圆边；点云 3D bbox 角/平面交线/圆柱边；按可见性筛选。
-- **对应**：匹配实例内枚举 ≤8 个顶点组合；PnP-RANSAC（EPnP，4px）；重投影/布局验证。
-- **指标**：RR（20°/0.5m）、RRE/RTE、顶点内点率、候选数、耗时。
-- **门槛**：6–8 个候选、内点率 ≥70%、RR ≥80%；否则改顶点定义/对应策略。
-- **上界对照**：oracle 实例（D2 GT 对应）+ 自动顶点；oracle 顶点（P2）+ 自动实例；两者分离瓶颈。
+# EXPERIMENT PLAN 追加（2026-12-20，实例场分支）
 
-## 5. D4：可配准性
+> 对应提案：`refine-logs/FINAL_PROPOSAL.md`（2026-12-20 节）；当前已执行 Pilot 1 ②（NO-GO，结果见 `idea-stage/INSTANCE_FIELD_PILOT_RESULTS_20261220.md`）；本计划主要为下一候选 ⑥ ICEF 的最小可证伪 pilot，执行前需独立流程图与 Codex 评审。
 
-- **样本**：7 正 + 4 负（先），扩 12+12；负对含“结构相似但不同场景/不可配准”。
-- **分数**：匹配实例数、可见顶点数、布局一致性、mask/重投影一致性。
-- **指标**：AUC、风险—覆盖率、负对误接受（保留 ≥23/24 正对时 ≤25%）。
-- **门槛**：AUC ≥0.8、负对误接受 ≤10%（或按风险—覆盖率门槛）；否则删掉门控主 claim。
+## M0（已完成）② 有向遮挡所有权 pilot
+- 固定样本 7S dev56 + SN RULE PICF-P1-20261220 16 distinct scenes；raw SAM3 forward_grounding 无项目阈值、same-query signed boundary、固定 source 分母；GT 仅 offline；unit tests 5/5；结果 7S occ_dir RR .2857/AUC .5669 vs combined .5000/.8685，SN .3750/.4063 vs .5625/.8972；GT observability 不优于 undirected/DA3-only/shuffled；kill 成立。
+- 输出：`output/freereg_instancefield/pilot_results.json`；`texture_premise_diag.json`；`experiments/freereg_instancefield/`。
 
-## 6. D5：速度
+## M1（下一最小 pilot，待执行）⑥ 实例相关深度误差场 ICEF
+- 前提诊断（GT offline only）：在固定 pilot 源帧上比较 DA3 log-depth error 在 raw SAM3 软实例组 vs 面积/边界复杂度匹配空间伪分组 vs SLIC 伪分组的组内相关/方差解释率；不通过则停止。
+- 候选评价：冻结 14-slot bank；臂 = 独立噪声 Σ0 / 真实实例相关 Σreal / 空间分区 Σspatial / 实例匹配伪分组 Σpseudo / 现有 combined+D5+normal_dot+edge_cd+rot+nn / 固定融合规则；统一固定源支持分母/共同观测集；per dataset scene-macro RR/RRE/RTE/bad_pose、within-pair AUC（NA披露）、paired repairs/regressions + scene bootstrap CI、控制旧通道+supports 的 offline conditional residual。
+- 预注册冻结：软分组构造/rank、τ/Σ0、残差/缺失/支持定义、固定种子、prompt 表；不按 pilot 调参；不写默认。
+- Kill：真实分组不胜伪分组/空间分区；收益仅来自全局降权/方差膨胀/放宽位姿；需按数据集调 τ/Σ0；控制旧通道无增量；RRE/RTE/bad_pose 恶化。
+- 成本上限：先 72 对机制 pilot；若批准再全量 7S2629/SN551 固定协议确认（预算与 FPS 单独披露）。
 
-- 分段计时：SAM/DINO、3D 实例、图匹配、顶点提取、PnP、验证。
-- 门槛：单对 ≤3× FreeReg；GPU 批处理；报告每秒对数。
+## M2（备选未启动）④ 对象布局复合势 proposal
+- 仅 ⑥ 或 ① 有正信号后或另评审后启动；14 槽 budget 保留 anchor+原 bank 前9、末4新 proposal；臂=整场密度/真实对象复合势/伪分区复合势/等时间结构 proposal；须证明不可分对象间项、真实>伪分组、同预算/同时间。
 
-## 7. M1 小试（24–32 对）
 
-- 7Scenes 正/负各 12；3DMatch/ScanNet 各 4；KITTI 4（先无色）。
-- 对照：A=FreeReg；B=IVR-full；C=IVR 无布局图；D=IVR oracle 实例；E=IVR oracle 顶点；F=稠密描述子基线。
-- 门槛：B 的 RR ≥ A 在 ≥2 库；7Scenes 正对 RR ≥80%；负对误接受 ≤10%；B 相对 C ≥+2 对；速度 ≤3×。未过即停。
 
-## 8. M2 全量（仅在 M1 通过后）
+### 2026-12-20 追加修订（research-review `01a293e5-0c34-74b0-b789-9d1e176002c6`）
+- Pilot 1 ② 判 ABANDON；控制变换 bug 已修+单测+重跑；候选级负结果不变，observability/GT-depth 以 `output/freereg_instancefield/pilot_results.json` 新版为准。
+- M1 ⑥ 进入候选实验前必须依次完成：逐 query 低分辨率 soft membership 存储/置换复制重复计票测试；离线 DA3-vs-GT log-depth error 组内相关性前提（scene/frame 聚合，失败停止）；固定 `diag(C)=1`, `Σ_ρ=σ²[(1−ρ)I+ρC]`, ρ∈{0,1/2}（主1/2），`Δℓ_corr`；完整对照（对角/全局偏置/空间平滑/DA3几何/行置换 PCP^T）；**统一缺失观测数学处理与空支持/删点压力测试（未完成前 ⑥ 候选选择仍 NO-GO）**；预注册常数不按 GT/数据集调；全任务指标/固定分母。
 
-- 3DMatch/ScanNet/KITTI 全量；IR/IN/FMR/RR/RRE/RTE；速度；同协议对照。
-- 颜色/无色分开；负对/弃配曲线单列。
 
-## 9. 运行顺序与预算
+---
 
-1. 装 SAM ViT-B / 准备 DINOv2（1–2 h）。
-2. D1（7+4，CPU/GPU）→ 3. D2（12，GPU）→ 4. D3（12）→ 5. D4（12+12）→ 6. M1（24–32）。
-- 单对 SAM + 3D 实例 + 图匹配 + PnP 目标 <10 s；3× FreeReg 约 68 s，有余量。
-- 总 GPU 预算：D1–D4 ≤8 GPU·h；M1 另算。
-- 先挑最空闲 GPU（`nvidia-smi`），不占 1 号卡（当前 100%）。
+## 2026-12-21 方向修订：⑥ ICEF 被用户否决，新 IABEF 最小 pilot 计划（待实现前单测/代码评审；尚未运行）
 
-## 10. 不做
+### M0 已否决/保留历史
+- ② 有向遮挡所有权：Pilot 1 NO-GO/ABANDON（固定 72 对；7S .2857/AUC .5669 vs combined .5000/.8685；SN .3750/.4063 vs .5625/.8972；默认未改）。
+- ⑥ 实例相关深度误差场：用户否决（“太麻烦、动机很奇怪”）；不实现、不作为待跑 M1；仅保留旧草案 `INSTANCE_FIELD_NEXT_PROPOSAL_20261220.md` 记录。
 
-- 不训练任何任务专用网络/适配器。
-- 不把 CNOS/OpenIns3D 原样搬来当贡献；不把“实例匹配”本身当主 claim。
-- 不用查询图像 + 真值位姿给目标点云上色。
-- 不在 D2 未过时做 D3/全量。
-- 不把彩色结果说成无色方法的胜利。
+### M1 新方向：IABEF（实例面积平衡证据场）最小 pilot（待单测+评审后运行）
+- **样本/冻结**：固定 72 对（7S canonical dev56 + ScanNet RULE PICF-P1-20261220 16 distinct scenes）；冻结 14 槽 bank；默认不改；GT 仅 offline evaluator/controls。
+- **源场**：冻结 SAM3 raw forward_grounding（20×200，无过滤/无阈值）；源粗网格 `A_k=Σ m_k`；`r_k=c_k m_k/(A_k+ε)`；`b=max_k r_k`；`b̃=(b+δ)/(mean_valid(b)+δ)`；`w_inst=0.5*b̃+0.5`；δ/ε 固定；开跑前 lock 表（有效源域/面积单位/插值/置信度/z轴/并列/种子）。
+- **新通道契约**：`w_t_new=q_t·B[M·w_inst](x_t)`；原 `dot_t`/除法稳定项/空支持返回值不变；`normal_dot_area=Σ w_t_new dot_t/Σ w_t_new`；**`w_inst≡1` 必须分数+选择精确复现冻结 normal_dot**；固定源分母对照 `Σ w_t_new dot_t/M_src` 同均匀权版。
+- **臂**：均匀权（精确冻结 normal_dot）；先验无面积 objectness `max_k c_k m_k`；面积权重 α=0.5 mix；固定源分母面积/均匀；空间移位/置换伪 mask；面积匹配几何伪分区；纯权重（仅报告）；SAM3 query/prompt 重复/嵌套/软缩放压力；空支持/删点压力（同规则比较，不要求任意删点不升分）；候选=冻结组合仅替换 normal_dot（d5=3,n=4,e=2,r=2,nn=1），同时单通道。
+- **指标/决策**：per-dataset scene-macro selected RR 主终点；scene 宏 repairs/regressions + bootstrap 95% CI；per-scene AUC（NA 披露）；全 pose-valid RRE/RTE；bad_pose 保留失败对；top1 RR；offline conditional residual；含 SAM3 完整流程 FPS + 缓存单列。GO 需两数据集 ΔRR>0 且胜全部对照、各自 95% CI 下界>0；点估计>0但CI含0判 INCONCLUSIVE；任一 ΔRR≤0/对照不胜/只在空支持或单数据集/RRE-RTE-bad 明确恶化/需调参→NO-GO。
+- **评审**：Codex session `01a29659-f4ad-78a3-afaa-34075c2180d0` ACCEPT WITH FIXES；2 CRITICAL+3 MAJOR 已修入 `INSTANCE_FIELD_DIRECTION_REVISION_20261221.md` §8；流程图 `idea-stage/figures/instance_measure_field_flow.png`；不先跑 GPU，待只读单测与代码评审。
 
-## E12（2026-12-10 计划）：点对应路线改为"选择优先"
 
-结构图 `idea-stage/figures/e12_selection_20261210.png`。动机：E10/E11 的证据显示正确匹配/正确位姿经常存在，但最大共识或单一分数选错（p5 真解 22 内点 vs 错误簇 24；E11 top-100 61.5% 而 top-1 17.9%）。
+### 2026-12-21 IABEF M1 执行结果（已运行；NO-GO）
+- 固定 72 对 frozen 14-slot bank；uniform=冻结 normal_dot 精确复现（maxabs=0，最终选择一致），grid pseudo 用全部4000 query面积/置信度配对（n_placed=4000/帧，valid面积误差中位1.5%）；soft-mask 缩放/平移/嵌套/近零压力单测通过；删点 rand/lowdot/block/empty 动态/固定分母 pressure 均输出。
+- 主终点 `combined_replace_normal_dot_area`：7S RR .5000 vs uniform .5000（Δ0 CI[−.0536,+.0536]）vs spatial .5000（Δ0）；SN RR .6875 vs uniform .5625（Δ+.125 CI[0,+.3125]）vs spatial .6875（Δ0）。fixed-denom area vs uniform-fixed RR差0（7S .4464/=，SN .3125/=）。无面积 objectness/单通道亦无一致增量。
+- 预注册 GO 条件不满足且 KILL 触发（任一数据集 ΔRR≤0/未胜关键对照）→ **NO-GO**；默认未改，不再调参；详细结果 `idea-stage/INSTANCE_FIELD_IABEF_RESULTS_20261221.md`。
 
-三级诊断（同一实验全部报告，优化瞄准最先失败的一级）：
-- R1 oracle recall：用真值匹配求解，是否存在可达的正确位姿；
-- R2 recall@K：K 个数据生成候选里是否有正确位姿；
-- R3 top-1 selection：数据-only 分数能否排第一且有 margin。
 
-流水线：E11 top-100 匹配 → 3D-3D Umeyama RANSAC（多种子、尺度自由）+ PnP 种子 → 按 (R, 中心) 聚类去重、K≤8 → 逐候选打分（重渲染 vs DA3 的去尺度 log 残差、覆盖率门控 <0.25、3D-3D 残差、描述子加权支撑）→ margin 门控，不足则弃配。
+---
 
-判据：R2 ≥ oracle 正样本的 70%；R3 top-1 过 5°/0.1 m 且不损害已通过的 10+ 视图；若 R1 在 p5/p6 失败，则选择无法救，回到对应/关联层。
-预算：K≤8 次渲染 + 4×4 求解/视图；前端不变（RoMa 0.43 s、LoFTR 0.26 s），保持 3× FreeReg 内。
-不做：线残差（无净收益）、平面先验做平移（已关）。
+## 2026-12-21 方案计划：SSCOF 人类观察架构（run `instance-observation-20261221`；未执行）
+> 对应 `refine-logs/FINAL_PROPOSAL.md` 2026-12-21 节；IABEF 已 NO-GO 停止；本轮只立架构流程与可证伪计划，不实现模块/公式/不运行新实验；默认冻结。
 
-### E12 结果（2026-12-10）
+### M0 观察审计（先做，只读/不写评分头/不发新损失）
+- 样本：固定 72 对（7S dev56 + SN16 distinct scenes）作设计筛查；另设未参与设计确认集/全量 7S2629/SN551 后续复核；不挑易样、不删无承载面/重复/遮挡难例；GT 仅离线在输出封存后。
+- 源侧观察卡：RGB+DA3（+固定prompt raw SAM3 mask，无阈值）→ 重力/承载面卡（observed vs inferred，scale/uncertainty/failure type）、承载面上可见物体占位卡（visible footprint/height/centroid/axis/关系；不称完整物体）。
+- 目标侧观察卡：无色点云 → 几何支撑面、承载面上高度/占据峰（无目标语义/ID；split/merge 证据；空洞/未观测 unknown；无自由空间断言）。
+- 审计内容：重采样/不同 seed/深度扰动/mask split-merge 下卡片与最终选姿稳定性；覆盖率/失败类型（无承载面、重复家具、遮挡、低纹理/DA3偏差）；同一像素/点证据归属固定不重复计票；只检查实际生成/选中的结果，不算 oracle 上界。记录每个观察/节点/点数/预算/延迟。
+- 通过条件（预注册）：观察卡可重复提取、能区分正确/错误候选的支撑/占位/可见性解释信号；否则回设计层改观察流程，不进入 M1。
 
-RoMa：R1 19/28、R2 13/28、R3 12/28，P(R3|R2)=12/13；R1→R2 丢失 7 个（p0-rotx5、p1-t0.1、p3-roty5、p4-rotx5、p6-gt/rotx5/t0.1），R2→R3 丢失 1 个（p6-roty5，margin 0.0013）。
-E11：R1 9/28、R2 5/28、R3 4/28，P(R3|R2)=4/5。
-结论：选择器不是瓶颈（有正确候选时 92% 选对）；改候选生成。天花板是匹配覆盖（R1 19/28；p5 仅 77 正确匹配 → 11.1°/0.545 m）。下一步：条件数感知的多假设生成（平面退化处理、3D-3D 带尺度、多簇保留、直接 PnP 与 soft-L1 并列）；目标 R2≥17/19，否则回匹配层。
+### M1 等预算/等槽架构对照（固定原72对设计；确认集/全量按预注册）
+- 臂：① 结构基线（冻结 D1-D3/StructBank-MEV）；② 普通几何图（同节点属性/输入，不按承载面关系组织）；③ 承载星座 C；④ C+解释账本 D；⑤ C+D+固定一轮复看 E；⑥ 等成本随机/均匀复看；另加承载归属打乱对照、等规模伪分组；latency-matched 结构基线。
+- 控制：节点数/点数/观察预算/候选槽数/复看次数/计算时间固定；D/E 使用同一 bank；C 的生成贡献用独立等槽预算验证，不能在只重排旧候选时宣称新对应机制；无承载面场景同一流程保留结构路径，不按场景标签切换/删样。
+- 预注册指标：AGENTS v2 协议 per-dataset scene-macro RR（主终点）、全部 pose-valid pair RRE/RTE、bad_pose、有效输出率；有真实对应才报告 IR/FMR；端到端 FPS/P95 含基础模型，缓存单列；不做 oracle 上界。
+- 预注册 KILL/GO：最小有意义收益=两数据集 scene-macro RR 均 ≥ +0.01 且净修复>0（确认集同规则）；首轮 FPS ≥ 基线80% 并公布绝对值。确认集承载星座相对普通图收益置信上界未达到最小要求且无稳定性/速度补偿→停止承载星座主张；账本不改变决策→删除；复看不优于等成本随机/均匀复看→删除；区间过宽仅判证据不足；不把几何自洽当配准成功。
+- 顺序：先观察审计再进入 C/D/E；重复/对称置换作为 C 基础能力优先；遮挡关系只保留可见表面支撑版本，后置不同时扩两套完整架构；模块/公式在 M0/M1 通过后填写。
+- **M0 执行结果（2026-12-21；朴素布局卡 NO-GO）**：`experiments/freereg_objlayout/{source_owner_cards.py,objlayout_probe.py,test_objlayout_units.py}` 实现完成；Codex round1/2 REJECT→修复→round3 **ACCEPT WITH FIXES**（2 MINOR 已修并加回归）；单测 10/10 PASS；冻结 SAM3 63 帧 owner 缓存 97.6s（仅推理）；smoke 2 对 0.77s；全量固定 72 对 8.83s（无跳过/无空云）；默认未改。
+  - 主终点：7S selected RR 0.1429–0.2500（基线 .500，rep-reg 0–2/14–21），SN 0.2500–0.5000（基线 .5625，rep-reg 0–2/2–5）；GT vs near control 距离差 ~0.0005–0.0013（winNear .588/.635），AUC 7S ~.49–.54；seed argmin 一致率 .580/.594；SAM3 vs 几何源对照无一致收益。**判定：该“原始 SAM3 top-mass 卡 + 几何聚类卡 + 对称最近质心”构建 NO-GO，不进入 M1**；只否证实现，不否证 SSCOF 架构。
+  - 诊断：源 top-mass 多为大片背景/非物体，目标 kmeans/voxel 无承载/重力/占据结构，跨侧尺度/拓扑不匹配；对称最近质心对 ±3°/±5cm 近位姿不敏感；缺一对一部分可见对应/解释账本。详细结果 `idea-stage/SSCOF_M0_LAYOUT_AUDIT_RESULTS_20261221.md`。
+  - **输出封存及其余稳定性检查（深度扰动/mask split-merge、重复节点不重复计票的端到端压力）仍未执行（标记待完成）**；本轮因主观察信号不成立不扩展机制；下一步需先做承载参照/重力/占据峰对象级观察并验证近位姿敏感性；默认冻结未改。
 
-### E12 修正（2026-12-10）
 
-位姿候选不是瓶颈：把"正确匹配"阈值从 8 px 收紧到 1–2 px，同一批 RoMa 匹配的位姿从 2.9–3.2°/0.12–0.13 m 降到 0.3–0.7°/0.01–0.03 m（p0-roty5/t0.1）；p6-gt 1.4°/0.07 → 0.5°/0.02。8 px 内的系统偏移在图像上平滑（R² 0.5–0.8），不会被平均掉。结论改为：先做关键元素（边缘/交点/角点）的亚像素定位与三维锚定；p5 在 3 px 下仅 2–6 个匹配，说明关键元素数量与唯一性也不足。下一步实验：亚像素边缘 + 交点锚点，重测 R1（目标 ≥25/28 @2 px），暂不改候选生成/选择器。
-
-## E13（2026-12-10 计划）：结构性元素作为对应单元
-
-动机：E12 证明像素匹配"在正确的边上但不在正确的点上"（1–4 px 系统偏移、空间平滑，收紧到 1–2 px 后位姿接近精确）。结构性边缘应作为**元素假设**（闭合轮廓/四边形/圆边），不是像素。相似元素同时出现在图像与点云中时，元素本身就是对应假设；它还能提供上下文（邻接元素）用于继续搜索。
-
-流程：
-1. 元素检测：RGB 边缘 ∪ DA3 深度断边 → 轮廓 → 在交点处切分 → 多边形拟合 → 四边形/矩形（允许遮挡下的 3 边 partial quad 与圆边）；点云渲染深度同样处理，角点反投影得 3D 元素（米制尺寸已知）。
-2. 元素描述：形状（边长比、角度、长宽比、面积）+ 上下文（邻接元素距离/相对角度）+ 深度（图像侧相对、点云侧米制）。
-3. 元素匹配：unary 形状+上下文代价，pairwise 相对角/距离一致性，Hungarian 分配，元素对 RANSAC；上下文回环（匹配后检查邻域模式，冲突则重开）。
-4. 对应与位姿：匹配元素的 4 个角点给出 2D-3D 对；边按"从角点起的弧长参数"采样（角点锚定，消除滑动）；PnP。
-5. 评估：元素召回（黑袋垃圾桶顶部矩形是否在两侧都被检出）、元素匹配精度、角点+边 PnP 位姿（7×4）。停止规则：p5/p6 匹配元素 <4 时先修检测器，不碰位姿。
-
-图：`idea-stage/figures/e13_elements_20261210.png`。
+## 2026-12-21 后续对照：M_raw5_geomx2 归因 + ScanNet full 551（已执行）
+- 研究动机：7S full 中预注册主等权跨表示对照 M_dual_avg (.4872) 未达标，达标的是次要加权变体 M_dual（几何总权重 12，raw/fill 各半）；需检验收益是否只是几何权重×2，并固定评测 ScanNet full 551。
+- 预注册四格（pool_unique 主比较）：geom 总权重 6 = M_raw5(仅 raw)/M_dual_avg(raw+fill 各半)；geom 总权重 12 = M_raw5_geomx2(仅 raw, 3zD5+8zraw.nd+4zraw.edge+2zrot+1znn)/M_dual(raw+fill 各半)。全部 7 公式×3 集合、相对 default/DA3/raw 完整差值、四格 paired 差值；不对称显著/不把辅助比较当门槛；不调参/不删样本/不改默认。
+- 实现/隔离：`experiments/freereg_multirep/`；`build_inference_manifests.py` 生成无 GT pose 的白名单推理 manifest（Phase1/reuse 只读）；`build_allrep_metrics.py` 重建两份 GT-only 缓存；`--dataset {7scenes,scannet}`、`--reuse-evidence`（默认输出 `_control.json`，拒绝覆盖输入；旧 6×3 完整断言不变）；`allow_nan=False`、严格 join/provenance。
+- 计划/图/结果：`idea-stage/MULTIREP_CONTROL_SCANNET_PLAN_20261221.md`、`idea-stage/figures/multirep_control_scannet_flow.png`、`idea-stage/D1E_CONTROL_SCANNET_RESULTS_20261221.md`。评审：设计 `01a298a2-...` ACCEPT WITH FIXES；代码 round1 `01a298aa-...` REJECT→全修；round2 `01a298b5-...` ACCEPT WITH FIXES（仅 1 MINOR 文档候选数已修）。
+- 结果摘要：7S pool_unique M_dual .542424 vs M_raw5_geomx2 .528249（RR +.014174，RRE mean −1.3619°，RTE mean −.0195m，bad −40；paired 91/49）；ScanNet pool_unique M_dual .732451 vs default .707939 / DA3 .621788 / raw .524640（RRE mean 4.6051 vs default 4.6781；RTE .1300 vs .1422；bad 224 vs 253；checks 全 True），但 ScanNet M_raw5_geomx2 RR .740977 略高且误差更差（RRE mean 5.0481）。完整表见结果文档。

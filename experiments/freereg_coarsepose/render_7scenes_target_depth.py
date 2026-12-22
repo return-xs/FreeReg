@@ -18,7 +18,7 @@ H, W = 480, 640
 
 def render_cloud(C, radius=2):
     C = np.asarray(C, np.float64)
-    ok = np.isfinite(C).all(1) & (C[:, 2] > 0.01) & (C[:, 2] < 15.0)
+    ok = np.isfinite(C).all(1) & (C[:, 2] > 0.0)
     C = C[ok]
     z = C[:, 2]
     u = np.round(K[0, 0] * C[:, 0] / z + K[0, 2]).astype(np.int32)

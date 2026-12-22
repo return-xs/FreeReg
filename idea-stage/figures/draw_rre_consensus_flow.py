@@ -1,0 +1,31 @@
+import matplotlib
+matplotlib.use('Agg')
+import matplotlib.pyplot as plt
+from matplotlib.patches import FancyBboxPatch, Rectangle
+fig, ax = plt.subplots(figsize=(15.5, 7.6))
+ax.set_xlim(0, 15.5); ax.set_ylim(0, 7.6); ax.axis('off')
+def box(x, y, w, h, txt, fc, fs=8.0):
+    ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle='round,pad=0.05', fc=fc, ec='#333', lw=1.1))
+    ax.text(x + w/2, y + h/2, txt, ha='center', va='center', fontsize=fs)
+def arr(x1, y1, x2, y2):
+    ax.annotate('', xy=(x2, y2), xytext=(x1, y1), arrowprops=dict(arrowstyle='->', lw=1.3, color='#333'))
+ax.add_patch(Rectangle((0.1, 4.6), 15.3, 2.8, fill=False, ec='#555', ls='--', lw=1.2))
+ax.text(0.25, 7.25, 'A. FROZEN dev56 POOL + RRE-only DIAGNOSIS (no new proposals; no translation refinement)', fontsize=10, weight='bold')
+box(0.3, 5.85, 3.4, 1.05, 'dev56 fixed manifest\n56 pairs = 7 scenes x 8\nfixed denominator; no drop', '#f1f5f9', 8.0)
+box(4.0, 5.85, 5.4, 1.05, 'Frozen plus pool = D4(13) + Structural v2(13)\n26 candidates per pair; assertions on unique IDs,\n13 slots, index/group/src_rank, T validity', '#e0e7ff', 7.8)
+box(9.7, 5.85, 5.4, 1.05, 'Offline diagnostic: pool oracle min RRE<5 = 51/56\n(mean min 3.24 deg), plus_f1 selects only 29/56;\n27 pairs RRE>=5, 22/27 have pool RRE<5 candidate', '#fef3c7', 7.6)
+arr(3.7, 6.37, 4.0, 6.37); arr(9.4, 6.37, 9.7, 6.37)
+box(0.3, 4.8, 14.8, 0.8, 'Candidate pool is frozen: rotations come from two independent sources (D4 coarse runs + Structural-prior normal starts). Only the rotation part R = T_s2t[:3,:3] is used by the new selector; translation is not scored or refined.', '#f8fafc', 8.0)
+ax.add_patch(Rectangle((0.1, 2.1), 15.3, 2.3, fill=False, ec='#222', lw=1.5))
+ax.text(0.25, 4.05, 'B. PRE-REGISTERED ROTATION-CONSENSUS SELECTOR (continuous, no training / no GT / no threshold)', fontsize=10, weight='bold')
+box(0.3, 2.65, 4.4, 1.15, 'Pairwise SO(3) rotation distances among 26 candidates\ntheta_ij = angle(R_i, R_j) from trace(R_i^T R_j)\ncontinuous Gaussian kernel sigma = 10 deg\n(fixed scale ~ prior coarse rotation step 8.6 deg)', '#dcfce7', 7.7)
+box(5.0, 2.65, 4.7, 1.15, 'Consensus score for each candidate i:\nS_cons(R_i) = sum_j exp(-0.5*(theta_ij / sigma)^2)\nselect top-1 candidate by S_cons\n(no GT, no translation, no threshold classification)', '#dbeafe', 7.7)
+box(10.0, 2.65, 5.1, 1.15, 'Frozen baselines / references\nplus_d5 / plus_f1 rebuilt from frozen eval JSON\nprevious plus:rot_edge_normal / d4:rot_dist_J\nreported alongside only; no retuning', '#f1f5f9', 7.7)
+arr(4.7, 3.22, 5.0, 3.22); arr(9.7, 3.22, 10.0, 3.22)
+ax.add_patch(Rectangle((0.1, 0.15), 15.3, 1.75, fill=False, ec='#555', ls='--', lw=1.2))
+ax.text(0.25, 1.65, 'C. OFFLINE RRE-FIRST EVALUATION (GT only in eval_ours_pair; p exploratory unadjusted)', fontsize=10, weight='bold')
+box(0.3, 0.55, 4.9, 0.95, 'Overall 56 fixed denominator: scene-macro RRE<5 rate,\nRRE<10 rate, continuous RRE mean & median (valid poses);\nRTE/RR/bad secondary only; eval errors => incomplete', '#fff7ed', 7.6)
+box(5.5, 0.55, 4.9, 0.95, 'Locked high-RRE set: plus_f1 RRE>=5 exactly 27 pairs\ncount RRE improved, <5 and <10 rescues; high-set\nscene-macro mean/median primary; pooled descriptive', '#fff7ed', 7.6)
+box(10.7, 0.55, 4.4, 0.95, 'Success: >=14/27 high pairs lower RRE and high-set\nscene-macro mean & median down; overall RRE<5 STRICTLY\nhigher (>29), RRE<10 >=52, mean/median no worse;\nduplicate rotations => slot-consensus, not independent', '#fff7ed', 7.2)
+plt.tight_layout(); plt.savefig('idea-stage/figures/rre_consensus_flow.png', dpi=180, bbox_inches='tight')
+print('saved idea-stage/figures/rre_consensus_flow.png')

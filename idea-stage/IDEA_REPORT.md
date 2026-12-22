@@ -1,2046 +1,387 @@
-# Idea Discovery 报告（2026-12-14，结构对应方向，当前）
+> **Active run 2026-12-21（纹理多/实例多场景 — 人类自然观察架构 SSCOF，run `instance-observation-20261221`）**：IABEF 机制已停止；当前问题不是性能优化而是观察/对应架构缺口。新架构提案 SSCOF（承载面—物体星座观察流程）见下文 2026-12-21 节；novelty-check `PROCEED WITH CAUTION`（session `01a296ed-b04c-75f3-acad-2ed7ece3acfb`），external review `PROCEED WITH CAUTION`（session `01a296f1-39bf-7ab0-8756-e9fbad2ea166`）；2 CRITICAL + MAJOR 已修入架构稿。**M0 观察审计已执行（2026-12-21）：朴素源 SAM3 owner 大卡 + 目标几何 kmeans/voxel 卡 + 对称最近质心布局距离 NO-GO（7S RR 0.143–0.250 vs 基线 0.500；SN 0.250–0.500 vs 基线 0.5625；GT vs near 控制几乎不可分）；仅否证该构建，不否证 SSCOF 架构；默认 StructBank-MEV 冻结未改。** 结果见 `idea-stage/SSCOF_M0_LAYOUT_AUDIT_RESULTS_20261221.md`；流程图 `idea-stage/figures/{observation_arch_flow_20261221,objlayout_m0_flow}.png`；架构草案/评审记录 `output/instance_observation_rethink/`；refine `refine-logs/FINAL_PROPOSAL.md` 2026-12-21 节。
 
-**方向**：training-free、前馈式、结构对应的 image-to-point-cloud 配准——单图 RGB + DA3 米制深度 ↔ 无色点云；无匹配训练/地图/CAD/语义；由平面安排产生对应并联合解位姿。**唯一目标是最终位姿**；覆盖率/平面数/候选 F1 不单独成指标。
+
+> **Active run 2026-12-20（实例场补结构场；2026-12-21 方向修订）**：⑥ ICEF 已被用户否决（太复杂/动机奇怪）；新方向 **IABEF 实例面积平衡证据场**见 `INSTANCE_FIELD_DIRECTION_REVISION_20261221.md`（Codex 评审 session `01a29659-f4ad-78a3-afaa-34075c2180d0`：ACCEPT WITH FIXES，2 CRITICAL+3 MAJOR 已修）；Pilot 1 ② 有向遮挡所有权 NO-GO；旧计划/pilot 结果/旧草案：`INSTANCE_FIELD_DISCOVERY_PLAN_20261220.md`、`INSTANCE_FIELD_PILOT_RESULTS_20261220.md`、`INSTANCE_FIELD_NEXT_PROPOSAL_20261220.md`；默认 StructBank-MEV 未改、未实现新代码/未跑新实验。
+
+> > **2026-12-19 D4 无关全局提案：契约审计 + 修正固定源视角 proxy + 同预算负面 pilot**：先完成几何/原始 ID 审计（`SWAPVIEW_GLOBAL_PROPOSAL_AUDIT_20261219.md`）：K585 仅验证 GT depth→target cloud 链（named6 6/6、ind12 12/12 比 K525 近；RGB/DA3 P0 仍开放）；非正交 manifest 位姿致 GT self-RRE .35–1.19°；原始 ID raw z-buffer 改确定性 lexsort、与 reference 深度 maxdiff 0；原始坐标 `X_t=Q[pid_t]` 与 raster surrogate c91d 中位差 5.85mm/P95 10.97mm/max 13.54mm。修正代理：零延拓双线性 splat deposited mass、masked normalized 法向/深度插值、各通道自身支持、directed normal mean dot（无 .5 基线）、连续 front/facing、τ=.1、NORMAL_EPS=.01；断言正确性检查全过（ID collision/tie、masked NaN、边界/法向连续、scalar=batch=0、GT token 隔离）。搜索：8 独立 DE runs×pop60×maxiter23 = 11,520 evals（D4 归档 11,795，约同预算），uniform SO(3)×[-2,2]^3，无 D4/identity init，13 槽配额保留，轨迹 NPZ；固定 dev56 主结果（`SWAPVIEW_GLOBAL_PROPOSAL_RESULTS_20261219.md`、`eval_global_ind56_full.json`）：Global-only 0/56 pool RR1、D5/F1/source/fixed_field 全 RR0/bad56；56×11,520 轨迹 0 RR1 全 unvisited；D4 原池 D5 宏RR .3214/bad46、F1 .3571/bad45；D4 两块合并（block2 seeds 2,3）D5 .3036/bad44、F1 .3571/bad44；D4+Global 逐对同 D4（W/L 0/0），主比较 d4_merged vs d4_plus_global D5 W2/L3 p=1.0、F1 W2/L2 p=1.0。named6 全 0 RR1，d4_merged 1 RR1 但未选。结论：当前盲 SO(3)×R³ 多起点在该预算无法访问 5°/0.1m 级盆地；不否定结构先验多起点；停止调盲 DE，下一步按评审转向软法向/平面/结构先验多假设生成+连续 proxy refine；不宣称相机全链闭合/proxy 等价 D3/独立确认。 控制/消融（named6 全部 8 配置）：Global pool RR1=0/near=0、D5/F1 RR0/bad6、轨迹全 unvisited。
+>
+**2026-12-18 新分支（用户指令：放弃 RoMa，回到 TF-Global v2 纯结构流程，重新思考 7Scenes 失败 pair）**：方向 **SwapView-TF（互换视角结构一致性）**。方案 `idea-stage/SWAPVIEW_TF_PLAN_20261218.md`，流程图 `idea-stage/figures/swapview_tf_flow.png`，结果 `idea-stage/SWAPVIEW_TF_RESULTS_20261218.md`，代码 `experiments/freereg_swapview/`。以下 MP-RoMa/DUALPOSE 章节为已停止分支的历史归档，不再作为当前方向依据。
+> 
+> **新分支摘要（2026-12-19 固定样本验证 + 结果评审修订）**：7S vs SN 视角变化中位 12.31° vs 6.55°。6 named dev 上 source 5/6 判别、D4 归档13候选全无 RR1，重排 RR0/6。新固定56对（7 scene×8；排除 named6+p2b/p3/p4/p5 pair/source；47 unique source/53 target，仍有帧复用，非独立56）仅源向连续 centered soft Dice（σ=2，无阈值）在官方 return-freereg env：GT>ours 40/56 (.714)、mean +.0498、二项p=.00184、Wilcoxon p=8.4e-5、scene置换分差p=.0156；RR0组28/37 (.757) mean+.0758 vs RR1 -0.0007；与RRE/RTE/RMSE连续相关 .335/.535/.504。source分差显著高于shuffle/shift/support-preserving/target/sym（但胜率对shift/sps不显著）；删系统侧重：source向有连续判别信号，target/双向不优、不必都上。平面锚点探索代理：target pi_max 低值预测失败AUC cache .633/raw .624、entropy高值 .616/.663，方向符合用户“缺明显平面→丢锚点”但非因果；pi_max与gap无单调关联。环境差异(base41 vs return40; 最大分差.0759)已披露并锁官方env；稀疏D3边界bug未修；下一步无GT真实候选排序验证与提案闭环。
+
+> **2026-12-19 持续验证第二轮（thread `01a28c13-a94b-72f1-b336-09d2ead2b41c`）**：真实 D5 重解候选池（13/对，官方 return-freereg）在 dev56/confirm56/confirm2_50（162对，scene宏）上：D5 宏RR `.4121` → 连续融合 `F1=z(src)+3z(d5)` `.4508`，W6/L0（McNemar p=.03125，但仅第三样本预注册确认 W2/L0 p=.5；合并 scene 置换 p=.125）；bad 125→124，RTE .207→.201m；RRE macro 7.362→7.294（confirm2 中位5.367→5.580变差）。预注册同轮 R1/R2 未过（W1/L1, W3/L2 bad变差）；source 置换对照无一致增益。局部 pattern search（37/38 evals）：RR .321→.321, 4W/4L, bad46→49，无效。新增 `source_view_score` 快评分 .432s vs full .901s。结论：候选排序层小增益重复但独立确认弱，不能称不可优化/已确认；下一高杠杆为等预算 source 参与提案生成。
+
+> **2026-12-19 ScanNet 冻结迁移验证（用户：先做 ScanNet，再考虑全局提案）**：全551对 官方env。源向信号仍成立但弱于7S：σ=2 source wins 343/551 (.623)，mean gap +.0148，binom p=9.7e-9；σ0/1/4 .690/.673/.577；scene宏win .6045/gap .0136；source shuffle/shift/support接近0；RR0组 144/209 win mean+.029，RR1组199/342 mean+.006；与误差相关 RRE .127/RTE .163/RMSE .211。候选池13/对（7163，2935 RR1，445/551对含RR1，106对无）：D5宏 RR .6145/bad .5851 vs F1 .6437/.5436（+2.91pp/-4.2pp），W29/L17 McNemar p=.1038，RRE 4.733→4.771略差、RTE .1593→.1585；source置换5 seeds宏RR .573-.602、W/L多负。结论：F1跨数据集出现约+2-3pp小增益（7S+ScanNet），bad改善，可保留为候选验证模块；仍非显著独立确认、106/551对无正确候选、极端named6全失败→下一步仍需D4无关全局提案。详见 `idea-stage/SWAPVIEW_SCANNET_RESULTS_20261219.md`。
+
+# Idea Discovery Report：结束 TF_ANCHOR/D4–D5 结构似然分支，转向新思路
+
+**Direction**：结束当前 D4/D5 结构似然评分分支（TF_MIX / TF_ANCHOR / 目标结构场微调），在严格 **training-free** 单源 RGB+目标无色点云条件下寻找新的可验证方向。  
+**Date**：2026-12-18  
+**Run**：`i2p-post-tf-pivot-20261218`  
+**Pipeline**：research-lit → idea-creator → novelty-check → research-review → research-refine-pipeline
 
 ## Executive Summary
-- 最接近工作：PlanaReLoc（CVPR 2026，学习式平面匹配器 + 预建 3D 平面地图 + 两平面对最小解 + 联合 t,s）；Z-FLoc/PadLoc（training-free，但 2D 楼层平面）；ZIL/PinNet/SG-Reg（训练式）。
-- 可主张空白：**training-free 前馈单图↔无色点云、无地图/CAD/语义的结构对应 I2P**（系统级；需正式查新后用 “first”）。
-- 机制：平面安排 + 容量关系 + 服从秩理论的求解链（两平面对只定 R；三法向定 t；Sim(3) 用 `q=q0+ker A`）+ 两级 `L_h/U_h` + 多模态/弃配。
-- 下一步：E0 端到端结构对应→位姿（6–8 对跑通），只报 RR/RRE/RTE/FPS。
+
+**研究动机**：TF_GLOBAL 默认方案（TGT_CONF_ADAP_V2 + base D4/D5）在统一 v2 全量上 7Scenes 2629 对 RR `.3286` / RRE `8.28°` / RTE `.240m` / bad `2112`，ScanNet 551 对 RR `.6191` / RRE `4.96°` / RTE `.168m` / bad `319`；后续 TF_MIX、TF_ANCHOR 等结构核/评分重设计均不能同时在两数据集成立（TF_ANCHOR 修复归一化后全量 7S RR `.2951`、SN RR `.6176`，退出条件未通过）。这说明继续修“结构似然的分数形式”不是高杠杆方向；但旧证据同时留下一个具体的、尚未被等预算因果检验的信号：冻结跨模态密集匹配器 MatchAnything-RoMa 在**深度条件化目标图**上单源已经能给出可用对应（旧 60 对严格设置中 59/60），而 RoMa 内部把 64×64 目标 anchor 关联分布 `gm_cls` 在求 pose 前压缩为主峰+4 邻居；在重复平面/低重叠/跨模态失配下，正确对应可能位于次级峰。
+
+**当前推荐（首选）**：**MP-RoMa-Pose**——不训练、不使用 FreeReg 分支/特征/缓存，保留冻结 RoMa 的原生多峰 `gm_cls` + 连续 certainty，推迟对应决策，用共同 SE(3) 连续分布似然/EM 与无阈值加权 PnP 求解，并对每个位姿 induced flow 重跑同一冻结 fine refiner；对照主峰压缩、均值流、空间置乱三类等预算基线。**备选**：**PCR-Match**（当前位姿渲染目标深度图→冻结 RoMa 稠密匹配→连续 PnP 迭代）与 **RN-SGR**（独立 RGB 法向修复源几何）。**外部强基线单列**：冻结 DRS-VPT（训练含 7Scenes，不能作为未见环境零样本证据，也不包装成我们的新方法）。
+**关键待答问题**：多峰关联信息究竟是被上游前端不足、单峰压缩丢失，还是本身无信息？必须在两数据集上做等预算因果 pilot 后才能决定是否进入全量/写作；本轮 idea-discovery 不虚构新实验，pilot 已预注册为人工执行。
 
 ## Literature Landscape
-- 平面/基元跨模态：PlanaReLoc (2603.20818)、Z-FLoc (2606.04788)、PadLoc (2611.05172)、SG-Reg (T-RO 2025)、ZIL (2609.22716)、PinNet (2606.28637)、Floorplan-SLAM (2503.00397)。
-- 几何约束/刚性/夹具：Jermann 2006（约束分解）、Laman 1970（刚性）、Asada & By 1985（夹具/旋量）。
-- 结构对应类比：Holm & Sander 1993（蛋白结构对齐）、药效团 clique 1997、Hansen & Ghrist 2019（sheaf，仅背景）。
-- 退化/对称：TFR 2025 退化感知配准、C&G 2026 对称歧义。
-- 结论：平面/基元跨模态已有强先例；**系统级 training-free 前馈结构 I2P** 是当前可主张的空白；不是“先结构后位姿”首创。
+
+本节汇总 2024–2026 年 I2P/跨模态表示/基础模型/生成桥/几何驱动的近期文献、已核对笔记与项目内部阴性证据，作为新方向筛选与查新的依据。
+
+### 1. 近期（2024–2026）领域地图与已核对文献
+- **训练式/零样本 I2P 主线**：2025–2026 年主流转向开放域/泛化与基础模型：GraphI2P、Top-I2P、Hg-I2P、CA-I2P、GAA、RayI2P、π²（逐点相机系坐标回归，2612.14862）、ZIL（多数据集训练后的跨域 image-to-LiDAR）、DSINE/DA3 等几何先验；这些方法多需任务训练或大规模跨模态训练，与本项目“无新训练、不调用任务专用监督”约束不同（可作为外部基线或组件，不作为无训练首创新方法）。
+- **生成式/桥接路线**：FreeReg（ICLR 2024，冻结扩散特征+FCGF）、GPCR（2512.09407，任务训练 DepthMatch/LiDARMatch-ControlNet 的 geometry-to-image）、C-GenReg（CVPR 2026，Cosmos-Transfer 多视角深度视频→MASt3R 对应，免训练但重型且覆盖 3D-3D）、GRIP（2609.25966，训练式高斯特征溅射+PAIT 粗到精）、ReFineR（2611.16583，training-free 像素级点溅射+MatchAnything 精配准，需粗位姿；其论文已比较连续两次 MatchAnything）。**本项目旧证据已否定无参考伪 RGB 生成直接匹配（MatchAnything 单源 38/60、并集 52/60 vs FreeReg 57/60）与源参考生成评分（P10 噪声主导）；生成辅助不是完全判死，但 novelty 低/成本高，单视图原生生成最后机会只保留为备选否证实验。**
+- **冻结匹配/基础模型新证据**：RoMa v2（2511.15706）强调 dense matching 与方向性不确定性；MatchAnything（跨模态预训练 EfficientLoFTR/RoMa 权重，本地已有）在“源 RGB ↔ 深度条件图（不生成、只用目标实测深度 2–85 分位取反等连续预处理）”上单源旧 60 对 59/60，明显高于无生成图的 EfficientLoFTR；但同时确认 24 对 RoMa 单源 22/24 vs FreeReg 24/24、tune 28 对 25/28 vs 27/28，说明它是强前端但不是万能救星。**RoMa 代码内部 `cls_to_flow_refine` 将 `gm_cls`（64×64 目标 anchor 类别分布）压缩到 argmax + 4 邻域后才形成 flow；这一信息丢失点尚未做等预算因果消融。**
+- **缺模态/几何基础模型**：DRS-VPT（ECCV 2026，2609.12557，单 RGB+无色点云直接 pose，代码/权重约2.9GB 公开，但训练数据含 7Scenes/ScanNet++，只能作外部监督基线）；PointVGGT（多视角 RGB-D + VGGT 零样本，需多视图 RGB-D）；Robust3R（2612.06591，缺 RGB 原生深度观测，权重可得性未核实）；MapAnything（2509.13414，支持单视图 RGB+几何条件，但部分无图视图不支持）；DeCo（2612.24222，免训练从冻结深度网络特征构造低维深度修正基图，可能被错误位姿吸收）；DSINE（2403.00712，独立 RGB 表面法向先验）；1AC-shift（2612.19920，单仿射对应+单目深度闭式相对位姿，但无公开代码/跨模态导数未验证）；VGGT-CD（2605.16859，训练-free 多视角 VGGT 跨时间配准）、CamTrace（2612.22282，训练-free image-to-3D cross-attention 恢复相机）提供基础模型可读内部对应证据，但均非本项目直接设定。
+- **项目内部证据（必须作为 Literature Landscape 的一部分）**：`research-wiki/lit/feedforward-i2p/README.md` 领域地图与 `research-wiki/gap_map.md` 指出：2025–2026 的增量多来自换观测/表示/假设空间；固定候选池事后选择已多次阴性；原 FreeReg 相关基线受限于候选池缺失与真假边 AUC `.546/.660`；旧结构边/平面/角点、IVR、GSF、EdgePX/CP_REGION、TF_GLOBAL/TF_MIX/TF_ANCHOR 等失败证据在本报告“Eliminated Ideas”汇总。
+- **最新检索/落盘**：2026-12-18 通过 arXiv API/abs 页面与本地 wiki 复核了 GPCR（2512.09407）、CamTrace（2612.22282）、DRS-VPT（2609.12557）、B2TFPose（2609.06726）、VGGT-CD（2605.16859）、DeCo（2612.24222）、DSINE（2403.00712）、AnyCalib（2503.12701）、MapAnything（2509.13414）、1AC-shift（2612.19920）、Robust3R（2612.06591）、RoMa v2（2511.15706）等；新增文献笔记 13 篇并追加 `research-wiki/LITERATURE_RETRIEVAL.md`（2026-12-18 行）；详细元数据/摘要检索记录以该文件为准，对需全文/复现的论文不冒称已精读全文。
+
+### 2. 从证据到方向选择的约束
+1. 不允许再提 D4/D5 结构核、方向权重、连续边缘/平面似然、目标结构场的参数/通道/描述子变体（TF_ANCHOR 等已失败，且不解决“对应身份”信息缺失）。
+2. 不重复旧失败机制的名字或等价重命名：单视图伪 RGB 生成、源参考生成评分、VGGT 直接灰度深度相对位姿（旋转勉强但平移失真）、Utonia/BUFFER-X/UniCorrn 特征替换、旧 OT/GNC/Sinkhorn 候选池选择、free_w 小增量、IVR/SAM3 实例顶点、硬阈值结构边路、静态尺度/深度修正已拒绝等。
+3. 优先在已有权重/本地可复现代码上做等预算因果实验；不训练、不用 GT/标注、无硬阈值分类；每项 90 对或更小固定 pilot 先决定是否继续；最终只在 7Scenes/ScanNet 评测，RGBDv2/TUM/12Scenes 暂不测试。
+4. 若候选需要外部新权重/源码（DSINE、DRS-VPT、DeCo、MapAnything 等），在报告中明确下载/环境/污染成本，不能悄悄假设“本地已有”。
 
 ## Ranked Ideas
-1. **E0 端到端结构对应→位姿（主）**：平面安排 + 两平面对 R + 三法向 t/rank4 + 容量精化；直接看最终 pose。
-2. E2 固定 score 的后端隔离：同候选/预算下 vanilla vs rank-gated vs ours；pose 判定。
-3. +折棱/交点（由平面安排导出，E0 后增量）；4. 与 A 融合（A 初值/候选 + 结构验证）；5. 严格一一/自由 Sim(3)（条件分支，非主线）。
+
+下列按“能否改变失败机制、是否本地可等预算验证、双数据集泛化潜力、查新风险、资源成本”排序；首选与备选给出机制、流程、最小 pilot 与 kill criterion，其余候选与淘汰理由见汇总表。
+
+### 1. [RECOMMENDED] MP-RoMa-Pose：保留 RoMa 多峰关联分布，推迟对应决策到共同 SE(3) 连续位姿求解
+
+**核心机制假设**：在严格 I2P（源 RGB + 目标无色单帧点云，可用目标相机内参渲染目标实测深度）下，冻结跨模态 MatchAnything-RoMa 的原生 `gm_cls` 是一个 64×64 目标 anchor 的软关联分布；现有路径 `cls_to_flow_refine` 在求 fine flow 前只保留主峰及 4 邻居，随后又用 confidence/MNN/ROI/阈值处理。重复平面、跨视角、低重叠和跨模态失配会使正确目标 anchor 分布在次级峰；如果推迟对应决策，让共同 SE(3) 投影几何约束解释**完整多峰分布**，就可能恢复被单峰压缩丢弃的全局一致对应并改善位姿，同时无需训练/新生成模型。
+
+**实际推理流程（全部基于严格输入；无 FreeReg 分支/特征/缓存）**：
+1. 目标 cloud → 在目标相机系用已知 Kt 渲染原生深度图，维护像素→原始目标 3D 点索引；按固定连续映射生成深度条件化目标图（不使用目标 RGB、GT、目标语义）。
+2. 源 RGB + 目标深度条件图 → 冻结 MatchAnything-RoMa 前向，**绕开 `match/sample` 的阈值后处理**，读取原始 `gm_cls` + 连续 `gm_certainty`（保留未压缩多峰分布；固定分辨率/维度）。
+3. 固定预算从每行关联分布采样/保留多峰 anchor（固定 M/点预算，非阈值筛选；空/出界 anchor 显式处理），把目标 anchor 映射到目标深度渲染像素并抬升为原始目标 3D 点 Q_a。
+4. 从采样峰生成固定预算 P3P/加权 Kabsch 位姿提案（保留父候选；不按硬阈值去重）；对每个位姿在完整关联分布上计算连续几何一致性：
+   `L(T) = Σ_i w_i log((1-c_i)U + c_i Σ_a p_i(a) K( π(Ks T Q_a) - u_i ))`（或等价 EM 软对应 `q_ia ∝ p_i(a)K(reproj)` + 加权 PnP；温度/null/ certainty 固定预注册，不靠调大不确定性解释错姿，不在候选间做 min-max）。
+5. 对每个位姿诱导 flow 分别重跑同一冻结 fine refiner（不能把主峰路径 fine 残差搬到别的峰）；连续加权 PnP/SE(3) 更新固定轮数；输出单一 T（cloud→image）及可选连续 correspondences/多峰后验。结构图见 `idea-stage/figures/mproma_flow.png`（脚本 `idea-stage/figures/draw_mproma_flow.py`）。
+
+**跨数据集泛化理由**：方法只依赖冻结跨模态匹配器、相机投影几何和连续分布，无场景类别/数据集几何阈值；目标深度可视化按固定连续归一化，随深度尺度自适应；提案/求解预算固定；若在多峰关联上成立，可延续到不同传感器/分辨率（后续 RGBDv2/TUM/12Scenes 统一重跑，不在本轮测试）。
+
+**最接近工作与 novelty 边界**：RoMa/CVPR 2024 已提出多峰关联/概率匹配，NRE（CVPR 2021）已直接提出在三维点投影位置读取匹配概率图优化位姿（含 P3P 初始化），SurfEmb（CVPR 2022）已从对应分布采样/评分/细化姿态；**不能声称首次多峰匹配/首次让位姿约束裁决对应歧义/首次用完整概率图求 pose/首次从分布采样姿态**。本项目只能表述为：在严格单图↔无色点云 I2P 中，检验冻结跨模态匹配器的原生多峰分布是否含被默认解码（主峰+4 邻域）丢弃的有效空间信息，并通过等预算因果消融验证延迟对应决策的收益；与 RoMa v2 的协方差加权残差不同，这里保留全局多模式；与 NRE/SurfEmb 不同在无参考 RGB/无训练物体经验/严格室内未知场景与目标单帧点云。novelty 风险：若完整分布不优于主峰压缩/均值，或只靠增加提案/精修预算，贡献可能退化为负结果/工程对照；正式 verdict 见下节。
+
+**最小 2h pilot（预注册，尚未执行；待人工 pilot）**：
+- 样本：代码审查后固定 hash 抽样，7Scenes 每 scene 4 对共 28，ScanNet 每 scene 2 对共 62，共 **90 对**，预先分成两个互斥 45 对块（不做 GT/成败挑选；两库 scene 宏平均；记录配对 lost/gain）。
+- 臂：A 现有 `cls_to_flow_refine` 主峰压缩 + 同 solver；B 均值对应/坐标期望 + 同 solver；C 完整分布 EM/SE3 连续求解（本方法）；D 空间打乱 anchor 控制（保持每行概率质量/熵/预算，打乱 anchor 空间位置后走 C）；所有臂同源前向、同 certainty/null/温度、同提案数、同 fine refiner 预算；C 中每个位姿都重跑 fine refiner。源/目标内参分别读取或冻结标定，不能默认相同。
+- 指标：统一 v2 协议 `eval_ours_pair`：7Scenes/ScanNet macro RR、RRE、RTE、bad_pose、净救回/弄丢、IR/FMR（若输出对应，按 FreeReg 口径单列）与端到端耗时/显存；不删除失败 pair。
+- Kill criterion：C 在两固定块/两数据集均无相对 A/B 的可重复净收益；D 与 C 接近（收益不来自正确空间多峰）；只有增加提案/精修预算才赢；C 持续增加 bad_pose 或耗时不可接受。若满足任何 kill，停止主线并保留为负结果，不调温度/阈值追分。
+- 其他风险：RoMa/MatchAnything 预训练数据与评测集重叠风险需披露；源 K/target K 接口、内存张量形状；旧主峰运行已用阈值/MNN，必须绕过；C 的连续似然可能出现错误峰同样高一致（真正对称时无解）。
+
+### 2. [BACKUP] PCR-Match：位姿条件化的渲染–冻结稠密匹配闭环
+
+**核心机制**：one-shot 跨视角 RoMa 匹配可能因视角/遮挡/外观域差失配；若先在 one-shot 初姿附近把目标点云渲染到源相机（已知 Ks、维护可见性与目标 3D 索引），目标深度条件图与源 RGB 在同视角下匹配，再由匹配像素反查原始目标 3D 点做连续加权 PnP/SE(3) 更新，固定轮数循环；每轮对同一冻结 RoMa fine refiner 与新渲染 flow 重跑，保留父候选/残差自检。无生成模型、无训练、无硬阈值；与 GRIP（训练式）和 ReFineR（同为 training-free 的像素级精配准、已比较两次 MatchAnything；本项目差异在严格单帧点云+端到端全局自举+共同固定证据评测+无阈值连续求解，不能主张“首次免训练重渲染匹配”）和 GSF/render-verify（人工评分、池缺失）区分；作为 MP-RoMa-Pose 失败/或初姿需修正时的备选。
+- 最小 pilot：同一 90 对或先 28 对（7S 14/SN 14）；臂：one-shot 深度条件图 RoMa；+1/2 轮位姿渲染匹配连续更新；扰动初姿曲线（离线诊断）验证局部收敛盆地；kill：循环自证/发散、渲染图 RoMa 域外、两库 RR 不改善或 bad 增加；若只改善精度不改善 RR 则记录为精化模块候选而非粗配准主线。
+- 风险：初始位姿差时错误渲染诱导错误匹配；渲染深度空洞/遮挡/可见性泄漏；与旧 GRIP/ReFineR 概念邻近，novelty 中低。
+
+### 3. [BACKUP] RN-SGR：独立 RGB 法向修复源几何（暂缓，需 DSINE 权重）
+
+**核心机制**：DA3 单一深度预测的局部表面误差可能与深度微分共享偏差；冻结独立 RGB 表面法向模型（DSINE）通过明暗/透视/邻域相对旋转给出不同方向证据，用射线-法向正交连续残差与 DA3 深度锚定修复源几何，但**必须让修正后的几何进入实际 pose 计算后端**（若后端只固定使用原 2D-3D 对应，修深度不会改变 pose）。需要下载 DSINE 权重/适配，当前 local 不可零样本立即跑；Codex 复盘后将其移出 top-2，仅在 F/P 失败或在源几何误差有独立证据时重开。
+- 最小 pilot：2h 配额先下载适配并跑通 1-2 对；28 对等预算四臂：DA3 原深度、DA3 自导法向同积分器、DSINE 法向积分、空间打乱法向；固定同一后端与预算；kill：DSINE 不优于 DA3 自导、只降法向残差不改善 pose RR/RRE/RTE/bad、或下载/接口超时记工程阻塞。
+- 风险：反光/透明/弱纹理法向失败；独立法向不解决重复平面对称；实现/下载成本；旧 P9a 证明法向目标会拉坏好位姿，不能直接当评分。
+
+### 4. 其他候选与淘汰理由（12 idea 汇总）
+
+| 排名/状态 | 想法 | 机制 | 结论/淘汰理由 |
+|---|---|---|---|
+| 4 | **DRS-VPT 冻结监督基线** | 直接 image-to-scan 基础模型（2.9GB，公开代码） | 只作外部强基线单列；训练数据含 7Scenes/ScanNet++，不是未见环境零样本，不能包装为新方法；不列入原创 top3，部署成本高 |
+| 5 | **Local-affine differential pose（1AC-shift 式）** | 由单个局部仿射对应+深度求 pose | 数学新但无公开代码、跨模态目标非对称式需自推导/数值验证，导数噪声大；Codex 复盘后延后 |
+| 6 | **Joint pose + DeCo 低维深度基图** | 冻结深度网络特征构造 basis，与 pose 联合估计 | 旧深度修正已阴性，basis 可能吸收错误位姿；无本地权重/代码；延后 |
+| 7 | **MapAnything 稀疏深度条件反馈** | 在源 RGB 视图给当前位姿投影的稀疏目标深度，模型补全并留出点更新 pose | 需要新权重；无图视图限制；易自证；留出点/打乱 RGB 控制复杂；不做即时 pilot |
+| 8 | **Robust3R 缺 RGB 基础模型** | 原生深度观测做两帧非对称推断 | 权重可得性未核实、训练式、序列/长基线未证；仅远期外部基线 |
+| 9 | **Adaptive resolution / pose-ambiguity crop** | 按候选分歧分配固定高分辨率计算 | 系统小创新，无证据分辨率是当前瓶颈；延后 |
+| 10 | **Visibility/free-space/TSDF 主目标** | 目标点 splat + 源深度不确定性/自由空间作为主连续目标 | 与 GSF/free_w 近，不能普遍消除重复平面等价解；单帧无完整表面；放弃作为独立主线 |
+| 11 | **Native 3D descriptors / Sinkhorn-CPD / FPFH** | 源 DA3 云与目标云直接 3D 配准 | BUFFER-X/Utonia/OT 旧负证据；纯几何重复平面/DA3 非刚性偏差；放弃新分支，仅保留作为对照 |
+| 12 | **Source-semantic / 生成式伪 RGB / C-GenReg 式多视角** | SAM3 语义、ControlNet 生成或深度视频生成桥 | 源语义不能给目标无色点云身份（IVR/ECP失败）；单伪RGB/源参考生成已阴性；C-GenReg 重型且 novelty 低；仅 A 的“目标原生视角生成→RoMa 对应”留作一次有完整负对照的否证，不列入主线 |
+| — | **纯评分/结构核新变体（TF_ANCHOR 后继）** | D4/D5 核/通道/权重/描述子微调 | 已结束本分支；用户明确不再继续；绝不重新包装 |
+
+## 代号映射（2026-12-18，idea-discovery 新分支）
+
+| 代号 | 含义 |
+|---|---|
+| `MP-RoMa-Pose` / `F` | 主候选：保留冻结 MatchAnything-RoMa 原生 `gm_cls` 64×64 target-anchor 多峰分布 + certainty，绕开 `cls_to_flow_refine` 主峰+4邻域压缩，固定预算采样/提案 + 共同 SE(3) 连续分布似然/EM + 情景重跑 fine refiner；无训练/无阈值/无 FreeReg 分支 |
+| `PCR-Match` / `P` | 备选：one-shot RoMa 初姿后在当前位姿将目标点云渲染到源相机为深度条件图，再冻结 RoMa 匹配 + 连续 PnP/SE3 固定轮循环（无生成/无训练） |
+| `RN-SGR` / `R` | 备选（暂缓）：独立 RGB 法向（DSINE 等）连续约束修复源几何，须让修正几何进入实际 pose 后端；需新权重下载 |
+| `DRS-VPT` / `B` | 外部冻结监督基线（非本方法）：单图+无色点云直接 image-to-scan，训练含 7Scenes/ScanNet++，只作对比/污染审计 |
+| `F00` | F 因子臂：主峰邻域提案 + 主峰对应证据 |
+| `F10` | F 因子臂：完整分布提案 + 主峰对应证据 |
+| `F01` | F 因子臂：主峰邻域提案 + 完整分布证据 |
+| `F11` | F 因子臂：完整分布提案 + 完整分布证据（本方法） |
+| `F-shuffle` | F 对照：保留主峰邻域/certainty/每行概率质量与熵，打乱非主峰空间位置后走 F11 |
+| `P0 / P-fixed / P-update / P-last` | P 对照：合法 one-shot 初姿 / 固定 T0 渲染同预算重复匹配 / 两轮更新渲染→重匹配→求解 / 直接输出最后一轮不经父子选择器；共同固定证据比较 |
+| `B0 / B1` | 90 对固定样本的两个互斥 45 对预登记块（7Scenes 每 scene 4 对按 pair_id hash 交替各2，ScanNet 每 scene 2 对各1；两块各覆盖全部 38 scene） |
+| `M0–M3` | 接口审计→90对 pilot→消融→条件全量 7S2629/SN551；本阶段均待人工 pilot/实现 |
 
 ## Novelty Verification
-- PlanaReLoc 覆盖“平面基元 + 学习匹配 + 地图重定位 + 联合 t,s + 一对多”；**不覆盖 training-free/无地图/单图↔点云**。
-- Z-FLoc/PadLoc 覆盖 training-free 但为 2D 楼层平面；ZIL/PinNet/SG-Reg 训练式。
-- 结论：系统组合可主张；正式查新（含非 arXiv/专利）前用 “to our knowledge”。
+
+**正式 verdict（gpt-6-astra max，thread `01a28799-550b-7602-823c-e8de61a495bc`，2026-12-18）**：
+- **F（MP-RoMa-Pose）：PROCEED WITH CAUTION（可进入人工 pilot）**。核心原理已有直接先例：RoMa 本身用原生 anchor 概率表达多模态对应；NRE（CVPR 2021, arXiv 2103.07153）避免过早构造单点对应、在三维点投影位置读取匹配概率图优化位姿并含 P3P 初始化/粗到细求解；SurfEmb（CVPR 2022, arXiv 2111.13489）从对应分布采样/评分/细化姿态处理歧义；RoMa v2 用预测协方差加权残差。**必须撤回**“首次保留多峰对应/首次位姿约束裁决对应/首次完整概率图求 pose/首次分布采样姿态”等主张。可保留的表述：*在严格单图—单帧无色点云配准中，检验冻结跨模态匹配器的原生多峰分布是否包含被默认解码丢弃的有效空间信息，并通过等预算实验验证延迟对应决策的收益*；这是概率配准思想向冻结跨模态关联分布的工程迁移，当前不能认定已形成方法创新。不属于 TF_GLOBAL/TF_ANCHOR/TF_MIX 结构核重命名，也不因旧 Sinkhorn/GNC 都是软对应就被否定；最大同机制风险是错误结构产生跨点一致的高概率模式，求解器更坚定选错。
+- **P（PCR-Match）：PROCEED WITH CAUTION（备选一次工程迁移 pilot）**。核查修正：**ReFineR 是 training-free，不能以“需要训练”区分**；其论文 §5.1/5.2/5.4 包含渲染图→MatchAnything→原始三维点→PnP，并在 Table 3(VI) 比较连续两次 MatchAnything；GRIP 已明确姿态条件化渲染+对应精修且有自身粗配准。P 的剩余差异仅严格单帧点云（非预重建地图）、允许输入下端到端全局自举、冻结 RGB—深度匹配器+连续求解+无阈值、以及检验视角变化是否改善同一冻结匹配器；属于适用条件与工程实现差异，不是新算法机制。旧 GSF 未直接执行“更新位姿→重跑跨模态匹配器→产生新对应”的循环，不能据 GSF 判定其已失败；但 P 需要修正源内参契约和共同固定证据判定。
+- 推荐顺序 **F > P**；两者无 pilot 前不认证性能或创新成立；R 暂缓；B 单列冻结监督基线。
 
 ## External Critical Review
-- 四轮 Codex gpt-6-astra/max：Reject → Revise → Revise → **Accept as plan**。
-- 修正：删除 matroid/circuit；候选不用位姿相关量；两平面对只定 R；`Σ_eff` 作用于堆叠残差；两级 `L_h/U_h`；2×2 改为固定 score 主实验 + 条件 task-trained 因子；停止规则统一为 top-1 救援。
-- 详细记录：`IDEA_REPORT_20261214_structural_correspondence.md` 顶部与各节。
+
+**正式 verdict（同一 thread `01a28799-550b-7602-823c-e8de61a495bc`；完整评审审计存档 `.aris/traces/idea-discovery/i2p-post-tf-pivot-20261218/formal_novelty_and_review.md`）**：**PROCEED WITH CAUTION**——F 优先进入人工 pilot；P 在修正源内参契约与共同固定证据判定后保留一次备选 pilot；撤回“首次多峰概率求姿态”“首次免训练重渲染匹配”“不退化保证”等主张。此前迭代中 Codex 亦指出：旧判断“RGB 法向第一”证据不足；1AC-shift 无公开代码、DeCo 可能吸收错误位姿；本地 P10 已做源参考生成评分（失败）但未测目标原生视角生成后直接建立对应求位姿；DRS-VPT 训练含 7Scenes，不能作未见环境零样本证据；源语义不能给无色目标点云身份。我们接受上述修正并据此将 F 排首、P 退为备选、生成桥仅保留一次否证可能而不进主线。
+
+**对 F 的最强反驳与必须修正契约**：
+1. 保留分布不等于保留有效信息：次峰可能来自模态差异/粗网格量化/系统性重复结构；共同 SE(3) 只能排除不一致模式，不能排除另一组同样刚性的错误模式；固定预算采样下有效模式少数峰不一定被 P3P 提案抽到，邻近像素高度相关不能当大量独立证据。若 kill 结果出现，记录“证据不足，停止扩大该版本”，不写“理论上所有次峰无用”。
+2. **明确分布方向**：固定源 RGB 为 query（image0）、目标深度条件图为 key（image1）：query 像素绑定源图坐标 u_i；64×64 类别轴位于目标 anchor（或如实现包装相反则显式转置并重写公式），每个 anchor 通过目标深度渲染图与原始点索引绑定原始目标 3D 点 Q_a；目标查询像素才绑定目标点。禁止用 splat 混合插值深度反投影冒充新实测 3D 点；必须保留原始点索引或原始贡献点的混合关系。
+3. **certainty 不是原生 null 类**：本地 RoMa 解码器将输出拆成 4096 anchor logits 与独立 certainty（`transformer/__init__.py:30`）；不能把额外通道解释为已训练 unmatched 类。pilot 中温度、null 构造、certainty 转换全部预注册冻结；不得让错误 pose 通过提高 null/展宽分布/降低困难点权重获得更低代价；称“复合匹配似然代理”，不宣称已校准 pose posterior。
+4. 粗分布不能冒充精确像素分布；替代峰的 fine refiner 必须重新运行且固定调用预算；不能之后只用一组新单峰对应完成最终选择，必须报告精修前后结果并证明收益不是来自另一套机制。
+5. 必须绕开本地 RoMa 包装层的 certainty 阈值、`cert_clamp`、MNN/ROI 后处理；仅设 `match_thresh=0` 不足以证明无阈值；原始无效采样/相机定义域/最近表面成像关系不是手工阈值，但“深度差小于某值才可见”“certainty 超阈值才匹配”必须排除。有限候选取 argmin 是优化选择；额外“改善超过经验容差才接受”需重新审查。
+
+**对 P 的最强反驳与必须修正契约**：
+- 循环残差下降可完全不依赖正确图像对应：若人为令 u_i=π(Ks T_k q_i)，用这些对应 PnP 反得 T_k 零残差；因此“从当前渲染建立对应再拟合好”不能证明配准改善；各轮对应/可见点/certainty 变化使不同轮次残差不可直接横比；重跑冻结模型不是独立证据；重渲染不能恢复单帧未观测表面。
+- 必须候选产生可更新、候选比较使用**共同固定证据**：例如固定原目标视角一次匹配分布、固定原始点集合、归一化和固定 null 规则评价父子候选；同时单独报告“直接输出最后一轮 P-last”，避免选择器掩盖反馈本身；另做恒等投影对应自证审计（仅诊断，非性能基线/oracle）。若坚持“各轮残差可比/父候选保留保证不退化”版本则 **ABANDON**。
+- 源内参契约：当前严格输入只明确 Kt；F 的 P3P 与 P 的源视角渲染都需要 Ks。若协议未提供源标定，则用冻结模型从源 RGB 预测 Ks 且全臂固定；不能暗用数据集源标定或默认 Ks=Kt。P-fixed 对照固定 T0 渲染但使用相同匹配调用/求解预算；P-update 固定两轮；P-last 不经父子选择；P 与 ReFineR 相同结构需明确标注，若已有基线等价则合并不造两个方法名。
+- 计算风险：F 保留粗关联体按投影查询，避免展开全分辨率×4096 anchors；fine 调用数固定否则精修成为主要成本；P 每轮渲染+跨模态匹配端到端计时，不只报末端 PnP FPS；两小时含接线/准备，未接通记工程未就绪，不写机制阴性。
+
+**修订后的 pilot 设计与共同条件**：90 对固定样本；7Scenes 每 scene 4 对（28）按场景内 pair_id hash 交替分 B0/B1 各2对，ScanNet 每 scene 2 对（62）各1对到 B0/B1；两块各覆盖全部38场景、各45对；不按旧成败/GT挑样本；GT 仅输出锁定后统一 v2 评测。报告逐库 scene 宏平均 RR、全部有效 pose RRE/RTE、bad_pose、无效数、净救回/弄丢、完整端到端耗时；两库分开结论。F 采用因子消融 F00（主峰提案+主峰证据）、F10（完整分布提案+主峰证据）、F01（主峰提案+完整分布证据）、F11（完整分布提案+完整分布证据）、F-shuffle（保留主峰邻域/certainty/每行概率质量与熵，打乱非主峰位置）；全部固定点集/提案数/种子/优化步数/fine 调用预算；继续条件：F11 在两库均同向净收益且对照能归因于非主峰空间信息；kill：等预算 F11 不胜 F00、两固定块不可重复、打乱后收益相近、只某库改善另一库持续退化、需反复调温度/null/筛选规则。P 采用 P0/P-fixed/P-update/P-last 与恒等诊断；继续条件 P-update 在完整90对同时优于 P0 与 P-fixed 且收益在 v2 pose 指标而非内部残差；kill：更新视角不优于固定视角重复调用、内部残差降但 RR/bad 恶化、收益依赖变化支持集/fresh certainty/孔洞填充点、只有按 GT 挑初姿好子集才成立（不得缩窄原问题）。
+
+**研究动机重述**：当前需区分三种瓶颈：匹配器无有效证据；有效对应分散在多峰却在求姿态前被压缩；输入本身几何歧义。F 针对第二种，让共同 SE(3) 参与对应决策；P 改变同一目标几何投影视角，检验输入变化能否让冻结匹配器读出原先不可用对应。两者未增加真实观测，不承诺解决所有重复平面/低重叠，合理动机是减少证据丢失/改善证据呈现。
+## Eliminated Ideas
+
+1. **全部 D4/D5 结构似然评分变体**：TF_MIX（固定模板 log-mixture 高覆盖偏置，7S RR `.121/.179` vs `.3286`，SN `.237/.387` vs `.6129`）；TF_ANCHOR（方向均衡核+局部关系通道，初版尺度失配作废；修复后全量 7S `.2951/8.50/.242/bad2173`、SN `.6176/5.14/.157/bad319`，退出未通过）；TGT 结构场 CLOUD_TGT/多候选只在单数据集好或反转，V2 默认已固定，不再继续调变体。
+2. **GSF 多视角渲染深度搜索**：pilot 池缺失 2/16，oracle 初始化/评分双瓶颈；渲染验证/自由空间小增量未稳定改善；不再作为独立路线。
+3. **IVR/实例-顶点/SAM3/SNAP/目标分割布局**：几何簇≠语义实例、目标稀疏、顶点不足；用户后续已转结构边再转连续全局路线；源语义不能给目标无色点云身份。
+4. **硬阈值结构边/平面/角点/双向跨模态循环/CP_REGION/EdgePX**：test24 大基线失败/误接受，阈值路线被用户明确拒绝；所有硬阈值分类不满足约束。
+5. **UniCorrn/BUFFER-X/Utonia 冻结特征替换**：特征-only 阴性（UniCorrn 48 对净增负数、KITTI 崩塌；BUFFER-X diag 阴性；Utonia 24/0、60/1）；不能换名字重做。
+6. **单视图伪 RGB 生成/源参考生成评分/VGGT 灰度深度直接姿态**：严格 60 对 ControlNet 生成图 MatchAnything 38/60、并集 52/60 低于不生成条件图/RoMa（59/60）与 FreeReg（57/60）；P10 IP-Adapter 源参考生成评分 3 seed 噪声主导；VGGT 旋转勉强但平移失真、track 跨 RGB↔深度模态失败；C-GenReg 式多视角生成重且 C-GenReg 已覆盖；不再重复。
+7. **旧 OT/GNC/Sinkhorn/选择器/动态权重/三专家融合**：固定候选池事后选择多次阴性，真假边 AUC 低；不能把 Sinkhorn-CPD 等换名重做。
+8. **旧深度修正/尺度自由度/逐点仿射精修/剪枝回退分支**：既有 FreeReg 负证据（校正不救回、scale 评测无效、局部仿射精修阴性）；新的 DeCo basis/affine solver 若重开必须带来独立 bearing/留出证据与等维随机对照，不进入当前 top3。
 
 ## Refined Proposal
-- 提案：`refine-logs/FINAL_PROPOSAL_STRUCTCORR_20261214.md`
-- 实验计划：`refine-logs/EXPERIMENT_PLAN_STRUCTCORR_20261214.md`
-- 预注册：`idea-stage/PREREG_STRUCTCORR_20261214.md`
-- 故事：`idea-stage/PAPER_STORY_20261214.md`
 
-## Evidence gate
-- 本仓库/ARIS 路径下未找到 `run_state.py` / `idea_discovery_gate.py`（`.aris/tools` 只有 `evidence_check.py` 等）；按 skill 契约，确定性 gate **未运行（BLOCKED）**。研究工件已交付；不伪造 PASS。若需要 gate，请提供 helper 路径。
+- 提案：`refine-logs/FINAL_PROPOSAL.md`（MP-RoMa-Pose；含 Problem Anchor、方法公式、对照/kill、通用化与风险、候选 fallback）
+- 实验计划：`refine-logs/EXPERIMENT_PLAN.md`（等预算 90 对/两固定块 pilot → 消融 → 受控全量/两库 v2；不测 RGBDv2/TUM/12Scenes）
+- 流程图：`idea-stage/figures/mproma_flow.png`（脚本 `idea-stage/figures/draw_mproma_flow.py`）
+- 跟踪：`refine-logs/EXPERIMENT_TRACKER.md` 追加 idea-discovery 阶段记录；`实验树.md` 追加新分支“MP-RoMa-Pose（待 pilot）”与旧分支结束标记
+- 代码目录约定：若获准实现，先复制 `FreeReg/pipeline` 到 `experiments/freereg_mproma/`，再修改；目前本轮未启动新实验代码/未跑新 pilot
 
----
+## Next Steps
 
-> **历史记录（以下为 2026-12-14 之前的 IVR 报告）**：本报告的 IVR/元素链路及后续 E14/E65 “最佳链路”
-> 被审计出粗位姿使用 GT 位姿渲染 + 人工标注；用户要求整个流程禁用 GT/标注、禁止 oracle 上界。
-> 新方案见 [`IDEA_REPORT_20261214_gtfree_rebuild.md`](IDEA_REPORT_20261214_gtfree_rebuild.md)，
-> 审计见 [`GT_FREE_AUDIT_20261214.md`](GT_FREE_AUDIT_20261214.md)。本文件保留作历史记录。
+- [ ] 人工执行 MP-RoMa-Pose 的等预算 90 对 pilot（先接口/张量冒烟；同 B0/B1 固定块、F00/F10/F01/F11/F-shuffle 五臂与固定预算；按 kill criterion 决策）
+- [ ] 若 pilot 过：按 `/experiment-bridge` 实现、Codex 代码审查、7Scenes/ScanNet v2 全量对照；不通过则保留负结果，不调阈值
+- [ ] 若 MP-RoMa-Pose 阴性：按顺序考虑 PCR-Match（90 对/28 对）、RN-SGR（需 DSINE 权重下载与用户确认）或停止训练-free 粗位姿方向；不测试 RGBDv2/TUM/12Scenes
+- [ ] 所有外部权重下载/训练污染审计、统一 v2 评测协议与实验树/IDEA_REPORT 代号映射补齐
 
-# Idea Discovery 报告（修订版）：IVR —— 先实例、后顶点、再位姿的免训练 I2P
 
-**方向**：按用户 2026-12-06 的四点修正，放弃“深度渲染搜索”（GSF 已 ABANDON），改为：
-1. 手工配准不需要深度；关键是**实例**（例如并排的两个垃圾桶、两侧墙壁）和它们的**几个顶点**。
-2. 旋转点云主要是为了找到一个“看起来像图像平面”的角度，不是核心信号。
-3. 先做**实例/语义分割**，人眼也是先识别实例，再去另一个模态找对应。
-4. 用 7Scenes 的人工可配准/不可配准元数据（`matchable_20261021` + 原始 metadata）做正负测试。
 
-**日期**：2026-12-06
-**Pipeline**：research-lit → idea-creator → novelty-check → research-review → research-refine-pipeline
-**项目约束**：training-free；前馈式；≤ FreeReg 3×；3DMatch / KITTI-DC / ScanNet；IR/IN/FMR/RR/RRE/RTE。
-**证据边界**：本报告有两个 7Scenes 小 pilot（7 正 + 4 负；4 对顶点 PnP），不是全量；3DMatch/ScanNet/KITTI 未跑。
+## 7Scenes RR 低于 FreeReg raw 的离线诊断（2026-12-18，不改默认/无新训练）
 
----
+**动机**：定位统一 v2 下 7Scenes TF_GLOBAL RR `.3286` 低于 FreeReg raw `.3978` 的真实瓶颈，检验“7S 平面更完整/破碎更少”假设并观察失败 pair。报告：`idea-stage/7SCENES_RR_DIAGNOSIS_20261218.md`；notebook：`idea-stage/pilots/7scenes_failure_diag_20261218.ipynb`；数据：`output/freereg_coarsepose/7scenes/failure_modes_diag.json`、`diag_da3_vs_gtdepth_pairs.json`、`diag_selected_structure_20261218.json`、`diag_selected_pairs_poses_20261218.json`。
 
-## 0. 一句话结论
+**代号映射（本轮诊断）**
 
-**用户的手工配准直觉在“位姿求解”这一层已经被 pilot 证实：6–8 个顶点、3–5 像素噪声、20–30% 错关联，PnP 仍有 92–99% 成功率。真正难的不是解位姿，而是“自动找到可匹配的实例和可见顶点”。**
+| 代号 | 含义 |
+|---|---|
+| ours | TF_GLOBAL 默认方法（`TGT_CONF_ADAP_V2` target 结构场 + base D4/D5 连续目标），输出 image→cloud `T`，评测取 `inv(T)` |
+| raw | FreeReg raw 对应（pps_raw + feat_raw/feat_target）经 PnP-RANSAC(SOLVEPNP_P3P,50000,8px) 还原位姿 |
+| rawonly / both / oursonly / neither | 按 (raw_RR, ours_RR) 四象限：(1,0)/(1,1)/(0,1)/(0,0) |
+| sel / search / comp | D4/D5 评分的三个输出：selected-pose score / search-phase score / D5 composite `sel+0.05*search` |
+| wfrac10 | source 结构点按位姿变换到 target 结构点后，加权最近邻距离 `<0.10m` 的比例（`ov.gt/ours/raw.wfrac10`） |
+| DA3 ratio / mae / mae_rel / affine_s / corr | 离线用 GT 深度计算的源 DA3 深度偏差：中位比值、MAE(m)、相对 MAE、仿射尺度、相关系数 |
+| target tr_med / lam_top / dir_ratio / w_mean | target 结构场切向残差中位、法向集中度、方向比、边权均值 |
+| pair 短名 | `c91d/55d/698/be727/cf3b/0b88/8071` 分别对应 `pair_c91d4984432b707a10e2ba56`、`pair_55d58e2b3d7148e951dbb0a9`、`pair_698034788292ca6efe14467b`、`pair_be727188231b449cb025af91`、`pair_cf3b829139d15150eaf92128`、`pair_0b88beee9b95a9b70944da30`、`pair_8071b110b6080dfd40d3c606` |
 
-因此新方案 **IVR（Instance-Vertex Registration）** 的主战场是：
-- **实例发现**：图像侧 SAM/DINO/CLIP；点云侧 3D 实例分割（几何 + 语义；无色点云是难点）。
-- **实例匹配 + 布局图**：用“两个垃圾桶夹在两面墙之间”这种**实例布局**消歧，而不是只比单个实例的外观。
-- **可见顶点提取**：图像侧轮廓角点/线交点/椭圆边缘；点云侧 3D 包围盒角点/平面交线/圆柱边；只取**可见**顶点。
-- **稀疏顶点 PnP + 重投影验证**。
-- **可配准性门控**：匹配实例/顶点不足则弃配。
+**核心结果**：raw-only 712 对中 50.4% RRE<5°（低旋转误差、平移错位组，待分解法向/切向，不直接命名沿表面滑移）；最终错误姿态 D5 composite 在 696/712（97.8%）高于精确 GT，精确 GT 压过最终姿态仅 16/712（2.2%，sel 11/712=1.5%）；不能外推为搜索失败占比（search 分用默认 sg=.15，Stage1 实际 .20/.12，且搜索与目标失配可同时存在）。7S 目标表面比 ScanNet 仅略平滑（target tr50 .00443 vs .00557）；7S 内部所选目标结构摘要几乎不区分 raw-only vs both（w_mean AUC .505、lam_top .461、dir_ratio .483、tr_med .611 反向略粗糙），raw-only target cloud 更密更大（n 18,395 vs 14,153）；不能据此排除平面连通/重复结构交互，“完整平面是放大器”待验证。最强相关信号是源 DA3 vs GT 深度误差（MedAE AUC .865、meanAE .875、相对 MedAE .843；raw-only 中位 ratio .939/MedAE .143m vs both 1.001/.053m；fire/redkitchen scene 内 AUC .883/.935），但条件于 raw 成功、pair 加权、113/507 source 交叉且相机/深度坐标链未闭环，只能定为优先验证机制而非已证主因。GT 无权重最近邻中位距离 AUC .860/反向 .857 支持真实几何失配（wfrac10 有姿态耦合，仅离线描述）。FreeReg raw 特征来自 ZoeDepth 派生 FCGF，但位姿用 2D-3D 对应+PnP-RANSAC，不直接把源单目深度当 3D 点云对齐；ours D4/D5 直接对齐源 DA3 3D 结构点云，对深度尺度/形状误差更敏感。默认/缓存未改动；未测 RGBDv2/TUM/12Scenes。
 
-**两个 pilot 的结论**：
-- **P2（正，已修正分母）**：oracle 顶点关联下，8 顶点 + 3px → 98.8% RR（1.38°/0.051 m）；8 顶点 + 5px → 85.5%（2.87°/0.10 m）；12 顶点 + 5px → 98.3%；6 顶点 + 5px 只有 38.8%。**“几个顶点就够”成立，但下限是 8 个左右/3px 量级，不是随便 4–6 个点。**
-- **P2b（负，关键）**：同一批 4 对、8 顶点、3px；把 2D 顶点对应**循环错位 1/2/3/4 位**，成功率全部 **0/400 = 0%**；随机外点 20/30/40% 是 84.5%/85.3%/43.0%。**PnP 能容忍少量随机外点，不能容忍整体错位；顶点关联必须结构正确。**
-- **P1（负）**：直接用 DBSCAN 几何簇 + 3D 包围盒角点，正对平均只有 10 个可检测顶点，5/7 正对没有任何“≥4 可见顶点”的簇；负对里反而有一个 19 顶点。**朴素几何簇 + 包围盒角点 + Shi-Tomasi 的顶点定义不够；但这不能推出“必须语义分割”**——可能是顶点定义、遮挡判断或“多个实例共同提供对应”的问题。
 
-**查新修正（Codex 指出）**：OL-Reg（TCSVT 2024, DOI 10.1109/TCSVT.2024.3374723）已经做“先匹配 2D/3D 物体、再用包围盒投影/轮廓/表面射线约束建对应”；Hg-I2P（CVPR 2026）做区域关系图 + 投影一致性；CNOS/OpenIns3D/PROSE 覆盖实例匹配/免训练 VLM/场景图。**IVR 不能把“先实例、后对应”当首创**。可争取的主 claim 是：
 
-> **在无色、无 CAD 模板、无预建语义地图、无跨模态训练时，从残缺实例生成可靠的跨模态几何对应，并检测哪些关联无法唯一确定位姿（第二解/同类实例交换）。**
+## DUALPOSE 双路/分阶段方向调研与 P1/P2 pilot（2026-12-18，进行中）
 
-这不是“实例分割 + 匹配”的模块清单，而是两个可检验机制：① **什么点两边都能独立找到**（删掉没有物理对应的包围盒角，点/线/圆各用合适投影约束）；② **什么时候应该拒绝一个拟合很好的位姿**（同类实例交换后是否还有第二个同样合理的解）。
+**研究动机**：用户提出失败 pair 共性是“可靠结构太少/难提取”（c91d/55d 物体多、698 结构突变不明显）+ DA3 尺度偏差；询问能否分阶段处理（阶段一粗位姿、阶段二兜底、阶段三小偏移精修，但差 pair 无可靠粗位姿），并建议两路分支（D1-D5 结构路 + 物体实例多/线段少路），两路各输出 best T 再分数比较。要求调研、方案、评审、试验尝试。方案 `idea-stage/DUALPOSE_RESEARCH_PLAN_20261218.md`（§6 评审修订）；流程 `idea-stage/figures/dualpose_pilot_flow.png`；结果 `idea-stage/DUALPOSE_P1P2_RESULTS_20261218.md`。Codex gpt-6-astra(max) thread `01a2888d-33c4-7782-b606-5148d8bd63fa` 结论 **PROCEED WITH CAUTION**。
 
----
+**代号映射（新增）**
 
-## 1. 研究动机（按用户修正）
+| 代号 | 含义 |
+|---|---|
+| A / Branch A | 现有 TF_GLOBAL 默认结构分支（TGT_CONF_ADAP_V2 + base D4/D5），输出 image→cloud，评测取逆为 cloud→image |
+| B / Branch B | 冻结 MatchAnything-RoMa 跨模态分支：源 RGB ↔ 目标 cloud 渲染 depth；P2 诊断版用 wrapper 主峰+RANSAC，P2b 为阈值-free dense main-peak+原始点 ID+连续鲁棒 solver；输出统一 cloud→image |
+| P1 / P1a / P1b | 离线结构可靠性/plane mixture 诊断（`p1_structure_diag.py`）；P1b 历史 union 仅作背景（不当 B 上界） |
+| P2 | 固定 20 对 pilot：6 点名失败（c91d/55d/698/be727/cf3b/0b88）+14 对每 scene 2 对 md5 hash 对照（非总体估计）；P2a 诊断基线（带阈值/填充深度反投影，不进方法）；P2b 阈值-free 修正；P2c A/B 候选 score 诊断 |
+| S_match / S_struct | P2c 中连续 Cauchy 重投影损失（用 P2b 同一份对应）与 D4/D5 selected 目标分；仅诊断，不作推理阈值/权重 |
+| ID-anchor | target cloud z-buffer 渲染的原始点索引（支持像素绑定原始点，空洞/null 不支持） |
 
-### 1.1 为什么不是深度
+**P1 结果**：当前模型摘要未形成跨场景一致、可直接用于选择的结构可靠性证据（pooled AUC .44–.65；scene 内 redkitchen src tr_q90 .826/tr_med .777 等存在残差相关但机制未验；rawonly tr_med 反而略高，不能反证结构更少；valid_frac 均为 1 未测原始支持稀缺；聚类未完成）；6 点名 pair 无统一低结构模式；历史 union macro .5493 仅背景（不是 A+RoMa 上界）。代码审计指出 K 为均值、报告不得过度概括，已修正。
 
-GSF 用“目标点云渲染深度 vs 源单目深度”做位姿搜索，16 对池缺失只救回 2 对（3DMatch 0/8）；oracle 诊断显示平移初始化和评分双瓶颈。用户指出：**手工配准根本不需要深度**。人看到的是实例和顶点，不是稠密深度图。
+**P2 结果（小样本、诊断性；经过代码审计修复）**：P2a（探索对照，含 wrapper 阈值+PnP-RANSAC 8px+填充深度反投影；不满足方法契约，仅参考）micro RR 14/20=.700/scene macro .655，named6 5/6，hash14 9/14；与 P2b 同时改变采样/渲染/锚点/solver，差距不能归因 solver。P2b 修正版（`p2b_roma_tf_fixed.json`；两遍 min-depth z-buffer+最小 ID 平局；固定分母+连续负深度软惩罚；raw dense main-peak 固定预算 5000 概率采样+P3P 256 提案+768 子集 Cauchy top8+Adam250；原始点 ID 锚点；无内点阈值）micro RR 12/20=.600/scene macro .5833，named6 3/6（c91d/cf3b/0b88 恢复；55d/698/be727 失败），hash14 9/14=.643；RRE宏平均 7.685°/RTE .204m/bad16/20；IR(valid) micro .4978/scene macro .4815/all-corr .4459/FMR1.0；RR成功中8/12仍bad_pose；GPU RoMa fwd .244s+CPU solver1.938s+离线评测总2.263s/pair；旧缺陷 P2b 输出已弃用。P2c（修正版）：A/B固定集 B-only9/both3/A-only0/neither8；S_match 全选B（selectedRR .60=oracle union .60，无选择增益，且自洽偏置/sigma不一致）；S_struct 选A18/20（.25）→ 两路简单用现有分数选择不可行，需留出/交叉证据验证。默认方法与缓存未改；未测 RGBDv2/TUM/12Scenes；下一步 90 对 B0/B1（注意7S28已含14对pilot，B0/B1共享部分source/target）、raw gm_cls/无cert阈值契约、Stage3留出锚点对照（未实现）。
 
-### 1.2 为什么是实例 + 顶点
 
-用户的例子：图像里有两个并排垃圾桶，左右是墙。人会：
-1. 在图像里认出“两个垃圾桶 + 两面墙”；
-2. 在点云里找到同样的实例布局；
-3. 把垃圾桶的各个顶点（顶面四角、底面可见角、圆桶上下圆边）与图像顶点一一对应；
-4. 几个对应就足够解位姿，哪怕实例本身不完整。
 
-这对应三个可检验假设：
-- **H1（稀疏性）**：4–8 个顶点对应足以恢复位姿，且对 2D 噪声/部分错关联稳健。
-- **H2（实例性）**：实例/语义分割比稠密描述子更能定义“共同元素”，并给出可配准性信号。
-- **H3（布局性）**：实例之间的空间布局（两桶夹两墙）能消解单实例外观的歧义，尤其是无色点云。
+### DUALPOSE P3：RoMa 两侧结构边缘深度图对应 pilot（2026-12-18）
+- 用户观察：重叠区域源/target 结构边缘权重不对称（一侧不完整），但两侧边缘深度图仍可人工找对应；询问是否能助优化、RoMa 能否直接匹配两侧边缘图。
+- 实现：`experiments/freereg_dualpose/prep_edge_maps_pilot.py` + `p3_roma_edge_pilot.py`；输出 `output/freereg_dualpose/p3_roma_edge_pilot.json` 等；方案/结果 `idea-stage/DUALPOSE_P3_EDGE_ROMA_20261218.md`。
+- 方法：源 DA3 深度与 target cloud 渲染深度各做 D1–D3 `edge_score` → 0–255 灰度三通道 → 冻结 RoMa dense 主峰 A→B → 固定预算 5000 采样 → 原始点 ID anchor → 与 P2b fixed 相同 threshold-free 连续 Cauchy solver。
+- 结果（20 对固定样本）：P3 edge-map RoMa micro RR 9/20=.450、scene macro .4524（named6 2/6：55d/698；hash14 7/14），RRE宏 10.23°/RTE .265m/bad16/20，IR(valid).299/FMR.95；P2b fixed RGB↔depth RR 12/20=.60；R∪E union 15/20=.75（R-only 6、E-only 3、overlap 6；E-only 含 55d/698/0ed）；raw∪R∪E 18/20=.90。说明两侧边缘图确实可做跨侧对应且与 RGB↔depth 分支互补；但 E 单独精度较低，0b88 可配错 138°；仍需 raw gm_cls/相机链/90 对等验证。
 
-### 1.3 与 FSI2P / GSF 的关系
 
-- FSI2P 是训练式特征交互 + 稠密对应 + PnP；它证明了“Focus–Sweep”行为有效，但没有回答“实例/顶点”这条路。
-- GSF 是免训练位姿空间搜索，已被 pilot 否定（池缺失 2/16）。IVR 换的是**证据**：从稠密深度换到实例/顶点。
-- 两者共享“先看一眼、再对齐视角”的行为语义；IVR 的“旋转”只用于**视角对齐/粗位姿**，不是主信号。
 
----
+### DUALPOSE 流程接入位置审视 + P4 集成 pilot（2026-12-18，评审 thread `01a28916-7fe3-75b3-b1e8-314a59107951`）
+- 用户要求：继续深入边缘图跨侧对应，可增补候选位姿/给额外对应；全面审视当前流程找到合理接入位置。方案/结果：`idea-stage/DUALPOSE_INTEGRATION_20261218.md`；流程 `idea-stage/figures/dualpose_integration_flow.png`；代码/数据 `experiments/freereg_dualpose/p4_integration_pilot.py` → `output/freereg_dualpose/p4_integration_pilot.json`。
+- 审计要点：当前 `solve_continuous` 返回 `uniq=scored[:n_cand_top]` 未去重、默认仅约13候选、无 provenance/父子；run 只保存 best_T；Stage2 是完整 translation DE 非局部精修、seed依排名；obj_sel 用平方权重，obj_search/refine_icp 用 (0.3+0.7w) 乘积，D5组合；E 为 stride2 重算边缘图（共享D1-D3算子但非A的stride4/final场）。
+- P4（固定20对诊断；A已存TF_GLOBAL位姿未重跑DE，B=P2b fixed RGB↔depth RoMa，E=P3 edge-map RoMa）：A/B/E RR 3/12/9；B/E交集6/B-only6/E-only3，A独有0；oracle A/B/E union 15；现有 `obj_search.refine_icp` 后 A 3→2、B 12→3（保3丢9新0）、E 9→3（保1丢8新2）；Fused B+E对应重解10/20（相对B新救2:698/cdb、丢4；cdb RMSE .0979/RRE7.27/RTE.245仍bad，增量信息为待验证假设）；D4/D5选A/B/E 5/20；自身match loss总选自身（B12/E9）；cross 9/20；uniform avg 11/20。P4未保存refined/fused完整位姿/ID/子集，下一轮修复。
+- 评审结论 PROCEED WITH CAUTION：保留边缘对应；放弃“外部候选被现有 refine_icp 直接覆盖再由原 D5 单独裁决”；H4（联合软对应目标 `E_fit=λg E_struct(T^-1)+λc L_corr(T;C_fit)`，source pixel–原始target 3D 重投影，不再乘双侧边缘权重，固定 λ/尺度/优化预算）与 Interface II（共同验证：先分组后生成提案、跨分支按query/target ID分组、同验证函数/无候选删点/null固定、观测数非可信度、验证不回流、称robust energy）并列核心；Interface I 可执行（导出A全候选/provenance/父候选）；Interface III 后置且需先定义深度进入3D/ray约束及fit/verification划分。下一步修 P0/P1 契约后在原20对复验并进90对 B0/B1 核心四行对照。
 
-## Literature Landscape
+### DUALPOSE P5：固定 90 对最终架构对比（2026-12-18，架构定稿候选）
+- 方案/结果/复现：`idea-stage/DUALPOSE_P5_FINAL_20261218.md`；代码 `experiments/freereg_dualpose/p5_{common,edge_prep,gen_corr,run_candidates,refine_children,eval_arch_full}.py`；输出 `output/freereg_dualpose/p5_{pairs90,candidates,children,architecture_full,architecture_results}.json`、`p5_corr/`、`p5_edge_maps.npz`。最终架构：**ABC_verify_top3 = A（已存 TF_GLOBAL 位姿）+ B（RGB↔目标渲染深度冻结 RoMa）+ C（源/目标 D1–D3 边缘图冻结 RoMa）；B/C fit-only top3；共同 sealed verification 能量选最小**。
+- 评审/契约：raw dense forward 绕过 wrapper 阈值/采样/attenuate/clamp；两遍 z-buffer 原始 target ID；先并查集分组（按 source query grid id + original target ID）再提案，整组不拆；固定预算 5000；P3P 无 cheirality 过滤；固定分母 Cauchy σ=16px + 负深度 softplus 软惩罚；A 位姿取逆为 cloud→image；无阈值、无训练、无 GT/标注/ROI 推理、不使用 FreeReg 分支/特征/缓存。
+- 固定 90 对（7S28 B0/B1=14/14 + SN62=31/31；7S 中 14 对与旧 pilot 重合、不称全新独立确认）。主要结果（scene macro RR；bad=RRE≥5°或RTE≥0.1m或invalid）：raw 7S .3571/SN .5161；A .25/.5806；B_top1 .6071/.6290；C_top1 .5/.6452；F_top1 .6071/.6935；BC_verify .6429/.6935；**ABC_verify .6429/.6935**（bad 21/28、31/62；RRE mean 6.89°/3.60°；RTE .1845/.1315m；B0/B1 7S .5/.7857、SN .7419/.6452）；ABCF_verify .6071/.7097；ABC+corr children .5714/.7097（不一致不纳入）；oracle ABC .6429/.8548。
+- 选择统计：7S {B17,C10,A1}；SN {B31,C30,A1}；相对 A 胜/负 7S 11/0、SN 14/7；相对 B0 1/0、5/1；相对 C0 4/0、6/3。分支 IR/FMR（all sampled valid，macro）：7S B .4822/.9286、C .3682/.9286；SN B .5282/.9032、C .4689/.9516；最终选择不输出统一对应 → 最终 IR/FMR=N/A（协议）。
+- 结论：P5 确定推荐架构 ABC_verify_top3；F/children 不纳入（7S 下降）；选择器相对 oracle 仍有大空间（SN .694 vs .855），共同验证依赖同一冻结 matcher 存在相关误差；90 对子集非全量，未改默认、未测 RGBDv2/TUM/12Scenes；全量 7S2629/SN551 未在 P5 重跑。
 
-本节覆盖五条线：开放词表 3D 实例（OpenIns3D）、图像区域↔3D 模板（CNOS）、图像区域↔3D 场景图（SceneGraphLoc）、区域关系 I2P（Top-I2P）、免训练语义 I2P（Semantic guided I2P 2026），以及线/顶点 2D-3D。结论：组合已有先例，IVR 必须把新颖性放在“无色、无 CAD、无预建地图、无跨模态训练 + 实例布局消歧 + 可见顶点 + 可配准性”。详细表从下一节开始。
+- **Codex 评审（thread `01a28957-fb24-76f3-a012-876b25a688e6`，gpt-6-astra max，只读复核）**：raw readout 绕过后处理/目标 ID 绑定/损失方向/energy 复算/90 对指标均核对通过；指出 P0 相机链未闭合（7S 585 vs RGB 525/depth→RGB 外参；SN manifest 内参需真实尺寸核验）、去重阈值 `<1e-4` 违约（已移除并重跑，结果数值不变）、跨 fold 可共享原图像素（matcher 内部留出非独立验证）、H4 joint 未实现（children 仅对应项）、F/children 并非更差（保留）、A 有尾部误差收益但成本高、5000 为有效域过滤前预算（7S B 最少 163 有效，最大连通组 600）、oracle 差距不能断言唯一瓶颈。状态：继续推进 ABC＋共同验证作为下一轮主方案；正式定稿前仍需相机契约、等预算 B-only、真正 H4 joint、完整延迟与隔离确认。
 
-## 2. 文献地图（简版）
+### DUALPOSE P5 follow-up：A+C 与 B-only 对照（2026-12-18，用户质疑 B 分支）
+- 动机：用户担心 B（冻结 RoMa RGB↔目标渲染深度）被审稿人质疑“为何不直接用 B，又快又好”；C 在自有 D1–D3 结构边缘图上可接受；要求对比 A+C。
+- 实现/结果：`experiments/freereg_dualpose/p5_eval_ac.py` → `output/freereg_dualpose/p5_ac_ablation.json`；报告 `idea-stage/DUALPOSE_P5_AC_ABLATION_20261218.md`。复用固定 90 对候选/对应；AC 用 C-only verification；AB/B-only 用 B-only verification；无阈值、无 GT 推理、0 invalid。
+- **A+C_verify_top3**：7S RR .5000/bad22/RRE14.42/RTE.4281；SN .6452/bad35/RRE6.62/RTE.1737；C-only 验证中 A 被选 0/90；oracle_AC RR上界仅 7S .5714（<B_top1 .6071）/SN .8387；A 实际单独救回（A成功且全部C失败）7S 2/28、SN 12/62，oracle 返回 A 19/46 含全失败回退，不等于救回。**B-only**：B_top1 7S .6071/SN .6290；B_verify_top3 7S .6071(20,8.75,.2375)/SN .6129(34,5.91,.2176)；AB_verify 与 B-only 同值（A 0 次入选）。
+- 评审（thread `01a2898b...`）：fold 来自 B+C 联合图，AC 属缓存条件消融非纯删 B；oracle row RRE/RTE非最优界；交叉候选池×证据已补（`p5_eval_pool_verif.py`）：AB__vC SN .7419、AC__vB SN .7581（7S .5714/.5357），事后探索不可选架构，说明选择器敏感。结论：当前 A+C+C-only 不宜主方案但不淘汰 A+C 方向；ABC 暂保留，C 仅作补充结构证据，不能称三分支缺一不可；B-only 更强不成立（SN AC高1对）/更简单成立但速度未测。正式定稿前需清洁分支fold重解、真正H4 joint/同预算B-only、相机链闭合与独立确认。
 
-| 方向 | 代表工作 | 已覆盖 | IVR 的差异 |
-|---|---|---|---|
-| **2D/3D 物体先匹配** | **OL-Reg**（TCSVT 2024, DOI 10.1109/TCSVT.2024.3374723） | **先匹配 2D/3D 物体，再用包围盒投影、轮廓、表面射线约束建立对应**；KITTI；预训练检测器 | **直接近邻**；“先实例、后几何对应”已存在；IVR 只能争取残缺实例/无色/歧义处理 |
-| 开放词表 3D 实例 | **OpenIns3D**（ECCV 2024） | 3D 实例提议 → 多视角 → 2D VLM → 关联回 3D | 官方示例要彩色点云；但“提议曾训练过”不能单独排除（允许冻结预训练），应比较部署时是否需要新任务训练/额外输入/地图 |
-| 免训练实例配准 | **PROSE**（2026, arXiv 2606.16569） | 冻结 VLM + 实例身份 + 场景图 + 几何共识；输入两段彩色视频 | 条件更苛刻（单图 vs 无色点云）；但“免训练实例配准”不能作为首创 |
-| 图像区域 ↔ 3D 模板 | **CNOS**（ICCV 2023 Workshop） | SAM 区域 + 3D 模型预渲染 + 冻结 DINOv2 | 需已知 3D 物体模型；IVR 用场景点云实例，不需要 CAD |
-| 图像区域 ↔ 3D 场景图 | **SceneGraphLoc**（ECCV 2024） | 区域/物体节点匹配做地点检索 | 训练式对齐；IVR 免训练、要位姿 |
-| 区域关系用于 I2P | **Top-I2P**（IJCAI 2025） | 2D/3D 分割区域关系 + 跨模态交互 | 训练式；IVR 只做稀疏顶点 + PnP |
-| 免训练语义 I2P | **Semantic guided I2P**（2026） | 单目深度 + 语义分割 → 语义点云 → 预建语义地图检索 | 需要预标注语义地图；IVR 用原始局部点云、无色、无地图 |
-| 线/顶点 2D-3D | **Line-based 2019** | 灭点 + 3D 平行线 → 旋转假设；线对应假设检验 | 结构化环境；IVR 用实例/顶点 + 布局图 |
-| 渲染/位姿检索 | DepthI2P、MaFreeI2P、Render-and-Compare、LoC-IN、GRIP | 免训练/学习式位姿检索、渲染比较 | 它们用稠密/渲染；IVR 用实例顶点 |
+### SwapView 结构先验多起点提案 v2 冻结结果（2026-12-19）
 
-**空白**：在**无色、无 CAD 模板、无预建地图、无跨模态训练**的条件下，用**实例布局 + 可见顶点**做 I2P 位姿，并把“实例共现”作为可配准性输出——这条组合还没有被直接覆盖。但它离 CNOS/OpenIns3D/SceneGraphLoc 很近，创新必须落在“布局消歧 + 可见顶点 + 免训练/无色”上，不能只说“实例匹配”。
+- 动机：上一轮固定源视角 proxy + 盲 DE 在 dev56/named6 0 RR1/全 unvisited；转为利用输入结构生成旋转（软法向分布对齐）与平移（法向条件化 3D 密度互相关 FFT）多假设，仅用固定 proxy refine，评测固定 D5/固定参照 F1。
+- 冻结实现/审计：`SWAPVIEW_STRUCTURAL_PRIOR_PLAN_20261219.md`、`SWAPVIEW_STRUCTURAL_PRIOR_RESULTS_20261219.md`、`SWAPVIEW_STRUCTURAL_PRIOR_AUDIT_20261219.md`；`structural_prior_proposal.py`、`run_structural_prior.py`；图 `figures/structural_prior_flow.png`；断言测试 `correctness_structural_prior.json`/`correctness_global_proposal.json` 全过。
+- named6 sanity：Structural-only pool 3/6 RR1、D5/F1 .125、fixed/source .375；D4 0/6。
+- dev56 固定主实验：Structural-only D5 .3214/bad48、F1 .3393/bad47、fixed .3929/bad45、source .3571/bad46，pool RR1 28/56；D4 D5 .3214/F1 .3571，pool29/56；D4 merged D5 .3036/F1 .3571，pool33/56；D4+Structural D5 .3214/bad45、F1 .3929/bad43、source .375/bad44，pool38/56。D4+Struct vs D4 F1 W2/L0 p=.5、D5 0/0；vs merged D5 W3/L2 p=1.0、F1 W4/L2 p=.6875（数值小幅正增益、不显著；dev56 7 scene×8 对，宏RR=总体RR）；Structural-only vs D4 D5 W7/L7、F1 W8/L9。
+- 轨迹归因：初始候选 RR1 14/56、refine 轨迹访问 38/56、最终 refined 26/56、initial∪refined 29/56、最终池 28/56（10 个 visited_but_not_pooled 中 9 个在终点已不存在、仅 1 个池压缩丢失）；combined F1 选中 Structural 3（RR1 3）/D4 53（RR1 19）；记录成本 mean32.74s/pair、proxy eval mean2627.9，vs D4 block2 归档 12.05s/pair 约 2.7×（计时边界不同、非受控成本匹配；未测端到端 FPS）；消融 no-rot/no-trans pool 4/56、no-refine 12/56（改变保留策略，非纯关闭 refine）；weight_perm 是有效置换干预（保留坐标/法向/源结构，仅打乱目标边权-位置关联），F1 W7/L4 vs 主版、D5 W4/L6，未支持该关联特异收益。
+- 结论：结构先验在开发集恢复候选覆盖（named6 pool 3/6，dev56 pool 28/56、联合 38/56）；固定选择器数值增益较小（F1 .3929 vs D4 .3571/W2-L0，vs merged W4-L2 p=.6875；D5 相对 D4 持平、相对 merged W3-L2 p=1.0），尚不足以支持可靠改进，记录耗时较高。停止 v2 冻结版、不调参、不替换默认；该结果不证明方法无效，也非同成本对照下的否定结论；相机链 P0/非独立 dev56/proxy≠D3 caveat 保留。
 
----
+### RRE-first 粗位姿 + 平移-only 精化探索（2026-12-19）
 
-## 3. Pilot 证据
-
-### 3.1 P1：朴素几何实例 + 包围盒角点——不够
-
-**设置**：7 个 7Scenes 人工可配准正对（每场景 1 个，overlap≥0.5）+ 4 个 `matchable_20261021` 排除的负对（点云不完整/缺少独特线索）。点云 2cm 体素降采样，DBSCAN（eps=0.06, min_points=30）；每个簇取 3D 包围盒 8 角，用 GT 位姿投影；图像 Shi-Tomasi 角点，3px 内算“可检测顶点”。
-
-| 类型 | 对数 | 平均簇数 | 平均“≥4 可检测顶点”的簇 | 平均可检测顶点 |
-|---|---:|---:|---:|---:|
-| 正对 | 7 | 17.0 | **0.29** | 10.0 |
-| 负对 | 4 | 9.5 | 0.50 | 5.0 |
-
-- 5/7 正对没有任何“≥4 可见顶点”的簇；负对里 `pumpkin` 反而有 19 个顶点，高于多数正对。
-- **结论**：DBSCAN 几何簇不是语义实例；3D 包围盒角点经常落在物体外/被遮挡；Shi-Tomasi 角点也不一定落在物体顶点。**朴素几何顶点定义不能作为主方法**；但 P1 只检查了“投影在画面内”，没有判断遮挡，也没有验证“多个实例共同提供对应”，所以**不能**据此断言“必须语义分割”。
-
-### 3.2 P2：oracle 顶点 PnP——几个顶点就够
-
-**设置**：同一批正对的前 4 个场景；用 GT 位姿把 3D 包围盒角投影成 2D，作为 oracle 顶点；加高斯像素噪声、随机取 n 个顶点；cv2.solvePnPRansac（EPnP，4px 重投影）；100 次/设置；成功阈值 20°/0.5 m。
-
-| n 顶点 | 2D 噪声 | 中位 RRE | 中位 RTE | 成功率（全分母） |
-|---:|---:|---:|---:|---:|
-| 4 | 3 px | 4.06° | 0.160 m | **79.0%**（316/400） |
-| 6 | 3 px | 1.56° | 0.058 m | **86.3%**（345/400） |
-| 8 | 3 px | 1.38° | 0.051 m | **98.8%**（395/400） |
-| 8 | 5 px | 2.87° | 0.102 m | **85.5%**（342/400） |
-| 6 | 5 px | — | — | **38.8%**（155/400） |
-| 12 | 5 px | 2.32° | 0.081 m | **98.3%**（393/400） |
-
-**注意**：初版表把“求解失败”从分母里漏掉了，成功率被抬高（6+3px 原报 97%，实际 86.3%；8+5px 原报 95%，实际 85.5%）。上表是修正后的全分母数字。
-
-**错关联/结构化错配**：随机外点与“顶点循环错位”的完整重跑见 `vertex_outlier_7scenes.json`（进行中）；初版的一次性试验没有保存完整分母，不能作为证据。
-
-**结论（修正后）**：**8–12 个顶点、3–5px 噪声，约 85–99% 能过 RR；6 个顶点在 5px 下只有 39%，4 个顶点只有 79%**。所以“几个顶点就够”成立，但**下限比初版高**：需要 8 个左右、2D 误差 3px 量级，或 12 个/5px。瓶颈仍在**候选顶点从哪来、怎么跨模态关联**，但求解层不是“随便 4–6 个点都行”。
-
-**关联错位的致命性（新增，全分母）**：8 顶点、3px、同一批 4 对，每设置 400 次尝试：
-
-| 设置 | 成功/尝试 | 成功率 |
-|---|---:|---:|
-| 正确关联 | 394/400 | 98.5% |
-| 循环错位 1 位 | 0/400 | **0%** |
-| 循环错位 2 位 | 0/400 | **0%** |
-| 循环错位 3 位 | 0/400 | **0%** |
-| 循环错位 4 位 | 0/400 | **0%** |
-| 随机外点 20% | 338/400 | 84.5% |
-| 随机外点 30% | 341/400 | 85.3% |
-| 随机外点 40% | 172/400 | 43.0% |
-
-**结论**：PnP 能容忍“少量随机外点”，但**不能容忍整体循环错位**；顶点关联必须是结构正确的。IVR 的真正瓶颈不是“有没有顶点”，而是“顶点之间怎么一一对应”；候选枚举/剪枝/语义部件顺序是核心。
-
-**证据边界**：
-- 只有 **4 个独立正对**；脚本从所有簇抽点，没有验证“一个残缺实例的几个点”是否足够。
-- P2 的 3D 顶点是 GT 包围盒角，**3D 定位误差未建模**；真实方法的 3D 顶点也会有误差（包围盒角偏移、平面交线不准），D3 必须加 3D 扰动。
-- “8 个顶点 ≠ 8 种关联”：正确关联能否进入候选、怎么剪枝，尚未测量。
-
-### 3.3 P3（代理，弱正）：图像分割与 3D 实例的区域对齐
-
-- 1 个正对（redkitchen）；图像 SLIC 160 个超像素；点云 DBSCAN 簇投影到图像；对每个可见簇，算“前 5 个超像素覆盖其投影像素”的比例。
-- 可见簇的 top-5 覆盖率 0.58–1.0，均值 **0.83**；说明图像区域与 3D 簇有相当的空间一致性。
-- **边界**：SLIC 不是物体级分割，不能证明 SAM 一定行；只说明“图像侧区域对齐”不是完全没信号。下一步必须用 SAM/DINO 做 D1/D2。
-
-### 3.4 用户 7 个难例：平面/交线/交点/簇统计
-
-**设置**：用户给的 7 个稀疏点云 pair（`sun3d_gen` 5 + `scannet_gen` 2）；2cm 体素；RANSAC 大平面；平面交线/三点交点只保留**有真实点支撑**的（线采样中位距离 <6cm 且 60% <10cm；点最近距离 <10cm）；非平面 DBSCAN 簇 ≥80 点。
-
-| 数据/场景 | 点数 | 大平面 | 支撑交线 | 支撑交点 | 非平面簇 |
-|---|---:|---:|---:|---:|---:|
-| mit_76_studyroom 295/305（两个垃圾桶） | 13,628 | 7 | 5 | 11 | 1 |
-| hotel_umd 435/472（毛巾/灯管/墙交点） | 4,337 | 4 | 2 | **0** | 1 |
-| brown_cogsci_1 264/265（四个椅背） | 29,321 | 7 | 14 | 15 | 4 |
-| brown_cs_2 395/396（桌角/显示器/椅背/墙角） | 60,717 | 10 | 17 | 46 | 22 |
-| hotel_umd 409/410（多深度墙面/地面交点） | 5,508 | 4 | 2 | 2 | 0 |
-| scannet 0457_01 023/025（床角+三墙/地两交点） | 12,031 | 7 | 4 | 8 | 0 |
-| scannet 0457_01 022/023（柜/墙/地交点） | 14,592 | 8 | 15 | 22 | 1 |
-
-**观察**：
-- 稠密 pair（brown_cs_2、scannet 022）有几十个支撑交点；稀疏 pair（hotel_435/409）只有 0–2 个交点，必须先靠**交线/平面**或补点。
-- mit_76 的蓝色垃圾桶在图像里很清楚；用 HSV 蓝 mask + GT 投影，云里有 **2,295 个点**落在垃圾桶 mask 内。**不是点云没有物体点，而是平面 RANSAC/DBSCAN 把物体点吸进了平面或合并了**；需要语义实例 mask，而不是继续调 DBSCAN。
-- 平面交点/交线是**解析补点**：不需要扩散模型就能把“三面墙 → 1 点 + 3 线”补出来；这比生成式补点更可控，也不会凭空造物体。
-
-### 3.4.1 难例 oracle PnP：3 点可用但不稳，8 点总体更稳
-
-**设置**：7 个难例；用支撑平面交点 + 非平面簇角点（后补交线采样）作为 3D 候选；GT 投影成 2D，加 3px 噪声；P3P（3 点）/EPnP-RANSAC（≥4 点）；每设置 100 次，全分母。
-
-| 场景 | 候选点 | 可见 | n=3 | n=4 | n=6 | n=8 |
-|---|---:|---:|---:|---:|---:|---:|
-| mit_76（两垃圾桶） | 10 | **1** | — | — | — | — |
-| hotel_435（毛巾/灯管/墙） | 8 | 8 | 0% | 76% | 82% | **96%** |
-| brown_cogsci_1（四椅背） | 47 | 40 | 0% | 83% | 88% | **99%** |
-| brown_cs_2（桌角/显示器/墙角） | 234 | 215 | 0% | 53% | 77% | **85%** |
-| hotel_409（多深度墙/地） | 4 | **3** | 0% | — | — | — |
-| scannet_023（床角+两交点） | 15 | 13 | 0% | 31% | 57% | **82%** |
-| scannet_022（柜/墙/地） | 49 | 43 | 0% | 52% | 72% | **89%** |
-
-**加交线采样后（每条支撑线 6 点；P3P 解包 bug 修正后重跑）**：
-
-| 场景 | 候选点 | 可见 | n=3 | n=4 | n=6 | n=8 |
-|---|---:|---:|---:|---:|---:|---:|
-| mit_76 | 30 | **4** | 69% | 60% | — | — |
-| hotel_435 | 20 | 17 | 86% | 74% | 89% | **98%** |
-| brown_cogsci_1 | 110 | 73 | 44% | 48% | 79% | **93%** |
-| brown_cs_2 | 348 | 317 | 46% | 45% | 67% | **87%** |
-| hotel_409 | 22 | 14 | 55% | 35% | 49% | **53%** |
-| scannet_023 | 32 | 28 | 24% | 16% | 20% | **44%** |
-| scannet_022 | 65 | 52 | 54% | 47% | 73% | **95%** |
-
-> RANSAC 有随机性；不同次运行的候选数会略有差异，数字是单次诊断，不是稳定估计。
-
-**关键发现（P3P 修正后）**：
-- **初版“3 点全 0”作废**：`cv2.solveP3P` 只返回 3 个值，脚本用 4 个变量接收，异常被吞掉。修正后 3 点成功率 24–86%，**不是 0**；用户对 `scene0457_01 023/025` 的怀疑仍成立（n3 24%、n8 44%，很难但不为零）。
-- **3 点可用但不稳**（24–86%）；**8 点总体更好**（44–98%），但**不是单调**：hotel_409 n3 55% > n8 53%，scannet_023 n3 24% < n8 44%。
-- **点数增加 ≠ 几何信息增加**：交线采样把 hotel_409 从 3→14 个可见，但 n8 只有 53%；hotel_435 原本 96%；另两例加线采样后下降。同线采样点也不是独立约束。
-- **mit_76 只有 4 个可见**（平面交点/交线/bbox 角大多不在可见面）；但 4 个分布好的点 n3 仍有 69%（oracle 投影）。真实图像里能否稳定找到这 4 个可见点，是 D0c 要回答的。
-- **hotel_409/scannet_023 是退化场景**：点少/几何退化，8 点也不稳；需要物体顶点/线约束/解析补点，不能靠“多采样”。
-- **可见性是最大瓶颈**：投影在画面内 ≠ 未被遮挡；“蓝 mask 内 2,295 点”也不能排除遮挡。需要真正的可见性判断（渲染深度/z-buffer）和“物体可见轮廓”定义。
-
-### 3.5 可视化（每步都出图）
-
-用户要求每一步都能看。当前已生成：
-- `idea-stage/pilots/primitives_filtered/<pair>_primitives.png`：图像上叠加平面内点（彩色）、支撑交线（白）、支撑交点（黄圈）、非平面簇（彩色点）、簇 bbox 角（品红圈）。
-- `idea-stage/pilots/primitives_filtered/<pair>_cloud.png`：3D 点云 + 平面 + 交线 + 交点 + 簇。
-- `idea-stage/pilots/primitives_filtered/mit76_blue_mask.png`：图像蓝 mask + 落入 mask 的 3D 点（验证物体点存在）。
-
-**D0 可视化（已出）**：
-- `d0_viz/d0_contact_sheet.png`：12 对（6 正 + 6 负）总览；每张图有 SLIC 区域边界、3D 簇投影、平面交点/交线、oracle 匹配连线（绿=主导比例≥0.3，红=低）。
-- `d0_viz/<pair>_d0.png` / `<pair>_d0_cloud.png`：逐对图像 + 3D。
-- `d0_dino/mit76_dino.png`：DINOv2 patch 特征 K-means（K=10）的语义区域（两个垃圾桶各自成紫色区域，地面绿色、墙黄色），叠加 3D 簇点和匹配线。**这是 DINO 代理，不是 SAM**。
-- `d0_dino/heads_color_018_dino.png`、`stairs_color_012_dino.png`：正/负例的 DINO 区域。
-
-**SAM 状态**：`segment-anything` 已装，但 `dl.fbaipublicfiles.com` 的 TLS 下载持续失败（curl/wget 都是 `SSL_ERROR_SYSCALL`），HF mirror 也失败；本轮用 DINOv2 聚类/SLIC 代理。**SAM 自动 mask 是下一步要补的正式实例分割**，不能把 DINO 聚类说成 SAM。
-
-**2026-12-07 更新：SAM 3 已可用，可视化按步骤拆开**（用户反馈：原图叠点云看不懂）
-
-- **SAM 3 已到位**：用户提供 `research/sam3/`（`sam3.pt` 3.4 GB + `sam3-main` 仓库）。在 `3dgs` conda 环境里补装 `timm/iopath/einops/pycocotools/psutil/ftfy/regex/opencv-python-headless` 后可直接文本提示推理；`trash can` 在两桶上得分 0.969/0.973。
-- **每个 pair 一个子目录、每一步一张图**：`idea-stage/pilots/viz_steps/<dataset>_<scene>_<image>/`，文件说明见该目录 `README.md`。图像与点云**不再互相覆盖**：图像侧只画实例轮廓/顶点，点云侧单独渲染 3D。
-- **部件合并**（用户指出右侧垃圾桶的 mask 没盖住上面的黑色塑料袋）：SAM 3 把袋子单独检成 `plastic bag`（0.82）；现在按邻接关系把 bag/lid/handle 合并进主体，轮廓已包住袋子，实例数 8→6。
-- **锚点分成三类、按优先级排**（用户指出 `scene0457_01/022` 的 3 个点全在床单上，真正该用的是柜子-地-墙交点和右侧钝角墙-地交点）：
-  1. **结构锚点**：`05b` 用分割 mask 的接触关系求——墙-地、柜-地接触带（白色），接触带的端点/折点用品红标出（取接触带轮廓的 approxPolyDP 角点，L 形带也能抓到拐角），三 mask 相邻处为三方交点 J；`05c` 是 3D 侧的平面三交点/交线端点（4 视角）。
-  2. **物体接触锚点**：`05` 先标物体与地面的接触点（标号 C），再标轮廓顶点 V；柜子/门/床与地面的交界才是手工配准会用的点。
-  3. **物体表面顶点**：approxPolyDP 角点、轮廓极值、圆轮廓椭圆轴端点，优先级最低。
-- **3D 图改成 2×2 四视角**（`03/04/06/08`），不再只有一张斜视图。
-- 数量（05 一张图内四类合计）：mit_76 62 个锚点（26 个结构折点 B、0 个 J、6 个地面接触 C、其余 V）；`scene0457_022` 33 个（15 个 B、6 个 C、其余 V）。`scene0457_022` 的右侧钝角墙-地折点已出现在接触带拐角处（约 x=470、y=305），柜-地-墙交界出现在柜脚接触带端点。
-- **已暴露的局限**：若 SAM 只给出一个 wall mask（右侧其实是门扇），wall-wall-floor 三方交点无法形成，只能拿到墙-地接触带的折点；这一条要写进方法假设。
-- 仍然缺：自动匹配（当前 `07_matches.png` 是按 GT 抬升的配对，不是自动方法）、3D 侧不依赖图像 mask 的实例清单。
-
----
-
-### 3.6 D0：12 对 7Scenes 自动化检查（已跑，含可视化）
-
-**设置**：6 正（heads/stairs/pumpkin 各 2，`matchable_20261021` 保留）+ 6 负（同场景 `_excluded.csv` 各 2）。每对：大平面 RANSAC + 支撑交线/交点 + 非平面 DBSCAN 簇；图像 SLIC 150 区域（SAM 的代理）；用 GT 投影建立“3D 簇 ↔ 图像区域”的 oracle 对应；候选顶点 = 交点 + 簇 bbox 角；oracle PnP 8 点、3px、100 次、全分母。
-
-| 类型 | 平均平面 | 交线 | 交点 | 3D 簇 | oracle 匹配 | 可见候选 | PnP8 |
-|---|---:|---:|---:|---:|---:|---:|---:|
-| 正对（6） | 8.0 | 3.3 | 17.2 | **4.3** | **3.2** | 40.3 | 0.98 |
-| 负对（6） | 6.7 | 3.2 | 12.0 | **1.8** | **0.8** | 14.8 | 0.46 |
-
-**关键发现**：
-- **oracle 投影会让负对也“看起来可解”**：stairs 两个负对 PnP8 0.97/0.99，但它们正是人工排除的“缺少边界/独特线索”对。**GT 投影不能用于可配准性判断**。
-- **oracle 匹配数有一点分离**（正 3.2 vs 负 0.8），但 stairs 负对仍有 3/1，不干净。
-- **D0 不能判定方法有效**：只证明“有候选点数”，没证明“真实图像里能找到并正确关联”。D0d 才是生死线。
-
-**DINO 代理补充**：图像侧 DINOv2 K-means（K=10）能把 mit_76 两个垃圾桶分成两个紫色区域，地面绿色、墙黄色；但 3D DBSCAN 把两桶+地面合并成 **1 个 11,779 点的簇**，只产生 1 个跨模态匹配。**当前瓶颈从“图像实例”转到“3D 实例”**；自动匹配仍未实现，当前是 oracle 匹配。
-
-**可视化**：`d0_viz/d0_contact_sheet.png`（12 对总览）、`d0_viz/<pair>_d0.png`、`d0_dino/mit76_dino.png`。
-
-### 3.7 D0c：两个垃圾桶的可见圆边（三次尝试，全部失败，但失败机制清楚）
-
-**v1（世界 x-y 圆拟合）**：图像蓝 mask → 两连通域 → 顶部轮廓 → `fitEllipse` → 8 个 2D 点；点云取 mask 内 3D 点 → 顶部带 → x-y 圆拟合 → 8 个 3D 点；PnP。结果两桶 752/1528 点、半径 0.124/0.171 m，**PnP 全部失败（pnp_err=null）**。原因：点云不是世界 z-up，x-y 平面不是桶顶平面。
-
-**v2（PCA 轴）**：用整团点的 PCA 主轴当桶轴，在垂直平面内拟合圆。结果 comp4/comp5 半径 0.128/0.195 m，重投影 1.9/3.7 px 看似不错，但 RRE 52°/98°、RTE 2.1/2.8 m，位姿完全错。**并且 v1/v2 的评估本身有 bug**：PnP 用的是已经变换到相机系的点 `Y = X @ T^T + t`，解出来的 R,t 只是“在 GT 位姿之上再加的残差”，不是 cloud→camera 位姿；所以那些 RRE/RTE 不能当成位姿误差读。v3 修正为点云系点 × GT 直接比较。
-
-**v3（地面法向 + 两桶联合 + 歧义检查，`d0c_cans_v3.py`）**：
-- 用最大 RANSAC 平面的法向、朝相机定向作为 `up`，顶部带沿 `up` 取；两桶的圆边点合起来 16 点做一次 PnP；对 8×8 循环移位穷举；再做“把 16 点按最佳拟合平面镜像后重解”的歧义检查。
-- 结果：重投影 56.9 px、RRE 179.6°、RTE 7.0 m；镜像解重投影 55.9 px。**仍然失败**。
-- 直接原因（已量化）：**可见弧太短**。comp4 的顶部带只覆盖 43°–91°，共 48° 弧；对这种短弧做代数圆拟合，拟合残差仅 7 mm，却给出 **半径 0.498 m**（该桶在图像里宽约 114 px / 2.4 m 深 ≈ 0.47 m 宽，真实半径约 0.23 m），**半径错了 2 倍**；comp5 覆盖整 360°、半径 0.121 m、残差 29 mm，是可信的。一个桶的圆边可信、另一个不可信，联合 PnP 被坏的那组拖垮。
-
-**结论（机制层面，不是“这条路不行”）**：
-1. 圆/椭圆拟合是**短弧病态**问题：可见弧 <90° 时圆心/半径会漂很远；而人眼不会去“拟合一个圆”，人眼用的是**形状先验 + 语义顶点**（桶盖边缘、把手、桶身角），这正是纯几何顶点提取缺的东西。
-2. 单个物体的顶点集**天然共面/对称**：8 个点全在一个水平圆上，PnP 是平面退化配置；重投影误差低不代表位姿对（v2 就是 1.9 px / 52°）。
-3. 因此“重投影误差”不能当作稀疏原语的正确性判据，必须有**独立于求解点的几何/布局歧义检查**。
-
-### 3.8 D1：星座定位姿——两个锚点不够，三个才够（先错后对，已修正）
-
-**D1a（初版，结论已撤回）**：节点取两桶质心，绕重力轴 0.5° 扫描、每 yaw 最小二乘解平移，只解**正确对应**，得到 0° 唯一极小（0 px，次优 >40 px）。当时写成“两个实例即可唯一钉住 yaw”。
-
-**这个结论是错的**。两对应 = 4 个约束，未知量也是 4 个（yaw + 3 平移），是“恰好定解、没有冗余”的最小情形；正确对应下目标函数有唯一极小，不代表**身份未知**时可辨识。Codex 直接指出了这一点。
-
-**D1-swap（`d1_swap_pilot.py`，决定性）**：隐藏桶身份，同时枚举正确/交换两种对应；平移用线性最小二乘解（不用 GT 初始化），yaw 网格偏移 0.25° 避免真值落在格点上；点保留 100/50/25%，图像中心噪声 0/3/5 px，各 40 次。
-
-| 条件 | 正确对应胜出 | 两解残差差 | 低残差但位姿不同的第二解 |
-|---|---:|---:|---:|
-| 全部 9 组 | 21–40 / 40 | ~1e-13 px（机器精度并列） | **40/40** |
-
-两桶互换后残差和正确对应**完全相同**（差 1e-13 量级），且两者位姿明显不同。**两个同型号实例在身份未知时不可辨识**，无论点多少、噪声多大。
-
-**加第三个锚点（两桶 + 一个墙/门框三面交点）**：枚举 3! = 6 种对应，噪声 0/3/5 px，各 30 次。
-
-| 噪声 | 正确对应排名第一 | 有错误对应残差在 1 px 内 | 错误对应但位姿不同 |
-|---|---:|---:|---:|
-| 0 px | 30/30 | 0/30 | 0/30 |
-| 3 px | 30/30 | 0/30 | 0/30 |
-| 5 px | 30/30 | 0/30 | 0/30 |
-
-**结论（修正后的方法约束）**：
-1. 星座定位姿**至少需要 3 个非共线、几何上可区分的锚点**；2 个同类实例是精确定解、不可辨识的退化情形。
-2. 第 3 个锚点不能靠“同类实例”（同样会并列），必须是**不同结构**（墙角、门框、不同尺寸的家具）。
-3. 这把方法的最小锚点数从“2 个实例”提高到“3 个可区分锚点”，也说明 D0d-lite 里墙角可检测率只有 0–60% 是真正要解决的问题。
-
-### 3.9 D0d-lite：把 2D 观测换成真实图像特征，oracle 的“可解”大面积消失（阴性，关键）
-
-D0 的 2D 点是用 GT 投影得到的，等于保证“图像上一定有一个精确点”。D0d-lite（`d0d_real2d_pilot.py`）把 2D 观测换成**图像里真实检测到的特征**：Shi-Tomasi 角点 + Canny/Hough 线段端点与交点；3D 候选仍用平面三交点/支撑交线端点。只有当一个真实特征落在 GT 投影 5 px 内，才算“可检测”，PnP 用的是该特征的**实际像素**而不是投影。
-
-| 对 | 3D 候选 | 可检测 | 可检测率 | 真 2D PnP | GT 2D PnP |
-|---|---:|---:|---:|---:|---:|
-| mit_76/295 | 6 | 1 | 16.7% | 0/1 | 1.00 |
-| hotel_435 | 6 | 1 | 16.7% | 0/1 | 1.00 |
-| brown_cogsci_1/264 | 31 | 6 | 19.4% | 0/6 | 0.985 |
-| brown_cs_2/395 | 102 | 25 | 24.5% | **0.415** | 1.00 |
-| hotel_409 | 5 | 3 | 60.0% | 0/3 | 0.59 |
-| scene0457_01/023 | 20 | 0 | 0% | — | 0.965 |
-| scene0457_01/022 | 118 | 11 | 9.3% | **0.74** | 1.00 |
-
-**结论**：在“给定真值关联、且允许用真值位置去找最近特征”的宽松上界下，7 对里只有 2 对（brown_cs_2 41.5%、scene0457_022 74%）有 ≥4 个真实可检测顶点；mit_76、hotel_435、hotel_409、scannet_023 连 4 个都凑不齐。**GT 投影把 0–40% 的真实可解率抬成了 ~100%**——这就是 D0 会误判负对的原因，也是“平面交点/线端点”作为顶点来源在这些难例上的硬上限。
-→ 顶点不能靠“把 3D 原语投到图像上找角点”；图像侧的顶点必须来自**实例轮廓本身**（稠密、连续），3D 侧只需要给同一实例的几何解释。这也再次支持 IVR-C 的“实例先行”。
-
-### 3.10 3D 实例分割：几何法在稀疏 SUN3D 上会吃掉物体（负面，关键瓶颈）
-
-同一 mit_76 点云（13,628 点）上做“几何-only” 3D 实例分割：
-- 连续 RANSAC 去 10 个大平面后只剩 **751 点**；只保留“房间级大平面”（平面内点 2D 跨度 >1.2 m 且 >0.6 m）再删，仍只剩 **568 点**。
-- 原因：桶身的正面本身就是一个大平面（跨度 1.7×0.8 m 被判成“房间平面”），**平面剔除把要用的实例一起删掉了**。
-- 剩余点做 DBSCAN（eps 0.04–0.08、min 25–30）最多得到 3–4 个 30–107 点的小簇，**两桶始终分不开**。
-
-这是“先做实例分割”的真正难点：不是图像侧（DINO 已能把两桶分开），而是**稀疏、无色的 3D 侧**。也直接说明用户提的“扩散补点”为什么有吸引力——但那是另一个训练/推理成本问题，本轮不引入。可行的训练无关替代：**结构感知的平面判定**（只删支撑房间边界、且不贴近相机、面积足够大的平面；物体尺度的平面保留并作为实例表面），以及**渲染式可见性 + 区域生长**，而不是无条件 RANSAC 去平面。
-
-
-
-**3.10.0 锚点预算（SAM 3 落地后重算，回答“够不够 3 个”）**
-
-D1-swap 要求 ≥3 个可区分锚点。用 SAM 3 在 7 个难例上数“物体实例”（wall/floor/ceiling 不算）：
-
-| pair | SAM 3 物体实例 | 结构原语（平面/交线/支撑交点） | 够 3 个？ |
-|---|---|---|---:|
-| mit_76/295 | 4（whiteboard、2×trash can、door） | 7 / 5 / 11 | 是（但有 2 个同类桶） |
-| hotel_435 | 2（towel×2） | 4 / 2 / 0 | 否 → 靠结构 |
-| brown_cogsci_1/264 | 5（table + 4 chair） | 7 / 14 / 15 | 是（4 个同类椅） |
-| brown_cs_2/395 | 6（2 table、door、2 monitor、chair） | 10 / 17 / 46 | 是 |
-| hotel_409 | 2（door×2） | 4 / 2 / 2 | 否 → 靠结构 |
-| scene0457_01/023 | 1（bed） | 7 / 4 / 8 | 否 → 床角 + 2 个墙/地交点 |
-| scene0457_01/022 | 1（bed） | 8 / 15 / 22 | 否 → 靠结构 |
-
-**结论**：锚点必须来自两个池子——**物体实例（SAM 3）** 和 **结构原语（平面交线/交点）**——且两者在不同的 pair 上失效：`hotel_409 / scene0457_*` 物体太少，`mit_76 / brown_*` 结构太多但可检测率低。修订后的阶段 1 必须同时产出两池候选并统一编号；这也正好对应用户对 `scene0457_023` 的“床角 + 两个墙/地交点”的描述。
-
-**3.10.1 要不要下载 3D 分割模型（回答用户第 5 点）**
-
-单图 I2P 只需要**图像里看得见的实例**，而这已经由 SAM 3 给 mask、深度/点云抬升给 3D 表面，不需要先对整片点云做 open-world 3D 实例分割。3D 分割网络只在两种情况下有用：(a) 想要一个不依赖图像的云侧实例清单（消融/门控）；(b) 想利用多帧构建全场景实例图。若要下载，按优先级：
-
-| 模型 | 仓库 | 权重 | 说明 |
-|---|---|---|---|
-| **Mask3D**（ICCV 2023） | `https://github.com/JonasSchult/Mask3D` | ScanNet val：`https://omnomnom.vision.rwth-aachen.de/data/mask3d/checkpoints/scannet/scannet_val.ckpt`；ScanNet200 val：`.../scannet200/scannet200_val.ckpt` | 7.4M 参数，ScanNet val AP 55.2；最省事，室内首选 |
-| **OneFormer3D**（CVPR 2024） | `https://github.com/filaPro/OneFormer3D` | 见 `docs/checkpoints.md` 的 model zoo（ScanNet / ScanNet200 / S3DIS / KITTI360） | 精度更高，依赖 mmengine 一套，装起来重 |
-| **SAM3D / SegmentAnythingin3D**（训练无关） | `https://github.com/Jumpat/SegmentAnythingin3D` | 只需 SAM ViT-H 权重 | 不需要任务训练，但要**多视角 RGB-D 序列**，单图+独立点云用不上 |
-
-风险：Mask3D/OneFormer3D 都在 ScanNet 上训练，SUN3D/7Scenes 的稀疏融合点云有域差；而且它们是**训练过的模型**，用它们必须在论文里写成“冻结预训练 3D 分割器”，不能算 training-free 的贡献。
-
-### 3.11 D2-lite：结构锚点的跨模态对应失败（决定性阴性，改变下一步）
-
-对 7 个难例做锚点召回审计（`d2_anchor_recall.py`）：图像锚点来自 SAM mask（地面接触点 C、接触带折点 B、三方交点 J，**不用 GT**）；3D 锚点来自点云平面三交点/交线端点（**不用图像**）；真值只用于把 3D 锚点投到图像、量最近距离。
-
-| pair | 图像锚点 C/B/J | 3D 锚点 | ≤10px | ≤20px | ≤30px | 中位距离 |
-|---|---:|---:|---:|---:|---:|---:|
-| mit_76 | 9/66/0 | 16 | 0 | 0 | 0 | 150 px |
-| hotel_435 | 0/17/0 | 4 | 0 | 0 | 0 | 51 px |
-| brown_cogsci_1 | 0/47/7 | 21 | 3 | 4 | 4 | 51 px |
-| brown_cs_2 | 0/69/5 | 34 | 1 | 4 | 11 | 62 px |
-| hotel_409 | 6/19/2 | 4 | 0 | 0 | 1 | 30 px |
-| scene0457_023 | 6/37/1 | 20 | 5 | 8 | 9 | 27 px |
-| scene0457_022 | 6/15/0 | 49 | 0 | 1 | 3 | 95 px |
-
-**没有任何一对凑出 ≥3 个非共线的匹配锚点**（唯一有 3 个匹配的 brown_cogsci_1，三点构成的三角形面积只有 194 px²，近似共线）。
-
-**结论**：
-1. **3D 平面交点不是图像里那个可见交点**。平面交点是两个无限平面的解析交点，而人看到的是墙/柜/地的可见边界；两者中位相差 27–150 px。之前 D0d-lite 已经显示 3D 原语投到图像上可检测率只有 0–60%，这里是更直接的证据：**它们根本不是同一个物理点**。
-2. 结构锚点可以**在图像侧**可靠获得（mask 接触带/折点/三方交点），但没有同名的 3D 点与之配对。
-3. 因此跨模态对应必须发生在**实例层**（同一个柜子/门/桶），而不是原语层；实例层要正确，3D 侧就必须先有实例分割——而几何-only 分割已被 3.10 证伪。
-
-**对下一步的影响（方案修订）**：3D 实例来源只剩两条路：
-- **(A) 冻结的 3D 实例分割器**：Mask3D ScanNet checkpoint，直接推理（不做任何训练）。代价是域差（ScanNet→SUN3D/7Scenes）和“用了训练过的模型”的披露要求。
-- **(B) 多视角训练无关**：SAM 3 的 video predictor 在 7Scenes 序列上跟踪同一实例，多视角融合出 3D 实例；只适用于有序列的数据（7Scenes 有，单图对没有）。
-- 两条都不做，就只能承认 **3D 侧实例清单无法在单图+独立点云条件下获得**，方法退化为“图像实例 + GT 抬升”的上界分析，不能声称自动配准。
-
-### 3.12 方案 A 实测：Mask3D 在稀疏点云上不迁移（关键阴性）
-
-环境：从 `return-freereg` 克隆 `mask3d`（torch 1.12.1+cu113 + MinkowskiEngine + torch_scatter 已具备），补装 pinned `hydra-core==1.0.5 / omegaconf==2.0.6 / pytorch-lightning==1.7.2 / torchmetrics==0.10.3 / volumentations==0.1.8`，并用三处小补丁绕开环境问题：
-1. `models/mask3d.py` 的 `furthest_point_sample` 用纯 torch 兜底（pointnet2 扩展未编译）；
-2. `models/matcher.py`、`models/criterion.py` 里 detectron2 的 `point_sample / get_world_size / get_uncertain_point_coords_with_randomness` 用 `models/d2shim.py` 等价实现（detectron2 wheel 源不可达）；
-3. `datasets/semseg.py` 的 `yaml.load` 改 `safe_load`（PyYAML 6）。
-
-数据：把 mit_76 点云写成 Mask3D 的 N×12 伪 ScanNet 场景（coord/color/normal/segment/label+instance），2 cm 体素，坐标去中心。推理 4.2 s/场景。
-
-| 输入 | 点数 | 100 个 query 的最高分 | >0.1 | >0.3 |
-|---|---:|---:|---:|---:|
-| 无色（灰 128） | 11,823 | **0.090** | 0 | 0 |
-| 用真值位姿上色（诊断上界） | 11,823 | **0.145** | 1 | 0 |
-| 5× 抖动加密后再 1 cm 体素 | 51,247 | **0.036** | 0 | 0 |
-
-**结论**：Mask3D（ScanNet val AP 55.2）在我们的 7k–28k 点稀疏融合点云上**给不出任何置信实例**（最高 0.09–0.15，远低于 0.3 阈值）；补颜色只把最高分从 0.09 抬到 0.15，加密反而更低。说明是**域差（稀疏度 + 传感器）**而不是单纯缺颜色。ScanNet 原生场景约 10 万点以上，我们的点云少一个数量级。
-→ 方案 A 作为“训练过的 3D 分割器”在本数据上不可用；只能作为“trained segmenter 不迁移”的消融证据，或仅在 ScanNet 原生稠密场景上使用。
-
-### 3.13 词表实验：固定词表不够，盲猜 LLM 也不行，并集最好
-
-`vocab_pilot.py` 在 7 个难例上比较四种提示词方案（SAM 3 文本提示，阈值 0.5、IoU 0.6 去重）。指标：物体实例数 / 非结构像素覆盖（不含 wall/floor/ceiling）。
-
-| pair | 固定词表 | 广词表（50 词） | LLM 盲猜词表 | 三者并集 |
-|---|---:|---:|---:|---:|
-| mit_76 | 0.19 / 6 | 0.19 / 6 | 0.23 / 8 | 0.23 / 8 |
-| hotel_435 | **0.03** / 5 | 0.17 / 10 | 0.05 / 7 | 0.17 / 11 |
-| brown_cogsci_1 | 0.38 / 7 | 0.45 / 8 | 0.38 / 7 | 0.45 / 8 |
-| brown_cs_2 | 0.38 / 9 | 0.38 / 10 | 0.39 / 10 | 0.39 / 11 |
-| hotel_409 | 0.32 / 8 | 0.32 / 8 | 0.47 / 12 | 0.47 / 12 |
-| scene0457_023 | 0.29 / 7 | 0.59 / 11 | 0.20 / 7 | 0.60 / 12 |
-| scene0457_022 | 0.15 / 5 | 0.50 / 9 | 0.07 / 5 | 0.50 / 10 |
-
-**3.13.1 DeepSeek v4.1-flash 与 GPT-5.6-luna 的图生词表对比（同一提示词、同一张图）**
-
-提示词（用户给定）：“你是一个计算机视觉专家，现在你需要识别图像中有哪些实例，并返回一个json。格式为 {instances: []}”。两个模型都通过 `http://10.86.178.45:9090` 的 Anthropic 兼容接口调用，输入是真实 RGB 图（不是场景名）。因为两边都经常用中文回答，统一先用同一模型翻成英文再喂 SAM 3，否则比较的是“回答语言”而不是内容。
-
-| pair | DeepSeek 覆盖/实例 | GPT 覆盖/实例 | 并集 |
-|---|---:|---:|---:|
-| mit_76 | 0.191 / 6 | 0.191 / 4 | 0.192 |
-| hotel_435 | **0.145** / 4 | 0.051 / 6 | 0.145 |
-| brown_cogsci_1 | 0.453 / 4 | 0.456 / 6 | 0.456 |
-| brown_cs_2 | 0.379 / 7 | 0.380 / 7 | 0.380 |
-| hotel_409 | 0.324 / 3 | **0.799** / 6 | 0.778 |
-| scene0457_023 | 0.597 / 8 | **0.715** / 8 | 0.722 |
-| scene0457_022 | 0.434 / 7 | **0.696** / 6 | 0.696 |
-
-差异的原因不是“谁识别得准”，而是**列表覆盖范围**：
-- DeepSeek 更短、更具体，会给带属性的短语（`blue recycling bin`、`blue trash can with black bag`），在 mit_76 上 5 个 mask 比 GPT 的 3 个好；但常漏掉地面/天花板/门框这类环境项（hotel_409 只给 3 项）。
-- GPT-5.6-luna 更愿意列部件与环境面（`door frame / door handle / door hinge / floor / ceiling`），因此在 hotel_409 和两个 scannet 对上覆盖明显更高；回答中文的比例也更高。
-- 两者并集 ≈ 两者最大值，没有额外增益（同义类被 NMS 合并）。
-
-**用法建议**：以 GPT/DeepSeek 任一图生列表为底，再并入“结构部件词表”（`door frame / baseboard / wall corner / floor / ceiling`）和广词表保召回；同义类（desk/table、television/monitor、chest of drawers/dresser）要做合并。
-
-**结论**：
-1. 固定 4–6 词在 4/7 对上明显欠覆盖（hotel_435 只有 3%），必须扩词表。
-2. **只看场景名让 LLM 盲猜词表，效果不稳定**（hotel_435 0.05、scannet 0.07–0.20，反而低于广词表）——因为 LLM 看不到图，猜的名词和 SAM 3 文本编码器“点火”的词不一致。
-3. 并集（广词表 + 场景词）最好，且新增收益主要来自**结构部件词**：`baseboard / door frame / light fixture / wall corner`，这些正好是锚点需要的。
-4. 正确做法：**大词表保召回 + 用图像内容（caption 或已检出的 mask）让 LLM 取舍**，而不是盲猜；同时按同义类合并（desk/table、television/monitor）避免重复。
-
-### 3.14 DirectPart 式多视角渲染 + SAM3 + 回投（实测：卡在“没有颜色/纹理”）
-
-按用户建议实现了一个 DirectPart 式原型（`directpart_pilot.py`）：点云多视角 z-buffer 渲染 → SAM 3 分割 → 2D mask 通过索引缓冲回投到点 → 跨视角 mask 重叠做并查集融合成 3D 部件。
-
-**渲染**：8 个方位角（每 45°）× 俯角 15°，虚拟相机绕场景中心；点数 11,823；法向 PCA 着色（灰）。
-
-**结果**：
-| 输入 | 渲染有效像素 | SAM3 文本提示 | SAM3 框提示 |
-|---|---:|---|---|
-| 稀疏点云 splat（r=2/4） | 28% / 34% | **0 个 mask**（`object/wall/floor/bin` 全空） | 中心框 0.945、偏移框 0.922/0.891 |
-| 加密 splat + inpaint | 34% | 只有 `surface` 0.133 | — |
-| Poisson 网格（31k 顶点）+ 30 万采样 | 32% | `object` 0.108、`wall/floor/bin` 全空 | — |
-
-**结论**：
-1. 纯几何渲染是**灰色无纹理**图像，SAM 3 的文本语义头直接失效（最高 0.1 左右）；这不是稀疏度问题，加密到 30 万采样点也一样。
-2. **框提示（geometric prompt）有效**（0.9 以上），说明 SAM 3 能分割渲染里的区域，只是文本对齐不成立；要做 DirectPart 需要**类别无关的框提案**。
-3. 稀疏 splat 的深度边缘太碎，自动框提案不稳定（阈值 0.05–0.4 下大区域只有 0–2 个）；Poisson 网格可以补出较完整表面，但房间级扫描从外部看只看到外墙，视角覆盖也不完整。
-4. 本质原因：DirectPart 面向**带纹理的物体网格**；我们的 SUN3D/7Scenes 点云**没有颜色**，渲染不可能凭空产生纹理。要跑 DirectPart，需要**有颜色的网格**（ScanNet 原生 `_vh_clean_2.ply` 有颜色），或者用框提示 + 几何提案的类别无关版本。
-
-**可行的两条路**：
-- (a) 在 **ScanNet 原生彩色网格**上跑 DirectPart（该库的评测子集本来就在 ScanNet 上）；
-- (b) 对无色点云做**框提示版**：框来自深度不连续区域或图像侧实例，SAM 3 只负责在框内分割，不做语义检索。
-
-### 3.14 用户提出的“把点云渲染成灰度图，用 Transformer 找关键点”：实测不成立（关键阴性）
-
-思路：不做几何原语，把点云按候选位姿渲染成灰度图，让冻结的多视角 Transformer（VGGT）像看两张图一样比较，用 attention 直接出关键点。我们测了两件必须先成立的事（全部用真值位姿渲染，属于上界）：
-
-**(1) 冻结 DINOv2 特征能否把照片和渲染图匹配上**（`render_match_pilot.py`；300 个照片 patch 最近邻；随机基线约 259 px）：
-
-| pair | 灰度渲染 中位误差 / <10px | 真值上色渲染 中位误差 / <10px |
-|---|---:|---:|
-| mit_76 | **164 px / 0%** | 50 px / 20.3% |
-| hotel_435 | **226 px / 0.7%** | 123 px / 2.7% |
-| brown_cogsci_1 | **280 px / 0.3%** | 58 px / 14.0% |
-
-- 灰度渲染下 DINOv2 的匹配**就是随机水平**（164–280 px，接近 259 px 基线）：照片的外观特征在灰度点云渲染里没有对应的纹理。
-- 即使用真值把点云上色（诊断上界），中位误差仍有 50–123 px，<10 px 只有 3–20%，**远不够做关键点**。
-
-**(2) VGGT 能否从（照片，渲染图）直接回归相对位姿**（`vggt_render_pilot.py`；VGGT-1B，model.pt 已本地可用，2 图推理 0.1–0.4 s）：
-
-| 渲染的 yaw | VGGT 给出的相对旋转 |
-|---|---:|
-| 0°（应与照片同视角） | 7.6° → 18.7° → 22.7° → **76.7°**（换渲染方式后剧烈跳变） |
-| 30° | 25.1° → 16.8° → 30.9° → **15.2°** |
-
-结论：VGGT 的位姿头在合成渲染上**不稳定**，误差随渲染风格大幅跳变，不能作为配准输出。
-
-**为什么**：VGGT / DINOv2 都是在**真实照片**上训练的，灰度点云渲染（无纹理、法向着色、空洞填充）属于训练分布外。这不是 attention 设计能弥补的——没有可匹配的外观信号，attention 只能放大噪声。
-
-**要让这条路线成立，必须改一个前提**：
-1. **点云有色**（RGB-D，如 ScanNet/KITTI 强度）：渲染出带颜色的图，外观匹配才刚开始（中位 50–123 px），但仍需要跨模态匹配器，且单图对可能不够；
-2. **用真实多视角照片代替渲染**：VGGT 的原生输入就是多视角照片，对应方案 B（SAM 3 video / VGGT 在 7Scenes 序列上），单图+独立点云做不到；
-3. 训练一个 photo↔render 的 attention 模块——违反 training-free。
-
-**速度不是瓶颈**：VGGT 2 图推理 0.1–0.4 s，若可用完全在 3× FreeReg 内；卡住的是域差。
-
-### 3.14 新方向实测：把点云渲染成灰度图，用 FreeReg 的 ControlNet 特征做跨模态匹配
-
-用户提出：放弃“实例→布局图”，把点云按候选位姿渲染成灰度图，用 FreeReg 的 ControlNet 中间特征把两张“图”放进同一特征空间，再用 VGGT 式交替注意力找关键点。先测最底层的问题：**这组冻结特征能不能定位对应、能不能给位姿打分。**
-
-设置：`cn_crossmodal_pilot.py`，重力轴已知，绕重力轴扫 yaw，渲染 480×640 深度图/灰度图；RGB 走 `img_processor`，点云渲染图分别走 `dpt_processor`（深度分支）和 `img_processor`（同一图像分支）；特征层 [2,4,6]，按 FreeReg 的 `merge_feat` 做联合 PCA（128 维/层）再拼接；评估 200 个云点在 GT 位姿下的 argmax 对应误差。
-
-**（1）深度分支 vs 同一图像分支（mit_76，GT 位姿）**
-
-| 渲染送入的分支 | 对应误差中位 | <5px | <10px |
-|---|---:|---:|---:|
-| ControlNet 深度分支（depth） | 73.4 px | 7/200 | 7/200 |
-| 同一图像分支（灰度图） | **29.1 px** | 22/200 | 22/200 |
-
-→ 用户建议的“渲染成灰度图、走同一图像分支”是对的，比深度分支好一倍以上。
-
-**（2）位姿打分（灰度模式，3 对）**
-
-| pair | score@0° | 最优 yaw | score@180° |
-|---|---:|---:|---:|
-| mit_76 | 0.499 | 2°（0.557） | 0.065 |
-| brown_cogsci_1 | 0.459 | 5°（0.506） | 0.424 |
-| scene0457_022 | **0.355** | **0°** | 0.091 |
-
-→ 分数随 yaw 误差总体下降，180° 明显低；但最优点在 0–5° 之间摆动，**粗位姿精度只有约 2–5°**。
-
-**（3）局部相关 + soft-argmax 精化（2× 上采样特征，窗口 ±k 个单元格）**
-
-| 窗口中心 | 对应误差中位 | <5px |
-|---|---:|---:|
-| 真值中心，±2 格（≈±15px） | **3.4 px** | 153/200（mit_76）、131/200（brown_cogsci_1） |
-| 真值中心，±4 格 | 7.6–8.0 px | 59–61/200 |
-| 粗位姿 5° 误差（投影偏 22–43px） | 20–44 px | 0–8/200 |
-
-**结论（支持方向，但给出一条硬约束）**：
-1. 冻结 ControlNet 特征在“灰度渲染 vs 照片”上**能精化到 3.4 px 中位、65–77% 在 5 px 内**——足以喂 PnP。这条支撑用户的方案。
-2. 但精化只在**粗误差 ≤2 个特征格（≈15 px）**时成立；当前 yaw 扫描的粗位姿是 2–5°，投影偏 22–43 px，窗口里没有真对应，**单次“粗位姿→局部精化”闭不上环**。
-3. 因此必须有**由粗到细的迭代**：全局（1× 特征）相关 → top-k 匹配 → PnP/Kabsch 估位姿 → 按新位姿重投影开窗 → 2× 精化 → 再估位姿，迭代 2–3 次。这正是 VGGT 式交替注意力的训练无关版本（自注意力=各视图内特征聚合，交叉注意力=相关体+soft-argmax）。
-4. 分辨率上限要写清楚：1× 特征格 32×44，一格≈14.5 px；不叠加 2× 上采样+soft-argmax 就达不到 5 px。
-5. 速度约束：每次渲染+SD 前向实测约 5 s（20 步 DDIM，3.87 it/s）；36 次渲染 ≈ 180 s，远超 3× FreeReg。粗搜索必须更便宜：低分辨率渲染、减少 DDIM 步数、或先用 DINO 类轻量特征筛 2–3 个候选再上 ControlNet。否则 3× FreeReg 预算内做不完粗扫。
-
-### 3.17 E3：真实对应上界（修正评估口径后，DA3 下 5/7 通过）
-
-**先更正一个错误**：3.17 初版曾把 E3 的 RRE 写成 92°，并据此得出“场景对称”的结论。实际是**评估口径写错**：Umeyama 解的是“相机→世界”（$R=T_R^\top$，$t$ 是相机中心），我却拿它和“世界→相机”的 $T_R$、$T_t$ 比较，硬多出一倍旋转角。用精确对应验证：修正后 RRE 0.07°、RTE 0.00 m。**“场景对称”的结论撤回**（那段分析保留在实验记录里作为教训）。
-
-设置（`e3_true_corr.py`）：GT 渲染；每个可见 token 直接取深度缓冲的真实点云对应（不做特征匹配）；单目深度抬升；32×32 分块、75% 估计 / 25% 留出、20 次；只解 $(s,R,t)$（Umeyama），不加 M1–M3、不迭代。真值只评分。
-
-| pair | Zoe 重投影/RRE/RTE/通过 | DA3 重投影/RRE/RTE/通过 |
-|---|---|---|
-| mit_76 | 6.8 px / 7.2° / 0.28 m / 0 | **3.8 / 2.7° / 0.11 / 1.0** |
-| hotel_435 | 6.0 / 9.4° / 0.30 / 0 | 4.1 / 7.0° / 0.23 / 0（RTE 差 0.02） |
-| brown_cogsci_1 | 8.0 / 7.1° / 0.45 / 0 | 14.2 / 15.6° / 1.00 / 0 |
-| brown_cs_2 | 3.9 / 4.0° / 0.33 / 0 | **2.1 / 0.38° / 0.06 / 1.0** |
-| hotel_409 | 14.9 / 17.6° / 0.49 / 0 | **3.5 / 3.0° / 0.09 / 1.0** |
-| scene0457_023 | 1.6 / 1.4° / 0.06 / 1.0 | **0.47 / 0.33° / 0.014 / 1.0** |
-| scene0457_022 | 3.1 / 3.5° / 0.15 / 0 | **0.73 / 0.60° / 0.025 / 1.0** |
-
-- **Zoe：2/7 全过；DA3：5/7 全过**，7/7 重投影 ≤15 px。
-- 尺度：Zoe 0.56–1.04（有系统偏差），DA3 1.16–1.68（稳定在 1.45–1.49，除两例）；尺度波动都 ≤4%，说明**尺度由 Umeyama 联合解是稳的**。
-- 失败的两例：brown_cogsci_1（DA3 在该图上相对深度差，corr 0.60）、hotel_435（RTE 0.23 差 0.02 m 过线）。
-
-**结论（与上一版相反，且与用户判断一致）**：
-1. “深度抬升 token + 相似变换”能恢复稳定位姿——**前提是对应正确、深度够好**；瓶颈不在几何，而在**跨模态对应**。
-2. 单目深度是胜负手：换 DA3 后通过率从 2/7 升到 5/7，但不是银弹（brown_cogsci_1 仍失败）。
-3. 尺度不是问题（Umeyama 吸收 1.16–1.68 的全局偏差），问题在**局部深度畸变**。
-4. 下一阶段的重点应放在“如何得到足够好的 token 对应”，而不是继续改位姿求解器。
-
-### 3.18 E4：真实跨模态 token 对应（点/线两版都失败）
-
-**设置**：图像 token 与 GT 位姿渲染图的 token 做真实匹配（不用 GT 对应），特征 = 冻结 ControlNet（层 2/4/6，PCA 合并）+ 局部深度块（图像用 DA3、渲染用米制深度），互最近邻；真值只用于评分。
-
-**版本 1：角点 token**（`e4_token_match.py`）
-
-| pair | 图像角点 | 渲染角点 | 互匹配 | 正确（<10px） | 精度 |
-|---|---:|---:|---:|---:|---:|
-| mit_76 | 159 | 400 | 25 | 0 | 0% |
-| hotel_435 | 23 | 400 | 10 | 0 | 0% |
-| brown_cogsci_1 | 97 | 400 | 18 | 0 | 0% |
-| brown_cs_2 | 256 | 400 | 25 | 1 | 4% |
-| hotel_409 | 400 | 400 | 6 | 2 | 33% |
-| scene0457_023 | 235 | 400 | 14 | 1 | 7% |
-| scene0457_022 | 105 | 400 | 9 | 2 | 22% |
-
-**版本 2：线段 token**（`e4_line_match.py`，方向门控 ±12°，线段中点描述子）
-
-| pair | 图像线段 | 渲染线段 | 匹配对 | 正确 | 精度 |
-|---|---:|---:|---:|---:|---:|
-| mit_76 | 58 | 647 | 19 | 1 | 5% |
-| hotel_435 | 20 | 478 | 9 | 1 | 11% |
-| brown_cogsci_1 | 28 | 91 | 7 | 0 | 0% |
-| brown_cs_2 | 276 | 104 | 19 | 1 | 5% |
-| hotel_409 | 39 | 584 | 14 | 2 | 14% |
-| scene0457_023 | 104 | 212 | 17 | 1 | 6% |
-| scene0457_022 | 69 | 568 | 22 | 3 | 14% |
-
-**结论**：
-1. **ControlNet 特征在“照片 ↔ 灰度渲染图”上做 token 级匹配不可用**（精度 0–33%）。角点尤其不可比：照片的角点是纹理点，渲染图的角点是深度边缘，是两类不同的东西——这是我设计上的错误，用户第 2 点提醒的“关键元素”应该按**可比的结构**（线、夹角）定义，但即便换成线段也只有 0–14%。
-2. 结合 E1（像素级全局匹配中位 29–73 px）与 E3（**给对应对时 DA3 下 5/7 能恢复位姿**），瓶颈被精确定位为：**跨模态对应引擎**。冻结扩散特征不是好的对应引擎。
-3. 允许的解法：用**冻结的预训练跨模态匹配器**（不算任务训练）。本地已有 `MatchAnything`（`matchanything_roma.ckpt`、`matchanything_eloftr.ckpt`）、`EfficientLoFTR`、`GLASS`（同题的 2D-3D 方法，含法向增强与图一致性，需作为对照/相关工作）。
-4. 下一步 E5：MatchAnything（RoMa/ELoFTR 两版）在“照片 ↔ 渲染灰度图”上的匹配精度与 PnP 成功率。门槛：5 px 精度 ≥30%、每对 ≥20 个内点，则对应引擎成立；否则“渲染-匹配”路线整体放弃，只剩可配准性弃配作为独立贡献。
-
-### 3.19 边缘路线：调研 + 第一个前提检验
-
-**调研**（arXiv）：
-- **Hg-I2P**（2603.27969）：异构图把 2D/3D 分割区域建图，用顶点/边的一致性剪枝对应——和我们“边+实例+关系图”最接近，但它是训练过的。
-- **SuperLine3D**（2208.01925）：LiDAR 线分割与描述子，可参考边的描述方式。
-- **GLASS**（2603.26262，本地有代码 `paper_exam/GLASS`）：法向注入 + 图分布一致性，正是处理重复结构与结构一致性的训练版。
-- **C-GenReg**（2604.16680）：训练无关 3D-3D 渲染转图像；**GRIP**（2609.25966）：训练过的点特征泼溅 + 像素对齐 transformer。
-
-**前提检验**：边缘在两种模态里是否可比？做法：GT 位姿渲染点云 → 深度图（先补洞，否则 z-buffer 空洞会产生假边缘）→ Canny → 反投影到图像 → 量它到 DA3 深度边缘的像素距离。
-
-| pair | 渲染边缘像素 | ≤3 px | ≤5 px |
-|---|---:|---:|---:|
-| mit_76 | 2245 | 8.4% | 9.3% |
-| hotel_435 | 75 | 0% | 0% |
-| brown_cogsci_1 | 1668 | 35.5% | 45.9% |
-| brown_cs_2 | 1931 | 43.3% | 60.8% |
-| hotel_409 | 355 | 22.0% | 30.7% |
-| scene0457_023 | 843 | 0.6% | 0.9% |
-| scene0457_022 | 825 | 12.4% | 23.0% |
-
-**结论**：
-1. 补洞后边缘可比性明显改善（brown_cs_2 61%、brown_cogsci 46%、hotel_409 31%），但**在 4/7 上仍然很差**（mit_76 9%、hotel_435 0%、scene0457_023 1%）。
-2. 差的共同点是**点云稀疏/孔洞多**：z-buffer 边缘大量来自缺失点，而不是真实几何；说明点云侧的边缘不能只靠渲染深度，需要**法向/折痕边 + 平面边界边**。
-3. 这仍然支持“边缘是比角点更可比的关键元素”这一判断，但前提是边缘提取要基于几何（法向突变、平面交界），不是基于渲染图的洞。
-
-### 3.20 E5：边缘的结构描述子匹配（负），以及 E4/E5 的共同结论
-
-**E5 交付**：
-- 每个 pair 一个可交互 notebook：`idea-stage/pilots/e5/notebooks/pair_00..06.ipynb`（已执行、含输出），参考 UniCorrn 的 plotly 3D 写法；
-- 内容：RGB+图像边缘、投影后的点云边缘（按到图像边缘的距离着色）、DA3 深度 vs 渲染深度、以及“点云（灰）/点云边缘（红）/DA3 抬升的图像边缘（青）”的三维交互图。
-
-**指标（GT 位姿，补洞后）**：
-
-| pair | 边缘对齐 ≤5px | 两侧近/远关系一致率 | 结构描述子匹配精度 |
-|---|---:|---:|---:|
-| mit_76 | 0.35 | 0.82 | 0.12 |
-| hotel_435 | 0.73 | 0.93 | 0.00 |
-| brown_cogsci_1 | 0.51 | 0.93 | 0.009 |
-| brown_cs_2 | 0.87 | 0.87 | 0.057 |
-| hotel_409 | 0.35 | 1.00 | 0.31 |
-| scene0457_023 | 0.12 | 1.00 | 0.00 |
-| scene0457_022 | 0.40 | 0.76 | 0.026 |
-
-**共同结论（E4 点 0–33%、E4 线 0–14%、E5 边 0–31%、ControlNet 像素级 29–73 px）**：
-1. 手工设计的跨模态对应（点、线、边、深度关系描述子、冻结扩散特征）**都不足以做全局对应**；
-2. 唯一稳的是“**给定对应时求解位姿**”：E3 + DA3 下 5/7 通过；
-3. 因此把匹配外包给训练过的 matcher 虽然能解决对应，但违背“人工匹配思路”的动机（用户第 2 点）；
-4. 剩下的诚实路线是：**不做全局对应，做“给定一个候选位姿，判断它是否可信/可精化”**——用边缘与实例的结构关系做验证与弃配，位姿求解仍用 DA3 + 相似变换。这保留了人工匹配的核心（结构一致性检查），又不假装我们能手工复现一个学习到的匹配器。
-
-### 3.21 E6：结构分数能不能当“位姿验证器”（混合，不足以单独立项）
-
-设置（`e6_verify_pilot.py`）：对 GT 位姿和扰动位姿（yaw 2/5/10/20°，平移 0.1/0.25/0.5 m）分别渲染，算两个无训练分数：边缘对齐率（≤5 px）与两侧深度关系符号一致率。
-
-| pair | GT 边缘对齐 | 20° yaw | 0.5 m 平移 | 关系一致率（GT→扰动） |
-|---|---:|---:|---:|---:|
-| mit_76 | 0.35 | 0.12 | 0.13 | 0.77→0.88 |
-| hotel_435 | 0.73 | — | 0.00 | 0.95→1.00 |
-| brown_cogsci_1 | 0.51 | 0.25 | 0.51 | 0.93→0.94 |
-| brown_cs_2 | 0.87 | 0.30 | 0.69 | 0.86→0.97 |
-| hotel_409 | 0.35 | 0.09 | 0.32 | 0.99→0.88 |
-| scene0457_023 | **0.12** | **0.41** | 0.19 | 1.00→1.00 |
-| scene0457_022 | **0.40** | **0.43** | 0.20 | 0.90→1.00 |
-
-**结论**：
-1. 边缘对齐率在 5/7 对上随扰动下降，可以当弱验证器；但在 2/7（scene0457 两对）上**扰动反而更高**，说明它受渲染孔洞和边缘密度影响，不能单独用。
-2. 两侧深度关系一致率**几乎饱和**（0.77–1.00），对正确/错误位姿没有区分度，不能当判据。
-3. 因此“可配准性/弃配”如果只靠这两个分数，站不住；要成立必须加入实例级/类型级的一致性，且要在三个数据集上校准阈值。这一点需要 Codex 的策略意见（评审进行中）。
-
-### 3.22 E7：候选位姿排序（A 的生死实验，按 Codex 门槛未过）
-
-设置（`e7_candidate_rank.py`）：每对 8–15 个候选（GT、yaw 2/5/10/20/45°、平移 0.1/0.25/0.5 m×3 轴），三部分分数：边缘支持（投影点云边缘落在图像边缘 5 px 内的比例）− 0.5×明确矛盾（两侧深度次序反转），未知区域不计。权重全局固定。
-
-| pair | GT 排名 | GT 分数 | 最优错误候选 | 差距 |
-|---|---:|---:|---|---:|
-| mit_76 | 6/15 | 0.351 | yaw2° (0.384) | −0.033 |
-| hotel_435 | **1**/8 | 0.733 | yaw5° (0.667) | +0.067 |
-| brown_cogsci_1 | 3/15 | 0.509 | t2 0.25 m (0.591) | −0.083 |
-| brown_cs_2 | **1**/15 | 0.850 | t2 0.1 m (0.782) | +0.067 |
-| hotel_409 | 2/14 | 0.355 | t0 0.5 m (0.417) | −0.062 |
-| scene0457_023 | **13/13** | 0.115 | t1 0.25 m (0.727) | −0.612 |
-| scene0457_022 | 9/15 | 0.362 | t1 0.25 m (1.000) | −0.638 |
-
-**按 6.0e 的硬门槛判定**：GT 只在 2/7 排第一；在 5/7 上输给强错误候选，其中两对差距 0.6 以上。**“结构分数做候选验证”未通过，停止这条验证方案。**
-
-**原因**：图像边缘图本身很密（7k–27k 像素），平移/旋转后的投影更容易“碰巧”落在某条图像边缘上；支持率因此不降反升。两侧深度次序一致率又饱和（E6），矛盾项几乎不触发（GT 的矛盾率也只有 0–8%）。**分数没有区分度，不是调权重能解决的。**
-
-**决策（与 Codex 预先约定一致）**：A 不成立 → 正式转 **D：诊断/风险分析论文**（何时、为什么不可配准；哪些证据在正确位姿附近有核验价值，但不能做全局身份）。B（平面坐标架）作为一条有明确适用条件的附录尝试，不再当主线。
-
-### 3.23 边缘提取修正（用户第 8 轮）：实例边界 + 表面交界，不是纹理和渲染空洞
-
-**问题**：
-1. 图像边缘用了 Canny(RGB)，把门上的磨砂玻璃纹理当成了边缘；门应该是一个实例，只取它的外轮廓。
-2. 点云边缘用了渲染深度 + 补洞 + Canny，孔洞和插值产生大量“飘在平面上”的假边缘。
-
-**修正**：
-- **图像边缘 = SAM 3 实例 mask 的外轮廓**（`image_edges_from_instances`），不碰 RGB 纹理；门、桶、白板各自只留外边界。
-- **点云边缘 = 平面交界 + 平面区域的外边界**：
-  1. 2 cm 体素 + RANSAC 平面；
-  2. 点到最近平面的距离 <2 cm 才算属于该平面；
-  3. **交界边**：同时靠近两个平面（第二个 <1.5 cm）且两平面夹角 >30°；
-  4. **外边界边**：每个平面内做 Delaunay + alpha-shape（外接圆半径 <10 cm），只保留 alpha-shape 的边界顶点；
-  5. 支撑过滤：边缘点 8 cm 内至少 8 个邻居，孤立点全部丢掉。
-
-**结果（GT 位姿，投影到图像量到实例边缘的距离）**：
-
-| pair | 云边缘点 | ≤5 px | ≤10 px |
-|---|---:|---:|---:|
-| mit_76 | 1952 | 0.400 | 0.501 |
-| hotel_435 | 590 | 0.504 | 0.613 |
-| brown_cogsci_1 | 2497 | 0.562 | 0.712 |
-| brown_cs_2 | 2946 | 0.386 | 0.628 |
-| hotel_409 | 1051 | 0.317 | 0.466 |
-| scene0457_023 | 1597 | 0.441 | 0.603 |
-| scene0457_022 | 2502 | 0.379 | 0.521 |
-
-对比旧版（渲染深度+补洞）：旧版 ≤5 px 是 0.12–0.87 但存在 0/0 的对，且边缘点大量落在平面上；新版 7/7 稳定在 0.32–0.56（5 px）、0.47–0.71（10 px），且边缘点集中在桶轮廓、墙-地交界、白板边界、门框。
-
-**可用的现成模型（调研）**：
-- **EdgeFormer**（2604.21387）：局部 patch 的点云边缘检测 transformer，可做点云侧边缘的替代/对照；
-- **SuperLine3D**（2208.01925）：LiDAR 线分割与描述子；
-- 经典方法（法向/平面交界 + alpha-shape）已能给出上述结果，暂不引入训练模型。
-
-**notebook**：`idea-stage/pilots/e5v2/notebooks/pair_00..06.ipynb`（已执行），依次展示：实例边界、按平面着色的点云+红色表面边缘、投影边缘（距离着色）、点云/边缘/DA3 抬升图像边缘的三维交互图。
-
-### 3.24 边缘提取再修正 + 标注网页（用户第 9 轮）
-
-**1) 图像边缘：实例轮廓 ∪ 实例内部的深度边**
-只在 mask 外轮廓上还不够：垃圾桶上表面朝前的边是“上表面→正面”的深度跳变，不在 mask 轮廓上。现在加：DA3 深度 Canny 只保留落在实例 mask 内的像素。结果 mit_76 的桶盖前沿出现了，磨砂玻璃的纹理边仍然没有。
-
-**2) 点云边缘：合并共面平面 + 去掉大平面的外边界**
-之前把 RANSAC 拆出来的多个近似共面平面各自求 alpha-shape 边界，地板上出现网格状杂点。现在：
-- 法向夹角 <10° 且偏移差 <5 cm 的平面合并成一组；
-- 只对**凸包面积 <1.5 m² 的小面片**求 alpha-shape 外边界（地板/墙这类大面不取外边界）；
-- 交界边仍保留（两平面夹角 >30°、第二距离 <1.5 cm）。
-
-**结果**：mit_76 云边缘点从 1952 降到 838，地板上的网格杂点基本消失，剩下的是墙-地交界、桶底交界等真实结构。7 对指标：
-
-| pair | 云边缘点 | ≤5 px | ≤10 px |
-|---|---:|---:|---:|
-| mit_76 | 838 | 0.439 | 0.491 |
-| hotel_435 | 442 | 0.494 | 0.614 |
-| brown_cogsci_1 | 590 | **0.913** | **0.964** |
-| brown_cs_2 | 809 | 0.359 | 0.757 |
-| hotel_409 | 893 | 0.332 | 0.488 |
-| scene0457_023 | 1314 | 0.484 | 0.655 |
-| scene0457_022 | 2060 | 0.388 | 0.542 |
-
-**仍然缺的**：垃圾桶是曲面，不属于任何一个平面，所以桶身轮廓在点云侧仍抓不全；这类“曲面物体轮廓”需要曲面片分割（或 EdgeFormer 这类点云边缘网络）。已把这批边缘重放进 `e5v2/notebooks/pair_00..06.ipynb`。
-
-**3) 标注网页**：`idea-stage/pilots/annotate_mit76.html`（自包含，图像与点云相机视角两个画布）。用法：左键空白加点，依次点两个已有点连边，右键删点；Export/Copy 得到 JSON。用户在图上画出的点+边，用来校准“什么才算关键元素”。
-
-### 3.25 用户标注、轨道旋转与曲面边缘（用户第 10 轮）
-
-**1) 用户标注分析**（`idea-stage/pilots/mit76_annotation.json`：图像 21 点/23 边，点云相机视角 14 点/19 边）
-- 标注点在图像上到我们提取边缘的距离：中位 **0.2 px**、最大 14.2 px（说明实例轮廓那部分是对的）；
-- 标注边的中点到我们边缘：中位 0.6 px、最大 36 px（少数边缺）；
-- 点云侧：点到我们云边缘中位 2.2 px、最大 33 px；边的中点中位 2.3 px、最大 37 px。
-- 缺的主要是**垃圾桶上表面四边形**（用户画的是盖子顶面的四条边），我们的提取只覆盖了朝前的那条和轮廓。
-
-**2) 轨道旋转标注页**：`idea-stage/pilots/annotate_mit76_orbit.html`（自包含，plotly.js 已内联，5.7 MB）。
-- 右侧点云可**左键拖动轨道旋转、滚轮缩放**；
-- 点击云上的点 = 添加 3D 关键点；“连边模式”下依次点两个 3D 点连边；
-- 左侧图像仍是 2D 点/边标注；
-- Export/Copy 输出图像 2D 与点云 3D 两套点、边。
-- 实验里的扰动也改为**绕物体质心的轨道旋转**（不再用 yaw/pitch 欧拉角），E6/E7 的后续版本会按这个口径重跑。
-
-**3) 曲面边缘（二次曲面）尝试**：在非平面点上做区域生长 + 二次曲面拟合 + alpha-shape 边界，但 **mit_76 只有 1319 个点未被平面吸收**，聚类都小于 300 点，没有产生新边缘。原因：垃圾桶的点被邻近的墙面平面“吸走”了。正确做法是**在整片点云上先按法向聚类**，再按平面度区分平面簇与曲面簇，对曲面簇做二次拟合；这条还没实现。
-
-**4) 现成模型状态**：
-- **EdgeFormer**：论文在 `research-wiki/pdf-library/EdgeFormer- Local Patch-based Edge Detection Transformer on Point Clouds.pdf`，未开源，无法直接用；
-- **EDTER**：代码在 `/home/data/return/paper_exam/EDTER`，但 `pretrain/` 为空，**需要用户提供权重**；拿到后可作为图像边缘的对照/替代（EDTER 是自然图像边缘检测，对磨砂玻璃这类弱纹理可能比 mask 轮廓更敏感，也可能引入纹理边，需要对比）。
-
-### 3.26 曲面边缘的可行替代：实例抬升 + 表面边界；E7 改用轨道旋转后仍不过
-
-**1) 纯点云分割为什么抓不到垃圾桶顶面**：区域生长在 11,823 点上会渗透成一个大簇（即使半径 3 cm、法向 20° 也是 10,997 点），RANSAC 平面又会把桶身并入墙面（8 个平面凸包面积都 >1.4 m²）。所以“整片点云 → 曲面簇”这条路在当前稀疏度下不成立。
-
-**2) 可行替代：图像实例 mask 抬升 + 抬升表面的 alpha-shape 边界**（`lifted_object_edges`）。
-- 对每个非结构实例（桶、柜、床…），用候选位姿把 mask 投到点云，取抬升点集；
-- 在点集自身 PCA 平面内求 alpha-shape 边界，映射回 3D；
-- 这正好补上垃圾桶顶面四边形（纯几何分割拿不到的部分）。
-- 与用户标注对比：标注点到我方“抬升物体边界”的投影距离**中位 7.1 px、最大 38.6 px**（此前只有平面交界时的中位是 112 px）。
-- 注意：抬升需要位姿；在当前诊断里用 GT，正式流程中用候选位姿（与“候选验证”的定位一致）。
-
-**3) E7 改用轨道旋转**（绕点云质心旋转相机，look-at 重建位姿，不再用 yaw/pitch 欧拉角）：
-| pair | GT 排名 | 最优错误候选 | 差距 |
-|---|---:|---|---:|
-| mit_76 | 3/15 | t2 0.1 m | −0.015 |
-| hotel_435 | **1**/9 | t1 0.1 m | +0.505 |
-| brown_cogsci_1 | 3/15 | t2 0.25 m | −0.083 |
-| brown_cs_2 | **1**/15 | t2 0.1 m | +0.067 |
-| hotel_409 | 2/14 | t0 0.5 m | −0.062 |
-| scene0457_023 | 14/14 | t1 0.25 m | −0.612 |
-| scene0457_022 | 7/15 | t1 0.25 m | −0.639 |
-
-换成轨道旋转后仍是 **2/7 第一**，5/7 输给平移错误候选，未过 6.0e 的门槛。结论不变：**边缘支持率 + 深度次序矛盾这套分数不能当候选验证器**；差距主要在**平移**方向（错误候选多为 0.1–0.5 m 平移），说明分数对平移不敏感。
-
-### 3.27 边缘提取按用户意见重做（E5 v3）：图像只留实例，点云改用折痕检测
-
-**1) 图像侧：只用物体实例，不再加场景边缘。**
-- 旧做法把 floor/wall/whiteboard/door 的 mask 轮廓也画进边缘，于是出现"场景边缘"；这些边缘在两个模态里并不是同一个墙角（图像看到右侧墙角、点云看到左侧墙角），是误导项。
-- 新做法（`image_edges_from_objects`）：
-  - 只用非结构实例（trash can、bed、dresser、table…）的 mask 轮廓；
-  - 实例内、距轮廓 ≤15 px 的 RGB/深度边缘（保证边缘贴在物体边界上，去掉内部纹理）；
-  - 以轮廓为锚点的长直线（Hough，先在 σ=2 模糊的灰度图上做），用来抓两个平面之间的"无深度跳变折痕"，比如垃圾桶盖前沿。
-- 与用户 mit_76 标注对比（`pair_00` notebook 逐条统计）：桶相关的 19 条边平均 ≤3 px 覆盖率 **0.698**（旧版 0.54），其中桶顶前沿那条（标注 0 号边）从 0.13 提到 **1.00**；用户标注的 4 条场景边（地板线、右墙角、白板顶）覆盖率为 **0.0**——这是有意的，场景边不进边缘集。对比图：`idea-stage/pilots/diag/mit76_edges_v3.png`。
-
-**2) 点云侧：法向折痕检测替代平面分割。**
-- 平面 RANSAC 在稀疏点云上会把桶面切成多块、再被"大平面跳过"规则丢掉，最后只剩墙角。
-- 新做法（`cloud_crease_edges`）：逐点比较自身法向与 3.5 cm 邻域内邻居法向的最大夹角，夹角 >28° 记为折痕；再做支撑数过滤 + 连通聚类。这是纯几何、不用位姿、不用图像的操作。
-- 效果：mit_76 点云折痕 **1303** 个点，投影到图像后 56% 落在图像边缘 5 px 内、71% 落在 10 px 内；桶的顶沿、竖向棱、袋口折痕都出现（此前桶完全消失）。brown_cogsci_1 / brown_cs_2 用 GT 位姿投影与图像边缘的 ≤5 px 对齐为 0.70 / 0.73。
-- 仍存在的结构项：踢脚线/墙角的折痕也在集合里（点云侧无法在不引入位姿的前提下判断哪段墙角与图像共视），留到匹配阶段由一致性剔除。
-
-**3) 逐对结果（E5 v3，GT 位姿诊断）**：
-| pair | 图像边缘 px | 点云折痕点 | 投影后 ≤5px | ≤10px |
-|---|---:|---:|---:|---:|
-| mit_76 | 6,833 | 1,303 | 0.56 | 0.71 |
-| hotel_435 | 3,109 | 123 | 0.00 | 0.00 |
-| brown_cogsci_1 | 9,587 | 979 | 0.70 | 0.84 |
-| brown_cs_2 | 11,950 | 2,272 | 0.73 | 0.89 |
-| hotel_409 | 6,717 | 32 | — | — |
-| scene0457_023 | 10,533 | 293 | 0.00 | 0.00 |
-| scene0457_022 | 6,612 | 1,759 | 0.16 | 0.24 |
-- 失败的三对不是提取器问题：hotel_435 图像里只有毛巾（点云没有毛巾）；hotel_409 没有检测到物体实例（回退到门框，点云几乎无折痕）；scene0457_023 点云视角主要看门，和图像的床/柜子不共视。**这恰好说明"共视元素"判据是必要的**。
-- notebook 已全部重执行：`idea-stage/pilots/e5v3/notebooks/pair_00..06.ipynb`。
-
-**4) 标注页修复**：`annotate_mit76_orbit.html` 重写。
-- 点云按"图像相机下的渲染深度"着色（Turbo + 米制色条），初始视角就是图像相机视角；
-- 点击失效的原因：点云 trace 设了 `hoverinfo:'skip'`，Plotly 不会为它生成 hover 点，`plotly_click` 就不触发。改为可 hover（透明 hover 标签）+ `plotly_click`，点击后 snaps 到最近点云点并在状态栏显示坐标与深度；
-- 保留轨道旋转、连边模式、撤销/清空/导出。
-
-**5) E7 用新边缘重跑（同一套候选与打分）**：
-| pair | GT 排名 | 差距 |
-|---|---:|---:|
-| mit_76 | 2/15 | −0.02（输给 0.1 m 平移） |
-| hotel_435 | 6/15 | −0.26 |
-| brown_cogsci_1 | **1**/15 | +0.03 |
-| brown_cs_2 | **1**/15 | +0.05 |
-| scene0457_023 | 8/15 | −0.15 |
-| scene0457_022 | **1**/15 | +0.01 |
-（hotel_409 没有进入表：点云折痕只有 32 个点、投影后不足 20 个可用点，候选打分全部为空。）
-- GT 第一从 2/7 提到 **3/7**，但仍未过"≥6/7"的门槛；失败原因没变：分数对 0.1 m 级平移不敏感（mit_76 只差 0.02），且三对共视元素本身不足。
-- 敏感度拆分（同一批候选，只看边缘支持率，`e7_support_sensitivity.json`）：5–45° 轨道旋转让支持率平均下降 **0.43–0.68**（mit_76/ brown_cogsci_1/ brown_cs_2），而 0.1–0.5 m 平移只下降 **0.21–0.31**；mit_76 上一个 0.1 m 平移的支持率（0.582）直接高于真值（0.561）。**支持率是"旋转敏感、平移迟钝"的量**：旋转错了分数会掉，平移错了分数几乎不掉——这正是 E7 在平移候选上翻车的原因。
-- 结论：边缘质量提升没有改变 A 方案（候选验证+弃配）的判决。按预定退路转 D（诊断/风险分析）；若继续 A，需要换验证信号（如实例级对应数量/覆盖象限），而不是继续调边缘阈值。
-
-### 3.28 Codex 评审发现三处实现错误；修正后 E7 结论反转
-
-Codex（gpt-6-astra，推理 max）对本轮边缘改动提出评审，指出三处代码级错误和一处实验设计缺陷。逐条核对后确认全部成立，已修复并重跑：
-
-**（1）三处实现错误**
-- 聚类大小索引错位：`np.bincount(lab + 1)` 之后用 `sizes[c]` 取簇大小，整体错一位（0 号簇读到的是噪声桶的大小）。改为 `np.bincount(lab)`（`sizes[0]` 是噪声）。
-- 深度次序比较方向不一致：`side_contrast` 对两张深度图各自沿自己的梯度方向取两侧，当两图梯度相反时"同侧"实际是两侧，符号比较无意义。新增 `side_contrast_pair`，用候选渲染图的梯度方向固定采样方向，两张图沿同一方向采样。
-- 渲染 z-buffer 同像素竞争：同一像素落多个点时按点顺序赋值，最后写入者胜，与深度无关。改为 `np.minimum.at`，顺序无关。
-
-**（2）实验设计缺陷**：轨道候选族与平移扰动不可比——轨道相机是"看向质心"重建的，0° 并不回到 GT 朝向；旋转与平移引起的重投影位移也未匹配。已另做公平扰动实验（见下）。
-
-**（3）修正后的结果**
-
-点云折痕改用"邻域法向分成两个紧簇"判据（两簇均 ≥25% 邻居、簇内标准差 <12°、两簇中心夹角 >45°），不再用"最大法向夹角"（后者会被单个坏邻居触发；在 6 万点的 brown_cs_2 上会误判 3 万点）。
-
-| pair | 折痕点 | 可见 | 落在物体上 | 全可见 ≤5px | 物体上 ≤5px |
-|---|---:|---:|---:|---:|---:|
-| mit_76 | 1154 | 544 | 396 | 0.52 | **0.70** |
-| hotel_435 | 593 | 531 | 111 | 0.16 | 0.77 |
-| brown_cogsci_1 | 2649 | 1997 | 304 | 0.13 | **0.85** |
-| brown_cs_2 | 4014 | 2319 | 487 | 0.15 | **0.70** |
-| hotel_409 | 811 | 625 | 0 | 0.20 | — |
-| scene0457_023 | 398 | 293 | 0 | 0.00 | — |
-| scene0457_022 | 617 | 532 | 175 | 0.17 | 0.51 |
-
-注意：物体掩膜上的高对齐有假象——hotel_435 的 0.77 来自毛巾掩膜后面的墙（点云没有毛巾），是视差/遮挡造成的"投影到同一像素"，不能当作物体已匹配的证据。
-
-**（3a）E7 候选排序（修复后）**：GT 排名 2/3/2/13/4/9/2（七对**全部不是第一**，0/7；修正前那个 3/7 是错误版本的产物）。若改看"选出的第一名是否落在 5°/10cm 内"：只有 mit_76（0.1°/0.1m）和 hotel_435（0.13°/0.1m）两对通过，scene0457_022 恰好 0.10000003 m，严格判不过；其余选中 92–177° 的错误位姿。
-
-**（3b）公平扰动实验**（`e7_sensitivity_fair.py`，相机原地旋转 ±1/2/5/10/20°，平移按诱导重投影位移匹配）：在相同重投影位移下，旋转和平移都让支持率单调下降，**两者差异很小**（mit_76：54px 处旋转 0.19 vs 平移 0.28；brown_cs_2：52px 处 0.125 vs 0.120）。此前"分数对平移不敏感"的结论**不成立**，它是候选构造不公平造成的假象，撤回。
-
-**（3c）分母自选择检验**（`e7_self_selection.json`）：把支持率限制在"GT 下可见"的固定子集上，结果与候选自己的可见子集几乎相同（差值 <0.02），**排除"错误候选把难点移出画面"这一解释**。
-
-**（3d）真正的机制**：支持率不是判别性统计量。mit_76 上沿相机光轴平移 0.1 m 的支持率是 0.569，**高于真值的 0.520**——沿光轴移动等于缩放投影，可以把边缘挪到另一批图像边缘上；brown_cs_2 上 0.25 m 平移也高于真值。分数衡量的是"边缘在哪里能对上"，不是"位姿对不对"。
-
-**（4）方案修订（按 Codex 建议）**：A 的窄路从"换三个经验分"改为一次预注册的 2×2 实验：
-- 自动边缘 / 人工确认的共同物理边 × 修正后的旧分数 / 新分数（独立对应数、方向与空间分布、归一化重投影残差雅可比弱方向）；
-- 六自由度正负扰动曲线，按诱导位移匹配难度；
-- 单独测弃配（无正确候选的候选集、对称候选、真实候选生成器输出），报告同接收率下的错误接受率；
-- 停止条件：人工正确对应仍不能区分超容差位姿 → 停止 B；人工有效而自动无效 → 瓶颈在提取/关联（不能写成"几何不可辨识"）；自动 B 在独立样本无稳定收益 → 停止 B，再评估 D。
-- D 推迟到 B 的负结果之后；C（补点云实例）暂停。D 的三条发现也相应改写（见 FINAL_PROPOSAL §9）。
-
-### 3.29 结构性边缘（E5 v4）+ 冻结匹配器的中间特征（E8）
-
-**（1）边缘提取改为"空间锚定"**（按用户 2026-12-08 的意见）：边缘不是描绘实例轮廓，而是要在另一侧稳定指向同一个三维位置。两侧用同一种结构语言：
-- 图像侧：所有实例（含 wall / floor / whiteboard / door）的轮廓（贴图像边界的轮廓段去掉，那是视场边界）；整幅图的深度不连续边缘；σ=2 模糊后的长直线（墙-墙交线、门框、踢脚线、桌沿）。不逐像素跑 RGB 边缘，避免纹理。
-- 点云侧：法向折痕 + 平面交界（两非平行平面 2 cm 内：墙-墙交线、墙-地线、桌-墙接触）。
-- 七对（GT 位姿）对齐：
-
-| pair | 折痕 | 平面交界 | 可见投影 | ≤5px | ≤10px |
-|---|---:|---:|---:|---:|---:|
-| mit_76 | 1154 | 277 | 585 | 0.61 | 0.73 |
-| hotel_435 | 593 | 73 | 535 | 0.55 | 0.76 |
-| brown_cogsci_1 | 2649 | 63 | 2017 | 0.28 | 0.37 |
-| brown_cs_2 | 4014 | 566 | 2468 | 0.34 | 0.49 |
-| hotel_409 | 811 | 454 | 772 | 0.48 | 0.62 |
-| scene0457_023 | 398 | 434 | 458 | **0.70** | 0.84 |
-| scene0457_022 | 617 | 591 | 1030 | 0.54 | 0.67 |
-
-关键变化：hotel_435 与 scene0457_023 从"物体边缘为 0"变成 0.55 / 0.70——物体不共视，但墙、地、门框这些**结构**是共视的。这支持用户的判断：结构锚定比实例描绘更适合跨模态。
-- 仍不足的两对（brown_cogsci_1 0.28、brown_cs_2 0.34）是点云覆盖面大、图像只看到局部，属于视场差异，不是提取器失效。
-- notebook：`idea-stage/pilots/e5v4/notebooks/pair_00..06.ipynb`（已执行，包含墙面/墙角）。
-
-**（2）冻结匹配器的中间特征（E8 试点）**
-
-取 MatchAnything（EfficientLoFTR）的中间过程，**不用它的输出对应**：
-- `feats_x1 / feats_x2`（backbone 浅层）几乎等于随机（0.4–8.6%）；
-- `feats_c`（1/8，256 维）在结构边缘上的同一点 top-1@10px：0.28 / 0.41 / 0.44（mit_76 / brown_cogsci_1 / brown_cs_2）；
-- **`loftr_coarse` 互注意力之后的特征**：**0.66 / 0.81 / 0.35**；强度基线 0.3–1.8%，随机 0.5–1.0%。说明价值在**跨视角注意力这一步**，不是 backbone 特征本身。
-
-端到端试点（`e8_pnp_probe.py`）：图像结构边缘 ↔ 云渲染图上的结构边缘，自己做互最近邻 + 比值检验，用渲染深度把目标像素抬成 3D，PnP：
-
-| pair | GT 视图：匹配/内点 | RRE | RTE | 0.1–0.25 m 平移视图 | 5–20° 轨道旋转视图 |
-|---|---|---:|---:|---|---|
-| mit_76 | 131/88 | 1.60° | 5.9 cm | 通过或接近（1.6–2.4°） | 失败（170–180°），但内点 13–26 |
-| brown_cogsci_1 | 192/149 | 0.85° | 5.8 cm | 全部通过（0.9–1.6°） | 失败，内点 8–12 |
-| brown_cs_2 | 148/63 | 1.60° | 4.1 cm | 混合（部分 12 cm） | 失败，内点 8 |
-
-两点结论：
-- **内点数是可用的位姿判别量**：真值 63–149 个内点，旋转错误候选只有 8–12 个。之前"边缘支持率"不判别的问题，在这里被匹配内点替代。
-- 旋转是当前真正的缺口：视图一转，RGB ↔ 深度渲染的外观差就破坏匹配。这是候选生成/粗对齐的问题，不是特征的问题。
-
-**（3）方案（不做诊断型论文）**：主路线改为 E8/E9——结构锚点 + 冻结匹配器中间特征 + 自建匹配 + PnP + 以匹配内点做候选排序；候选由重力对齐的偏航扫描 + 平移网格生成，迭代"渲染 → 匹配 → PnP"2–3 次。下一实验 E9 的门槛：7 难例中 ≥6 对选出 5°/10 cm 内的位姿，速度 ≤3× FreeReg。
-
-**（4）标注页**：点击卡死已修——原来每次点击 `Plotly.react` 重绘整个点云（加拾取层后约 2.7 万点）。改为只画一次点云，点击只 `restyle` 两个小的标注图层。
-
-### 3.30 Codex 评审修正 E8：特征证据撤回，改为位姿恢复范围
-
-Codex（gpt-6-astra，max）第二轮评审指出 E8 的四处问题，全部核实成立并已修复：
-
-1. **比值检验形同虚设**：余弦相似度下 best ≥ second 恒成立，`best/second > 0.92` 永远通过。改为 Lowe 式 `(1-s1) < 0.8(1-s2)`。
-2. **轨道候选不可比**：look-at 重建的 orbit5 并非"GT 旋转 5°"。改为直接扰动 GT：相机中心不动的旋转 `[Rc·R | Rc·t]`，以及沿相机轴的平移。
-3. **抬升无遮挡检查**：改为保留云结构点的三维身份（不用像素深度回投），并检查 `z ≤ z_buffer + 3cm`。
-4. **重力估计依赖 GT**：`gravity()` 用 GT 相机中心定符号，只能诊断用，不能进未知位姿评测。
-
-**撤回**：3.29 里的"中间特征 top-1@10px 0.66/0.81/0.35"不成立。那个探针只在"距某个 GT 投影 ≤3px"的源点上评测，而在同一子集上纯二维坐标最近邻的正确率是 **100.0%（3170 点）**——该数字不能证明跨模态可辨识性。保留的只有一条定性观察：backbone 浅层特征近随机，互注意力之后的特征不是。
-
-**修正后的 E8b（结构边缘 + 互注意力中间特征 + 自建匹配 + PnP；扰动 GT 本身）**：
-
-| pair | GT（匹配/内点） | GT 位姿误差 | 旋转 ±2° | ±5° | ±10° | ±20° | 平移 ±0.1 m | ±0.25 m |
-|---|---|---|---:|---:|---:|---:|---:|---:|
-| mit_76 | 24/19 | 2.2° / 4.8 cm | 4/4 | 7/8 | 6/8 | 1/8 | 5/6 | 4/6 |
-| brown_cogsci_1 | 41/31 | 1.8° / 4.1 cm | 4/4 | 3/4 | 4/4 | 2/4 | 4/6 | 4/6 |
-| brown_cs_2 | 17/10 | 0.9° / 9.5 cm | 2/4 | 2/4 | 3/4 | 1/4 | 1/6 | 3/6 |
-（通过 = 旋转 ≤5° 且 min(平移向量差, 相机中心距离) ≤10 cm。）
-
-- 恢复范围大致是 **≤10° 旋转、≤0.1 m 平移**，逐对下降；之前"5° 旋转全崩"的原因是候选构造错误 + 比值检验失效，不是特征对旋转不鲁棒。
-- 匹配内点数随扰动增加而下降（GT 10–31，20° 时 0–8），可以作为候选排序信号，但**只有真正跑无 GT 候选搜索后的 R_oracle / R_top1 / 最终 RR 才能证明**。
-- brown_cs_2 的 GT 视图本身只有 17 匹配/10 内点，误差 9.5 cm——稀疏点云与大面积结构使约束偏弱，这是需要正视的边界。
-
-**下一步（按评审的三道门）**：先完成零扰动恒等、非退化 PnP、点身份检查；再在固定候选上做 2×2（原生输出 × 中间特征+自建头；有/无结构限制）；最后在不依赖 GT 的候选生成上，用三库各 ≥10 对未见样本报 R_oracle / R_top1 / RR 与速度预算。不做诊断论文。
-
-### 3.31 黑色塑料袋桶顶矩形、特征融合、2×2 消融
-
-**（1）桶顶矩形：用单目深度的平面分割补上**
-
-图像侧此前漏掉黑袋垃圾桶的顶面四边形，因为它是深度平面变化，不是 RGB 边缘。新算子 `image_plane_edges`：在物体实例 mask 内把 DA3 深度抬成相机坐标点，RANSAC 分平面，取"图像中最靠上"的平面（顶面），画它的外边界。不需要位姿。mit_76 两个桶的顶面都被框出（含黑袋桶）。
-
-**它重要吗？实验判断**（E8b，同一流程，只换边缘集）：
-
-| 边缘集 | GT 视图匹配/内点 | GT 位姿误差 | 旋转扰动通过 | 平移扰动通过 |
-|---|---:|---|---:|---:|
-| 无顶面边界 | 24 / 19 | 2.21° / 4.8 cm | 10/16 | 8/12 |
-| 加顶面边界 | 33 / 25 | 2.75° / 4.7 cm | 6/16 | 5/12 |
-
-结论：**补上顶面矩形能让真值视图的对应更多（+9 匹配、+6 内点），但会降低小扰动下的位姿鲁棒性**。原因合理：顶面在视角变化时高度透视缩短、DA3 深度平面边界会移动，新增的边缘在扰动视图上更容易变成外点。所以它不严重；保留为可选层（用于真值附近/粗阶段），细位姿阶段建议关闭。
-
-**（2）多特征融合：朴素拼接反而变差**
-
-按用户建议尝试把互注意力特征与浅层特征拼起来（权重 0.5 / 0.25，逐通道归一化后拼接），在 mit_76 上：
-
-| 特征 | GT 匹配/内点 | 位姿误差 | 旋转扰动通过 | 平移扰动通过 |
-|---|---:|---|---:|---:|
-| 仅互注意力特征 | **33 / 25** | **2.75° / 4.7 cm** | **6/16** | 5/12 |
-| +1/4 层特征 | 26 / 19 | 3.03° / 5.9 cm | 5/16 | 3/12 |
-| +1/4 与 1/2 层 | 26 / 19 | 3.12° / 11.5 cm | 5/16 | 5/12 |
-
-结论：浅层特征在当前采样方式下主要贡献噪声；"让它们互相帮助"需要角色分工（例如粗层负责匹配、细层只在匹配邻域内做定位精化），简单拼接不成立。这个负结果已记录，避免重复。
-
-**（3）2×2 消融（第 2 道门，mit_76 首轮）**
-
-四组共享候选视图、渲染输入、三维关联规则（目标像素 3px 内最近云结构点，否则用渲染深度抬升）、PnP 设置与置信度阈值（原生输出 conf ≥0.05）。
-
-| 视图 | A 原生·无结构 | B 原生·结构 | C 中间特征·无结构 | D 中间特征·结构 |
-|---|---|---|---|---|
-| GT | 599 匹配 / 4.86° / 0.198 m | 37 / **1.84° / 0.072 m** | 159 / 5.61° / 0.219 m | 31 / 2.22° / **0.041 m** |
-| rotx5 | 1.96° / 0.065 m | 2.43° / **0.020 m** | 4.04° / 0.167 m | 2.40° / 0.076 m |
-| roty5 | 6.87° / 0.273 m | 4.42° / 0.166 m | 6.73° / 0.246 m | **2.74° / 0.114 m** |
-| t0 0.1 m | 5.43° / 0.222 m | 11.56° / 0.465 m | 6.65° / 0.247 m | **2.25° / 0.065 m** |
-
-- 结构限制（B−A、D−C）在 3/4 个视图上明显：原生全量输出有几百个匹配，RANSAC 会被外点带偏（4.9°）；加上结构过滤后降到 1.8°。中间特征在无结构时（C）也明显差于 D。
-- 但 B 在平移 0.1 m 上出现灾难性失败（11.6°），说明结构过滤后的原生输出在平移视图上不稳定；D 是四组里唯一在四个视图都保持 ≤2.8° 的配置。
-- 时间：A/B 原生一次前向 0.07–0.43 s；D 0.09–0.15 s（含渲染与匹配）；都远低于 3×FreeReg 的单对预算，候选上限需要按此反推。
-- 局限：单对、单种子、置信度阈值未做开发集扫描；B/D 的差异还不能当作最终结论，需在 7 对和未见样本上重复。
-
-**（4）对方案的修订**：结构限制 + 中间特征（D）暂定为默认；顶面边界作为可选层；多特征拼接暂不采用；下一步按三道门补齐 7 对与未见样本，并跑无 GT 的候选生成（R_oracle / R_top1 / RR）。
-
-### 3.32 踢脚线边缘实验、FreeReg 拼接机制、7 对 2×2、角色分工负结果
-
-**（1）顶面边界按用户意见先关掉**（`USE_TOP_FACE=False`），保留算子备查。
-
-**（2）踢脚线（黑踢脚线与白墙之间）的边缘严重吗？** 用墙 mask 的底边界（就是踢脚线上沿）划一条线，在 E8b 匹配结果里做消融：
-
-| 视图 | 匹配数 | 其中落在踢脚线 8px 内 | 全部参与 PnP | 去掉踢脚线匹配 |
-|---|---:|---:|---|---|
-| GT | 25 | 4 | 2.27° / 5.7 cm | 2.16° / 5.1 cm |
-| rotx 5° | 20 | 4 | 6.83° / 9.3 cm | 6.56° / 6.4 cm |
-| t0 0.1 m | 25 | 2 | 2.64° / 9.6 cm | 3.72° / 4.1 cm |
-
-踢脚线只贡献 2–4 个匹配，去掉后位姿不降反略升（t0.1 的旋转变差但平移从 9.6 cm 降到 4.1 cm）。**不严重**，不需要专门处理；它是一条物理上固定高度的线，留着也不构成主要外点源。
-
-**（3）为什么 FreeReg 的扩散中间特征可以直接拼接？** 读了 `pipeline/gen_match.py`：
-- 它的拼接是**逐关键点**做 L2 归一化（`sf / norm`），再乘**每层权重** `self.weight[i]`，部分特征类型还先做 PCA 降维（`merge_feat(..., pca_dim)`）；
-- 各层都来自同一个 ControlNet/UNet，通道统计同源，且在同一模态/同一关键点集上采样。
-- 所以那不是"朴素 concat"，而是"归一化 + 标定权重 + 降维"之后的组合。直接照搬到跨模态、不同语义层的特征上不成立——这也解释了上一轮拼接变差。
-
-**（4）7 对上的 2×2（第 2 道门）**
-
-四组共享候选视图、渲染、三维关联、PnP 与阈值；每对 4 个视图（GT、rotx5、roty5、t0 0.1 m），共 28 个组合：
-
-| 配置 | pose_ok | RRE 中位数 |
-|---|---:|---:|
-| A 原生·无结构 | 7/28 | 3.79° |
-| B 原生·结构 | 8/28 | 3.48° |
-| C 中间特征·无结构 | 7/28 | 6.58° |
-| D 中间特征·结构 | 8/28 | **2.74°** |
-
-GT 视图逐对（匹配/内点，RRE/平移）：
-
-| pair | A | B | C | D |
-|---|---|---|---|---|
-| mit_76 | 599/484, 4.9°/0.20 | 37/31, 1.8°/0.07 | 159/70, 5.6°/0.22 | 31/24, **2.2°/0.04** |
-| hotel_435 | 760/593, 2.2°/0.04 | 88/77, 3.5°/0.05 | 221/137, 2.4°/0.08 | 79/66, 2.3°/0.06 |
-| brown_cogsci_1 | 717/525, 2.6°/0.17 | 42/30, 2.4°/0.14 | 171/99, **1.0°/0.03** | 41/33, 1.8°/0.10 |
-| brown_cs_2 | 110/87, 1.1°/0.06 | 9/8, 1.8°/0.11 | 54/22, 2.8°/0.10 | 17/10, **0.9°/0.10** |
-| hotel_409 | — | — | 20.9°/0.60 | 24.2°/0.72 |
-| scene0457_023 | — | — | 66.2°/2.62 | — |
-| scene0457_022 | 135/103, 3.8°/0.35 | 10/10, 19.8°/0.95 | 76/19, 8.4°/0.73 | 7/6, 14.7°/0.63 |
-
-- 结构限制（D−C、B−A）方向一致：D 的 RRE 中位数最低（2.74°），C 最差（6.58°）。
-- 但**没有一组是可靠的**：hotel_409、scene0457_023、scene0457_022 在 GT 视图就失败。scene0457_023 的 D 甚至没有足够匹配；hotel_409 的 D 24°——这两对的点云/图像共视结构太少或结构点太稀。**这是当前方法真正的边界，不是调阈值能解决的。**
-
-**（5）角色分工：粗层匹配、细层局部精化——首轮负结果**
-
-按用户建议做"分工"而不是拼接：互注意力特征负责匹配，浅层（1/4）特征只在匹配点的 ±2 个细网格单元内搜索。结果：
-
-| 视图 | 仅粗层 | 粗层 + 细层精化 |
-|---|---|---|
-| GT | 2.27° / 5.7 cm | 8.25° / 33.5 cm |
-| rotx5 | 4.48° / 9.3 cm | 5.18° / 22.7 cm |
-| roty5 | 3.15° / 10.7 cm | 7.91° / 33.1 cm |
-| t0 0.1 m | 2.64° / 9.4 cm | 16.25° / 64.9 cm |
-
-细层特征在跨模态下没有判别力（与之前探针的定性观察一致），窗口搜索把目标点拉到错误的局部最优。**"角色分工"这个方向成立，但"用浅层特征精化位置"这种具体形式不成立**；可行的替代是：用**渲染深度/几何**做局部精化（而不是浅层语义特征），或者先用开发集标定细层权重的局部度量。
-
-**（6）方案修订**：默认配置保持 D；顶面边界关闭；不做特征拼接；不做浅层特征局部精化。下一步：先解决 hotel_409 / scene0457_023 / scene0457_022 在 GT 视图就失败的问题（检查结构锚点数量、可见性、云与图像的共视范围），再谈无 GT 候选搜索；否则候选搜索只是在错误的匹配上做无用功。
-
-### 3.33 结构性边缘的线段框架（E5 v5）
-
-用户指出：逐像素边缘与"法向折痕点"会在平面上留下杂乱点，颜色区域（墙上的蓝色块、粉色条）也被当成边缘，而这些在点云里就是一面墙。要求换到确定的框架：**一根根线段放到实例/平面上，多条线段的交点才是结构边缘**。已按此重做：
-
-**图像侧（几何验证的线段）**
-- 在 σ=2 模糊图上做 Hough 线段（≥25 px），逐条判断"线两侧是否发生几何变化"：DA3 深度跳变 >2 cm 或表面法向转角 >20°；
-- 只有几何发生变化的线才保留。墙上的蓝色/粉色色块、印刷文字、织物花纹在两侧深度与法向都相同 → 被剔除；
-- 检测并剔除黑边/信箱边（整行/整列近似纯黑），以及贴图像边界的线段；
-- 线段端点相距 ≤5 px 或相交处记为交点（junction）；
-- 保留非结构类别物体实例的轮廓（门框、垃圾桶等）。
-
-**点云侧（线段支持的点）**
-- 候选点 = 两非平行平面 2 cm 内的交界点 + 物体尺寸平面的 alpha-shape 边界；
-- 对候选点做 3D 线段 RANSAC（长度 ≥0.20 m、2 cm 容差、≥25 内点），**只保留真正落在长直线上的点**；不构成直线的散点全部丢弃；
-- 线段端点相距 ≤5 cm 处记为交点。
-
-**对用户五条问题的处理与验证**
-1. 右桶（黑袋）顶部左下角：新框架下图像侧把袋口矩形包括左下角的一段切出来了（`e5v5/diag/v5_pair0.png`）。原来漏掉的原因不是"袋子"本身，而是旧规则只认深度跳变；黑袋区域 DA3 深度不稳定，但它的棱线是**法向转角**变化，新规则用"深度跳变 OR 法向转角"就能保留。
-2. brown_cogsci_1 墙面散点：旧版把大平面的 alpha-shape 边界与"两平面 2.5 cm 内"的松散交界都算成边缘；新版线段 RANSAC 后，点云边缘从 2,576 点降到 703 点，墙面散点消失（`v5_cloud_2.png`）。
-3. brown_cs_2 同类问题同样消失（4,014 → 823 点）。
-4. scene0457：黑边/信箱边被检测并置零；蓝色/粉色墙面区域是 `wall` 类掩膜，结构类轮廓已不再画入；"DA3 lift" 的三维可视化加了**一致性过滤**（|DA3 深度 − 点云渲染深度| <0.15 m），被遮挡/幻觉区域不再投出假点。
-5. 框架本身：颜色区域没有几何变化，被规则天然拒绝；保留的是"线段 + 交点"，与点云的平面/棱线同构。
-
-**代价（要正视）**：线段变稀疏后，E8 的位姿恢复在 GT 视图是 18 匹配/14 内点、2.03°/6.5 cm，但扰动通过率明显下降（旋转 2/16、平移 3/12，v4 是 10/16、8/12）。原因是**沿直线的对应会滑动**（孔径问题）——线提供方向约束，不提供沿线位置约束。下一步必须把**交点（junction）作为主要锚点**，线段只做验证与上下文；否则线段越干净，位姿反而越不稳。
-
-另注：v5 的"点云投影到图像边缘 ≤5px"数字（0.18/0.06/0.43/0.15/0.15/0.04/0.03）不再适合当评价指标——它衡量的是"任意点离任意边缘多近"，线段稀疏时必然低；应改用"线段—线段"的对应率与交点对应率。
-
-### 3.34 回到 v4 基础上优化；阈值策略；线段框架的定位与几种理解
-
-**（1）v4.2：在上一版基础上做的三处最小改动**
-- 结构类实例轮廓按面积区分：大面积墙/地保留完整轮廓（墙角因此恢复），小面积结构掩膜（墙上的蓝色块、粉色条）只保留深度支持的部分——它们绝大多数是颜色区域；
-- RGB 长直线加几何验证（线两侧深度跳变 >2 cm 或法向转角 >20°），颜色边界不再仅凭"长直线"进入；
-- 黑边/信箱边按整行整列近似纯黑检测并置零；点云侧只对**大平面（墙/地）上的折痕**做线段支持过滤，物体折痕原样保留（bins 不再被削掉）。
-结果：mit_76 的桶轮廓、桶盖/袋口、白板边界、右侧墙角、踢脚线都在；hotel_435 对齐从 0.55 回到 0.60。**遗留问题**：pair_05 蓝色墙块的下边界仍会出现——DA3 是 RGB 条件化的深度模型，颜色边界处会产生小幅深度台阶，躲过深度/法向验证。这不是阈值能根治的：需要"几何-only"的验证源（点云在候选位姿下的渲染深度）才可靠；这也正是线段框架应当承担的角色（见下）。
-
-**（2）阈值策略：哪些可通用、哪些必须随场景缩放**
-
-现状（七对室内）实测：DA3 中位深度 0.86–2.14 m、p95 到 4.8 m；点云最近邻间距 1.5–2.2 cm。我们用的固定值（深度跳变 2 cm、平面容差 1.5 cm、线段长 0.2 m、交点 5 cm、像素 5/10 px 等）只在室内近距成立。
-
-| 阈值 | 当前值 | 性质 | 建议 |
-|---|---|---|---|
-| 法向转角 | 20° | **角度，尺度无关** | 可通用；按视角/噪声给 15–30° 的软分数 |
-| 深度跳变 | 2 cm 绝对 | 距离 | 改为 **max(5 mm, α·d)**，α≈1.5–2%（DA3 相对误差量级）；室内 1.4 m→2–3 cm，KITTI 20 m→30–40 cm |
-| 平面容差 | 1.5 cm | 距离/采样密度 | 改为 **1.5×点云最近邻间距**（室内≈2–3 cm；KITTI 稀疏处≈15 cm） |
-| 线段最小长度 | 0.2 m | 距离 | 改为 **max(10×间距, 2% 场景对角线)**；室内≈0.2 m，室外按场景尺度放大 |
-| 线段内点容差 | 2 cm | 距离 | 同平面容差，取 1.5–2×间距 |
-| 交点半径 | 5 cm | 距离 | 2–3×平面容差 |
-| 遮挡裕度 | 3 cm | 距离 | 2×平面容差，或按间距 |
-| 匹配像素容差 | 5 / 10 px | 分辨率 | 按图像宽度归一化（×W/640） |
-| 最少内点 | 25 | 计数/密度 | 改为 max(15, 0.3·L_min/间距) |
-| 黑边检测 | mean<22, std<10 | 图像统计 | 基本通用；可用相对亮度（相对全图中位）更稳 |
-
-结论：**角度与比例类可通用；所有"米/像素"量都必须随深度、采样密度、分辨率缩放**。KITTI 这类室外场景还要单独验证稀疏点云上的法向与平面估计；2 cm 平面容差在 20–50 m 处必然失效。
-
-**（3）我理解的"线段尝试匹配"有五种方案**
-1. **线段作为匹配单元**：图像线段与点云线段按方向/长度/端点关系配对，端点或交点作为对应点 → PnP。优点：直观、对应少；风险：线段描述子弱、重复结构下配对歧义大。
-2. **线段拟合实例边界（六面体思路）**：用线段拟合每个实例/平面的边界（类似 3D 视觉定位用六面体框住目标），得到结构基元，再在两侧匹配基元。优点：最接近"把线段放到实例上"；风险：需要实例假设/分割，拟合失败时整块丢失。
-3. **线段作为验证器/过滤器（补充层）**：保留 v4 的稠密结构边缘做召回，要求匹配点落在"有线段支持"的边上（方向一致、邻域线支持），剔除散点与颜色区域。优点：不牺牲召回，直接治散点和颜色块；风险：只提高精度，不解决位姿可观测性。
-4. **线段作为几何约束**：不要求端点对应，直接用线段方向、平行/垂直、消失点、线-线距离约束位姿。优点：绕开对应歧义；风险：求解复杂，需要至少 3 个不同方向的可靠线段，室内小视场很难满足。
-5. **线段-交点图匹配**：两侧构建"交点=节点、线段=边"的结构图，做图匹配 + 拓扑一致性。优点：把交点作为锚点、线段作为关系，最符合"交点才是结构边缘"；风险：图规模小、匹配容易退化，需要鲁棒的图描述子。
-
-我的判断：你说的是 **2 + 5** 的结合——线段拟合到实例/平面边界，交点作为结构锚点；而 3 是工程上最稳的落点。当前证据支持把线段框架定位为 **补充层，而不是替换 v4 的基础层**：v4 负责召回（桶、墙角、踢脚线），线段负责精度（拒绝颜色块/散点）、交点负责定位、方向负责验证。若把线段当基础层，会出现"干净但稀疏、沿线滑动"的问题（v5 已实测：真值视图 2.03°/6.5 cm，但扰动通过率只有 2/16、3/12）。
-
-**（4）下一步的实验设计**
-- 补充层版本：v4 边缘 + 线段支持过滤 + 交点锚点；在 7 对上比较"无补充 / 线段过滤 / 交点锚点"三种配置的位姿与扰动通过率；
-- 阈值缩放版：把上表的距离量改成随深度/间距缩放，在室内 7 对与一个室外（KITTI 子集）上对照，记录失效点；
-- 只有补充层把扰动通过率提回 ≥ v4 水平、且颜色区域被拒，才把它写进方法；否则线段只作为诊断/验证工具。
-
-### 3.35 Codex 评审：动机、五种理解的排序、阈值与验证口径
-
-Codex（gpt-6-astra，max）对 v4.2/线段框架讨论的评审要点与我们的修正：
-
-**（1）它先纠了一个实现错误**：我们之前用的"法向"是 `normalize([Sobel_x, Sobel_y, -1])`，这不是透视相机下的三维表面法向，没用到内参 K；所以"法向转角 20° 尺度无关"的说法不成立。已修复：用 K 反投影深度到相机三维点，交叉两个切向量得到真实三维法向；同时把深度跳变改成**去趋势**版本（减去局部线性趋势），避免斜平面被误判成深度台阶。修复后 mit_76 对齐 0.60、hotel_435 0.62。
-
-**（2）动机要重新表述**：值得研究的是"**可重复的物理锚点**"，不是"更干净的边缘图"。四类东西不能混为一谈——墙角/实体门框交点（可能是稳定三维结构）、桶的视轮廓（随视角移动）、实例掩膜边界（语义/纹理/遮挡）、图像两线交点（可能只是不同深度结构的投影交叉）。"两侧都有边缘"离"存在可靠点对应"还差一步，这一步才是研究问题。
-
-**（3）五种理解的排序**：5（局部线段-交点图）> 3（验证器）> 4（几何约束）> 1（线段匹配单元）> 2（实例边界拟合）。推荐的最低成本组合：**v4 候选边缘 → 局部线支持降噪 → 少量可信交点建立对应 → PnP；线段关系用于检查这些对应**。三条硬约束：没有线支持不能一律判假（曲线/稀疏处保留或降权）；交点必须有物理依据（图像 X/T 交叉不能自动当三维顶点）；二维长度/夹角不能直接和三维量比较。
-
-**（4）阈值缩放大部分只是量纲整理，不是跨场景通用**：深度跳变假设 DA3 边界误差随深度线性增长没有证据；平面容差用"间距"代替"噪声"会吞掉细小结构；线长用场景对角线会受裁剪影响；交点半径忽略交会角，近平行结构的交点误差按 1/sinθ 放大；像素容差只在同视场等比例 resize 下成立；最少内点的公式与支撑点来源不匹配。另有遗漏：模糊尺度、线长像素阈值、采样偏移、连线间隙、膨胀半径都要检查；深度边缘先除整图最大深度再做 Canny，一个远点就能改变整图边缘。验证要一次只改一个因素（只降采样/只加噪/只 resize 并更新 K/只裁剪/改距离区间），系数在七对开发集冻结，未见室内与 KITTI 上不重调。
-
-**（5）DA3 颜色假台阶**：单张 RGB 里，颜色分界既可能是反射率变化也可能是几何变化，而 DA3 是视觉条件化的，不能当独立测量。颜色不变性只能做降权依据；梯度一致性证据弱（可能正是纹理泄漏）；平面拟合只是自洽检查；真实点云几何才是独立证据，但未知位姿时不知道对应哪一处。最强的反证是候选位姿下"边界两侧都有可靠可见点云支撑且属于同一连续表面"——必须区分"真实反证"与"没有观测"。所以颜色块问题**不应在单图阶段硬解**，应放到候选位姿验证层。
-
-**（6）评测口径**：之前 `pose_ok` 取"平移向量差"和"相机中心距离"的较小值，等于逐样本择优；已固定为**平移向量差**（与基准一致）。因此旧的 10/16、8/12 需要在新口径下重跑后才能当门槛。
-
-**（7）下一步实验（按评审）**：2×2 + E 对照（F=线支持、J=交点）：
-| 配置 | F | J | 用途 |
-|---|---|---|---|
-| A v4.2 | 否 | 否 | 公共基线 |
-| B | 是 | 否 | 降噪 |
-| C | 否 | 是 | 位置锚定 |
-| D | 是 | 是 | 完整补充层 |
-| E | 同数量空间分层抽样 | 否 | 排除"只是点变少" |
-样本：七对只做开发；新增 3DMatch/ScanNet/KITTI 各 10 对（冻结名单），六个样本加保持几何不变的颜色块变体。指标三层：边缘/对应（真结构召回、颜色假边进入匹配比例、交点重复率/定位误差）、位姿（未知位姿 RR/RRE/RTE，逐对救回/弄丢）、效率（完整 pair/s）。工程门槛：过滤使真结构召回降 ≤5pp 而假边减半；D 对 B 的沿线误差 p90 降 ≥25% 且扰动恢复不降；D 对 A/E 在 30 对净救回 ≥3 对且无数据集净退化；端到端耗时 +≤20%。停止条件：只变干净 RR 不升；D 不优于 E；交点多为投影交叉；需要逐场景调阈值。
-
-**（8）线段框架的最终定位**：**补充层**（验证 + 交点锚点 + 方向约束），v4 稠密边缘是基础层。但评审也提醒：不能据此断言线段本身不能做基础层——v5 同时改变了数量、覆盖、结构类型和匹配分布，退化不一定全由沿线滑动造成。这个结论要等 F/J 分离实验。
-
-### 3.36 A/B/C/D/E 实测：线支持/交点作为“锚点替换”失败
-
-按用户要求实现两个开关并跑完七对：
-- **F（线支持）**：图像锚点只保留在验证过的线段 3 px 内；点云锚点只保留在 3D 线段 3 cm 内；
-- **J（交点锚点）**：图像用线段端点/交点像素（164 个），点云用 3D 线段端点靠近处（23 个）；
-- **A** = v4.3 全部锚点；**B** = A∩F；**C** = J；**D** = F∪J；**E** = A 上同数量空间分层抽样（对照“只是点变少”）。
-匹配仍用冻结匹配器的互注意力中间特征（互最近邻 + 比值），目标像素抬 3D，RANSAC PnP；每对 4 个视图（GT、rotx5、roty5、t0 0.1 m），共 28 个格子/配置。
-
-| 配置 | 通过 | RRE 中位数 | 失败原因 |
-|---|---:|---:|---|
-| A（基线） | **10/28** | **2.89°** | 5 个匹配不足 |
-| B（线支持） | 3/28 | 14.12° | 20 个匹配不足 |
-| C（交点） | 0/28 | — | 17 个锚点不足 + 11 个匹配不足 |
-| D（线支持+交点） | 3/28 | 14.73° | 20 个匹配不足 |
-| E（同数量分层抽样） | 6/28 | 3.68° | 1 个匹配不足 + 3 个 PnP 失败 |
-
-逐视图（通过数/7）：
-
-| 视图 | A | B | C | D | E |
-|---|---:|---:|---:|---:|---:|
-| GT | 4 | 1 | 0 | 1 | 4 |
-| rotx5 | 4 | 0 | 0 | 0 | 2 |
-| roty5 | 1 | 1 | 0 | 1 | 0 |
-| t0 0.1 | 1 | 1 | 0 | 1 | 0 |
-
-**结论（负结果，但信息量足够）**：
-1. 把锚点限制到“线支持”或“交点”上，匹配数骤降（B/D 20 个格子匹配不足 6 个），位姿随之崩掉。原因是冻结匹配器的互注意力特征依赖稠密上下文；线/交点锚点稀疏且高度共线，互最近邻 + 比值检验几乎选不出稳定对应。
-2. E 与 A 在 GT 视图持平（4/7 vs 4/7）、RRE 中位数接近（3.68° vs 2.89°），说明**“点变少”本身不是 B/C 崩溃的主因**，锚点类型才是。
-3. C 几乎必然失败：交点锚点只有几十个，匹配不足 6 个是常态。**交点不能作为这个匹配器的锚点集**。
-
-**方案修订**：F/J 不能以“替换锚点”的方式进入。它们应该作用在 A 的匹配结果上：
-- **F 作为匹配过滤/验证**：A 的匹配对中，只保留两侧都落在“线支持”上的对；或用线段方向一致性剔除与线方向不符的对应；
-- **J 作为几何约束**：不把交点当对应点，而是用交点处的线段方向/交会角作为位姿约束（点-线绝对位姿），或用交点邻域的匹配一致性做验证；
-- 评价标准不变：在 30 对冻结样本上看 RR、沿线误差、假边进入匹配的比例与耗时；若 F/J 只在“过滤后”改善精度而不改善 RR，就只保留为验证层。
-
-这是对 Codex 评审排序（5>3>4>1>2）的一次实测修正：在当前匹配器下，**5（交点当锚点）不可行，3（验证器）和 4（几何约束）才是可落地的形态**。
-
-### 3.37 F/J 的第二种形态（匹配后过滤 / 方向约束）也失败
-
-按用户要求把 F 做成**匹配后过滤**、J 做成**方向一致性约束**，在七对 × 4 视图上重跑：
-- A：v4.3 全部锚点匹配 + PnP；
-- A+F：只保留"图像端点距验证线段 ≤3 px 且三维端点距 3D 线段 ≤3 cm"的匹配；
-- A+J：只保留"图像线段方向与 3D 线段投影方向夹角 ≤15°"的匹配；
-- A+F+J：两者同时。
-
-| 配置 | 通过 | RRE 中位数 | 失败（<6 匹配） |
-|---|---:|---:|---:|
-| A | **10/28** | **2.89°** | 5 |
-| A+F | 1/28 | 6.46° | 20 |
-| A+J | 1/28 | 6.46° | 20 |
-| A+F+J | 1/28 | 6.46° | 20 |
-
-逐视图（通过/7）：GT 与 rotx5 上 A 各 4/7，三个过滤配置全是 0/7；只有 t0.1 上各 1/7。
-
-**为什么失败**（mit_76 为例）：A 的 33 个匹配里只有 9 个（27%）两端都落在验证线段/3D 线段上。过滤后剩 9 对，位姿从 2.29°/0.037 m 掉到 8.87°/0.400 m。原因有两层：
-1. 稠密匹配器给出的对应大多在物体轮廓/实例边界上，而验证线段主要落在墙、门框、踢脚线等长直结构上——两者覆盖的对应集并不重合；
-2. 幸存的匹配集中在长墙线上，这些线只约束方向、不约束沿线位置，位姿反而更差。
-
-另外 A+J 与 A+F 结果完全相同：因为方向一致性要求"两侧都能找到线段"，天然是 F 的子集，在当前定义下 J 无法独立起作用。
-
-**结论**：线支持与方向一致性**不能作为硬过滤门**。可行的形态只剩两种：
-- **软权重**：按"到线段距离"给匹配加权（而不是删除），让长线匹配降权、交点附近匹配升权；
-- **求解器约束**：对图像端点落在某条线段上的匹配，在 PnP 里加"投影点应落在这条图像线附近"的残差（点-线约束），而不是先删匹配。
-这两种都要在同样的七对/视图上对照 A；如果只改善精度、不改善通过数，就只作为验证/精化层。
-
-**过程可视化**：每对一个 notebook（`idea-stage/pilots/e9_fj_notebooks/pair_00..06.ipynb`），依次展示：结构边缘 → 验证线段与交点 → 点云 3D 线段 → 过滤前匹配 → F 后匹配 → J 后匹配 → 位姿表。mit_76 的六步拼图：`idea-stage/pilots/diag/fj_pair0_steps.png`。图上可以直接看到：过滤前 33 个匹配主要在两个垃圾桶和桶盖上；F 之后只剩 9 个，全部集中在踢脚线/地墙交线上——这类长线只约束方向、不约束沿线位置，位姿从 2.29° 掉到 8.87°。这是"过滤把有效约束删掉、留下弱约束"的直接证据。
-
-另注：scene0457_023（pair 5）在当前严格比值检验下 A 本身就只有 0–1 个匹配（目标结构点仅 378 个、相似度平坦），该对的 F/J 无法评估；其 notebook 用空数据兜底执行。这不是过滤造成的，需要在匹配阶段单独处理（例如对稀疏目标放宽比值或改用互最近邻+距离阈值）。
-
-### 3.38 点-线求解器约束：有效，保留为 v4 之上的精化层
-
-按用户要求先做点-线约束（不删匹配）：对每个图像端点落在验证线段 3 px 内的匹配，额外加一条"投影点应落在这条图像线上"的残差；位姿由 PnP 初始化后用鲁棒最小二乘（soft-L1）联合优化重投影 + 线残差。七对 × 4 视图（GT、rotx5、roty5、t0.1）。注意 A→A+L 同时改变了优化过程（PnP 初始化后整体做 soft-L1 联合精化），所以它衡量的是"联合精化 + 线残差"的收益，不是线项单独的收益；中位数只在 28 个视图中有位姿的 23 个上统计（其余 5 个匹配 <6，求解器跳过）。
-
-| 配置 | 通过 | RRE 中位数 | RTE 中位数 |
-|---|---:|---:|---:|
-| A（v4.3 匹配 + PnP） | 10/28 | 2.89° | 0.154 m |
-| A+L（点-线约束） | **12/28** | **2.55°** | **0.094 m** |
-
-逐视图（通过/7）：
-
-| 视图 | A | A+L |
-|---|---:|---:|
-| GT | 4 | 3 |
-| rotx5 | 4 | 4 |
-| roty5 | 1 | 1 |
-| t0 0.1 m | 1 | **4** |
-
-逐对 GT 视图（A → A+L）：mit_76 2.29→2.53（仍通过）；hotel_435 2.30→2.55；brown_cogsci_1 0.99→0.67（变好）；brown_cs_2 2.06→3.39（仍 ≤5° 但平移 0.073→0.141，丢掉一个通过）；hotel_409 74.6°→18.9°（仍失败，但大幅改善）；scene0457_023 四视图只有 0/1/1/1 个匹配（<6，求解器跳过；但验证线段本身检出 41 条，问题在匹配不在边缘）；scene0457_022 13.85→13.66（仍失败）。
-
-两列的 `inliers` 口径不同，不能当作数量变化比较：A 是 8 px RANSAC 共识数，A+L 是精化后 ≤5 px 重投影内点数。
-
-**结论**：
-1. **联合精化方案在这组数据上有收益但幅度有限**：总体通过 10→12，RRE 中位数 2.89→2.55，RTE 0.154→0.094；最大收益在平移视图（1/7→4/7）和最差的 hotel_409（74.6°→18.9°）。因为 A→A+L 同时改变了优化过程，这不能归因为线项单独的收益。
-2. 代价是 GT 视图掉一个通过（brown_cs_2 平移从 0.073 变 0.141）。**机制假设**（未单独验证）：线约束多来自踢脚线/地墙交线这类长线，能纠平移但会把已正确的位姿往线上拉一点。
-3. **不回到 v4 纯基线**：联合精化保留为 v4.3 之上的精化层；硬过滤（F/J 删匹配）已否决。
-4. 仍失败的两对（scene0457_023、022）问题在匹配阶段（结构点太少、相似度平坦），点-线约束救不了；下一步先解决稀疏目标匹配，而不是继续加约束。scene0457_023 仍能检出 41 条验证线段，说明并非"完全没检出线"，但不能排除线段覆盖不足或质量不够。
-
-**过程可视化**：按对拆成 notebook（与 e5v4 同款、逐步可交互），路径 `idea-stage/pilots/e9_pointline_notebooks/pair_00.ipynb` … `pair_06.ipynb`。每个 notebook 依次展示：① 图像结构边；② 点云折痕/平面交点（3D 可旋转）；③ 点云结构边投影到图像并按距离着色（标题注明用 GT 位姿，是诊断而非预测配准）；④ 3D 中「点云边（红）+ DA3 抬升的图像边（青）」（同为 GT 对齐诊断）；⑤ 验证后的图像线段 + 候选交点（5 px 内有相邻端点，非完整求交）；⑥ 拟合的点云 3D 线段（辅助诊断，E9 的线残差只用图像线段）；⑦ 四个候选视图下的匹配：左 RGB 上画 suv→tuv，右渲染目标图上画 tuv，**青=实际获得线残差的匹配**（与求解器同一 3 px 规则，逐视图与 JSON 的 `line_frac` 一致），标题给出 A/A+L 位姿；⑧ 每个视图求解器实际使用的 3D 点（由点云边投影+可见性规则重建，不是深度抬升）；⑨ A/A+L 位姿表（三种失败/口径均有标注）。pair_00 上可直接看到 roty5/t0.1 从 5.94°/0.26 m、3.85°/0.154 m 经联合精化回到 2.28°/0.066 m、2.05°/0.069 m；pair_05 的 0/1/1/1 个匹配标为 `fail=match`，同时仍显示 41 条验证线段，以免把"匹配不足"误读成"没检出结构"。
-
-### 3.39 稀疏目标匹配：先排除"分配规则"，再换前端
-
-E9 的两对失败（scene0457_023 只有 0/1/1/1 个匹配；scene0457_022 9 个）被当作"稀疏目标"问题来解。全部诊断只用 GT 做评分，不进入方法。
-
-**第一轮：改分配规则（全部否定）**
-
-| 方案 | scene0457_023 | scene0457_022 |
-|---|---|---|
-| target-centric top-1/3/5/10 | 13–80 个匹配，precision@5px 0.00 | 0.07–0.10 |
-| mutual NN 去掉比值检验 | 21 个，0.00 | 102 个，0.08 |
-| top-K 候选池 + 位移投票（只数不同 target，40 px/6 px，S=4） | 保留 60–90% 候选，precision 不变 | 0.03 |
-| 固定旋转的 2 点平移 RANSAC | 错误共识（dt 1.57 m） | dt 0.32–0.40 m（p0 为 0.03） |
-| USAC 3 点 P3P（5000 iter） | 146° | 44° |
-| 更密渲染（splat 4/6）、inpaint、中值填洞 | precision 仍为 0 | — |
-| 源锚点限制到验证线段 / 两侧都用 edge 图 | 排序略升，PnP 仍失败 | p0 退化 |
-
-**排序诊断**（每个 target 的"最佳正确源"在其相似度排序中的百分位；注意 m≈30 个正确源时的随机基线约 0.03，不是 0.5）：scene0457_023 中位数 **0.51**（正确源比随机还靠后，描述子有系统性误导）；scene0457_022 0.0096、36% 落在 top-100；mit_76 0.0008、32% 是 top-1。**结论：稀疏目标不是"一对一竞争太严"，而是描述子/共识验证的问题**；p5 上任何分配规则都无从救起，p6 上错误匹配能形成几何上自洽的假共识，鲁棒估计器反而会选它。
-
-**第二轮：只换冻结前端（RoMa）**。保持 v4.3 锚点、RANSAC PnP 与 soft-L1 重投影精化不变，仅把 EfficientLoFTR 换成 RoMa（DINOv2 dense matcher，冻结）；RoMa 采样用 torch/numpy 固定种子，跑三个种子，某视图至少 2/3 种子通过记 stable pass。两种 3D 支持协议分开报告：
-
-- **edge**：匹配的三维点必须是 3 px 内可见云边点，否则丢弃——严格结构锚点，A/B 支持集相同；
-- **mixed**：3 px 内最近云点，否则用米制渲染深度抬升——为稀疏目标放宽支持，但不再是纯边缘锚定。
-
-| 协议 | 配置 | stable | strict | RRE 中位 | RTE 中位 |
-|---|---|---:|---:|---:|---:|
-| edge | A：LoFTR + PnP | 10/28 | 10 | 2.80° | 0.130 m |
-| edge | A + refit | 13/28 | 13 | 2.58° | 0.086 m |
-| edge | A + refit + line | 12/28 | 12 | 2.54° | 0.087 m |
-| edge | B：RoMa + PnP | 9/28 | 8 | 3.44° | 0.126 m |
-| edge | **B + refit** | **14/28** | 13 | **2.38°** | **0.077 m** |
-| edge | B + refit + line | 14/28 | 13 | 2.50° | 0.073 m |
-| mixed | B + refit | **16/28** | 16 | 2.66° | 0.088 m |
-| mixed | B + refit + line | 15/28 | 15 | 2.64° | 0.088 m |
-
-（mixed 的 A 行与 edge 相同：A 的匹配本来都落在云边点上，10/13/12。）
-
-**审查修正**：Codex 复审发现上一版把归一化灰度图（0–255）当作米制深度传给 `assoc_3d` 的回退分支，且近邻搜索用的是整个点云而非可见边点；约 15% 的 RoMa 匹配受影响，A 几乎不触发，因此两类方法受影响不对称。修正后复算（上表），此前的 "18/28、hotel_409 2.1°、scene0457_022 1.5°" 作废。
-
-**结论（修正后）**：
-1. 收益是**温和的、依赖前端的**：相同 refit 下 A→B 为 13→16（mixed）、13→14（edge），不是突破；RoMa 单用不优于 A（edge 9 vs 10，mixed 11 vs 10）。
-2. 两对稀疏目标在 GT 视图仍是失败：mixed 下 scene0457_023 54.0°/1.96 m、scene0457_022 7.8°/0.35 m；edge 下 p5 无匹配、p6 19.5°/0.91 m。**p5 的边界没有改变**。
-3. 线项无净收益（mixed 16→15，edge 14→14），线支持覆盖仅 3–14%；E9 的正结果只对比了原始 PnP，没有"仅 refit"控制，因此也不能把 E9 的收益单独归给线项。
-4. 同 refit 的 A→B 净增（mixed +3、edge +1）主要来自更多候选，而不是描述子质量本身；要宣称描述子收益，还需相同匹配预算/空间覆盖的控制。
-
-**代价与边界**：单视图 640×480 上 RoMa 0.43 s、LoFTR 0.26 s、3D 关联 0.004 s、PnP+精化 0.04 s（单卡）；只用 RoMa 时前端约 0.47 s/视图，仍需按 FreeReg 的 3× FPS 预算实测。四个候选视图由 GT 扰动构造（GT 用于受控候选构造与离线评分，不参与匹配筛选与求解目标），不是无 GT 端到端注册。产物：`experiments/freereg_sparse_match/`（README、诊断、run、汇总）与按对 notebook `idea-stage/pilots/e10_sparse_notebooks/pair_00..06.ipynb`（每个视图一张跨图对应画布：左=点云渲染视图、右=RGB，匹配线跨图连接；另附实际送入 PnP 的 3D 点，青色=边锚定，橙色=深度抬升），结构图 `idea-stage/figures/e10_sparse_match_20261209.png`。
-
-### 3.40 稀疏目标匹配的下一步：改成"深度对深度"的描述子（E11 诊断）
-
-E10 修正后 p5 仍失败，根因是 RGB 特征对渲染深度图没有判别力。改测一个训练无关的**深度结构描述子**：图像侧用 DA3 单目深度、目标侧用米制渲染深度，取 r=20 的局部深度块，先拟合平面去趋势、再按自身尺度归一化（消掉 DA3 未知尺度），并拼接深度梯度方向（cos2θ, sin2θ）与相对幅度。GT 只用于评分。
-
-**p5 上的排序诊断**（正确源在相似度列表中的百分位；LoFTR 基线）：
-
-| 描述子 | top-1 | top-10 | top-100 | 中位百分位 |
-|---|---:|---:|---:|---:|
-| EfficientLoFTR 粗层特征 | 0.000 | 0.000 | 0.000 | 0.514 |
-| 深度块 r=12 | 0.015 | 0.072 | 0.431 | 0.0068 |
-| 深度块 r=20 + 方向 | **0.179** | **0.308** | **0.615** | **0.001** |
-
-即 p5 第一次出现可用信号：正确源进入 top-100 的比例从 0 升到 61.5%。同一描述子下 p6 top-1 8.1%、top-100 40.2%，p0 top-1 12.4%、top-100 44.4%。
-
-**位姿**：p5 的最优诊断配置（target-centric 每 target 取 top-2 + USAC 3 点 P3P 2 万次）把 GT 视图误差从 50–100° 降到 **8.09°/0.381 m**，rotx5 8.3°/0.39 m；但仍未过 5°/0.1 m。原因已定位：候选集中真解的 8 px 内点数只有 22，而一个自洽的错误簇有 24，RANSAC 按最大共识选了后者（同一点的 legacy SQPNP 给 6.5°/0.31 m）。全网格变体（`run_e11.py`，按相似度取 top-50/top-100 + legacy PnP）不稳定，p5 GT 18.8–24.0°、p0 也只有 2.5–12°，说明**分配/估计器组合仍需固定**，不能拿单点最优当结果。
-
-**3D-3D 相似变换 RANSAC（把图像侧用 DA3 深度抬成 3D，尺度未知，与云做 Umeyama+RANSAC）**：p5 GT 旋转 5.1°、平移（按尺度校正后）0.23 m；rotx5 4.3°/0.18 m；p6 GT 2.6°/0.15 m；仍差在平移。错误簇在 2D 重投影下自洽，但在 3D 距离一致性下被压到与真解接近（49 vs 58 内点），说明 3D 约束比 2D PnP 更能分开两类解，但还不足以过 0.1 m。稠密精化点（用 2D PnP）在此初值上不稳定，暂不采用。
-
-**结论**：稀疏目标的"匹配"环节已经找到可用信号（深度结构描述子），当前缺口转移到**假设验证/选择**——需要在多个候选位姿之间用与匹配无关的证据（渲染深度与 DA3 深度的一致性、边对齐内点率）挑出真解，而不是继续调描述子/分配。p6 在 RoMa+refit 下 GT 已接近通过（7.8°/0.35 m，mixed），可作为该验证器的第一个测试用例。
-
-产物：`experiments/freereg_sparse_match/diag_depth_desc.py`、`run_e11.py`；诊断数值 `e11_pair*.json`。
-
-### 3.41 深度 bug 的复盘 + notebook 图例 + 下一步调研（2026-12-09）
-
-**深度 bug 复盘**：`anchors()` 返回 0–255 灰度图却被当米制深度用；`isfinite(灰度)` 恒真，遮挡检查 `z > 灰度+0.03` 几乎永不触发（等于关掉遮挡过滤），抬升分支又把灰度当米制深度反投影。修正后 mixed 18→16/28、hotel_409 2.1°→7.2°，确实变差。
-
-**为什么变差还"能用"（评审给出的严格解释）**：`views()` 的旋转扰动是 R_c = Q R_GT、t_c = Q t_GT，**GT/rotx5/roty5 的相机中心相同**；若错误 lift 把点放在该相机的一条射线上（X' = C + g v），则对任意 g>0，投影 π(R_GT X' + t_GT) = π(R_GT v) 不变。即**同中心纯旋转下任意正深度都保持正确投影**——这是投影不变性，不是"灰度当深度合理"。改变中心（t0.1）后失效。旧结果因此主要反映"候选构造的特例 + 更多匹配 + 关掉遮挡"，不能作为机制证据；旧数字也不可复现（旧"种子"变的是 RoMa 采样，旧 +L 实为纯 refit）。
-
-**保留的两个待验证机制假设**：(1) 放松遮挡能增加有效召回；(2) 在米制锚点约束平移时，沿射线放远的点主要贡献旋转约束（可显式设计成"米制点 + 射线方向"约束）。另：`assoc_3d()` 的最近云点分支只查正深度与视锥、**没有深度缓冲遮挡判断**，lift 单位修正不等于 mixed 可见性已修好。
-
-**notebook 图例**（已写进 `e10_sparse_notebooks` 每个文件顶部）：crease=法向折痕，junction=平面交界；`gt` 是"用数据集 GT 位姿渲染的最有利候选"（GT 只用于构造候选与评分，不参与求解），`rotx5/roty5` 是绕相机 x/y 轴 +5°，`t0_0.1` 是沿相机 x +0.1 m；red=LoFTR 基线匹配，cyan=RoMa 匹配，连线从左侧点云渲染视图（target）跨到右侧 RGB（source）；3D 图中青=3 px 内可见云边锚定，橙=米制渲染深度抬升。pair_02 墙面成片 crease 是法向噪声导致的**假折痕**，也是对应图大片蓝点的来源——这是边缘提取的已知缺陷，需要"平面内折痕抑制"（局部二阶/平面拟合残差 + 大平面内法向平滑）而不是再调阈值。
-
-**下一步调研（不跑实验）**：`research-wiki/PLANE_DEPTH_SCALE_PLAN.md`（已按评审修正）。平面约束的正确形式是 X = s R X̂ + t、m_i = R n_i、**e_i = s d_i − m_iᵀt**——偏移同时含尺度和平移，不能先用偏移比求 s；(t, s) 需要至少 4 条独立偏移约束且 H=[m_iᵀ, −d_i] 满秩（rank 4），3 张平面仍有一维歧义。方向 B 有一个必须警惕的退化：固定旋转下单张平面的深度只随相机位置整体乘一个常数，会被逐候选尺度拟合吸收（任意朝向都成立），因此深度一致性只有在多平面/遮挡/有限边界下才可能有判别力；AUC 也不能单独作采用条件（错误候选排在真解前一个即可让 AUC 仍 0.99），必须分开报候选选择、尺度质量、下游收益。最小诊断顺序：先做"GT vs 真实错误共识 vs 改变中心的平移"三类的去尺度残差小测，再决定是否扩大。检索通道：WebSearch/WebFetch 工具不可用，但 `source http_proxy.sh` 后 `arxiv.org/search` HTML 可用（`export.arxiv.org` API 仍 000）；已落盘 6 篇笔记（GLASS 2603.26262、PinNet 2606.28637、Floorplan-SLAM 2503.00397、几何约束双向 PCR 2610.07793、ZIL 2609.22716、HAC 2407.00574），要点并入 `research-wiki/PLANE_DEPTH_SCALE_PLAN.md` §9。p5/p6 云中均检出 6 个平面（含 3 组近正交），方向 A 的前提成立。
-
-### 3.42 四个最小诊断（v2，修正实现后重跑，2026-12-09，p5/p6/p0）
-
-第一版诊断被评审指出三处实现错误并已修：平面配对忽略符号且多对一；Wahba 的目标法向误用 GT 法向、返回的旋转是转置；[t,s] 仍用 GT 旋转下的 m。v2 改为：符号统一的一对一关联、用实际 DA3 法向做 `Rotation.align_vectors`、分别报"GT R + (t,s)"与"估计 R + (t,s)"、H 的条件数、连续的去尺度 log 残差与覆盖率；候选位姿扩到 21 个（±10/±20° 三轴、±0.2 m 三轴、按正确公式构造的 2 个 orbit）。
-
-| 诊断 | p5 | p6 | p0 |
-|---|---|---|---|
-| 云 / DA3 / 一对一匹配数 | 6 / 6 / 5 | 6 / 5 / 5 | 6 / 4 / 4 |
-| A1 法向夹角 | 0.5–11.1° | 1.5–9.7° | 1.5–4.1° |
-| A2 仿射 e=s·d′+b：s / b / RMS | 0.70 / −1.14 / 0.37 | 2.15 / 0.03 / 0.29 | 0.74 / 1.06 / 0.11 |
-| A3 GT R + (t,s)：RRE / RTE / s / cond | 0° / 3.99 m / −1.31 / 9.3 | 0° / 0.83 m / 1.57 / 13.1 | 0.1° / 2.60 m / 1.99 / 41.3 |
-| A3 估计 R + (t,s) | 4.5° / 4.00 m | 2.6° / 0.83 m | 1.2° / 2.60 m |
-| B1 GT 排名(/21) / 连续残差 | 1 / 0.010 | 1 / 0.012 | 1 / 0.017 |
-
-**修正后的结论**：
-1. **平面法向可用于旋转**：一对一、符号统一后 A1 夹角 0.5–11°，A3 用真实 DA3 法向估计的旋转误差 1.2–4.5°。这比 v1 的 50–92° 好得多（那三数是转置 bug 的产物，作废）。
-2. **平面偏移不能可靠给出尺度/平移**：即使用 GT 旋转，解出的 s 为 −1.31/1.57/1.99、RTE 0.8–4.0 m；H 虽数值 rank 4，但条件数 9–41，平面法向跨度不足 + 偏移噪声使 (t,s) 接近退化。A2 的仿射残差 RMS 0.1–0.37（以中位深度归一），且个别平面符号异常（比值 −1.5、−0.16），说明关联/符号或 DA3 非尺度偏差仍可能存在，不能干净归因。
-3. **B1 有信号但 margin 小**：21 个候选（含负旋转、改变中心的 orbit）上 GT 连续残差排名均为 1，与第二名差 0.007–0.014（log 单位）；覆盖率 0.41–0.70。可作弱验证/尺度初值，不能单独作选择器。
-4. **GT/标签边界**：上述所有"GT 排名/上限"结论都只用 GT 做离线评分与 oracle 候选/关联；推理与验证器评分不读取 GT 或"错解"标签。若用这些标签调阈值，即构成设计回路泄漏，故阈值优先参数-free，确需校准时只在场景隔离集上定，p5/p6 不参与调参。B1 的"GT 排名 1/21"是 oracle 候选下的判别力，不是端到端 RR。
-5. **crease**：pair_02 点间距中位 1.57 cm、最大平面拟合残差 p50 0.86 cm/p90 1.82 cm、点级法向偏差中位 14–23°；40% 的 crease 点落在某大平面 1 cm 内。此前"双平面检验存活 26.8% ⇒ 73% 假"的说法**作废**：同一检验在合成干净拐角上也只有 43% 存活，说明检验本身判别力不足。可成立的定性结论是"平面内部出现折痕候选"与"std 判据不等价于紧致"；定量假阳性率需要按交线距离 + 两侧空间支撑 + 独立真值重新设计。
-
-### 3.43 A3 自动关联 + B1（v2，评审修正后重跑，2026-12-09，p5/p6/p0）
-
-评审指出 v1 三处问题并已修：初次关联用未知平移的 `d - m·t` 决定符号（t=0 时等于假设原点同侧）；二次解的 RMS 仍用旧 t；B1 池含 GT 扰动、覆盖率是软罚分且 `pose_err` 的 RTE 是相机中心距离而报告混用了 t 向量差。v2：符号按 `sign(m·n′)`；最终 RMS 用最终 t,s 重算；覆盖率改为硬门控（cov<0.25 直接 inf）；同时报 RTE_center 与 RTE_t；B1 的候选池改为**只含 A3 生成假设**（无 GT 扰动），GT 只在事后算排名。
-
-| pair | 假设数 | 偏移准则最优 | 深度准则选中（无 GT 池） | 池内最好旋转（事后诊断） | 池内有通过解 |
-|---|---:|---|---|---|---|
-| p5 | 113 | 177.1°/3.25 m | 43.7°/0.94 m（cov 0.57） | 43.1° | 否 |
-| p6 | 64 | 4.36°/1.35 m | 178.8°/5.85 m（cov 0.25） | **1.55°** | 否 |
-| p0 | 46 | 177.8°/2.56 m | 91.1°/0.10 m（RTE_t；中心 1.56 m） | **2.09°** | 否 |
-
-读法（与 v1 的差异都来自符号修正）：
-1. **旋转生成能力是有的**：p6 池内最好 1.55°、p0 2.09°（v1 说 p0 无好解是错的，那是符号错误把好旋转在关联阶段丢掉了）；p5 最好 43.1°，符号修正后反而没有近解，说明 p5 的平面关联/枚举仍不成立。
-2. **选择失败**：无 GT 池里，深度分数选中的是 43.7°/178.8°/91.1°，全部不通过；池内也**没有**通过解（`pool_has_pass=False`）。GT 本身在同一分数下仍排第 1（diag_gt_rank=1），说明分数能认出 GT，但认不出"数据生成的正确假设"——因为正确假设的 (t,s) 根本没解对。
-3. **平移仍是硬缺口**：即使 p0 旋转 2.09°，RTE 仍 1.56 m（相机中心）；平面偏移给不出可用的 (t,s)，与 3.42 的条件数一致。
-4. 结论：**A3-auto 能生成部分正确旋转，但 (t,s) 与选择都不成立，当前无 GT 闭环 0/3**；此前 3.43 v1 的"p5 深度选中 5.03°"作废（那是符号错误的产物）。
-
-### 3.44 已知关联的合成平面验证（2026-12-09，已按 Codex 评审 01a25b59 修正）
-
-结构图：`idea-stage/figures/plane_scale_probe_20261210.png`（脚本 `draw_plane_scale_probe.py`）——Panel A 是当前推理流程与"被研究的步骤（候选位姿生成/选择）"，Panel B 是该探针的实际数据流（DA3 平面/点云平面 → S1 已知关联诊断 / S2 自动关联 → 8 个精确解 → E-A 归因对照 → 决策）。
-
-目的：把"实现错误 / 条件数退化 / 关联错误"分开。合成 6 面房间（对称版 6×2.6×8；另一版 x∈[−3,5]、z∈[−6,6] 即 8×2.6×12，仍是长方体），真值 T、DA3 尺度 s*=2.5；观测 n′=Rn、d′=(d−(Rn)·t)/s*；已知关联下 Wahba 求 R、H=[m,d′] 解 (t,s)。合成场景的手性 bug 已修。
-
-**已知关联的噪声扫描（200 次 MC）**：
-
-| 法向噪声 | 偏移噪声 | RRE 中位 / p90 | RTE 中位 / p90 | s 相对误差 | H cond |
-|---|---|---|---|---|---|
-| 0° | 0 m | 0.000° / 0.00 | 0.000 / 0.000 m | 0.0% | 2.16 |
-| 0.5° | 1 cm | 0.23° / 0.37 | 0.011 / 0.018 m | 0.1% | 2.16 |
-| 1° | 1 cm | 0.47° / 0.74 | 0.011 / 0.018 m | 0.1% | 2.16 |
-| 2° | 3 cm | 0.92° / 1.42 | 0.035 / 0.055 m | 0.25% | 2.16 |
-| 5° | 3 cm | 2.20° / 3.53 | 0.032 / 0.053 m | 0.26% | 2.16 |
-
-**自动关联**：0 噪声"精确恢复"是并列/枚举顺序决胜的产物，不算成功；加 0.5°/1 cm 后 100 次中 46/60 失败（另一次抽样 100 次中位数 179.7°，RTE 1.6 m）；四子集内部校验（最终仍全量重拟合，不是真 LOO）把 0.5°/1 cm 降到 8.9°/0.54 m，2°/3 cm 仍 177°。三平面 rank=3，应称"欠定、解不唯一"。
-
-**关键机制（穷举验证）**：无噪声时穷举 6!×2^6，平面方程组恰有 **8 个精确解**（max|res|<1e-9、全部 s=2.5、全部无需符号翻转），即 3 对平行平面的 2^3 种互换标注；8 个相机中心互异，其中 1.649/1.887 m 与评审解析式 R̂≈RQᵀ、Ĉ≈c+Q(C−c) 的预测（1.65/1.89/1.08）吻合。平行对两方程相加只剩 s 与 t·n，互换后和不变、差被 t 沿法向吸收。禁用符号翻转仍 100% 翻到 179.7°，排除符号枚举解释。但"改变房间长宽"不破坏该对称——真正的对照须把一面墙改成一般方向斜面。
-
-**结论（修正后）**：
-1. **实现无误，但只是自洽**：已知关联 + 0 噪声精确；仍缺独立闭环（采样支撑点→施加 Sim(3)→重新拟合平面）排除共用公式。
-2. **条件数不能替代**：合成 2.16，真实 9.26/13.11/41.34；且原 cond 依赖单位缩放，应补归一化奇异值与误差传播。
-3. **精确歧义成立，且当前关联基线不公平**：已知关联用 6 法向 Wahba，自动关联只用 2 法向；评审要求穷举关联×合法符号、每个关联用全部匹配法向重估 R、噪声归一化评分。Hungarian/RANSAC 不消除平行墙对称。0 噪声选中 GT 是决胜产物；须报 GT 分支占比、分数差、打乱输入顺序的结果。
-4. **"真实数据米级误差只能归因关联"撤回**：求解式 −nᵢᵀC + s d′ᵢ = dᵢ 表明固定关联与 d′ 时 Ĉ 与 R 无关；本实验只扰动法向、偏移不变，看不到法向对 C 的影响；真实拟合中法向与偏移耦合。且系统偏置 d′_obs = d′_* + nᵀΔC/s* 在**关联完全正确**时给出 Ĉ=C*+ΔC 且残差为零——米级误差、零残差。DA3 深度形变是未排除的竞争解释。
-5. **能确定的是**：正确关联+单一尺度+完整平面参数下求解自洽；盒状场景有 8 个不可区分精确位姿；真实失败可能来自关联/歧义，也可能来自 DA3 偏置，尚未分离。
-6. **下一步两个最小实验**：E-A（首选）p5/p6/p0 固定同一物理面片/像素支撑/内参/GT R，参考度量深度 vs DA3 深度拟合平面并求解，并固定 GT 位姿只拟合尺度看逐平面残差——决定是继续平面还是回 E10/E11（点对应已有 p5 3.65°/0.179 m）；E-B 对称房间 vs 一面斜墙的房间配对比较穷举 vs 贪心关联。
-
-### 3.45 E-A：真实数据上深度输入与关联歧义的分辨（2026-12-10，最终版）
-
-结构图：`idea-stage/figures/ea_attribution_20261210.png`；结果图：`idea-stage/figures/ea_results_20261210.png`；代码 `ea_attribution_v3.py`（同一次可见性给深度+标签、原始 winner 掩膜、锁定截距、共享 R 的 2×2）。
-
-**设计**：点云平面 → 同一次投影/z-buffer 取每像素最近点，**深度与平面标签同源** → 掩膜用原始 winner 标签（不做 close，避免先处理的平面抢走别面的像素）→ 两路深度用同一批像素、等权、不独立 trim → 锁定截距 d′=−mean(mᵀX_p)、m=R n_c → 2×2：{渲染, DA3} × {GT R, 估计 R}，其中估计 R 由 **DA3 法向 Wahba** 得到并**两路共用**（2.48–3.34°）。GT 只作离线控制。
-
-**四格（相机中心误差范数，m）**
-
-| pair | 渲染, GT R | 渲染, R̂ | DA3, GT R | DA3, R̂ |
-|---|---|---|---|---|
-| p5 | **0.004** | 0.181 | **0.130** | 0.324 |
-| p6 | **0.008** | 0.134 | **0.115** | 0.232 |
-| p0 | **0.023** | 0.090 | **0.374** | 0.416 |
-
-**配对效应（共享 R 的 2×2，向量差）**
-
-| pair | 深度效应 @GT R | 深度效应 @R̂ | R 对渲染 | R 对 DA3 | 交互 |
-|---|---|---|---|---|---|
-| p5 | 0.133 | 0.146 | 0.184 | 0.198 | **0.014** |
-| p6 | 0.108 | 0.116 | 0.128 | 0.136 | **0.009** |
-| p0 | 0.365 | 0.383 | 0.082 | 0.096 | **0.021** |
-
-**结论**
-1. **关联被排除**：关联由构造固定且正确，失败仍在。
-2. **实现规则**：固定 R 解 (t,s) 必须用锁定到 m=Rn 的截距；自由 SVD 法向的截距配 m 会单独制造 0.5–1.9 m（v1 的主因）。v2/v3 还依次修正了标签/深度不同源、重复索引顺序、close 抢像素三个问题。
-3. **深度替换效应**：同像素、锁定截距、GT R 下，把渲染深度换成 DA3 使中心误差从 0.4–2.3 cm 升到 11.5–37.4 cm。这是"深度输入替换的条件效应"，仍包含深度形变、支撑污染、参考点云误差与几何放大，**不等于 DA3 深度偏置的米制测量**。
-4. **R 效应与可加性**：共享 R̂（2.5–3.3°）时，R 对两路深度的效应为 8.2–19.8 cm，深度效应为 10.8–38.3 cm；交互仅 **0.9–2.1 cm**，说明在当前工作点两者近似可加，之前"不可分离"的说法撤回。
-5. **p0 的限定**：仅 4 个有效平面、4 个未知数，无残差冗余；其零拟合残差不能证明可靠，几何敏感性未排除。只能作单点观察。
-6. **路线判定（工程止损，不是原理判决）**：当前平面平移实现在 3 对上为 0.23–0.42 m（DA3+R̂），不满足任务要求，暂停该实现、平移回 E10/E11（p5 3.65°/0.179 m）是合理的；但这不证明"平面原则上只能用于旋转"。此前提出的"逐平面 ≲1 cm 且 R ≲0.5°"阈值没有实验验证，撤回。
-
-**剩余局限**：GT R 与 GT 支撑/关联仍是控制条件；R̂ 来自平面 Wahba，不是 E10 前端；p0 无冗余；仅 3 对；渲染深度是同源自洽对照，不是独立传感器下界。
-### 3.46 E12：R1/R2/R3 三级诊断（2026-12-10）
-
-结构图 `idea-stage/figures/e12_selection_20261210.png`，结果图 `idea-stage/figures/e12_diagnosis_20261210.png`，代码 `e12_diagnose.py`（E11 匹配）、`e12_diagnose_roma.py`（RoMa 匹配）、`e12_summary.json`。
-
-
-**修正（2026-12-10，用户质询后）：瓶颈是"关键元素定位/三维锚定"，不是位姿候选生成**
-- E12 的"候选"是**位姿假设**（T₁..T_K），不是对应关系候选；对应关系是固定的。
-- 用 GT 投影阈值收紧"正确匹配"后，同一批 RoMa 匹配的 R1 急剧改善：
-
-| view | ≤8 px | ≤3 px | ≤2 px | ≤1 px |
-|---|---|---|---|---|
-| p0-roty5 | 2.9°/0.12 m (1434) | 1.0°/0.04 (222) | 0.7°/0.03 (87) | 0.6°/0.03 (22) |
-| p0-t0.1 | 3.2°/0.13 (2081) | 1.4°/0.06 (500) | 0.7°/0.03 (212) | 0.3°/0.01 (56) |
-| p6-gt | 1.4°/0.07 (223) | 1.0°/0.04 (71) | 0.5°/0.02 (36) | 1.7°/0.08 (7) |
-| p5-rotx5 | 3.7°/0.17 (79) | 1.1°/0.11 (6) | 2 个（不足） | 0 |
-| p5-gt | 11.1°/0.55 (77) | 2 个（不足） | 0 | 0 |
-
-- 机制：8 px 内的"正确"匹配仍有 1–4 px 的系统偏移，且残差场在图像上平滑（p0-roty5 的 e_x 线性拟合 R²=0.51，p5 R²=0.79），所以误差不会随点数平均掉，而是整体把位姿推偏。收紧到 1–2 px 后位姿接近精确——说明匹配"在正确的边上，但不在正确的点上"。
-- 因此 E12 的 R2 损失主要是 8 px 容差造成的假象，不是生成器缺陷；选择器也不是瓶颈。真正要解决的是**边缘/关键元素的亚像素定位与三维锚定**（p5 在 3 px 下只剩 2–6 个匹配，说明关键元素数量/唯一性也不够）。
-- 注：≤1–2 px 集合由 GT 选出，只证明"定位足够好时位姿可达"，不代表真实方法已达到该定位精度。
-
-**定义**：R1 = 只用真值匹配（GT 投影 <8 px）求解是否可达 5°/0.1 m；R2 = K≤8 个数据生成候选（多种子 SQPNP+refit，E11 另加 3D-3D Umeyama RANSAC）里是否有通过的；R3 = 数据-only 深度分数选出的 top-1 是否通过。GT 只用于标注"正确"。
-
-| 前端 | R1 oracle | R2 recall@K | R3 top-1 | P(R3\|R2) | R1→R2 丢失 | R2→R3 丢失 |
-|---|---|---|---|---|---|---|
-| RoMa（E10 路线） | **19/28** | 13/28 | 12/28 | **12/13** | 7（p0-rotx5、p1-t0.1、p3-roty5、p4-rotx5、p6-gt/rotx5/t0.1） | 1（p6-roty5，排第 2，margin 0.0013） |
-| E11 深度描述子 | 9/28 | 5/28 | 4/28 | 4/5 | 4 | 1 |
-
-**为什么 R1 会失败**
-- 通过的视图：正确匹配中位 1784 个、覆盖 5 个平面；失败视图：中位 141 个、覆盖 1 个平面。
-- p5 是硬约束：只有 77 个正确匹配，直接用全部正确匹配做 PnP 也只有 11.1°/0.545 m。
-- 部分失败是边缘性的：p0-roty5 的 R1 判失败，但直接 SQPNP 得 2.9°/0.12 m（只差 2 cm 平移）；fit_pose 的 soft-L1 比直接 PnP 更差。
-- 正确匹配的 3D 深度一致性很好（p50 1–2 cm），所以 R1 失败不是深度抬升错误，而是匹配数量/平面覆盖/估计器。
-
-**决定：改候选生成，不改选择器**
-1. **选择器已经有 92% 的条件命中率**（RoMa 12/13、E11 4/5），深度分数在"有正确候选"时基本能选对；唯一失手是 margin 0.0013。选择器只需加 margin/弃配，不作为主投入。
-2. **候选生成丢了 7/19 个 R1 正样本**（RoMa），是当前最大可控损失。下一步改生成器：条件数感知的假设（平面退化处理、3D-3D 带尺度、按几何质量保留多簇，而不是只留最大共识），并把直接 PnP 与 soft-L1 都作为候选（p0-roty5 说明 soft-L1 会把 2.9° 变差）。
-3. **天花板仍是匹配覆盖**：R1 只有 19/28。生成器修好后，若 R2 仍 <17/19，则回到匹配层（E11 描述子/关联），不在选择器上继续投入。
-4. 注：E10 报的 16/28 与这里 R2 的 13/28 口径不同（E10 是 3 个匹配种子的稳定通过，这里固定 seed0 且更严的去重），本诊断用于定位瓶颈，不作为绝对复测。
-
-### 3.47 E13：结构性元素检测 vs mit76 人工标注（2026-12-10，第一版）
-
-结构图 `idea-stage/figures/e13_elements_20261210.png`；结果图 `e13_image_overlay.png`、`e13_cloud_overlay.png`；notebook `e13_elements_notebooks/mit76.ipynb`；代码 `e13_elements.py`、`e13_recover_view.py`、`make_e13_notebook.py`。
-
-**做法**：LSD 四通道（gray / value / saturation / blue）→ 共线合并 → 交点/端点聚类成节点 → 在节点处切边 → 与标注对比（点：12 px 一对一；边：沿标注边 25 点采样，≥70% 在检测线 4 px 内）。
-
-**图像侧（与标注高度一致）**
-- 点：**21/21** 命中，距离中位 3.1 px（最大 10.4 px）。
-- 边：**18/23** 覆盖（78%）。漏掉的 5 条是 `5-1`（左桶左侧边）、`9-7/8-7/10-9`（右桶底部短边）、`16-15`（桶后被遮挡的长地面线）。
-- **黑垃圾袋桶口**：仅灰度时 `13-12` 覆盖 0.00、`11-10` 0.32；加入 value 通道后为 **0.88 / 0.84**，saturation 为 0.84 / 0.00。即"黑袋桶顶没被定位出来"的直接原因是单通道灰度，而不是匹配器。
-
-**点云侧（改用 3D 标注，`mit76_cloud3d_annotation.json`）**
-- 用户在点云上标了 17 个 3D 点；按指示排除误标的 **7、9**，其余 15 个为参照。2D 点阵画布（相机未保存）不再作为评测输入。
-- 评测：3D 标注投影到 RGB → 找 ≤18 px 的检测节点 → 用渲染深度（无值则用尺度对齐后的 DA3）反投影 → 与 3D 标注比欧氏距离。
-- 结果（像素深度锚定）：**14/15 命中**，中位 **5.4 cm**；≤5 cm 43%，≤10 cm **86%**。
-- **3D 锚定改进**：像素深度在桶盖/黑袋处会落到错误表面（p16 远角 18.8 cm）。改用"角点邻域平面 + 视线交会"，并按平面残差/入射角与深度不确定度择优：中位 **5.4 → 4.3 cm**，≤5 cm **43% → 57%**，≤10 cm 保持 86%。
-- 剩余误差的主因已变成 **2D 角点定位**：p10/p16 的检测节点离标注角点 15 px，3D 锚定再好也救不回。
-
-**元素级约束角点身份（2026-12-10 续）**
-- 做法：对一个元素的 4 条边分别取支撑线段、用 Canny 边缘像素做 TLS 亚像素拟合，再让**相邻边求交**得到 4 个角——角点由元素（四条边）整体决定，不再逐点找最近节点。
-- 2D：左桶四个角误差 **1.82/0.19/1.02/0.89 px**，右桶（黑袋）**2.52/0.42/0.92/0.60 px**；此前节点离角点的 10–15 px 偏差消失。
-- 3D：用局部平面+视线交会锚定，8 个桶顶角中 7 个误差 **0.021–0.093 m**（中位 0.048 m，≤10 cm 88%）；**p16（黑袋远侧沿）仍 0.245 m**——它的射线先打到袋面，平面锚定选到袋子而不是桶沿。
-- 结论：元素级约束解决的是**角点身份**（2D 已到像素级），黑袋远角的 3D 锚定需要"桶沿平面"（蓝色面）而不是局部主导平面。
-
-**元素 3D 矩形/棱柱模型（2026-12-10 续）**
-- 做法：对每个桶（蓝色连通域）拟合 2 个竖直侧面 + 顶面；两竖直面的交线是竖直棱，棱 ∩ 顶面 = 一个 3D 角；其余角由"棱柱的截面与桶身水平范围"补齐（桶身不被袋子遮挡，截面宽度可信）。
-- 结果：左桶两个角与 3D 标注最近点误差 **0.089 / 0.077 m**；右桶（黑袋）**0.030 m**。用桶身水平范围补齐的候选角与标注最近点在 **0.03–0.15 m**；改用可见桶沿范围补齐时近角 0.034–0.096 m，但被袋子截断的远角退化到 0.29–0.38 m——这正说明**遮挡侧的尺寸必须来自桶身（不被遮挡），不能来自可见桶沿**。
-- 为什么之前失败：顶面几乎与视线平行（n·ray≈0.1–0.2），"射线 ∩ 顶面"病态；竖直侧面是正视的、条件好，交线稳定。这与文献里 amodal box 的思路一致：用物体模型的**平行/正交约束**补遮挡，而不是靠在遮挡处读深度。
-- 文献（7 篇，`research-wiki/`）：Deep Sliding Shapes / Frustum ConvNet（amodal 3D box 是一等任务，遮挡下补完整 box）；PCN（生成式补全，不适合要精确角点的下游）；对称平面估计（2106.16129）与部分对称（2312.08230）给出可用的**训练-free 几何先验**：桶近似左右对称，可用可见侧镜像补黑袋遮挡侧。最差是 `p16`（黑袋桶远侧沿）**18.8 cm**、`p8`（左桶盖）12.6 cm；`p3` 未检出（最近节点 33.8 px）。
-- 这与图像侧一致：黑袋桶口的定位仍是弱项，但已进入分米以内；其余桶沿/桶身点大多在 5 cm 级。
-- 2D 点阵画布的尝试（LSD 1/14、Hough 过检 641 节点、PnP 41 px、ICP 退化）保留为负结果。
-
-**当前判定**：图像侧按标注判据通过（点 100%、边 78%，黑袋桶口已恢复）；点云侧按 3D 标注为 14/15、中位 5.4 cm、86% ≤10 cm——作为元素级/关键点级通过，但黑袋远角（18.8 cm）与 p3 未检出仍是已知缺口。
-
-**评审修正（Codex 01a25f7c，2026-12-10）——以下表述降级/撤回**
-1. **"元素级/关键点级通过"撤回**：当前只是**单对、人工辅助的条件定位诊断**；3D 流程用 GT 投影去找检测节点，不能证明自动对应。
-2. **"边 78%、元素已恢复"撤回**：18/23 是"线段支撑覆盖"，不是连通性；保存结果里直接连边仅 5/23；21/21 只是召回，没有精度评测。
-3. **"解决角点身份/亚像素精度"降级**：只能说"给定四条边后交点定位改善"；连续坐标拟合不等于跨模态身份恢复。
-4. **"黑袋远角已进入分米以内"撤回**：固定目标 p16 仍是 **0.245 m** 失败；其它候选到"最近标注点"的 0.030 m 不是同一目标的改进。
-5. **"形状+Hungarian+环序→PnP"撤回**：透视下 2D 边长比/角度不是 3D 不变量；环序有起点与方向歧义；四角共享平面与尺寸误差，不是四份独立证据；缺实际对应质量、位姿与 FPS。
-6. **棱柱模型的"两个侧面确定中轴"降级**：相邻两面+顶面只确定一个角与局部方向，不决定宽、深、中心；单侧可见且无独立尺寸证据时补齐有无穷多解。门控必须包括：施加约束前的平面残差/法向一致性、不同高度截面尺寸变化、每个缺失尺寸是否有可见边界支撑、角点对扰动的稳定性，并按**最终角点不确定度**拒绝。
-7. **对称：只作门控**。必须在原始刚性表面的共同可见区域验证反射后的支撑与法向一致；未知区域不算支持；镜像本身不增加信息（若方向/尺寸/中心已定）。
-
-**下一步实验（三臂留出桶沿预测）**
-- 冻结物理身份（实例—部件—边—可见性），角身份只用于评分；所有尺寸/中心/平面/候选从**遮挡后**的输入重算，禁止 GT 投影参与坐标恢复。
-- 从可确认的 3D 桶沿删去一段及角邻域，保留可见桶身。
-- A：仅可见线/面拟合 + 普通外推求交；B：A + 棱柱平行/正交与可观测尺寸；C：B + 对称门控/镜像。
-- 判据：B 提升按固定身份的 ≤5 cm 成功率且超过标注不确定性，不新增 >10 cm 误补、不伤可见角；C 需在同误补下增成功率或同成功率下降误补。额外候选计误补，拒绝计漏检；移除远端尺寸证据时必须拒绝高置信补齐。
-- 通过只意味着值得扩大验证；5 cm 不是 PnP 精度的充分条件，同一对象的多次遮挡不是独立样本。
-
-**留一法实测（2026-12-10，已被用户更正）**：上一版把左桶的非桶沿点组 `[0,1,2,3]` 当桶沿，且做的是左桶而不是出问题的右桶；`0.089/0.110 m` 作废。
-按投影，左桶桶沿四角是 **`[4,5,6,8]`**（8=靠墙的左侧角，之前红点组缺的正是它），右桶桶沿四角是 **`[11,12,13,16]`**。用正确组重跑留一法（删除 0.05–0.12 m 邻域）：**左桶 0.626–0.644 m，右桶 0.684–0.722 m**，全部失败。
-更关键：**不遮挡的 full 棱柱四角与标注桶沿本身就差 ~0.6 m**（左桶 full 角 [0.12,0.19,2.38] 等，标注 4≈[-0.34,-0.37,2.14]），说明失败主因是**元素模型没有对齐到桶沿**（顶面/轴向/范围构造偏了），而不是遮挡补齐能力。下一步必须先诊断模型对齐（桶身高度分布、顶面拟合点、轴向与范围），对齐后再做留一法。
-
-| 删除角 | 预测误差 | 说明 |
-|---|---|---|
-| 3 | **0.089 m** | 角与两个可见侧面相邻，补齐成功 |
-| 1 | 0.104 m | 同上，接近标注不确定性 |
-| 0 | 0.339 m | 尺寸证据/分配不足 |
-| 2 | 7.73 m（退化） | 剩余数据下棱柱退化，模型给出伪解 |
-
-结论：**棱柱补齐只在"被删角与两个可见侧面相邻、且尺寸可观测"时可靠（≈9–11 cm）；否则会失败甚至给出远距离伪解**。可视化 notebook：`e13_elements_notebooks/mit76_completion.ipynb`（**交互式 plotly 点云**，plotly.js 内嵌、离线可旋转/缩放；下拉切换 full/drop0..3）。这与评审的"单侧可见时补齐有无穷多解、必须按最终角点不确定度拒绝"一致。下一步必须先做**不确定度门控**（平面残差/法向一致性/尺寸可观测性/扰动稳定性），再把补齐角作为候选而不是结论。
-
-**标注分组修正（2026-12-10，用户指出 0 号是墙角）**
-- 0 号是**墙角**（不是桶盖）；7 号也是墙角（已排除）。修正后的元素分组（3D 距离验证）：
-  - 左桶盖 `{1,2,3,17}`：0.399/0.247/0.399/0.247，对角 0.447/0.491 → 0.40×0.25 矩形；
-  - 左桶底 `{4,5,6,8}`：0.452/0.277/0.442/0.252 → 0.45×0.26；
-  - 右桶底 `{11,12,13,16}`：0.281/0.366/0.262/0.368 → 0.28×0.37；
-  - 右桶盖 `{10,14,15}` 只剩 3 角（第 4 角疑似 9 号，已排除）。
-- 分组平面残差：[1,2,3,17] 在盖面内，[4,5,6,8] 1 mm，[11,12,13,16] 4 mm → **修正标注内部有效**。
-- 按**固定身份**重评（不再用最近点）：左桶底均值 **0.077 m**、右桶底 **0.279 m**；桶盖用最小面积矩形 **0.272 / 0.181 m**；"棱柱沿 up 提升到顶面"在掠射条件下不稳定（2.4 m 伪解）。
-- 因此此前"15/16、中位 4.4 cm"是**身份混用**的结果，作为固定身份指标**撤回**；元素模型的桶身部分可用（8 cm），桶盖部分仍失败（18–27 cm）。
-
-**标注清理与分组定稿（2026-12-10，按用户指示）**
-- 已从 `mit76_cloud3d_annotation.json` 删除误标的 7、9 号（备份 `mit76_cloud3d_annotation.bak.json`）。旧→新索引：0-6→0-6，8→7，10→8，11→9，12→10，13→11，14→12，15→13，16→14，17→15；共 16 点。
-- 修正后的元素分组（矩形边长 + 平面残差验证）：
-  - 左桶顶 `{4,5,6,7}`：0.452/0.277/0.442/0.252 → 0.45×0.26，平面 rms **1 mm**；
-  - 右桶顶 `{9,10,11,14}`：0.281/0.366/0.262/0.368 → 0.28×0.37，rms **4 mm**；
-  - 左白板 `{1,2,3,15}`：0.40×0.25，rms 0；
-  - 右白板 `{8,12,13}` 三缺一（第 4 角原为 9 号，已删），rms 0；
-  - 墙角 `{0}`（原 7 已删）。
-- 结论：**修正标注内部有效**，且它把"桶顶 / 白板 / 墙角"三类元素分开；此前把 0 当桶盖、把 4-8 当桶底的分组全部作废。
-- 复测元素模型（桶顶最小面积矩形）：左 0.679 m、右 0.716 m，矩形 0.26×0.60（明显过长）——说明"按高度取 78% 分位做顶面"这一步仍选错表面/被盖子与把手拉长；这是模型问题，不是标注问题。下一步：桶顶必须在**平面内按可见桶沿**拟合矩形，并用白板/墙角作为独立元素单独评测。
-
-**元素 3D 矩形模型预测四角（2026-12-10，实验）**
-- 代码 `experiments/freereg_sparse_match/e13_element_rect.py`，结果 `e13_rect_model.json`。
-- 做法：HSV 蓝掩膜 + z-buffer 可见性取桶面 → 顶面用"法向≈up 的水平面"筛选 → 平面内最小面积矩形 → 四角，与固定身份组 `{4,5,6,7}` / `{9,10,11,14}` 一对一匹配。
-- 左桶：水平面 237 点，矩形 0.42×0.92（被盖子/把手拉长），四角误差 **0.078 / 0.291 / 0.671 / 0.902 m**。
-- 右桶（黑袋）：水平面只有 **19 点**——袋子盖住了顶面，顶面模型**无法**恢复该元素。
-- 结论：**顶面矩形模型对黑袋桶不成立**（顶面不可观测），对左桶也只恢复部分角（0.08–0.29 m，另两角 0.67–0.90 m）。可行的路线回到**棱柱**：可见竖直侧面 + 由桶身顶边估计的沿口高度 + 桶身水平截面；此前该路线对右桶一个角给出过 0.030 m。下一步：把"沿口高度"从桶身顶边（而不是顶面）估计，再补四角。
-
-**棱柱模型预测四角（2026-12-10，成功版）**
-- 代码 `e13_prism_model.py`，结果 `e13_prism_model.json`。房间 up = −[0.05,0.87,0.5]（RANSAC 地面法向朝下）；桶顶沿口高度取桶身最高可见点（98 分位），不再用顶面。
-- **左桶**（两个竖直侧面可见）：角 = 侧面1 ∩ 侧面2 ∩ 沿口平面；其余角由桶身水平截面在沿口高度补齐。四角误差 **0.058 / 0.042 / 0.060 / 0.116 m，均值 0.069 m**。
-- **右桶（黑袋）**（顶面不可观测、只有一个侧面可见）：用图像侧元素的四角（四边 TLS 拟合求交）作射线，锚到**相邻桶共享的沿口高度**。四角误差 **0.140 / 0.098 / 0.078 / 0.122 m，均值 0.110 m**。
-- 结论：棱柱模型可以预测四角；左桶 4–12 cm，黑袋桶 8–14 cm。黑袋桶靠的是两条元素级上下文：2D 元素的角点身份 + 相邻桶同地面/同沿口高度，而不是在袋面上读深度。
-- 仍属单对、固定坐标系的诊断；未做自动元素匹配、未做 PnP/位姿指标。
-
-**元素环序匹配 + PnP（2026-12-10，负结果；含求解器修正）**
-- 代码 `e13_pnp.py`、`e13_element_fit.py`；结果 `e13_pnp_mit76.json`、`e13_element_fit.json`。左桶 `{4,5,6,7}`、右桶 `{9,10,11,14}`，2D 角点用四边 TLS 求交。
-- **先修了四个实现层 bug（不是方法创新，必须与结论分开记）**：
-  1. `side_prism` 返回四角为 **Z 序**（C0, +t1, +t2, +t1+t2），不是环序；8 种环移/翻转永远拼不出正确对应 —— 首版 116.84° 的直接原因。
-  2. `anchor_corner` 按 |d| 取最强两个竖直面，实际取到夹角 **4.5° 的近邻平行面**（RANSAC #0/#2），交点在 20 m 外；应取最正交的一对（#0/#1，81°）。
-  3. 两条切向按"背离桶身质心"取向，把矩形放到了桶外；应朝向质心。
-  4. **EPNP 在此配置下不收敛**：正确对应上 EPNP 给 41.40 px，SQPNP 给 **5.77 px**。换 SQPNP + 迭代精化后，64 种环序组合里**正确对应排第一**（5.77 px，次优 9.51 px，1.6 倍间隔）。
-- **因此撤回一条先前结论**："最小重投影选不出正确组合、错误组合 17.7 px 优于正确 25.7 px、镜像位姿拦不住"——那是 Z 序 + EPNP 两个 bug 的叠加，不是选择准则的缺陷。**环序匹配本身成立。**
-- **修正后的主结果**（正确环序、数据驱动、无 GT 参与）：重投影 **5.77 px**，**RRE 10.13° / RTE_t 0.310 m / RTE_center 0.387 m**（判据 5°/0.1 m，不通过）。
-- **误差归因是干净的**：元素度量误差为左棱柱四角 4.2–11.6 cm、右锚定 5.2–14.0 cm（沿口高 98 分位比真顶 +4.5 cm，短边桶身跨度 +7.7 cm，都是相干误差）；在 GT 位姿下这批角点重投影 **12.83 px**。蒙特卡洛（标注 3D + 一致 2D + 像素噪声）：8 点 1 px → 0.7°/2.6 cm；3 px → 2.4°/8.7 cm；**10 px → 10.2°/0.37 m**。观测到的 10.13°/0.387 m **正是 13 px 等效噪声的预测值**——模型与求解器都对，**唯一瓶颈是 3D 元素的度量精度（需 ~2 cm / ~3 px 等效）**。
-- **"元素=平面+竖直棱锚+自由边长 (a,b)"不成立（数学上不可辨识）**：位姿 6 + (a,b) 2 = 8 个未知、8 个约束，恰好饱和，任何 (a,b) 都能精确拟合 4 个共面点（实测残差 **0.10 px**，RRE 91°、(a,b)=0.22×0.56 跑到边界）。该参数化必须带 (a,b) 先验才有意义，作为"免尺寸定姿"路线**撤回**。
-- **消融（不干净，但方向明确）**：把共享沿口高度换成真高度（−0.727）→ 5.77→**4.73 px / 8.49° / 0.370 m**；改 footprint 到"真边长"反而更差（元素锚点 C0 与真角差 3.3 cm，且真实短边应按 C0 的邻接取 0.277 而非 0.252，替换本身不干净）。要点不是哪个项更大，而是：**相干误差正好落在近共面 8 点的平坦残差方向上**——错误 footprint 可以被一个错位姿以 ~5 px 吸收，位姿却偏 10°；而 MC 表明 iid 噪声下该配置 1 px 只有 0.7°。所以"把角点误差做小"必须同时"避免误差是相干的"（用相互独立的证据，而不是同一元素模型的多个派生量）。
-- **参照**：同一对上平面关联路线 RRE 已到 **3.26°**（`ea_v3_pair0.json`）。
-- **标注不能当 1–2 px 的裁判**：GT 位姿把 16 个 3D 标注点投到图像，与用户 2D 点击差 **3.3–27 px（均值 11.1 px）**；两模态手标不是同一物理角的精确复现，以标注为 GT 的 ≤2 px 验收会失效。
-- **判定（修正版）**：元素级对应（环序匹配）**成立**且单对即可自动选中；元素**独立定姿**当前差在 3D 元素度量（10.1° vs 目标 5°，差在 4–14 cm 角点误差，而非对应或求解）。下一步二选一：(A) 把 3D 元素角点做到 ~2 cm（桶沿高度取桶沿边而非高度分位、footprint 取桶盖边而非桶身跨度）；(B) 补**非共面**第二类元素（白板竖面四个角 / 墙角竖棱），用竖面提供重力轴与深度约束，改变病态条件。
-
-**评审修正（Codex 01a26045，2026-12-10）——以下表述必须收窄，其中两条是实质性的**
-
-1. **"GT 位姿只用于报错"不成立（最重要）**：`bin_components` 用 `T` 做点云投影与 z-buffer 可见性分桶；右桶角点用 `T` 做射线∩平面交会；深度门用 `T` 渲染。因此本轮全部结果都是**oracle 条件下的几何诊断**，不能证明无 GT 配准能力；右桶也不是独立于图像与目标位姿的三维观测。
-2. **"(a,b) 可自由拟合、数学不可辨识"下笔过重**：真实机制是**1 维尺度对称**——$X'=C_0+s(X-C_0)$, $C'=C_0+s(C-C_0)$, $R'=R$ 时投影不变。实测同一长宽比下 k=0.5/0.75/1.0 的残差为 2.12/2.11/2.10 px（沿尺度方向确实不变），**但不是"任意 (a,b) 都能精确拟合"**；且该测试**只用了 `uvL`**，是单元素试验，不能作为"双元素联合定姿失败"的证据。另：真值 (a,b)=(0.452,0.277) 下单元素仍给 94.9°——说明**单元素本身有多解**，这比"尺度不可辨识"更根本。
-3. **17.7 vs 25.7 的比较不公平**（已撤回）：正确比较应是固定模型与求解预算下的 $\min_T E(T,g_{	ext{错}})$ vs $\min_T E(T,g_{	ext{正}})$；且该轮已证明 **EPNP 不收敛**（正确对应 41.40 px vs SQPNP 5.77 px），前一轮的排序结论作废。
-4. **3.26° 不能当"已有可部署位姿"**：`ea_attribution_v3.py` 用 GT 投影生成平面关联、用 GT 旋转定法向符号；同一结果里 `da3_est` 的相机中心误差是 **0.416 m**。只能说"在 GT 辅助关联下法向对齐可达 3.26°"。
-5. **"2D 定位已非瓶颈"收窄**：亚像素拟合是在手标边附近 **2.5 px** 搜索带内做的，1.2–1.5 px 证明的是"人工给定支撑后的精化能力"，不是自动元素发现/身份识别已解决。
-6. **RTE 定义必须统一**：`e13_pnp.py` 用 `RTE_t`、`e13_element_fit.py` 用 `RTE_center`，不能混用；后续以 `RTE = ‖t_est − t_gt‖` 为准，相机中心误差单独报。深度门把"相机到元素的欧氏距离"与"渲染 z（光轴深度）"比较，物理量不一致，属已知缺陷。
-7. **速度约束写反了**：应为**耗时 ≤ 3×FreeReg（等价 FPS ≥ FreeReg/3）**；"FPS 不超过 3 倍"不能限制过慢。
-8. **"137°/174° 就是镜像分支"过强**：大旋转误差不能区分环序错误、对称对应与标准平面 PnP 双解。
-9. **"11.1 px 是标注精度上限"收窄**：它是跨模态一致性差异，混了物理角身份、点击、标定与 GT 对齐误差，不能直接当测量噪声下限。
-10. **下一步应选 B，但核心是"独立米制锚定 + 异质约束"，不是"非共面"本身**：单条无可靠端点的竖棱仍有沿线滑动自由度；A 只能降低选错概率，不能把候选池里不存在的正确位姿变出来。
-
-## 4. 方法：IVR
-
-### 4.0e 边缘-实例关系匹配（IVR-E）：不借外部匹配器，靠结构本身完成对应
-
-用户第 2 点要求：不能把匹配外包给 MatchAnything 这类模型，否则“人工匹配”的思路就没有意义；关键不是“能不能用”，而是**用它的动机是什么**。IVR-E 因此完全不用外部 matcher，匹配由“边缘属于哪个实例 + 边缘之间的关系”决定——这正是人眼在做的事。
-
-**E0 边缘提取**
-- 图像：Canny(RGB) ∪ Canny(DA3 深度) ∪ SAM 3 实例 mask 边界；
-- 点云：**法向折痕边**（相邻点法向夹角 >30°）+ **平面边界边**（同时靠近两个 RANSAC 平面）+ 渲染轮廓边（只在深度支撑足够密的地方用，避免 z-buffer 空洞假边）。
-
-**E1 边缘归属（two-sided labeling）**
-- 图像：沿边缘法向两侧各取 3 px，读 SAM 3 实例标签 → 边缘的二元组（如 wall–floor、bin–floor、wall–wall）；
-- 点云：同样在两侧读平面/区域标签 →（plane A–plane B）。这一步回答“这条边属于哪些实例”。
-
-**E2 结构描述子（不含外观）**
-- 两侧类型二元组；端点处的连接度与夹角；深度差符号与幅度；长度、曲率；沿边的深度剖面。
-
-**E3 关系图**
-- 节点 = 边缘；边 = 接点（共享端点，带夹角）、包含关系（实例边界）、平行/垂直、接点之间的距离比。
-- 图匹配用**循环一致性**（A–B–C–A 的对应必须闭合），不做全局 soft-argmax，保留多个离散假设。
-
-**E4 位姿与弃配**
-- 3D 边缘采样点做 RANSAC 相似变换 $(s,R,t)$；
-- 检查关系图的自同构（对称交换）；存在非平凡自同构 → 弃配。
-
-**动机**（回答“为什么不用现成匹配器”）：现成匹配器只能给出像素级相似度，拿不到“这条边属于哪个实例、和哪些边成什么角”的结构；而人眼恰恰是用结构来确认对应的。IVR-E 把匹配建立在可解释、可检查的关系上，弃配也有明确判据（图自同构），这是外部 matcher 给不了的。
-
-### 4.0d E3 之后的修正：注意力不负责“全局找点”，负责“在对称候选里做判别”
-
-E3 证明：给全对的对应，几何仍然解不出唯一位姿，因为房间/墙角有近似对称（mit_76 绕重力轴 90° 几乎重合）。所以把 IVR-D 的职责改成三段，全部训练无关：
-
-1. **几何枚举候选族**（不做“只能绕重力转”的限制）：token 按三要素定义——**角点**（3D 位置）、**线段**（中点 + 方向 + 长度）、**夹角/距离比**（尺度不变、旋转不变）。对 3 个非共线角点或「2 线段 + 1 角点」做 RANSAC，直接解 **全自由相似变换** $(s,R,t)$（$R\in SO(3)$，$s$ 自由），得到一族候选；重力只作为**剪枝/排序的先验**，不是约束。同类实例交换、90°/180° 等对称候选一律保留，交给下一步判别。
-2. **外观判别**（IVR-D 的 M1–M3 在这里工作）：对每个候选位姿渲染灰度图，用 M1 视图内自注意力 + M2 深度结构门 + M3 跨视图注意力给该候选打分（匹配 token 的一致性、内点数、峰锐度）。注意力输出的是**候选之间的相对分数**，不是全局关键点；token 可以是角点、线段、夹角关系，不限于点。
-3. **弃配**：若第一名与第二名分数差小于阈值，或两者位姿差在对称群里（RRE<10° 或 RTE<0.2 m），判为不可唯一定位 → 弃配；否则选第一名，做一次局部 2× 相关精化（3.4 px 已验证）。
-
-这样每个模块都对应一个有证据的职责：
-- GSF 的“旋转观察 + 渲染” → 候选族生成；
-- IVR 的“先找关键内容” → token 选择与关系图；
-- 外观特征 → 只在**离散候选**之间比较（这是它唯一被证明可靠的地方：局部 3.4 px、全局 29 px）；
-- 弃配 → 由对称性检验给出，而不是拍脑袋的置信度。
-
-### 4.0c 新设计：IVR-D（深度抬升的 token 注意力，训练无关）——回应“到底网络长什么样”
-
-用户第 2 点指出：人先在图里找可参考的关键内容（实例边界、关键点），**靠单目深度产生空间感**，知道这些内容在图像内的三维关系，才能确认点云里哪个元素对应图像里的哪个元素。据此把方法从“像素级渲染匹配”改成**token 级、三维、带深度的匹配**。结构图见 `idea-stage/figures/ivr_d_arch_20261207.png`（脚本 `draw_ivr_d_arch.py`）。
-
-**输入**：RGB 图 $I$；单目深度 $D$（DA3，尺度 $s$ 未知；Zoe 为备选）；点云 $P$（无色、米制）；重力先验（最大平面法向）。
-
-**阶段 0：参考内容选择（IVR 的部分保留）**
-SAM 3 实例 mask + 边缘/线段交点 → 图像 token；类型 $	au\in\{$实例边界, 结构线, 角点, 实例内部$\}$。不是每个像素都进网络，只保留“人眼会用来对齐”的内容。
-
-**阶段 1：抬升成 3D token**
-图像 token 用单目深度抬到相机系：$X_I=s\,D(u,v)K^{-1}[u,v,1]^	op$，尺度 $s$ 未知。
-点云在候选位姿 $(R,t)$ 下渲染灰度图 + 米制深度，取同样的 token：$X_P$ 米制已知。
-两边的 token 都带：冻结特征 $F$（ControlNet 图像分支 t=150、层 2/4/6，两视图同一空间）、深度分支特征 $G$、局部法向 $n$、类型 $	au$。
-
-**阶段 2：三个训练无关的注意力/门控模块（这是真正的“网络”）**
-
-1. **M1 视图内自注意力**（无参数）：$A=\mathrm{softmax}(FF^	op/	au)$，$F\leftarrow F+AF$。让每个 token 聚合上下文（边界知道自己在什么结构旁边）。
-2. **M2 深度结构门**：每个 token 取局部深度块 + 法向作为结构签名 $\sigma$；$g_{ij}=\exp(-\|\sigma_I(i)-\sigma_R(j)\|^2/\sigma^2)$。**这一项就是用户说的“空间感”**：单目深度和渲染米制深度在局部结构上必须一致，才能认为两个 token 是同一个物理元素。尺度 $s$ 在门控里用局部比值消掉。
-3. **M3 跨视图注意力**：$S_{ij}=\langle F_i,F_j
-angle+\lambda\langle G_i,G_j
-angle+\mu\mathbf{1}[	au_i=	au_j]-
-u\mathbf{1}[\|sX_i-X_j\|>\delta]$，$lpha=\mathrm{softmax}(S/	au)\,g_{ij}$。输出对应分布，取 soft-argmax 得到 3D-3D 对应。
-
-**阶段 3：鲁棒相似变换 + 精化**
-对 token 对应做 RANSAC + Umeyama 求 $(s,R,t)$（尺度由点云米制定），再用稠密对应做 PnP 精化。把得到的位姿回代重渲染，$\delta$ 缩小，M1–M3 迭代 2–3 次。
-
-**阶段 4：收敛范围门控（GSF 的“验证”保留）**
-只在“内点数/内点率/重投影都改善，且第二解（同类实例交换、180° 翻转）被拒绝”时接受；否则弃配或退回 FreeReg。
-
-**为什么这样设计**：
-- 匹配发生在 **3D token 空间**，不是像素空间。像素匹配在 32×44 特征格上最多 14.5 px/格，且受外观差异影响；3D token 匹配用的是“结构 + 深度 + 类型”，直接对应人的“空间关系”。
-- 单目深度的尺度 $s$ 不需要预先知道，Umeyama 一起解——这解决了“平移没有来源”的问题。
-- 所有投影都是恒等/冻结，只有 $	au,\sigma,\lambda,\mu,
-u,\delta$ 六个超参，无任务训练。
-
-**与已有工作的位置（调研见 6.0c）**：
-- GRIP（2026）已经做“点特征高斯泼溅到图像网格 + 像素对齐 transformer”，但它是**训练过**的融合；我们不做学习融合，用固定的相关/门控。
-- C-GenReg（2026）用世界模型生成多视角 RGB 再做 VFM 匹配，是 3D-3D 且依赖生成模型；我们是单图 + 独立点云、不生成 RGB。
-- PointVGGT（2026）把 VGGT 当零样本骨干做多视角 RGB-D；我们是单图对单点云。
-- GLASS（2026）用法向增强 + 图分布一致性处理重复结构；我们的 M2/M3 与它同源，但作用在深度抬升的 3D token 上。
-- DPA-I2P（2026）用深度引导投影一致性；我们把它扩展成 token 级 3D 匹配 + 弃配。
-
-
-> **2026-12-07 主线调整（经 Codex 评审后降级为“候选主线”）：IVR-R（render-and-match）替代 IVR-C 的实例-顶点链，但必须先过 6.0b 的实验 1/2；否则它只是 FreeReg 初始化后的局部精化器**
->
-> 3.14 的实测支持用户的判断：把点云按候选位姿渲染成灰度图、和照片一起过同一套冻结 ControlNet 特征，**局部精化能做到 3.4 px 中位**；而实例-顶点链在 3.9–3.13 里连续失败（3D 实例分割不可行、结构锚点跨模态对不上、Mask3D 不迁移）。新主线：
->
-> ```
-> （若走全局版）FreeReg/其他无位姿方法给初值（含平移）→ yaw 微调 → 渲染灰度图 → 冻结 ControlNet 特征（图像分支，两视图同空间）
->   → 全局相关（1× 32×44）→ top-k 匹配 → PnP/Kabsch 估位姿
->   → 按新位姿重投影开窗 → 2× 上采样 + soft-argmax 精化 → 再估位姿（迭代 2–3 次）
->   → 验证：匹配数/内点率/重投影 + 同类交换第二解 → 弃配或输出
-> ```
->
-> 关键约束（来自 3.14）：单次精化只在粗误差 ≤15 px 时有效，因此必须迭代；粗扫要便宜（低分辨率/粗步长），否则速度超 3× FreeReg。原 IVR 的“可配准性门控”作为第 5 步保留。
-
-```
-源 RGB ──► 冻结 SAM/DINO/CLIP ──► 图像实例：mask + 语义/外观嵌入 + 2D 顶点候选
-目标点云 ──► 3D 实例分割（几何 + 语义/多视渲染）──► 实例：点集 + 3D 顶点候选
-        │
-        ├─► 实例匹配 + 布局图
-        │      节点：语义/形状/尺寸
-        │      边：距离/方向/夹在两面墙之间等关系
-        │      图匹配 → 实例对应 + 共现分数
-        │
-        ├─► 实例星座粗位姿（D1 证明：2 个实例即可唯一钉住 yaw）
-        │      yaw 扫描 + 平移最小二乘 + 布局一致性
-        │      → R_coarse, t_coarse，并把“哪个实例对哪个实例”定下来
-        │
-        ├─► 顶点对应（在粗位姿下，循环移位/顺序不再有歧义）
-        │      只在匹配实例内部枚举可见顶点（≤8 个组合）
-        │      图像：轮廓角点、线段交点、椭圆边缘
-        │      点云：3D 包围盒角、平面交线、圆柱上下圆边
-        │
-        ├─► PnP/RANSAC（6–8 个候选，允许 20–30% 外点）
-        │
-        ├─► 重投影/布局验证
-        │      匹配实例的 mask/顶点/边是否落在图像合理位置
-        │
-        └─► 可配准性门控：匹配实例 <K 或顶点对应 <M → 弃配
-```
-
-### 4.1 实例发现
-
-- **图像**：SAM 自动 mask（或 DINO 特征聚类）；每个 mask 取 CLIP/DINO 嵌入 + 形状/尺寸；合并部件到物体。
-- **点云**：先用平面/区域生长去掉地面/墙；剩余用 DBSCAN/超体素聚类；语义用冻结 3D 模型或多视渲染 + 2D VLM（OpenIns3D 风格）。
-- **无色点云**：这是最大难点；必须用几何形状（圆柱、长方体、尺寸/比例）+ 布局 + 可选强度，而不是颜色。
-- **颜色设定**：3DMatch/ScanNet 是 RGB-D，点云可能有颜色；KITTI 无色。两种设定分开报，不能把有色结果说成无色方法的胜利。
-
-### 4.1.5 平面交线/交点：结构关键元素（用户建议）
-
-- **不把平面只当“要剔除的背景”**：平面 RANSAC 后，保留大平面，并计算：
-  - 两面非平行平面的**交线**；
-  - 三面非平行平面的**交点**（例如三面墙 → 1 点 + 3 线）；
-  - 交点/交线只保留**有真实点支撑**的（线采样中位距离 <6cm；点最近距离 <10cm），避免 RANSAC 组合爆炸产生虚假结构。
-- **图像侧对应**：LSD/线段检测 + 线段交点 + 角点；平面交线对应图像中的墙/地/顶棚边线；三面交点对应图像中的墙角。
-- **点 + 线联合 PnP**：点对应给 2 约束/点，线对应给 2 约束/线；稀疏点云里线往往比点更稳（墙/地/顶棚边线长、可见）。
-- **3 点最小解**：用户怀疑 `scene0457_01 023/025` 只有 3 个点（床角 + 两个墙/地交点）能否解位姿。P3P 在 3 点非共线时可以给出最多 4 个解，但需要第 4 个点/线做验证；D0 要单独测 3 点 vs 4 点，不能假设 3 点一定够。
-- **解析补点 vs 扩散补点**：平面拟合/求交是**解析补点**，不训练、不幻觉；扩散补点只在“物体顶点不够”时作为单独设定，并报告额外延迟/ hallucination 风险。
-
-### 4.2 实例匹配 + 布局图
-
-- 单实例外观在无色点云上不可靠；用**布局**：
-  - 节点：语义类别（若可得）、尺寸、长宽高比、圆柱/长方体；
-  - 边：实例间距离、方向、共面/平行、是否被两面墙夹住；
-  - 图匹配：谱匹配/随机游走 + RANSAC 几何验证。
-- 用户的“两桶夹两墙”就是一个小图：两个同类圆柱 + 两个平行墙面；匹配后位姿基本确定。
-- 输出：实例对应 + 共现分数（用于可配准性）。
-
-### 4.2.5 实例星座粗位姿（由 D1 驱动的新增步骤，方法核心之一）
-
-D0c 的失败说明：**先求顶点对应再 PnP** 会被“短弧 + 对称”卡死；D1 的正面结果说明：**先求实例对应、用星座定粗位姿** 是唯一稳定的路。因此 IVR 改成两段式：
-
-1. **粗位姿（无顶点、无稠密对应）**：节点取实例质心/朝向/尺寸；在重力轴已知（平面法向 + 相机 roll 近似 0）的前提下，只剩 yaw + 3 平移 4 个自由度。对 yaw 做 0.5° 扫描，每个 yaw 用线性最小二乘解平移，用**实例级**重投影误差选解。**必须至少 3 个非共线、可区分的锚点**（D1-swap：2 个同类实例时正确/交换对应残差并列到 1e-13，不可辨识；3 个锚点在 5 px 噪声下 30/30 正确）。
-2. **细位姿**：粗位姿已经给出每个实例的投影位置与朝向，此时桶顶圆边该取哪段弧、8 个点点该怎么循环对应，都由粗位姿决定；再在该实例的轮廓/圆边上取 4–8 个真实顶点做 PnP 精修。循环移位 0% 的问题被粗位姿消掉。
-3. **门控**：星座里同类实例可交换（两桶互换）时，分别求两个粗位姿，若两者都能通过**未参与求解**的实例/边验证，则判为不可配准。
-
-这个改动把“对应关系”和“位姿”解耦：**先用布局定位姿，再用位姿定对应**，与人眼“先看整体布局、再抠细节顶点”的顺序一致，也解释了为什么用户的两桶例子能手工配准。
-
-### 4.3 可见顶点（关键修正：不用 bbox 角）
-
-- **图像**：mask 轮廓的角点（approxPolyDP）、线段交点（LSD）、椭圆/圆边（圆柱上下圆）、轮廓极值点；只取可见轮廓上的点。
-- **点云**：**可见表面轮廓/圆边/边缘点**，不是 3D 包围盒角：
-  - 圆柱（垃圾桶/杯子/椅子腿）：拟合上下圆/椭圆，采样**朝向相机的那段弧**；
-  - 长方体（柜子/显示器/椅背）：用**可见面**的角/边，不取背面/底面 bbox 角；
-  - 平面结构：平面交线端点/采样点；
-  - bbox 角只作为兜底，且必须通过可见性检查。
-- **可见性判断**：投影在画面内只是必要条件；还要用渲染深度/z-buffer 或点云深度检查“这个 3D 点是否在可见表面”，否则会把背面/被遮挡的结构点当成对应。
-- **对应**：在匹配实例内部，按几何顺序/可见性枚举少量顶点组合；PnP-RANSAC 允许外点。
-- **P2/P2b 已证明**：8–12 个候选、3–5px、少量随机外点足够；但**整体错位 0%**，所以顶点顺序/对应必须结构正确。
-
-### 4.4 验证、第二解与门控
-
-- 重投影：匹配实例的 mask/顶点/边是否落在图像合理位置；实例布局是否一致。
-- **第二解/同类实例交换（Codex 建议的判据）**：固定候选与噪声容限，对最佳关联、以及“交换同类实例后的关联”分别求位姿；若两个明显不同的位姿（>5° 或 >10cm）都能通过**未参与求解**的点/线/实例验证，则当前证据不能唯一定位，应弃配。
-- 门控：匹配实例数、顶点对应数、布局一致性、第二解是否通过；不足或存在第二解则弃配。
-- 这不是“深度结构像不像”，而是“有没有足够的共同实例/顶点，且关联是否唯一”，更接近用户的手工流程。
-- **注意**：图像像素距离/左右/表观尺寸不能直接与 3D 米制距离/方向/真实尺寸比较；布局关系要分成“无需位姿可用的类别/连接/支撑”和“需要候选位姿后才能比较的投影距离/左右/遮挡”。
-
----
-
-## Ranked Ideas
-
-IVR 内部有 5 个候选：IVR-full（主选）、IVR-layout（备选/门控）、IVR-oracle-inst（诊断上界）、IVR-dense（对照）、IVR-cylinder（窄子模块）。详细评分表从下一节开始。
-
-## 4.5 候选方案排序（IVR 内部）
-
-| # | 方案 | 一句话 | 新颖 | 可行 | 证据 | 预算 | 风险 | 结论 |
-|---|---|---|---|---|---|---|---|---|
-| 1 | **IVR-full** | 语义实例 + 布局图 + 可见顶点 + PnP + 门控 | 4 | 3 | 4（P2 支持求解层；P1 否定朴素几何） | 3 | 中高 | **主选**（需 D2 实例匹配 recall 过关） |
-| 2 | **IVR-layout** | 只做实例布局/共现的可配准性门控，位姿用现有方法 | 3 | 4 | 3 | 5 | 中 | 备选/组件 |
-| 3 | **IVR-oracle-inst** | 用 GT/人工实例，测自动顶点 + PnP 的上界 | 2 | 5 | 5（P2） | 5 | 低 | 诊断臂，不是方法 |
-| 4 | **IVR-dense** | FreeReg/RoMa 稠密对应 + 实例掩码后处理 | 2 | 5 | 2（项目已阴性） | 4 | 低 | 对照，不作为主选 |
-| 5 | **IVR-cylinder** | 只做圆柱上下圆边（垃圾桶/杯子/椅子腿） | 4 | 2 | 2 | 3 | 高 | 子模块，暂缓 |
-
-**筛选逻辑**：IVR-full 是唯一同时满足“用户直觉 + P2 证据 + 项目约束”的方案；IVR-layout 是可独立成立的门控/评测贡献；IVR-oracle-inst 用来判断自动顶点是否是瓶颈；IVR-dense 是对照；IVR-cylinder 太窄。
-
-**2026-12-07 再次更新：主选改为 IVR-R（render-and-match）**。3.14 的实测支持“渲染成灰度图 + 冻结 ControlNet 特征 + 由粗到细的相关/soft-argmax 迭代”，而 3.9–3.13 说明实例-顶点链的每一环都缺证据；IVR-C 保留为对照（它的“≥3 个可区分锚点”结论仍然成立，只是锚点来源失败）。
-
-**D0c/D1 之后的版本号更新：IVR-C（constellation-first）**，即 IVR-full 加上 4.2.5 的“实例星座粗位姿”前置阶段。理由不是概念偏好，而是三条实测：
-- 顶点先解位姿在单物体上会被短弧（半径错 2 倍）和共面退化（1.9 px / 52°）卡死；
-- 两实例星座在**身份未知**时不可辨识（D1-swap：交换对应残差并列到机器精度，40/40 出现低残差但位姿不同的第二解）；
-- 三锚点星座（两桶 + 墙角）在 5 px 噪声下正确对应 30/30 排名第一，0 个错误对应落入 1 px；
-- 因此“先实例对应 → 粗位姿 → 再用位姿定顶点对应”的顺序成立，但**前提是 ≥3 个可区分锚点**，且第 3 个锚点不能是同类实例。IVR-full 仍作为消融（去掉星座粗位姿），用来量化这一阶段的净收益。
-
-## 5. 与 GSF 的对比
-
-| 维度 | GSF（已 ABANDON） | IVR（本报告） |
-|---|---|---|
-| 证据 | 稠密深度渲染一致性 | 实例 + 稀疏顶点 |
-| 图像侧深度 | 需要单目深度 | **不需要** |
-| 点云颜色 | 不需要 | 无色主设定；彩色扩展单列 |
-| 失败原因 | 低重叠/大基线下深度不可分；池缺失 2/16 | 待测；P2 证明求解器不是瓶颈 |
-| 可配准性 | 纯几何 AUC≈0.56 | 实例共现/布局（待测） |
-| 旋转 | 主搜索信号 | 只用于视角对齐/粗位姿 |
-
----
-
-## Novelty Verification
-
-最接近的是 CNOS、OpenIns3D、SceneGraphLoc、Top-I2P、Semantic guided I2P；单看“实例分割 + 冻结特征 + 匹配”并不新。IVR 可争取的命题是：在无色、无 CAD 模板、无预建地图、无跨模态训练的条件下，实例布局 + 可见顶点能否恢复位姿，并把“实例共现”作为可配准性输出。详细边界与风险从下一节开始。
-
-## 6. 关键风险
-
-1. **无色点云的实例身份不足**：同型号家具在不同房间可见几何几乎相同；没有颜色/纹理时，单实例匹配不可靠。布局图是主要补救，但需要验证。
-2. **实例分割粒度不一致**：SAM 可能是物体/部件/背景；3D 聚类可能拆腿/合并桌椅。需要合并/拆分策略。
-3. **可见顶点检测**：图像角点不一定落在物体顶点；点云包围盒角点经常不可见；需要线交点/圆边等更稳定的顶点定义。
-4. **跨模态顶点关联**：即使实例匹配对，顶点排列组合也可能错；PnP 对 20–30% 外点稳健，但 50% 以上会崩。
-5. **7Scenes 负对只有 4 个**：统计不足；需要从原始 metadata 补更多低重叠/不可配准负对。
-6. **颜色泄漏**：不能用查询图像 + 真值位姿给目标点云上色；彩色扩展必须单列。
-7. **速度**：SAM + 3D 实例 + 图匹配 + PnP，需 ≤3× FreeReg；先做分段计时。
-8. **3D 实例被平面剔除吃掉**（3.9 实测）：稀疏 SUN3D 上无条件 RANSAC 去平面会删掉 95% 的点，桶身正面本身就被当成“大平面”。必须改成结构感知的平面判定（只删房间边界、保留物体表面），否则 3D 实例侧永远无解。
-9. **短弧圆拟合病态**（3.7 实测）：可见弧 <90° 时半径可错 2 倍且拟合残差仍很小；不能靠拟合残差判断顶点是否可信，要用可见弧长度/支撑角作为置信度，短弧实例的圆边顶点应降权或弃用。
-10. **低重投影 ≠ 唯一位姿**（3.7/4.4）：共面/对称点集可以在 1–4 px 下给出完全错误的位姿；必须用未参与求解的结构做第二解检查。
-
----
-
-## External Critical Review
-
-- 评审后端：Codex MCP，`gpt-6-astra`，推理强度 max。
-- Thread：`01a24bce-1f3c-7011-a7a1-dfb98847f8b9`
-- Verdict：**PROCEED WITH CAUTION**——只值得先做一次 1–2 小时的必要条件检查；按当前方案和证据投稿会被拒。
-- 回执：`.aris/traces/idea-discovery/ivr-20261206/review1.md`
-
-**关键整改**：
-1. **查新**：补入 **OL-Reg**（TCSVT 2024，先匹配 2D/3D 物体再建对应）和 **PROSE**（2026，免训练 + 冻结 VLM + 实例身份 + 场景图）；不能把“先实例后对应”或“免训练实例配准”当首创。修正 OpenIns3D 排除口径（允许冻结预训练，比较部署时的新训练/输入/地图）。
-2. **P2 分母修正**：6+3px 86.3%、8+5px 85.5%、6+5px 38.8%；P2b 循环错位 0%。P2 是 oracle 关联上界，不是自动方法结果。
-3. **P1 解读修正**：P1 只说明“朴素几何顶点定义不够”，不能推出“必须语义分割”；它没判遮挡，也没验证多实例共同提供对应。
-4. **主 claim 收紧**：从“实例-顶点配准”改为“**从残缺实例生成可靠几何对应 + 检测无法唯一定位**”；证明“新”要在池缺失样本上救回，证明“可靠”要过整组错配/留出结构验证。
-5. **第二解/同类实例交换**：固定候选和噪声，比较最佳关联与同类交换后的位姿；若两个明显不同的位姿都能通过未参与求解的验证，弃配。
-6. **D0 必要条件实验**：12 对（heads/stairs/pumpkin 各 2 保留 + 2 剔除），图像/无色点云分开标注真实物理点，锁定后评分程序才读真值；同类交换/循环错位/随机坐标系对照；门槛：6 个正例中至少 5 个能提供 6 个共同物理点且给定正确关联达到 5°/10cm，才进入下一轮。
-7. **元数据修正**：`matchable_20261021` 是抽样来源，不是准确正负标签；保留样本没有全部逐对人工确认，排除规则会传播，val 未额外审查。
-8. **泄漏边界**：自动推理只读图像、无色坐标、相机内参；不读真值位姿/可见性/投影裁剪/真值实例对应；真值分支标“上界”，所有失败/弃配留在分母。
-
-**Follow-up（7 个难例 + 平面交线后）**：
-- 维持 **PROCEED WITH CAUTION**，但“采点补足约束”的证据更弱：实际救回的是 **hotel_409（无法解→61%）**；hotel_435 原本已有 96%；另两例加线采样后下降。**点数增加不保证几何信息增加**。
-- **P3P 实现 bug**：`cv2.solveP3P` 只返回 3 个值，脚本用 4 个变量接收，异常被吞掉；**“3 点全部无效”不能作为几何结论**。已修正并重跑，结果以 `hard7_oracle_pnp_p3pfix.log` 为准。
-- **下一步用真实图像证据替换 oracle 投影**：在 7 对上独立标注图像角点/边线/圆边，锁定后人工关联；线按整条投影约束使用，禁止沿线造点对应；用未参与求解的结构选解；真值只评分。门槛：至少 5/7 达到 5°/10cm，且 mit_76、hotel_409 至少救回一个；否则停止把“补点”作为主路线。
-- **三类新风险**：
-  1. “落入画面/蓝色 mask” ≠ 共同可见表面；2,295 点不能排除遮挡。
-  2. 线和圆周上的任意采样点没有天然二维对应；同线样本不是独立约束，应按整条线扰动。
-  3. 6cm/10cm 邻近支撑不证明存在真实物理交线；**解析补点和扩散补点都是几何假设，不能当成新增观测给自己的位姿投票**。
-
-### 6.0 第二轮 Codex 评审（IVR-C，2026-12-07）
-
-- Thread：`01a24e6a-8cde-7ad0-ba79-aa0c91ca5038`；模型 gpt-6-astra(max)。
-- Verdict：**PROCEED WITH CAUTION**；当前证据投稿会被拒。
-- 核心判断：
-  1. “先布局后顶点”只解决条件性问题（粗位姿正确时能定可见弧/循环起点），**困难被转移到实例发现与实例匹配**。
-  2. 图像相对大小随深度变、邻接受遮挡、“夹在两墙之间”依赖墙对应——多数所谓布局不变量不是真正的跨模态不变量。
-  3. 粗位姿**不能**消除短弧病态：已知视角只能告诉你看的是哪段弧，不能从 48° 弧可靠恢复圆心/半径/顶点。
-  4. D1a 不能写成“两个实例足够”（实际是 2 桶 + 墙角 3 节点）。
-  5. 结构感知平面判定在 KITTI 室外没有统一定义；渲染可见性需要候选位姿，只能做后验验证。
-  6. 可配准性应是三态（无解/唯一解/歧义），并给出 S1 绝对门槛 + ≥3 个彼此分开的验证结构 + S1−S2 唯一性门槛；负对误接受 ≤5%、正对召回 ≥80%、接受后 RRE>20° 或 RTE>0.5m ≤5%。
-  7. 要求先做两个 ≤2h 判别实验：**身份交换压力测试**（本报告 3.8 已按此执行）与**真实阶段 1 锚点召回审计**（3.9 已做 lite 版）。
-- 本轮响应：3.8 已撤回“两实例”结论并给出 3 锚点结果；3.9/3.10 给出真实 2D 与 3D 实例的负面证据；4.2.5 写明 ≥3 个可区分锚点的硬约束。
-
-### 6.0c 网络调研（2026-12-07）：渲染-匹配这条线已经很拥挤
-
-用 arXiv API 检索（代理：`/home/data/return/paper_exam/http_proxy.sh`），命中：
-
-| 工作 | 时间 | 做法 | 与我们的关系 |
-|---|---|---|---|
-| **GRIP**（2609.25966） | 2026-09 | 给定粗位姿，把**学到的 3D 点特征**高斯泼溅到图像网格，再用**训练过的**像素对齐 transformer 融合，粗到细输出稠密对应与位姿精化；RGB-D Scenes V2 / 7Scenes SOTA | 最接近“渲染+注意力融合”。它是**训练**的，我们是冻结特征 + 固定注意力；它的场景是 RGB-D 序列，我们是单图+独立点云 |
-| **C-GenReg**（2604.16680） | 2026-04 | 训练无关 3D-3D 配准：世界基础模型从几何生成多视角一致的 RGB，再用 VFM 稠密匹配，像素对应抬回 3D | 训练无关 + 渲染转图像域的先例；但它是 3D-3D、依赖生成模型，不处理单图对点云 |
-| **PointVGGT**（2610.11612） | 2026-10 | 零样本多视角 RGB-D 配准，VGGT 当骨干，“foundation-then-refinement” | 证明 VGGT 可以训练无关地用，但输入是多视角 RGB-D 序列，不是单图 |
-| **GLASS**（2603.26262） | 2026-03 | 局部几何增强（法向注入）+ 图分布一致性，解决重复结构下的 2D-3D 误匹配 | 我们的 M2/M3 与它同源；差别是我们作用在深度抬升的 3D token 上 |
-| **DPA-I2P**（2608.26589） | 2026-08 | 深度引导的投影一致视觉抬升（RMDE + PVL），室外自动驾驶 I2P | 深度作为桥的先例；我们是室内、token 级、带弃配 |
-| **FreeReg**（2310.03420） | 2023 | 冻结扩散特征 + 单目深度 + 2D-3D 对应 | 我们的特征来源与基线 |
-
-**结论**：
-1. “把点云渲染成图、用图像基础模型匹配”本身已不新（C-GenReg、GRIP）；把它当主创新会被拒。
-2. 仍然空着的位置是：**单图 + 独立点云、完全不训练、用单目深度把图像内容抬成 3D token 做 3D-3D 匹配，并把“能不能配”作为一等输出**。GRIP 需要训练融合，C-GenReg 需要世界模型和多视角，PointVGGT 需要多视角 RGB-D。
-3. 因此 IVR-D 的主张要写成“**训练无关的深度抬升 token 匹配 + 收敛范围弃配**”，而不是“渲染+注意力”本身；实验必须证明：(a) 深度抬升 token 比像素匹配更能处理重复结构；(b) 弃配门槛在固定接受率下把失败率减半。
-
-### 6.0b 第三轮 Codex 评审（IVR-R，2026-12-07）
-
-- Thread：`01a25059-8589-7ba3-8fc0-e6ee83ede31e`；gpt-6-astra(max)；verdict **PROCEED WITH CAUTION**，只批准两个判别实验。
-- 硬伤：
-  1. **这是局部位姿精化器，却被当成全局配准器**：渲染候选位姿需要完整相机位姿，重力只给俯仰/横滚，yaw 只给一个自由度，**三维平移没有来源**；用真值平移/真值重力就是泄漏。
-  2. 10–15° 粗扫与 15 px 精化范围冲突：5° 已造成 22–43 px，要压到 15 px 需 yaw 误差 <1.7–3.4°，扫描间隔最多 3.4–6.8°。
-  3. **“全局相关 → PnP”这座桥没有实测**——它理论上能把 30–40 px 直接拉进局部范围，但未验证。
-  4. 分数不是连续优化目标：2° 比 0° 高、brown_cogsci_1 的 180° 接近正确位姿；匹配数/内点率/重投影又都来自同一批匹配，重复布局下错误解同样自洽。
-  5. “VGGT 式注意力”表述不准确：相关体+soft-argmax 只是受限的单头交叉注意力，不能创造不在 top-k 的对应，也不能打破对称；LoFTR/RoMa 的粗到细是训练过的；VGGT 的能力来自大规模三维监督。
-  6. 速度：FreeReg 论文报告 4090 上约 9.3 s/对 → 3× 预算约 27.9 s；36 次渲染已 36 s（实测 5 s/次更糟）。
-  7. 创新被挤压：FreeReg 已含免训练扩散特征与 2D-3D 对应；GRIP（2026）已有“初始位姿→点特征渲染→像素对齐→位姿精化”；IROS 2026 已有“点云生成灰度图→预训练匹配器→PnP”。
-- 要求先做：
-  - **实验 1（GT 渲染下的全局 PnP 上限）**：≥30 对，禁真值窗口；全图相关 + 双向一致 top-k → 3D-2D → PnP。门槛：8 px 内点率 ≥20% 且 ≥20 内点；≥80% 样本 PnP 后中位投影 ≤15 px；再精化 ≥70% <5 px。不过则放弃渲染匹配作为核心。
-  - **实验 2（真实初值、固定预算闭环）**：20 对，只用推理时可得信息；top-3 中 ≤15 px 的比例 ≥90%，选中后 ≥70% 进 ≤15 px，闭环 ≥70% <5 px，时间 ≤3×，发散 ≤10%。
-- 若实验 1 过、2 不过：IVR-R 降级为 **FreeReg 初始化后的选择性局部精化器**（收敛范围感知，只在证据表明进入可收敛范围时更新，否则弃配）。若 1 也失败：回到可配准性门控。
-
-### 6.0d 第四轮 Codex 评审（IVR-D，2026-12-07）
-
-- Thread：`01a2507b-a2dc-78a0-930d-3014135bc365`；verdict **PROCEED WITH CAUTION**，只批准一个“真实对应上界实验”。
-- 指出的问题：
-  1. **尺度写重了**：阶段 1 已写 $X_I=sD\,K^{-1}\tilde u$，阶段 2 又写 $sX_i$；尺度只能乘一次。
-  2. **M3 的三维距离在求位姿前不可比较**：图像点在相机系、点云点在世界系；若点云已按候选位姿渲染到相机系，则候选位姿已经给了平移，M3 只能评分/局部精化，**全局问题仍未解决**。
-  3. **单目深度不是只差一个全局尺度**：实际是 $\hat D=a(x)D^*+b(x)+\epsilon$，局部尺度/偏移、边缘渗漏都会出现；一个 $s$ 消不掉。
-  4. M1–M3 目前是已有零件重组；真正可主张的机制应是“**未知尺度下的类型化 token 关系图 + 由关系图唯一性驱动的弃配**”，需要距离比、夹角、循环一致性，而不只是局部深度块+法向。
-  5. 实现细节：$\mathrm{softmax}(S)\cdot g$ 后要重新归一化；重复实例会产生多峰，三维加权平均可能落在两把椅子之间，**应保留多个峰**；M1 可能把同类实例混在一起；冻结网络仍有大量参数，只能说“无任务训练”，不能说“无参数”。
-  6. token 级匹配不能消灭对称性，必须保留多个离散位姿假设；门控要比较第一解与第二解的分数差和位姿距离。
-  7. 速度：SAM3+Zoe+ControlNet+多候选渲染迭代，FPS 可能显著下降，“前馈”不等于快，必须把速度当硬门槛。
-- 要求先做（**E3 真实对应上界**）：复用 GT 渲染；每个可见 token 直接取深度缓冲里的真实点云对应（不做特征匹配）；Zoe 抬升；按实例/区域分估计集与留出集，20 次；只解 $(s,R,t)$，不加 M1–M3、不迭代。门槛：≥6/7 留出集重投影中位 ≤15 px；RRE ≤5°、RTE ≤0.25 m；20 次中 ≥18 次通过；尺度波动 ≤10%。不过则放弃 IVR-D 作为主配准方法。
-- 弃配要单独立项：固定阈值跨三个数据集、保留 ≥60% 可用样本、灾难性错误率相对 FreeReg 置信度减半、给覆盖率-错误率曲线；“内点/重投影改善”不是正确性的充分证据。
-
-### 6.0e 第五轮 Codex 评审（策略抉择，2026-12-07）
-
-- Thread：`01a250ce-4516-79f3-ab9b-a35569a0928a`；结论：**选 A**，停止把“从零找对应”当主线。
-- 判断：两模态之间存在**局部核验信号**（给对应后 3.4 px、深度次序一致 0.77–1.00），但缺少**稳定唯一的全局身份信号**（点/线/边匹配 0–33%，边缘覆盖最低 0.12）。这是“信息不足”，不是“描述子不够好”的充分证据；要分层归因（理想几何 / 实际稀疏点云 / 实际提取）。
-- A 的定位：**候选位姿验证与安全弃配**——区分“支持 / 反对 / 证据不足”，并处理“投影为空是采样缺失还是冲突”。
-- 论文要求：3DMatch 固定阈值→ScanNet/KITTI-DC 原样迁移；报告覆盖率-错误率曲线（80%/90% 覆盖下的灾难错误率）、候选池是否含正确位姿、验证器是否选中、错误候选能否拒绝；对比候选方法自带置信度/内点率/几何残差/普通轮廓距离；按场景重采样；完整 FPS。
-- B 的最后一条机制（若还要试）：**整组大平面当坐标架**——图像侧用单目深度恢复大平面与消失方向，点云侧保留大平面（法向/偏移/面积/平行关系），枚举三组近正交轴的排列产生有限旋转候选，用“三个不平行平面 + 一组平行平面间距比”求旋转/尺度/平移，再渲染验证。适用条件明确（有主方向、可见平面足够），不是通用方案。
-- 两小时生死实验（A）：
-  1. 每对收集部署时可产生的候选，检查是否含 RRE≤5°/RTE≤0.25m 的候选（依赖真实对应的只作诊断）；
-  2. 每对 ~64 个候选（GT、近邻、现有方法错误、强错误）；
-  3. 三部分分数：结构支持、明确矛盾（深度次序反转）、未知（孔洞/无结构，不计支持也不计矛盾）；
-  4. 统计 GT 排名、50% 覆盖率下的灾难错误率、耗时；7 对不许分别调权重。
-- 硬门槛：GT 在 ≥2/7 上输给 >10% 强错误 → 停；GT 高但合格近邻明显掉分 → 停（太脆）；真实候选池 ≤2/7 含正确位姿 → 只能做安全拒绝；50% 覆盖率下灾难错误率减不到一半 → 不扩；复杂分数与普通轮廓距离相同 → 不再加模块。
-- 论文措辞：不称“无匹配器配准”，称“与候选生成器解耦的结构验证器”；“人眼式”改为“人可解释的结构核验”。
-
-### 6.1 Codex 指出的关键风险（必须写进方案）
-
-- **身份证据不足是最大障碍**：两个同型号垃圾桶在无色残缺点云中可见形状可能相同；若墙体布局也对称，交换后所有关系仍成立。布局只能利用已有不对称信息，不能凭空创造身份。
-- **图像—3D 布局量纲不一致**：图像像素距离/左右/表观尺寸不能直接与 3D 米制距离/方向/真实尺寸比较；必须分“无需位姿可用的关系”和“需要候选位姿后才能比较的关系”。
-- **包围盒角/圆柱轮廓不是固定 3D 点**：包围盒角可能悬在物体外，随坐标轴/缺失范围变化；圆柱轮廓/椭圆极值随视角变化，不能直接当固定点。
-- **8 个顶点 ≠ 8 种关联**：≤8 组合需要剪枝依据，并测正确关联进入候选的比例。
-- **同类实例整组交换**：这是比随机外点更危险的错误；必须专门测。
-- **元数据不是金标准**：`matchable_20261021` 是抽样来源，保留样本没有全部逐对人工确认；负对/正对要逐对复核。
-- **P2 分母已修正**：6+3px 是 86.3%，8+5px 是 85.5%，6+5px 只有 38.8%；不能再说“6 个点就稳”。
-
-## 7. 实验计划（先证伪）
-
-### M0 诊断
-
-- **D0 必要条件检查（Codex 协议，先做这个，不搭完整分割）**：
-  - 12 对：heads / stairs / pumpkin 各 2 个保留 + 2 个剔除；覆盖两个重叠率范围；排除已有 pilot 共用的图像/点云；另预封 12 对作为复查集，不能看结果后换样。
-  - 0–15 min：冻结名单/参数；逐对复核“可配准 / 证据不足 / 不确定”，不把未知强行归为正负。
-  - 15–65 min：图像与**无色**点云分开、打乱展示；独立标实例和**真实物理角点/固定接缝点**；不显示另一模态或真值投影。
-  - 65–90 min：锁定候选后，评分程序才读真值，建立一对一对应；每对最多 8 个真实点求解。
-  - 90–120 min：同类实例整组交换、角点循环错位、随机坐标系对照；自动关联有代码才加入。
-  - 门槛：6 个确认可配准正例中，至多 3 个能提供 6 个共同物理点，或给定正确关联至多 3 个达到 5°/10cm → **停止顶点主路线**；两项都 ≥5/6 → 下一轮；4/6 只允许封存样本复查。
-  - 元数据：`matchable_20261021` 的保留样本没有全部逐对人工确认，排除规则会从一张图像/点云传播到其他 pair，val 没有额外人工审查；**这两个目录是抽样来源，不是准确正负标签**。
-- **D1 实例/顶点可观测性**：P1 已做（负）；改进版：用 SAM 图像 mask + 3D 实例（几何/语义）替代 DBSCAN；统计正/负对的可匹配实例数、可见顶点数。
-- **D2 实例匹配 recall**：在 7Scenes 正对上，用 GT 位姿建立实例对应（oracle），测自动实例匹配的 recall@K；门槛 ≥60% 实例匹配，否则布局图/描述子要改。
-  - **oracle 对应**：GT 位姿把 3D 实例投影到图像；对每个图像 mask，取 IoU≥0.3 的 3D 实例为真对应；没有则记为不可匹配。
-  - **自动匹配**：图像 mask 的 CLIP/DINO 嵌入 + 形状/尺寸；3D 实例的几何描述子（尺寸/长宽高/圆柱度）+ 多视渲染的 CLIP/DINO 嵌入；余弦相似度 top-3。
-  - **布局图**：节点=实例；边=距离/方向/是否被两面墙夹住；谱匹配/随机游走 + RANSAC 几何验证；与单实例匹配对照。
-  - **泄漏防护**：描述子不看 GT 位姿/实例标签；颜色/无色分开；oracle 对应只用于评测，不进方法。
-  - **指标**：recall@1/@3、匹配内点率、布局图 vs 单实例的净增。
-- **D3 顶点对应精度**：在匹配实例内，测自动顶点对应的内点率/2D 误差；门槛：6–8 个候选、内点率 ≥70%（PnP 可处理 20–30% 外点）。
-- **D4 可配准性**：7 正 + 4 负（后续扩到 12+12）；实例共现/布局分数 AUC ≥0.8、负对误接受 ≤10% 才继续。
-- **D5 速度**：单对 ≤3× FreeReg。
-
-### M1 小试（24–32 对）
-
-- 7Scenes 正/负各 12；3DMatch/ScanNet 各 4；KITTI 4（先只做无色）。
-- 对照：A=FreeReg 单次；B=IVR 完整；C=IVR 无布局图（单实例匹配）；D=IVR 用 oracle 实例（上界）；E=IVR 用 oracle 顶点（上界）；F=稠密描述子基线（FreeReg/RoMa）。
-- 门槛：B 的 RR ≥ A 在 ≥2 库；7Scenes 正对 RR ≥80%；负对误接受 ≤10%；B 相对 C 至少 +2 对；速度 ≤3×。未过即停。
-
-### M2 全量（仅在 M1 通过后）
-
-- 3DMatch/ScanNet/KITTI 全量；IR/IN/FMR/RR/RRE/RTE；速度；与训练式 SOTA 同协议对照。
-- 颜色/无色分开报；负对/弃配曲线单列。
-
----
-
-## 8. 下一步
-
-1. **修 3D 实例分割（当前第一瓶颈，3.9）**：把“无条件 RANSAC 去平面”换成结构感知判定——只删支撑房间边界/面积>1 m²/不贴近相机的平面；物体尺度平面保留为实例表面。目标：mit_76 上两桶能分开成 2 个簇（当前是 1 个）。
-2. **D2 实例匹配 recall（生死线）**：用 GT 位姿建 oracle 对应，测自动匹配 recall@K；图像侧用 DINO/颜色，3D 侧用尺寸/圆柱度/布局；门槛 ≥60%。
-3. **D1b 星座粗位姿（非泄漏版）**：两实例对应一旦给出，按 4.2.5 做 yaw 扫描 + 平移最小二乘，验证真实图像证据下是否仍唯一；mit_76 上先跑通，再扩到 7 个难例。
-4. **D3 细位姿 + 第二解门控**：粗位姿定下循环移位后取 4–8 个真实顶点做 PnP 精修；对同类实例交换求第二解，若两个位姿都通过未参与求解的结构验证 → 弃配。这正是用户问的“这个 pair 能不能人工配准”。
-5. 用 7Scenes 正/负扩到 12+12 做 **D4 可配准性**；全程 training-free、颜色/无色分开；M1 不过不做全量。
-
-**明确不做**：不再把“拟合圆/椭圆 → 采样 8 点”当作主路线（3.7 已证明短弧病态）；不再用 GT 投影 + 重投影误差给方法投票（3.6/3.7 已证明会漏判）。
-
----
-
-## 9. 附：本报告的 pilot 文件
-
-- `idea-stage/pilots/instance_vertex_pilot.py`：P1 实例/顶点可观测性（7 正 + 4 负）。
-- `idea-stage/pilots/vertex_pnp_pilot.py`：P2 顶点 PnP 敏感性（4 场景 × n × 噪声）。
-- `idea-stage/pilots/7scenes_pos8.json` / `7scenes_neg7.json`：正/负清单。
-- `idea-stage/pilots/instance_vertex_7scenes.json` / `vertex_pnp_7scenes.json`：结果。
-- 数据：`/home/data/return/paper_exam/datasets/7Scenes`；元数据：`matchable_20261021` + 原始 `metadata/test-full.pkl`。
+- 动机：按用户架构，TF-Global 粗位姿以结构/旋转对齐（低 RRE）为目标，RTE 交精位姿；在冻结 dev56 D4/Structural/D4+Structural 候选池验证旋转优先选择器和固定预算平移-only 精化（旋转固定，上限49 eval，冻结固定源视角 proxy）。
+- 产物：`RRE_COARSE_TRANSLATION_{PLAN,RESULTS,AUDIT}_20261219.md`、`figures/rre_coarse_translation_flow.png`、`eval_rre_coarse_fine.py`、`rre_coarse_fine_ind56_v2.json`。评审 thread `01a28d71...` 修订：异常隔离、同池基线补齐、输入/槽位/索引/平移盒断言、固定低RRE子集统计、scene宏RR/bad、连续误差仅有效pose、p探索性未校正、fine上限说明、语义说明。
+- 粗选择（dev56）：无新选择器满足严格RRE-first成功判据。`d4:rot_dist_J` 将 RRE<5 从 .500 提到 .607（34/56；vs d4_f1 W11/L5 p=.210）、连续 RRE mean/median 5.31/4.94 优于5.78/5.37，但 RRE<10 .911 vs .929（W2/L3略低1对）；`plus:rot_edge_normal` RRE<5 .571 vs .518 但 mean RRE 11.41/RRE<10 .875 退化；`plus:rot_normal_term` coarse RR .500 但 RRE mean10.23。p 为探索性未校正，不挑最优。
+- 平移精化：旋转严格不变（RRE maxdiff 9.36e-13）；plus_d5 RR .3214→.4821（W13/L4 p=.049，bad45→42，RTE .213→.197），plus_f1 .3929→.5000（W10/L4 p=.180，bad43→41，RTE .198→.182）；`coarse RRE<5 & RR=0` 子集 n=14/12 → fine 转化 9/14、8/12（loss 0），RTE/RMSE 明显下降（RTE .191→.144/.180→.122，RMSE .162→.101/.163→.090）；结构/旋转选择器同类子集 3/8–8/18 转化 loss0。但 plus:rot_edge_normal fine .5714 vs plus_f1 fine .5000 仅 W10/L6 p=.454，RRE<10 更差；全56 RTE mean 并非所有配置下降。
+- 结论：低 RRE 粗位姿的剩余平移偏差可被固定预算精化部分消化，机制方向获初步支持；但无严格粗选择器成功或端到端显著改进，不调参/不挑最优/不替换默认。限制：相机链 P0、proxy≠D3、固定 dev56 非独立、p 未校正、无端到端 FPS。
+
+### RRE-only 粗位姿旋转候选共识选择（2026-12-19，第三轮）
+
+- 动机与范围：用户明确 TF-Global 粗位姿阶段只降低 RRE，平移偏差留后续精位姿；不做平移精化、不按 RR/RTE 反调。诊断：plus 26 槽池 oracle min RRE<5 覆盖 51/56，plus_f1 选中仅 29/56，27 个 RRE≥5 对中 22 个池内已有 <5 候选。第二轮两个选择器未达判据（`RRE_SELECTION_RESULTS_20261219.md`）。
+- 方法与产物：冻结 plus 26 候选旋转两两 SO(3) 角，固定 σ=10° Gaussian 核共识 `S_cons(R_i)=Σ_j exp(-0.5(theta_ij/σ)^2)`，top1；纯旋转/无GT/无训练/无阈值/无平移精化。`RRE_CONSENSUS_SELECTION_{PLAN,RESULTS,AUDIT}_20261219.md`、`figures/rre_consensus_flow.png`、`eval_rre_cluster_selection.py`、`rre_cluster_selection_ind56_v1.json`。
+- 结果（dev56 56对，0 error）：RRE<5 **35/56(.625)** vs plus_d5/plus_f1 29/56(.518)；RRE<10 **54/56(.964)** vs 52/56(.929)；RRE mean **4.953°** vs 5.717/5.678，median **4.373°** vs 5.258/5.197；配对 RRE<5 W13/L7 p=.263、RRE<10 W3/L1 p=.625（探索性未校正）。固定高27对（plus_f1 RRE≥5）：**21/27 RRE 下降**，13/27 降到<5、26/27 降到<10；pooled mean 8.244→5.991、median 7.742→5.430；scene宏 mean 7.804→5.097、median 7.476→4.511。预注册粗阶段成功判据全部通过；更强目标（高27过半<5°）13/27 差1对未达。
+- 披露：次要指标 RR .3393 低于 plus_f1 .3929（W7/L10）、bad48 vs43、RTE .220 vs.198；只声称 RRE 改善，不声称 RR/RTE/bad 改善；dev56 探索非独立确认、p 未校正、σ=10 固定不调；相机链 P0/proxy≠D3 限制保留。
+
+### D3 缓存输入改造 dev56 验证（2026-12-19）
+
+- 用户要求停旧口径、改用 TF-Global D3 缓存（`structural_cache/src`、`tgt_conf_adap_v2` 的 P/NP/wP）并在 dev56 验证。旧全量后台任务已终止（无 full JSON）。
+- 实现/产物：`experiments/freereg_swapview/d3cache_proposal.py`、`run_structural_prior.py --input-mode d3cache`、`structural_ind56_v3_d3cache.json`、`validate_d3cache_dev56_v1.json`、`idea-stage/D3CACHE_INPUT_VALIDATION_20261219.md`；版本 `structural_prior_v3_d3cache_20261219`。
+- dev56 结果（56对，0 error；耗时 mean23.95s vs旧32.74s）：池 oracle min RRE mean 3.235→3.024，n<5 51→50，n<10 55→55；`rot_cluster10` 选择后 RRE<5 35→36(.643)，RRE<10 54→50(.893)，RRE mean4.953→10.189，median4.373→4.493，RTE .220→.229，RR .339→.321，bad48→48；配对 W/L（新vs旧）RRE<5 6/5、RRE<10 1/5；高27 mean/med 5.99/5.43→13.23/5.86，<10 26→22，<5 13→11（离群 6e2d 6→178.6°、25d3 4.4→121.5°、1c7e 4→20°）。
+- 结论：D3缓存输入可用且更快，但目标缓存填洞/raster点云与旧raw目标场不同，导致部分对结构低RRE候选丢失/旋转簇改变，与旧池开发的共识选择头失配，尾部退化明显；当前未重启全量，待确认接口（如缓存提案+旧proxy/重新评审选择头）后推进。
+
+
+### 结构场系统拆分：统一 D1–D3 + 多 representation（2026-12-19，正式实验前映射）
+
+**研究动机**：D3-cache 直接替换 SPv2 输入造成 dev56 退化；根因是同一 D1–D3 被固化到 D4/D5 专用 2500 点缓存而丢失 SPv2 所需的 dense 源网格/raw 目标场语义。拆分为统一 core + 显式 representation，各分支按需读取，并在固定 dev56 上做 representation 矩阵比较；不再用同一 D4/D5 `.npz` 强塞所有分支。
+
+**代号映射表（所有结果文件/矩阵表统一使用）**
+| 代号 | 含义（条件/表示） |
+|---|---|
+| `d1d3_core` | 唯一 D1–D3 实现：`local_features(stride4) → plane_mixture(kmax6) → continuous_edge_field` raw edge |
+| `dense_source_grid` | 源 DA3 depth 全部有效粗格点（dev56 19200 点），`E_s=max(raw_edge*conf,0)`，`vc_s=vc*conf` |
+| `point_cache_2500` | 同源 dense D1–D3 场确定性采样 `maxpts=2500, seed=1`（排序索引），单位法向，`wP=raw_edge/max(raw_edge_valid)`，float32 缓存约定 |
+| `raw_target_field` | raw z-buffer 可见区（不填洞），目标点原始点云 `X_t=Q[pid_t]`，`w_t=max(raw_edge*conf_t,0)` |
+| `filled_target_field` | `tgt_conf_adap_v2` 语义：最近邻填洞渲染→D1–D3→2500 采样，raster 点 `P`，`wP=max((raw_edge/max)*(0.5+0.5*conf),0)` |
+| `source_proxy_contract=representation` | 历史主路径：dense 源用 raw dense proxy；point_cache 源用其历史 `edge/max` dense proxy |
+| `source_proxy_contract=fixed_dense_raw` | 固定 proxy 控制：point_cache 仍作源 proposal 点，但 proxy dense 源固定为 dense_source_grid raw 场 |
+| `rng_mode=independent` | 本次正式矩阵固定：source 法向采样、target 法向采样、rotation 起点三个独立 `RandomState(0)` 流；legacy 单流仅供历史复现 |
+| `dense_grid+raw` | `dense_source_grid` + `raw_target_field`（历史主配置语义；rng independent 新版本） |
+| `dense_grid+filled` | `dense_source_grid` + `filled_target_field` |
+| `point2500+raw` | `point_cache_2500` + `raw_target_field`（历史 proxy contract） |
+| `point2500+filled` | `point_cache_2500` + `filled_target_field`（历史 proxy contract） |
+| `point2500+raw|fixed_dense_raw_proxy` | 固定 raw dense proxy 的 point2500+raw 控制 |
+| `point2500+filled|fixed_dense_raw_proxy` | 固定 raw dense proxy 的 point2500+filled 控制 |
+| `rot_cluster10` | 冻结选择头：D4 13 + SP 13=26 槽，所有 26 槽有效才选；两两旋转角、σ=10° Gaussian 核槽位共识 top1；无 GT/无训练/无阈值分类/不读取平移评分 |
+
+**实验计划**：固定 `dev56`（56 对，7 scene×8；非独立确认），6 组合；D4/D5 baseline 为冻结 `tf_candidates_ind56.json` 的 `best_T`（同环境/同评测器重算）；统一的 `rot_cluster10` 选择器；先 QA/命名6 sanity 再全 56×6；锁定 Python3.8.5 环境；分析输出 `representation_matrix_dev56_v1.json`；不调参、不挑组合、不重启全量。相关计划/图：`STRUCTURE_REPRESENTATION_SPLIT_PLAN_20261219.md`、`figures/structure_rep_split_flow.png`。
+
+
+### 结构场系统拆分正式结果（2026-12-19，dev56 六组合）
+
+- 产物：`output/freereg_swapview/representation_matrix_dev56_v1.json`（`evaluation_complete=True`, 0 eval error, 0 contract failure; 56 对固定分母）；`validate_representation_equivalence_v2.json` passed=true；6 组合 named6 sanity 0 error；legacy fixed/d3cache pair0 候选 maxT=0。
+- 主表（scene-macro, RRE<5/<10 计数, mean/median°, RR, bad, RTE mean m）：TF-Global V2 D5 top1 28/52, 5.770/5.435, .321, 46, .216；`dense_grid+raw` 36/54, 4.944/4.430, .357, 46, .225；`dense_grid+filled` 38/55, 4.804/4.192, .214, 49, .220（1 对合法 12 槽 underfill，25 有效候选，已记录）；`point2500+raw` 39/54, 7.655/4.187, .375, 45, .236；`point2500+filled` 37/52, 6.202/4.474, .196, 49, .249；`point2500+raw|fixed_dense_raw_proxy` 与主组 RRE<5/<10 逐对完全一致（RR .357, 45）；`point2500+filled|fixed_dense_raw_proxy` 同样 RRE 逐对一致（RR .179, 50）。oracle n<5：dense raw 47、dense filled 52、point raw 49、point filled 52；oracle min RRE mean 3.329/3.014/3.192/2.870。
+- 结论：统一 core/representation 拆分可用；canonical filled 提升 oracle 覆盖但旋转共识选中结果 RR/bad 退化（与只读旋转不读平移、候选簇平移变化一致）；`point2500+raw` RRE<5/RR/bad 最佳但 RRE mean 尾部大；`dense_grid+raw` 综合平衡；proxy 归一化缩放控制显示非主因。dev56 探索非独立，未调参、不重启全量；historical frozen cache vs canonical rebuild/RNG 差异已披露。
+
+### 全量 7Scenes/ScanNet 三组合 vs TF-Global V2 结果（2026-12-20）
+
+- 全量 2629/551 对，3 组合候选 0 error/0 contract failure；evaluators both `evaluation_complete=True`, `n_eval_errors=0`, baseline protocol passed（2629/2629、551/551）。underfill 合法记录（7S 13/33/20，SN 5/5/1；最小槽10/11/12）。
+- 7S 固定分母（RRE<5/<10, mean/med°, RR, bad, RTE mean）：TF V2 .4935/.8619, 8.279/5.388, .3286, 2112, .240；dense+raw .5977/.8928, 10.624/4.585, .2849, 2162, .284；dense+filled .5830/.9039,10.201/4.583,.2667,2184,.271；point+raw .6060/.8945,11.128/4.544,.2844,2178,.278。逐对 vs V2 RR W/L 292/413、265/465、277/422 均负。
+- SN 固定分母：TF V2 .7843/.9527, 4.959/3.051, .6191, 319, .168；dense+raw .8049/.9407, 8.131/3.113, .4471, 369,.259；dense+filled .8038/.9504,6.806/3.016,.4240,374,.239；point+raw .8009/.9448,8.469/3.258,.4458,365,.251。RR W/L 44/126、33/141、45/127 均负。
+- 结论：全量不支持替换 TF-Global V2；RRE<5 覆盖略增但 RRE mean/RR/RTE/bad 退化，ScanNet RRE<10 也退化；dev56 dense+filled “最佳”没有泛化到全量。文档 `FULL_REP_COMPARE_RESULTS_20261220.md`；产物 `full_eval_{7s,scannet}_rep3_vs_tfglobal.json`；非调参、不选最优宣称成功。
+
+### 粗位姿候选契约重构 Anchor-D5（2026-12-20，全量完成）
+
+- 研究动机：全量 3 组合 + `rot_cluster10` 失败（7S RR .285 vs TF V2 .329；SN .447 vs .619）后，回到候选契约本身：旧选择头忽略平移、槽位重复计票、SP/D4 候选无可比评分、无默认安全锚点。目标：统一公共 6DoF 连续似然评分 + 默认 TF-Global V2 锚点，使最终 RR/RTE/RRE 不弱于默认配置；不训练/无 GT/无阈值分类/不调参。
+- 代号映射：`Anchor-D5` = 候选 bank {TF-Global V2 默认 top1 锚点 A} ∪ {SP 13 槽 proposal}（D4 13 槽仅扩展消融），逐候选以冻结 TF-Global D5 composite（源 `point_cache_2500` + 目标 `filled_target_field`；obj_sel n_eval400 w_exp2 w_floor0 + 0.05*obj_search n_eval350 w_exp1 w_floor.3；sg.15/st.40）独立重打分取 argmax，并列锚点优先，输出原 T 不精化；`anchor_d5_common_tfglobal_v2` = 该选择器版本；`SP-only` = 去锚点消融；`anchor+D4+SP` = 加入 D4 13 槽扩展；`dense_grid+raw` / `dense_grid+filled` / `point2500+raw` 沿用结构表示映射表。
+- 计划/图/结果：`ANCHOR_D5_COARSE_CONTRACT_PLAN_20261220.md`、`figures/anchor_d5_flow.png`、`ANCHOR_D5_COARSE_CONTRACT_RESULTS_20261220.md`；代码 `experiments/freereg_swapview/anchor_d5_selector.py`、`eval_full_anchor_d5.py`。
+- 全量正式结果（固定分母 2629/551；`evaluation_complete=True`, `n_eval_errors=0`, baseline protocol passed 2629/2629 & 551/551, 0 contract failures）：
+  - 主配置 `Anchor-D5 dense_grid+raw`：7S RR .3330 (baseline .3286), RRE mean/med 7.743/5.336 (8.279/5.388), RTE mean/med .2338/.1917 (.2402/.1927), bad2107 (2112), RRE<5/<10 1497/2333 (1475/2311)；SN RR .6259 (.6191), RRE4.609/3.018 (4.959/3.051), RTE .1632/.1250 (.1679/.1268), bad314 (319), lt5/10 432/528 (427/524)。选中来源 7S anchor2585/SP44（underfill13, min10），SN anchor543/SP8（underfill5, min12）。
+  - 另外两 SP representation 的 Anchor-D5 也全指标不弱于基线：7S dense_grid+filled RR .3312/RRE7.784/RTE.2337/bad2103/lt5 1492/lt10 2328；7S point2500+raw RR .3324/RRE7.806/RTE.2341/bad2101/lt5 1498/lt10 2330；SN dense_grid+filled RR .6206/RRE4.703/RTE.1676/bad319/lt5 428/lt10 525；SN point2500+raw RR .6209/RRE4.700/RTE.1676/bad318/lt5 428/lt10 525。
+  - 消融：SP-only（无锚点）7S RR .2681/RRE15.916/RTE.3443/bad2211；SN RR .4066/RRE11.255/RTE.2836/bad395，全面退化。Anchor+D4+SP 扩展 7S RR .3404/RRE7.761/RTE.2316/bad2062/lt5 1580/lt10 2334；SN RR .6302/RRE4.495/RTE.1567/bad314/lt5 452/lt10 529，全部指标进一步优于主配置与基线。
+  - dev56 探索（非独立）：主配置 RR .3393=基线，RRE mean 5.800<8.554，median 5.376<5.408，RTE .1915<.2258，bad45=45，lt5 26=26，lt10 53>52；anchor55/SP1。
+- 诚实披露：主配置锚点为冻结 archive 默认输出（非 GT；真实系统由默认分支运行产生）；当前 py3.8 重跑 D4 top1 的 7S RR .3211 弱于 archive .3286（环境差）；SP 仅在 44/2629(7S)、8/551(SN) 对被选中，贡献有限；dev56 是 full7S 子集非独立确认；计时仅选择评分归档分量，不称端到端 FPS；无训练/无 RoMa/无 FreeReg 分支。
+
+- 评审与修复：先用 Codex `gpt-6-luna` max（当时 `gpt-6-astra` 被账号 model gate 拒绝；ACCEPT WITH FIXES，thread `01a29158-630e-76b0-8d6d-bc65a485abdb`），全部修复后用户在重新登录 Codex，最终 `gpt-6-astra` max 复评 **ACCEPT**（thread `01a29168-323b-7ab1-a799-ca493cecb1f8`）；评审指出非有限候选静默排除、SE(3)自检、acceptance门控、anchor-only缺失、anchor来源/指纹、SP最小槽契约与D5 parity；已全部修复并按 v2 重跑：anchor meta 校验 config/target_dir/complete/n_pairs+sha256 指纹；非有限候选 pair fail；严格SE(3)；invalid metric 入 eval_errors；`acceptance_pass` 独立；`--anchor-only` 身份控制 7S/SN/dev56 identity 全True且指标=baseline；MIN_SP_SLOTS=10；D5 parity 56对 maxdiff 1.39e-17；atomic write。详见 `ANCHOR_D5_REVIEW_20261220.md`。方法定位为 default-branch-anchored reranker，须披露 SP 切换比例低、archive/current-top1 环境差，以及锚点仅保证 D5 分数不下降而非逐对真实指标不退化。
+
+### 两个后续方向前期调研（2026-12-20，仅调研与离线重分析，未启动新实验）
+
+- 文档：`TWO_DIRECTION_RESEARCH_DIRECTIONS_20261220.md`（v2，已按 Codex `gpt-6-astra` max thread `01a29188-1fdc-7880-995a-3721522f4ac2` 的 Major revision 修订）。
+- 方向一（冻结候选选择）：7S 主配置仅切换 44/2629（39 改善 RRE、5 变差）；离线重分析 14 候选池显示 1132 个选中 RRE≥5 对中 801 个存在 GT 严格 Pareto 候选（RRE 更低、RTE≤、RR≥），但这只是观测存在性证据，不能证明推理可见可辨识/可兑现收益；RR Spearman 原 0.024 因并列秩实现错误已撤回（921 对全候选 RR=0 未定义；非恒定 1708 对均值 .395）；D5 分数与 −RRE Spearman .224、−RTE .466（仅是候选分布排序相关，非机制分解）。方向一保留 D1-A（冻结 bank 旋转敏感连续评价，不改变输出位姿）、D1-D（proposal 覆盖独立研究）；D1-C 移入 proposal/阶段二；D1-B 仅条件保留并强调证据守恒。
+- 方向二（精位姿）：既有 7S RRE<5 56.9%、<10 88.7%、RTE<0.2 55.8%，但角度覆盖不能证明局部收敛盆地；P0 相机链闭合与 DA3 深度误差/尺度可辨识性前置；评审撤销 S2-A 默认主线，保留 S2-C 连续分布/MMD（含独立非学习版）、S2-Cross 跨模态软 2D-3D 对应证据、S2-D 深度不确定性、S2-U 可观测性/模型偏差/跨假设歧义、S2-A 仅在证明刚体变量与独立信息增益后保留。
+- 阈值问题：当前 Anchor-D5 无新增质量阈值分类；有限 RRE 改善来自少量切换的尾部修复；现有证据不足以归因于阈值堆叠，也不足以排除连续核尺度/候选生成偏差等泛化因素；连续≠无参数。方向二设计统一观测模型、显式未匹配/部分重叠、约束深度自由度、证据守恒、不设 RRE 硬门控、全量统一评测与成本口径。
+
+
+### P0 接口契约审计 + 两方向详细设计（2026-12-20，无新方法实验）
+
+- P0 审计文档：`P0_CAMERA_DEPTH_EVIDENCE_CONTRACT_20261220.md`（v2）；脚本 `experiments/freereg_swapview/p0_camera_contract_audit.py`；结果 `output/freereg_swapview/p0_camera_contract_audit_v2_20261220.json`（含 507/251 全唯一图逐图记录）。
+  - 状态降级准确：**接口契约统一 + 样本一致性支持；上游生成/采样链尚未完全确证**（不称物理/生成链完全闭合）。
+  - 7S 全 507 图：评测 `color_*.png` 经 depth→RGB 重采样（像素中心 0.5+i 约定、K585/K525/D_TO_RGB）比原位 raw_color 更近 503/507=99.21%（中位 MAE 24.71→14.93/255；4 例外 heads/seq-01）；K585 GT depth→target cloud 最近邻 64/64 优于 K525（1.61cm vs4.71cm；target cloud 按 K585 构建，属内部一致性非独立标定）；32 对 pose T_gt=s2t 与 manifest 差 6.8e-16、正交性残差 max|R^TR−I|≤3.16e-4；SN manifest/DA3 job K 逐场景最大差 0、GT深度→cloud 中位 1.57cm、cloud_to_image 与公式差 0。
+  - DA3 全唯一图：7S 507 图/SN 251 图 shape 全等、jobs 全 color/K（7S K585、SN 与 manifest 差0）；DA3/GT z ratio 中位 .9838/1.0079；同一 GT z 观测空间+同一 L2 尺度拟合下 z 深度假设残差更小：7S medabs 462/507=91.1%、RMSE 493/507=97.2%；SN 235/251=93.6%；离线 GT-scale 对齐残差中位 4.4/3.6cm（不是在线噪声）；DA3 为米制 z-depth（与官方 focal/300 换算一致）；本地 DA3METRIC-LARGE output_dim=1 DPT 无 confidence，不能假定重存可得。
+  - 残余限制：7S RGB 上游生成代码未在库内（统计支持重采样，不证明生成器/4例外）；SN 原 source 在 `/home/data/return/paper_exam/datasets/scannet_source` 可读（31 场景 raw RGB/depth 内参）；按像素中心缩放的 RGB K 与 depth K 屏幕比较 13/31 在 .01px 内、18/31 有 ~2.39px fy/.123px center 差，仍非上游 resize 生成链完整证明；7S color warp 审计用 i+0.5 像素中心而当前反投影用整数网格，0.5px 约定差异已披露不称等同；物理标定/畸变未独立验证；7S 评测 RGB 统计支持使用 sensor depth 辅助重采样（方法入口后不读 GT ≠ 整个输入生产不依赖深度）；若未来发现真实上游契约错误须重评既有结果，不预先豁免。
+  - 深度误差/尺度可辨识性：`D_DA3=sD_true+b+δ` 有规范歧义 `s'=s+a,b'=b+c,δ'=δ−aD_true−c`；低维/平滑/低秩/正则不自动消除；需 δ 基底/gauge/与 s,b,pose 联合秩、数据辨识 vs 先验正则分离；单平面/近正视深度-平移歧义；错误 T0 锚点自强化禁止；RGB/DA3/派生结构场非统计独立；T-依赖残差本身不是循环，循环是把同一拟合残差再当独立正确性证据。
+  - 跨模态证据/失败判据：明确源侧/目标侧/T依赖/离线GT四级；投影方向 `π(K_s T^{-1} q_t)`；事件语义（RGB 纹理/阴影/反光 vs 深度跳变/轮廓/空洞）、未匹配质量不能退化为全进未匹配/减可见质量提高分数/放大噪声掩盖错姿/重复计权；无纹理/重复结构/单平面退化做诊断不做硬门控；任何上游/物理残余不得称已解决。
+- 代号映射：`P0`=相机/坐标/深度证据接口契约审计（接口统一+样本支持，上游待证）；`D1-A`=冻结 bank 旋转敏感连续评价+锚点相对软权衡（只选原 bank 位姿、不改输出、不硬筛选）；`D1-D`=proposal 覆盖补足独立模块（固定预算交错 D4/SP proposal 融合 + 连续多证据验证，2×2 交叉归因）；`D1-B`=证据守恒条件性局部证据（非主线）；`D1-C`=旋转优先+平移重估（移入 Proposal/阶段二）；`S2-Cross`=跨模态软 2D-3D 对应证据精修（事件语义+未匹配归一化）；`S2-C`=连续分布/软对应精修（含独立非学习 MMD-Reg）；`S2-A`=局部区域 SE(3) 因子图（非默认主线，先定义变量/刚体耦合/规范消元/同观测无图对照）；`S2-D`=DA3 深度误差/尺度可辨识性前置；`S2-U`=可观测性/模型偏差/多峰歧义分离横切（单刚体输出用连续MAP/argmax，不软平均SE3）。
+- D1-D 专用代号映射（`D1D_FIXEDBUDGET_MULTIEVIDENCE_PLAN_20261220.md` 同表；默认配置命名为 **StructBank-MEV = Structural Interleaved-Bank Multi-Evidence Verification**，内部代码名保留 d1d_fixedbudget_multievidence_v2_20261220）：`old_bank_14`=旧冻结 bank（forced anchor + SP raw 13 槽，7S 实际 11–14 候选）；`d1d_bank_14`=D1-D 固定预算 bank（anchor + rank 交错流 `D4_0,SP_0,D4_1,SP_1,...` 取前 13 个数值唯一 proposal，7S 全部 14 候选；无重复时 7 D4+6 SP，重复补位后 2626 对 7+6/1 对 6+7/2 对 8+5）；`E_D5`=冻结 D5 composite likelihood；`E_normal_dot`/`E_edge_cd`=`FixedSourceViewObjective`（dense_source_grid+raw_target_field）对应分量；`E_rot`=D1-A 多尺度法向核；`E_nn_abs`=源/目标 structural cache 各固定 seed0 抽 ≤400 点、候选 T 下最近邻绝对法向对齐加权均值；`z_*`=当前 bank 内 population zscore（ddof=0，std≤1e-12 置 0）；`d1d_multiev`=v2 冻结权重 `3*z_D5+4*z_normal_dot+2*z_edge_cd+2*z_rot+1*z_nn_abs` argmax（anchor-first tie，输出原 T）；`old_d5`=old_bank_14×D5；`old_d1a`=old_bank_14×D1-A（z_D5+0.1z_rot）；`old_multiev`=old_bank_14×d1d_multiev；`new_d5`=d1d_bank_14×D5；`new_d1a`=d1d_bank_14×D1-A；`new_multiev`=d1d_bank_14×d1d_multiev（主结果）；`all27_d5`=anchor+D4 13+SP 全量 27 候选池 D5 top1（历史对照）；`proposal_contribution_pass`=新 bank 相对旧 bank 的固定预算离线 oracle 覆盖独立通过 flag；`selector_contribution_pass`=`new_multiev` 相对 `new_d5` 指标不劣化 flag。
+- 设计文档（v2，按 Codex `gpt-6-astra` max thread `01a291c2-dd5a-75f3-be0c-9d271a72f677` ACCEPT WITH FIXES 修订）：`D1A_D1D_FROZEN_BANK_DESIGN_20261220.md`（增量不等式 ΔRR≥0/ΔRTE≤0/ΔRRE<0、有效pose保护、原位姿联合证据 vs profile/marginalized 分离、评分/输出一致、D1-D预算与2×2归因、先实现/PNG/评审再验证）；`S2_RESEARCH_DESIGN_20261220.md`（S2-Cross 事件语义/未匹配归一化/反退化、S2-C 部分重叠显式模型、S2-A 刚体约束/规范/无图同残差对照、S2-D 规范可辨识、S2-U MAP多峰输出、全流程 threshold-free 与统一验收）。
+- 本轮未实现新方法/未跑实验；v2 文档与审计经同一 Codex gpt-6-astra max thread `01a291c2-dd5a-75f3-be0c-9d271a72f677` 复核，最终 **ACCEPT**（关闭方向设计评审，不放行实验；见 `P0_D1_S2_REVIEW_20261220.md`）；本轮未实现/未跑实验，待用户另行决定最小实验设计。
+
+### D1-A 旋转敏感连续证据：冻结 bank 内正式全量验证（2026-12-20，全量完成）
+
+- 研究动机/问题：Anchor-D5 dense_grid+raw 冻结 bank 在 7S 只切换 44/2629 对、RRE 7.743° 相对 TF V2 8.279°；需在冻结 bank 内只选原候选 T、不改输出、不硬筛选、无 GT/训练/阈值分类，在不劣化 RR/RTE 下进一步优化 RRE。提出证据通道：结构缓存法向（源 `point_cache/src`、目标 `tgt_conf_adap_v2`）单位化后固定 seed0 抽 300 normals，候选旋转 `R` 计算多尺度取向核 `E_rot=mean_{κ∈{5,10,25,50}} Σ w_s w_t exp(-κ(1-((R n_s)·n_t)^2))`（不使用平移/GT）；候选内 population z-score（std≤1e-12 置0 数值 guard），`S=z_D5+0.1 z_rot`，argmax anchor-first tie，输出原始完整 T；λ、κ、N、seed 冻结不再按数据集调参。
+- 计划/图/代码/结果：`D1A_ROTATION_EXPERIMENT_PLAN_20261220.md`、`figures/d1a_rotation_flow.png`、`experiments/freereg_swapview/d1a_rotation_selector.py`、`eval_full_d1a_rotation.py`、`analyze_d1a_rotation_results.py`、`D1A_ROTATION_EXPERIMENT_RESULTS_20261220.md`。
+- 正式全量（`full_eval_d1a_rotation_{7s,scannet}.json`，固定分母 2629/551）：两数据集 `evaluation_complete=True`, `n_eval_errors=0`, 0 contract failure, baseline protocol passed；7S underfill13/候选10..13，选择 anchor2529/SP100（vs T0 anchor2585/SP44，switch62）；SN underfill5/候选12..13，选择 anchor541/SP10（vs T0 anchor543/SP8，switch2）。所有 checks vs T0 与 vs baseline 全 True。
+  - 7S（RRE mean/med°, RR, RTE mean m, bad, RRE<5/<10）：TF V2 `8.279/5.388, .3286, .2402, 2112, 1475/2311`；Anchor-D5 T0 `7.743/5.336, .3330, .2338, 2107, 1497/2333`；**D1-A `7.679/5.308, .3366, .2328, 2095, 1520/2339`**。D1-A−T0：ΔRR +.00365、ΔRRE −.0639°/−.0282°、ΔRTE −.00094/−.00158m、bad −12。
+  - SN：TF V2 `4.959/3.051, .6191, .1679, 319, 427/524`；T0 `4.609/3.018, .6259, .1632, 314, 432/528`；**D1-A `4.6045/3.0153, .6259, .1631, 314, 432/528`**。D1-A−T0：ΔRR 0、ΔRRE −.00467°/−.00268°、ΔRTE −.000157/−.000159m、bad 0。
+  - 逐 pair/风险：7S vs T0 连续 RRE 51 better/11 worse/2567 tie、RR 15/3/2611、RTE 43/19/2567；最坏 scene `redkitchen` ΔRRE +.0446°、ΔRTE +.00316m（其余 scene RRE 均值不劣化）；SN 仅 2 对切换（RRE 2 better/0 worse，RTE 1/1）。选择计时仅评分 7S wall44.83s/mean .190s、SN wall8.10s/mean .159s/12 jobs，非端到端 FPS。
+- 当前粗位姿选择阶段总档案排序（同流程、候选契约/指标统一口径，非跨 bank 硬排名）：① D1-A（本实验，anchor+SP13，7S .3366/7.679/.2328/2095；SN .6259/4.6045/.1631/314）优于 ② Anchor-D5 T0（7S .3330/7.743/.2338/2107；SN .6259/4.609/.1632/314）优于 ③ TF V2 baseline（7S .3286/8.279/.2402/2112；SN .6191/4.959/.1679/319）。待定扩展：Anchor+D4+SP bank 在前轮全量 7S .3404/RRE7.761/RTE.2316/bad2062、SN .6302/4.495/.1567/314 在 RR/bad/RTE 更高，但 bank 不同且未做 D1-A；SP-only 全量退化（7S RR .2681/RRE15.916/RTE.3443/bad2211）。（D1-D 正式结果完成后最新排序见下方 D1-D 段：① new_bank×multiev .4642/6.3995/.1910/.7301/1832；② old_bank×multiev .4116/7.5995/.2153/.7688/1939；③ D1-A .3366/7.6793/.2328/.8232/2095。）
+- 诚实披露：正式冻结前在全量冻结特征上扫描过规则族/权重并选出本公式（探索性选择偏差，非独立无偏确认）；相对 T0 增量小，SN 仅 2 对切换；具体探索与未采用规则见计划/结果文档；P0 上游证据状态不变；无训练/无 RoMa/无 FreeReg 分支/无阈值分类/无 GT 推理；dev56 是 full 子集 smoke 仅实现校验（dev56 acceptance 未过仅 vs_t0.RTE_mean +.0008，未用于宣称）。外部 Codex 评审（gpt-6-astra max，thread `01a2923c-08f9-7ee1-a806-0fd427ce7a92`）：首轮 REJECT（探索性选择偏差+5 MAJOR+3 MINOR）；工程与归档修复后 delta ACCEPT WITH FIXES；随后完成 val 接入/冻结指纹/联合验收等剩余项并封版。v2 最终复跑记录 `evaluation_complete=True`, 0 eval/contract/D1A failures, baseline protocol passed, historical T0/bank checks passed, common-valid passed, acceptance_pass=True；`check_d1a_joint_acceptance.py` → `joint_acceptance_pass=True`；单元测试 `d1a_rotation_correctness_tests.json` 全通过；探索 450 组合全量归档 `output/freereg_swapview/d1a_rotation_exploration/all_rule_search_results.json`。
+- **独立 val 确认（2026-12-20，一次性预声明评测）**：在从未参与 D1-A 规则搜索的 `7scenes_val_subset300_overlap50`（322 对，pair/image/cloud 与 test 零交集）上，GT-free 构建 canonical caches（490 文件 sha256 锁定）、新 TF-Global V2 anchor 与 SP proposals，冻结 D1-A 单次评测通过全部 checks（固定 322 分母、0 errors/contracts、baseline protocol passed、bank+common-valid passed）。val：TF V2 anchor RR .3553/RRE7.538(4.536)/RTE.2267/bad271；T0 .3572/6.666(4.524)/.2145/268；D1-A .3622/6.618(4.440)/.2133/266；D1-A−T0 ΔRR+.00505、ΔRRE −.0477/−.0840°、ΔRTE −.00114/−.00060m、bad−2；D1-A−baseline ΔRR+.00693、ΔRRE −.9201/−.0959°、ΔRTE −.01336/−.00212m、bad−5；D1-A anchor310/SP12 vs T0 anchor317/SP5，switches9（7 RRE better/2 worse, 2 RR better/0 worse）；最坏 scene redkitchen RRE +.0146°/RTE+.00040m；选择评分 wall4.51s/mean.154s（非端到端）。
+- 结论：**冻结 D1-A 规则在未参与规则选择的7Scenes val322 上获得独立确认通过**；7S test2629/SN test551 仍为探索性证据，不宣称已独立确认 ScanNet 或双数据集泛化。val 使用当前 canonical cache builder（历史归档 target wP maxdiff .186 已披露，不能称字节级同实现）；tfopt_dev 早期曾用于 TF-Global 优化，因此 val 不是整套上游从未见。详见 `D1A_VAL_CONFIRMATION_PLAN_20261220.md`、`D1A_VAL_CONFIRMATION_RESULTS_20261220.md`、`D1A_ROTATION_REVIEW_20261220.md`。
+
+### D1-D 固定预算多通道 proposal 融合 + 连续多证据验证：7Scenes full 2629 正式完成（2026-12-20）
+
+- 研究动机：用户要求 7S 评测 RR 不弱于 FreeReg raw（scene-macro `0.3978447`）且其他指标不能降低；D1-A 只有 RR .3366（旧 anchor+SP bank），RRE/RTE 虽已优于 raw。诊断将瓶颈拆为 proposal 覆盖（旧 bank oracle RR1 macro .5662）与连续验证排序（D5/D1-A 误选）两独立模块。
+- 方案/图/代码/评审：`D1D_FIXEDBUDGET_MULTIEVIDENCE_PLAN_20261220.md`、`figures/d1d_fixedbudget_multievidence_flow.png`、`experiments/freereg_d1d/{d1d_multievidence_selector,eval_full_d1d,analyze_d1d_proposal_coverage,test_d1d_contract}.py`、`D1D_REVIEW_20261220.md`（Codex gpt-6-astra max thread `01a29339-389e-7da1-9c18-aa4166bd8a67`：首轮 ACCEPT WITH FIXES 8项全修；复审 ACCEPT WITH FIXES 无 CRITICAL/MAJOR launch blocker，3 MINOR 修复后启动正式 run）。固定预算 bank = 强制 anchor + rank 交错流 D4/SP 前 13 数值唯一 proposal（atol=1e-9, rtol=0；7S 全 14 候选；无重复 7 D4+6 SP；实际 2626 对 7+6、1 对 6+7、2 对 8+5；旧 bank 11–14；全部生成 23–26 proposal 计入预算，重复 9 次/7 对跳过，未保留 34150 记账闭合）；连续验证头 v2 五通道 `E_D5` + `E_normal_dot`/`E_edge_cd`（dense_source_grid+raw_target_field）+ `E_rot`（D1-A 多尺度法向核）+ `E_nn_abs`（structural cache 固定 seed0 ≤400 点最近邻绝对法向对齐），bank 内 population zscore，权重 `3,4,2,2,1`，argmax anchor-first tie，输出原 T；无训练/GT/阈值分类/精修/RoMa/FreeReg 分支。
+- 正式结果 `full_eval_d1d_7s.json`（固定分母 2629，evaluation_complete=True, n_eval_errors=0, n_contract_failures=0, n_d1d_selection_failures=0, baseline protocol 2629/2629 passed, historical D5-all27 & D1-A old-bank parity passed, bank membership passed, raw/D1-A reference 七个验收指标重算与 archived 一致（valid-pair 数单独检查 2629/2629）, common-valid passed, acceptance_pass=True, failed_checks=[]）：
+  - FreeReg raw reference：RR .397845，RRE 10.6598/7.1147°，RTE .28446/.19920 m，bad_rate .77219，bad_total 1839。
+  - 冻结 D1-A reference：RR .336605，RRE 7.6793/5.3082°，RTE .23283/.19009 m，bad .82318/2095。
+  - 2×2：`old_d5` RR .332954 / RRE 7.7432 / RTE .23377 / bad .82607/2107；`old_d1a` .336605 / 7.6793 / .23283 / .82318/2095；`old_multiev` .411613 / 7.5995 / .21530 / .76876/1939；`new_d5` .339389 / 7.8362 / .23260 / .81602/2063；`new_d1a` .350302 / 7.3238 / .22422 / .80595/2041；**`new_multiev`（主结果）RR .464192，RRE 6.3995/4.4861°，RTE .19097/.15522 m，bad_rate .73010，bad_total 1832**；`all27_d5` .340363 / 7.7606 / .23161 / .81561/2062。主结果相对 raw：RR +.066347、RRE mean/med −4.2603/−2.6286°、RTE −.09350/−.04398 m、bad_rate −.04210、bad_total −7；相对 D1-A：RR +.127587、RRE −1.2798/−.8220°、RTE −.04186/−.03486 m、bad −.09308/−263；相对 TF V2 baseline RR +.135566。逐 pair 主 vs old_d5 RR W/L/tie 498/82/2049；主 vs new_d5 463/79/2087。选择源 anchor496/D4 1305/SP 828；new_d5→main switch 2002。
+  - 固定预算 proposal coverage（evaluator & 独立 `d1d_proposal_coverage_7s.json` 一致）：old→new oracle RR1 macro .566220→.644248（pooled .649677→.715481，count 1708→1881，+173；gain184/loss11）；RRE<5 macro .771469→.869769（2192→2366；203/29）；RTE<0.1 .456106→.543210（1277→1463；284/98）；same-candidate both5 .385846→.465974（1142→1352；269/59）；raw-success covered macro .282732→.311505（967→1043；81/5），raw RR1 uncovered 340→264。`proposal_contribution_pass=True`、`selector_contribution_pass=True` 独立通过；仅改 selector（old_multiev .4116）或仅改 bank（new_d5 .3394）均无法同时满足全部指标，联合 main 才使 bad_total 1832<raw1839。
+  - 成本/计时（明确非端到端 FPS）：48-job formal selection wall 343.89s（parallel wall 7.645 pair/s full attribution workload）；worker latency mean 6.03s/pair（48 并发，median 5.88s，derived 0.166 pair/s，仅倒数非 serial）；full-pool attribution mean total 5.124s（fixedfield build rep 3.174s + full score 1.049s + rot full .775s + D5 full .083s + NN .010s）；retained-bank main verifier replay mean 4.095s（fixedfield 3.616s、rot .413s、D5 .054s、NN .012s；8-pair, 8-worker smoke .9288s/pair，与正式 48-worker 测量条件不同不作匹配比较）；归档 proposal 生成成本 D4 row time_s mean12.46s/median12.39s/sum32763.6s(top wall53.68s)、SP row sec mean60.85s/median58.67s/sum159974.6s(jobs16)，本次未重计时。对记录计时的解释是本方法端到端受冻结 proposal 生成器主导；D1-D selector 增量成本正式 48-worker retained replay 4.095s/pair vs smoke 8-worker .9288s/pair；归档 D1-A selection .1573s/pair 使用 12 workers，条件不同不作匹配速度比较；需优化 fixedfield/rot 才适合实时。
+  - 组织现状排序（粗位姿选择，7S full 2629 统一 v2；标注 bank/selector 归属）：① `D1-D new_bank_14×multiev` RR .4642 / RRE6.3995 / RTE.1910 / bad_rate.7301 / bad_total1832（同时优于 raw 与 D1A 全指标）；② `old_bank_14×multiev` .4116 / 7.5995 / .2153 / .7688/1939；③ `D1-A old_bank` .3366 / 7.6793 / .2328 / .8232/2095；④ `old_d5/Anchor-D5 T0` .3330 / 7.7432 / .2338 / .8261/2107；⑤ TF V2 baseline .3286 / 8.2793 / .2402 / .8280/2112；`new_d5` .3394/`new_d1a` .3503/`all27_d5` .3404 另列 ablation，SP-only 等旧退化配置仍靠后。此排序是同一协议下的实验记录，不宣称跨 bank 无偏泛化。
+- 诚实披露：v2 权重/通道/交错槽规则在正式冻结前已由 7S full 探索性诊断/网格搜索选出（搜索约束含 bad_total≤1839），本次正式全量是**冻结后复跑验证**而非无偏独立确认；后续泛化需独立 split（val322）或 ScanNet 预声明确认（本轮未做）。fire scene RRE mean 11.78°、heads/stairs RR .27/.22 等场景尾部仍弱；主 vs new_d5 有 79 对 RR loss/155 对 RRE<5 loss；proposal 生成成本高；不宣称实时端到端 FPS。无训练/无 GT 进选择/无阈值分类/无位姿精修/无 RoMa/无 FreeReg 分支；P0 上游证据限制不限改。详见 `D1D_RESULTS_20261220.md`。
+
+### D1-D 默认配置 + ScanNet full 551 评测 + 对比表（2026-12-20，完成）
+
+- **默认配置**：`config/d1d_default.yaml` + `experiments/freereg_d1d/DEFAULT_CONFIG.md` 正式将 D1-D 冻结配置（`d1d_fixedbudget_multievidence_v2_20261220`）作为默认方法；7Scenes/ScanNet 共用同一 anchor+D4/SP fixed-budget bank、五通道权重 `3,4,2,2,1`、无训练/GT/阈值分类/精修/FreeReg 分支，不按 ScanNet 调参。
+- **计划/图/代码/评审**：`D1D_DEFAULT_SCANNET_PLAN_20261220.md`、`figures/d1d_default_scannet_flow.png`、`experiments/freereg_d1d/eval_full_d1d_scannet.py`（wrapper 只注册 approved `scannet_full` 七个 sha256；对缺顶层 `n` 的冻结 ScanNet D4 JSON 仅内存补 `n=551`，保留 rows/hash/duplicate/manifest/candidate 检查；原 `eval_full_d1d.py`/selector 字节未改，7S 归档指纹匹配）。Codex gpt-6-astra max thread `01a29373-4473-7913-988c-25a82f0ad8c9` 首轮 ACCEPT WITH FIXES（1 MAJOR wrapper D4 `n`、2 MINOR YAML D4 映射/exit-3 文档，全修）；14/14 单元测试通过，4-pair smoke 通过后跑全量。ScanNet 结果 `full_eval_d1d_scannet.json`：evaluation_complete=True, 0 eval/contract/selection failures, baseline protocol 551/551 passed, historical D5-all27 & D1-A old parity passed, bank membership passed, raw/D1-A reference 七个验收指标重算=archived, common-valid 对 raw 全通过、对 D1-A 仅 RRE mean 失败；`acceptance_pass=False`, failed=`['vs_d1a_reference.RRE_mean_nonweaker','selector_contribution_check_not_passed']`；`proposal_contribution_pass=True`、`selector_contribution_pass=False`（保留全部失败 checks，不调参/不删 pair，作为已完成探索性结果）。
+- **ScanNet 551 指标**（7S/ScanNet 对比表见 `D1D_VS_FREEREG_COMPARISON_20261220.md`）：FreeReg raw RR .524640/RRE6.5937(4.3784)/RTE.23732(.17250)/bad .63899/357（IR.28335/FMR.86809）；FreeReg DA3 `da3_prune` .621788/4.8549(3.4708)/.18150(.13338)/.57244/330（IR.53223/FMR.96223）；TF V2 .619132/4.9590(3.0513)/.16788(.12680)/.55489/319；D1-A .625884/4.6045(3.0153)/.16309(.12484)/.54667/314；**D1-D default .707939/4.6781(2.5792)/.14223(.10472)/.44717/253**。2×2/ablations：`old_d5` .625884/4.6092/.16325/.54667/314；`old_multiev` .656497/6.2893/.17918/.51054/291；`new_d5` .630240/4.4945/.15669/.55074/314；`new_d1a` .643908/4.2838/.15318/.52766/301；`all27_d5` .630240/4.4945/.15669/.55074/314。相对 FreeReg raw 与 FreeReg DA3 上述位姿指标全改善；相对 D1-A 除 RRE mean 4.6781 vs4.6045（+0.0736°）略差外其余全更好（RR+.082055, RRE med−.4362, RTE−.02086/−.02012, bad−.09951/−61）；`new_multiev` vs `new_d5` 仅 RRE mean 4.6781 vs4.4945 变差其余全优，故 selector flag false。ScanNet proposal coverage old→new：oracle RR1 .734022→.828979（count414→467, +53; gain58/loss5）、RRE<5 .949261→.956608、RTE<.1 .637486→.775599、both5 .610053→.761506、raw-success covered251→269（uncovered40→22）；proposal_contribution_pass=True。选择源 anchor129/D4 349/SP73；duplicate2（1对）；wall84.12s 48 jobs（parallel wall6.551 pair/s full attribution workload; worker latency mean6.79s非serial）；full-pool mean5.736s；retained verifier replay mean4.502s；归档 D4 time_s mean13.48s/sum7426.4s/top wall239.13s、SP row sec mean78.93s/sum43490.1s/jobs16（未重计时；非端到端 FPS）。
+- **7S/ScanNet 对比表** `D1D_VS_FREEREG_COMPARISON_20261220.md`：主表 7S/ScanNet × FreeReg raw/DA3/D1-D default，上下文表 TF V2/D1-A；IR/FMR pose-only=N/A（FreeReg raw/DA3 为 compare summary 实际值）；FPS 脚注区分条件：D1-D 7S/SN 7.645/6.551 pair/s（48-job selection-stage wall，非端到端）、TF V2 归档 time_ours 0.0610/0.0560 pair/s、D1-A selection wall 70.35/70.42 pair/s（12jobs）、FreeReg raw/DA3 N/A未归档。7S D1-D vs FreeReg DA3：RRE/RTE 更好但 RR .4642 vs .5166、bad 1832 vs1729 仍弱；ScanNet D1-D 位姿指标优于 DA3，但 IR/FMR=N/A。诚实结论：7S 目标仍成立；ScanNet 是默认配置的完整探索性落实，不宣称泛化确认通过。
+- 文档：`D1D_RESULTS_20261220.md` §6b、`refine-logs/EXPERIMENT_TRACKER.md`、`实验树.md` 已同步；摘要 `output/freereg_swapview/d1d_scannet_summary_20261220.json`；`D1D_REVIEW_20261220.md` 记录两轮 thread 评审与修复。默认配置 `config/d1d_default.yaml`；对比表 `D1D_VS_FREEREG_COMPARISON_20261220.md`。
 
 <!-- ARIS_IDEA_DISCOVERY_EVIDENCE_GATE:START -->
 ## Evidence Gate
@@ -2049,106 +390,302 @@ IVR 内部有 5 个候选：IVR-full（主选）、IVR-layout（备选/门控）
 All required stage records, review receipts, artifacts, and report sections are present.
 <!-- ARIS_IDEA_DISCOVERY_EVIDENCE_GATE:END -->
 
-## EdgePX（2026-12-16）代号映射
+- 最终评审修订（thread `01a28d93-4ba2-75d0-83e2-d0bf93b3ad2a`）：evaluation_complete 完整性门控；指标/参考 NaN、标志与 pool/index/T 校验；high27 锁定27、主判据 scene-macro（pooled仅描述）；记录26槽分数/有限性/来源/rank；披露重复计票（D4 unique8-9且56/56对有重复；Structural53/56对有重复）、σ=10固定超参数、自项/并列、输出保留原平移但不参与评分；v2结果不变，仅声称RRE改善。
+
+
+## StructBank-MEV 架构瓶颈诊断（2026-12-20，离线 GT 归因，不改默认配置）
+
+- **研究动机**：用户要求用冻结 7S/ScanNet 结果、候选级通道值和离线 GT 归因，诊断 StructBank-MEV 当前架构应优先优化哪一部分，并解释为何 ScanNet RR 超过 FreeReg DA3 而 7Scenes 低于 DA3。约束：不调参、不改冻结默认配置、GT 只允许离线误差归因、推理/选择不读 GT、无训练/无 RoMa/无 FreeReg 分支、无硬阈值门控。
+- **产物**：计划/结果后修订 `idea-stage/STRUCTBANK_DIAGNOSIS_PLAN_20261220.md`（§6）；流程图 `idea-stage/figures/structbank_diagnosis_flow.png`；诊断脚本 `experiments/freereg_d1d/diag_structbank_bottleneck.py`；JSON `output/freereg_swapview/structbank_bottleneck_diagnosis_20261220.json`；log `output/freereg_swapview/structbank_bottleneck_diagnosis_20261220.log`；结果 `idea-stage/STRUCTBANK_DIAGNOSIS_RESULTS_20261220.md`。Codex gpt-6-astra(max) thread `01a2939f-cce7-7fe2-b67a-83362200a550`：首轮 ACCEPT WITH FIXES（4 MAJOR+2 MINOR，已修并实际运行）；复审 ACCEPT WITH FIXES（无 CRITICAL/推翻数字的 MAJOR，要求修正结论边界与 4 MINOR；已全部落实：结论改为研究顺序非“数据证明最大瓶颈”、组合非“五通道分别必要”、轴改为失败表征、D5 限定精确实证解释、补 miss 条件宏平均覆盖/实测 sum 残差、同步 plan/flowchart 时间记录）。
+- **诊断代号映射表**
+
 | 代号 | 含义 |
 |---|---|
-| `EDGEPX_MAIN` | 源 SAM3 轮廓 250 点 + 关联 DA3 结构边 250 点（8000 quick-score 3 点相似 RANSAC，full/base 双 bank，abs 法向，type compat，方向精化 .15，P0 G0 观测门控 + edge support≥8） |
-| `EDGEPX_DA3ONLY` | 源端仅 500 点 DA3 深度结构边（含 SAM3 关联标注） |
-| `EDGEPX_SAM3ONLY` | 源端仅 500 点 SAM3 mask 轮廓采样点 |
-| `EDGEPX_2PT` | 2 点+切向 proposal（8000 quick-score 预算）替代 3 点 RANSAC |
-| `EDGEPX_BOTH` | 3 点与 2 点+切向各 4000 quick-score 预算 |
-| `EDGEPX_NONORM` | 关闭法向描述子（仅 base 几何 bank） |
-| `EDGEPX_CONTEXT` | 描述子加入邻域 kind 项 |
-| `EDGEPX_NO_DIRREF` | 精化去方向项（纯点 Umeyama 旋转/尺度/平移） |
+| `selected_success` (S) | selected 候选 RR=1 |
+| `selection_failure_retained_bank_has_RR1` (¬S ∧ B) | 保留 14 槽新 bank 内存在 RR1 候选但选择头选错（bank 内可控损失） |
+| `retention_failure_full_pool_has_RR1_not_retained` (¬S ∧ ¬B ∧ U) | 全池 27 候选有 RR1，但被 14 槽 bank 预算丢掉 |
+| `generation_coverage_failure_no_pool_RR1` (¬S ∧ ¬B ∧ ¬U) | 全池 27 候选无任何 RR1（proposal 生成覆盖失败；其中可能 DA3 也失败） |
+| `da3_success_selection_miss` | DA3 成功、selected 失败、新 bank 有 RR1 |
+| `da3_success_outside_bank_retained` | DA3 成功、selected 失败、新 bank 无 RR1（可再分 full_pool_covers / outside_full_pool） |
+| `da3_success_outside_full_pool` | DA3 成功、selected 失败、全池 27 候选也无 RR1 |
+| `selected_success_da3_fail` | 选中成功且 DA3 失败（本方法相对 DA3 的优势事件） |
+| `selection_gap` | `oracle_new_RR1 − selected_RR`（scene-macro；归因上界，不是可承诺收益）= selection failure 率 |
+| `shared_witness` | 对 selection miss，取 bank 内 combined score 最高的 RR1 候选作 witness；通道贡献为 `w_k*(Z_witness,k−Z_selected,k)`，五通道和=combined 分差 |
+| `rot_term / trans_term / cross_term` | `RMSE² = mean||(R_gt−R_est)p||² + ||t_gt−t_est||² + 2mean((R_gt−R_est)p·(t_gt−t_est))` 的精确三项分解；cross 可负，不是因果贡献率 |
+| `axis buckets`（RRE≥5°, RTE≥0.1m, low-RRE/high-RTE, both-high） | selection miss 的描述性离线误差表征，不用于选择/门控 |
+| `loo_k` | 诊断性 leave-one-out：冻结权重中去掉通道 k，仅作诊断，不是调参/默认修改 |
 
-## EdgePX v2（2026-12-16）代号映射
+- **核心数据（全部 integrity checks 通过；3180 对 argmax/RR/RRE/RTE/oracle parity/witness sum/RMSE² 分解逐对一致）**
+  - 7S (n=2629): selected RR .464192，新 bank oracle .644248，all27 .658002，DA3 .516594，raw .397845。失败分区 scene-macro：selected success .4642；selection failure .1801（501 对，pooled .1906）；retention failure .01375（25 对，pooled .00951）；generation coverage failure **.3420**（723 对，pooled .2750，dominant failure）。DA3 deficit：selection miss .09356 + outside bank .12004（full-pool covers .00502 / outside full pool .11502） − selected_success_DA3_fail .16120 = DA3−selected .052402。
+  - SN (n=551): selected RR .707939，oracle_new .828979，all27 .850531，DA3 .621788。失败分区 scene-macro：selected .7079；selection failure .1210（70 对）；retention .02155（11 对）；generation **.1495**（73 对，dominant）。DA3 deficit：selection miss .05428 + outside bank .05412（.00714 / .04699） − selected_success_DA3_fail .19455 = −.086152。
+  - 误差表征：selection miss 中 RTE≥0.1m 7S 94.0% / SN 92.9%；RRE≥5° 7S 40.3% / SN 17.1%；low-RRE/high-RTE 55.5% / 75.7%；both-high 38.5% / 17.1%。RMSE² pooled mean rot/trans/cross/total：7S .0740/.0607/−.0906/.0441；SN .2214/.1267/−.2405/.1077；两数据集旋转项均值都高于平移项，cross 强抵消，不能预测只改善平移得主要收益。miss 条件 scene-macro 有效覆盖：7S 7/7 scenes 501 misses；SN 25/31 scenes 70 misses。
+  - 通道：normal_dot 是 macro RR 最强单通道（7S .4605 vs combined .4642；SN .7031 vs .7079），AUC 最高（.838/.884），LOO 掉点最大（−8.09pp/−5.43pp）；组合相对 only_normal_dot 显著改善 RRE/RTE（7S 17.75°/0.306→6.40°/0.191；SN 5.02°/0.152→4.68°/0.142）。但未证明五通道分别必要：SN loo_nn RR .71361 > .70794 且 RRE/RTE/bad_total 均略优；7S loo_nn RR +0.76pp 但 RRE/RTE 变差；7S loo_d5 RR +0.57pp 但 RRE +3.63°、RTE +0.036m（repair184/regress149）。7S selection miss shared-witness 加权负贡献最大为 D5（pooled −2.148 / scene-macro −1.515；normal_dot pooled −.187 / scene-macro −1.036），仅为该失败集合上的分数归因，不证明 D5 权重过大。实测 witness sum max abs error 7S 3.55e-15 / SN 2.66e-15。
+  - 成本（非端到端 FPS）：7S retained verifier 4.095s：d5 1.33%、rot 10.08%、fixedfield(normal_dot+edge_cd) 88.29%（其中 build_rep 3.174s = 77.49% retained）、nn .30%；full-pool 5.124s。SN retained 4.502s：d5 1.45%、rot 10.44%、fixedfield 87.42%（build_rep 3.372s = 74.91%）、nn .68%；full-pool 5.736s。normal_dot/edge_cd 共享 objective 不可拆分边际成本；D4/SP 归档生成成本未重计时。
+- **诊断结论（研究顺序，非预注册优先级）**：① **优先研究现有 bank 内的连续证据验证/选择头（组合/校准层）**：已有正确候选但选错 18.01pp/12.10pp 是已有候选池内的可控损失；不要扩容 bank slot（retention 仅 1.38/2.16pp 新增覆盖上界，且扩池会改变 bank 内 z-score/竞争），不要手调权重/阈值/删通道。② **新 proposal 生成覆盖是另一个独立且失败占比更大的目标**（全池无 RR1 34.20pp/14.95pp；其中 DA3 可成功 11.50/4.70pp，其余 22.70/10.25pp 连 DA3 也失败），需要新 proposal 生成策略而非保留槽位。③ 误差轴仅为失败表征：RTE 超阈覆盖绝大多数 miss，但旋转项均值更高且 cross 强抵消，7S 旋转-heavy 子群更大；不能宣称只优化单一轴可得主要收益。④ DA3 反转是事件构成解释（7S selection 9.36 + 覆盖 12.00 − 独有成功 16.12 = +5.24；SN 5.43 + 5.41 − 19.46 = −8.62），尚未解释具体域差异机制。**未修改任何冻结默认配置/权重/阈值/推理路径。**
+
+
+---
+
+# Idea Discovery Report — “实例场”补结构场（2026-12-20，进行中）
+
+> 研究动机重述：用户观察/假设当前结构场在“纹理多、实例多”的场景不适用，提出构建互补的“实例场”，刚好补上结构场弱势。本 run 严格保持项目约束：training-free（不训练，仅复用已有冻结预训练模型推理需单独披露）、推理/选择不读 GT/标注/ROI、无硬阈值分类门控、不用 RoMa/FreeReg 分支/特征/缓存；不修改冻结默认 StructBank-MEV，先做 idea discovery（文献→候选 idea→查新→外部评审→只读/最小 pilot→细化方案与实验计划）。
+
+## Literature Landscape
+
+### 1. 项目内部证据（必须纳入 landscape）
+- **结构场是什么**：唯一 D1–D3 core（`experiments/freereg_swapview/d1d3_core.py`: D1 局部特征 → D2 概率平面混合 → D3 连续 edge field）；SP proposal（`structural_prior_proposal.py`）用 source/target normal 分布（`normal_prior_rotations`）和 normal-conditioned 3D density FFT cross-correlation（权重为结构边 `E_s` / `w_t`）生成旋转/平移簇；D4/D5/FixedSourceViewObjective 用结构 edge/normal/log-depth fields 评分；默认 StructBank-MEV 的五通道也主要基于结构场（D5、normal_dot、edge_cd、rot、nn_abs）。因此结构场同时进入 **proposal 生成** 与 **验证/选择**。
+- **结构场在物体密集/纹理场景的弱点线索**：前轮 7S 失败诊断与用户观察指出 c91d/55d 物体多、698 结构突变不明显；DUALPOSE P1 对全量 2629 的平面混合/局部残差/法向摘要未找到跨场景一致的结构稀缺判别，但 scene 内 redkitchen `tr_q90` 等有局部相关（机制未定）。本轮刚完成的 StructBank-MEV 瓶颈诊断（`STRUCTBANK_DIAGNOSIS_RESULTS_20261220.md`）显示：7S selected macro RR .4642 vs retained-bank oracle .6442（selection failure 18.01pp）、全池无 RR1 generation coverage failure 34.20pp；`normal_dot` 是最强单通道，7S 选错时 D5 加权负贡献最大；失败表现为 RTE 超阈为主但旋转项能量也高/长尾。**注意：不能直接把“结构场弱”当已证实因果；本轮需要先验证实例场证据与结构场失败的关系。**
+- **旧实例路线为何失败（必须避免重复）**：IVR/实例-顶点（SUN3D/7S 早期）：几何 3D 实例分割在稀疏无色点云上失败、实例粒度不一致、目标无色缺语义身份；SAM3/Mask R-CNN 探针对 source 轮廓有用但 target 不能直接跑 RGB 实例分割，SAM3Only EdgePX 结果弱于 DA3Only；SNAP 点云交互式分割碎裂；Mask3D 未迁移；Coarsepose CP_MAIN 的 SAM3 边/角点+平面验证只在 dev24 accepted 11/24，test24 误接受；DUALPOSE Branch B 用冻结 RoMa 对应（非实例）对 20 对有互补信号但需阈值/尺度等问题。结论：**不能重走“先检测实例→实例图/角点匹配”**，除非有新的可观测机制假设。
+- **当前默认冻结结果（离线参考）**：7S 2629: selected RR .4642、oracle_new .6442、DA3 .5166、raw .3978；ScanNet 551: selected RR .7079、oracle_new .8290、DA3 .6218。默认权重/槽规则已冻结用于 7S，不可在未评审前改动。
+
+### 2. 外部文献（新检索 11 篇摘要+元数据级笔记，均落盘 `research-wiki/papers/`；检索记录 `LITERATURE_RETRIEVAL.md`）
+- **Promptable instance/concept models**：
+  - SAM 3 (`carion2025_sam3_concepts.md`, arXiv 2511.16719)：统一 promptable concept segmentation，短名词短语/exemplar → 所有匹配实例 masks + identities；图像检测器+视频 tracker+presence head；SA-Co benchmark。**边界**：图像/视频有颜色，不解决无色点云实例身份；概念词表质量敏感。
+  - SAM 3 Promptable Concept Maps (`wu2026_sam3_concept_maps.md`, 2611.25747)：提示 SAM3 semantic path 可产生连续 concept maps（非仅实例 mask），但论文的 UNVEIL 需 LoRA 训练；提醒“连续实例/概念场”是值得探索的方向，但不能把训练适配当零样本。
+- **Object/instance-aware cross-modal registration/place recognition**：
+  - G2IA (`jiao2026_g2ia_instance_aware.md`, 2606.15287)：VGGT 几何先验+实例特征 descriptor；重排验证局域实例形状与相对布局；image-to-LiDAR place recognition，非 6DoF、依赖训练特征。
+  - PROSE (`chen2026_prose_trainingfree.md`, 2606.16569)：training-free RGB 双侧 object-level 3D scene graph + VLM 匹配 + same/different 验证 + 刚体共识；我们的 target 无色单帧，不对称，不能直接搬。
+  - ZeroReg (`wang2024_zeroreg.md`, 2312.03032)：多视图 RGB foundation models 对象定位/语义匹配 + scene graph 图匹配 + 匹配对象内点匹配；依赖多视图彩色，非无色 target 单帧。
+  - CrossWeave (`warrier2026_crossweave.md`, 2610.40525)：稀疏 2D-3D 对齐监督 + OT 聚合，scene/instance retrieval；训练式，非位姿。
+  - MIRETR (`yu2024_miret.md`, 2404.04557) 与 3DFMNet (`zhang2024_3dfmnet.md`, 2411.07740)：cluttered 多实例 3D-3D registration 的 instance-aware superpoint/mask/focusing；证明实例隔离有机制价值，但需 3D 训练与模型点云假设。
+  - SG-PGM (`xie2024_sg_pgm.md`, 2403.19474)、OpenSGA (`chen2026_opensga.md`, 2605.10484)：3D scene graph partial matching / open-world alignment；训练式/依赖对象图。
+  - Top-I2P (`an2025_topi2p_explore_opendomain.md`, IJCAI 2025) 与 Hg-I2P (`hg_i2p2026_heterogeneous_graph.md`, 2603.27969)：SAM 分割区域构成拓扑/异构图，但训练式且训练期拓扑用 GT 投影 IoU。
+- **Continuous instance field**：
+  - Consistent Instance Field (`wu2025_consistent_instance_field.md`, 2512.14126)：连续概率时空表示（occupancy × conditional instance distribution）+ deformable Gaussian 可微 rasterization；是“连续实例场”的概念近邻，但需逐场景训练+mask 输入，非配准/非 training-free。
+- **空白判断**：已有文献要么训练式、要么双侧 RGB、要么 3D-3D 多实例/检索；**目前未见**“training-free、单帧 RGB→无色点云、源侧连续实例场 + 目标侧纯几何可观测场、作为结构场互补的 proposal/verification 证据”的方法。同时，直接把源 SAM3 语义身份投影到目标/做实例图匹配在这项目里已有负面先验，需要新机制假设而不是检测+匹配。
+
+## Ranked Ideas
+
+（12 个候选机制详见 `idea-stage/INSTANCE_FIELD_DISCOVERY_PLAN_20261220.md` §2；此处给筛选后的排序与理由；外部 Codex brainstorm/评审回复后如有修订会记录在同文件。）
+
+### 保留并进入 pilot 评估的 Top 3
+1. **PICF — Pose-conditioned Instance Consistency Field**（推荐主 pilot）
+   - 机制：source 用冻结 SAM3 的 soft mask/presence 生成连续实例成员场 `M_s` 与实例边界场 `B_s`，经 DA3 提升到 3D；target 无色点云用 raw z-buffer depth 生成连续 depth-discontinuity field、可见表面与自由空间场；对候选 T 投影源实例场，计算连续 `E_boundary`（对象边界↔target 深度不连续/遮挡边）、`E_surface`（实例内部↔target 表面深度连续核）、`E_free`（自由空间/遮挡不一致）。不依赖 target RGB/实例 ID。
+   - 为什么强：source 实例提供结构场没有的**对象级闭合轮廓与区域成员约束**；target 几何场无色可观测；可直接进入当前诊断出的 selection head（7S selection failure 18.01pp / SN 12.10pp），也可以作为后续 proposal 的评分项。
+   - 最小 pilot：固定 7S dev56 + SN md5 前16；GT-only observability 对照 + frozen bank 候选 AUC/top1/paired repairs/regressions/互补性；SAM3 soft logits、固定 prompt、无阈值。
+   - 主要风险：与已有 fixedfield edge/depth 共线；SAM3 只在 source 有颜色/概念限制；目标深度边界在稀疏渲染下有洞；若 GT 位姿下也不优于错位控制则 kill。
+2. **IF-SP — Instance-Interior-Weighted Structural Prior（proposal 覆盖分支）**
+   - 机制：把现有 SP 的 source structure edge 权重 `E_s` 换成/融合实例 interiorness 场（对象表面内点、排除边界/背景噪声），保留 normal-distribution rotation + normal-conditioned 3D density FFT translation，生成新的 proposal 分支；target 仍用纯几何结构权重或几何对象性场。目标：补 generation coverage 34.20pp/14.95pp（largest failure partition），而非改 selection 权重。
+   - 风险：target 无色侧若需要对象性场会撞旧 3D 实例分割失败；计算 ~60s/pair；需先证明 PICF 中 target 几何可用，且新分支能提出当前 full27 没有的 RR1。
+3. **SIPF — Soft Instance-Partition / Affinity Field（双场连续谱表示，探索备选）**
+   - 机制：source 实例亲和 + 3D 邻接形成连续实例图；target 几何深度不连续阻断的亲和图 → 连续区域/谱 embedding；候选 T 对齐投影软分区/互信息。更接近“连续实例场”的理论形式，但 target 分割不稳定、谱符号歧义，风险最高，先作为 PICF 的 `E_part` 诊断，若信号强再独立推进。
+
+### 已淘汰/降级（避免重复旧失败或低新意）
+- **TGIF / Contour-Layout Proposal**（目标几何软实例分割 + 源对象形状/OT 布局）：重复 IVR/几何 3D 分割碎裂失败，target 无色无语义身份，风险高。
+- **IIF-Refine**（实例内局部 ICP/轮廓精化）：坏粗位姿无法救回，且与现有精化/ICP 重叠。
+- **PCM-Field**（SAM3 semantic path concept maps）：论文 UNVEIL 需训练，本地接口是否暴露未训练 semantic path 未验证；不作主线，若接口验证可作工具。
+- **Inst-Text/Query field**：仅换开放词表/外部 VLM，不构成 target 几何场机制。
+- **IFF-Fusion / Instance-Weighted FixedField**（只在现有 fixedfield edge 上乘 mask/加权）：可作为 PICF 的廉价消融对照，单独作方法新意低。
+
+### Codex brainstorm 修订（thread `01a293c0-15fe-7ce3-b237-9d064f2bedb1`）
+按结构性新意与可证伪性，新增/提升候选：**② 有向遮挡所有权场**（source 软实例边界方向+DA3深度 vs target 完整点云在源视角渲染的有向深度变化；必须胜无方向/方向打乱/DA3-only 对照）、**⑥ 实例相关深度误差场**（实例分组协方差解析边际似然；必须胜匹配秩/能量伪分组）、**④ 对象布局复合势 proposal**（多对象共同 SE(3) 非线性复合势，不能退化为整场密度相关；14 槽 budget）；**① 软分区—扩散关系场**（置换不变共归属 vs target 几何扩散核，作为下一优先级）；③⑦⑧降级/对照。Pilot 1 立即实现 **②**（并入 PICF probe 的 directed occlusion components + controls）、并保留 ①/PICF 的 boundary/surface/free-space 作为诊断对照；⑥④ 在 pilot 结果后按 kill criteria 决定是否进入下一最小实验。
+
+### Idea 质量/可实现性排序（初筛，待 pilot 证实）
+- PICF（高可行性、中高机制新意、可立即最小 pilot） > IF-SP（中可行性、直接补覆盖短板） > SIPF（高机制新意、高实施/失败风险） > FSC/IBF（PICF 的分解消融） > 其余淘汰/降级。
+
+
+## Novelty Verification（实例场 run，2026-12-20）
+
+- Codex `gpt-6-astra(max)` thread `01a293d5-ba28-7a23-a411-96fabce06191`：**四项均为 PROCEED WITH CAUTION**；建议验证顺序 ②有向遮挡 → ⑥实例相关深度误差 → ④对象复合势 proposal → ①分区-扩散关系场。没有依据批准任何一项的宽泛“首次”主张；有证据的工程创新可继续，但必须补齐对标链并做严格对照。
+- **② 有向遮挡所有权**：最近机制先例 **Rotter et al., Remote Sensing 2022**（冻结 Mask R-CNN 车辆掩码，比较上沿内外两带 LiDAR 深度，最大化“外侧远、内侧近”有向差校准旋转；目标端无需 RGB/身份/CAD，但依赖车辆上沿固定假设、多帧硬筛选、只校正旋转）；**Calib-Anything (2306.02656)**（单侧 SAM 掩码 + 投影点云，掩码内法向/反射/几何分组一致性，无训练但依赖初始化）；**EdgeCalib (2310.16629)**、**PAIRS-Calib (Sensors 2026)**（SAM 边界/距离场需外参优化）；**PHOSA (ECCV 2020)**（实例掩码+渲染深度+ordinal depth loss，但有实例 mesh 与身份）；方向边缘/轮廓位姿优化谱系 Bileschi/Choi/FDCM/D²CO/PWP3D/SRT3D/ICG、P2ORM/Theiner、MoDGS；SAM-6D/FoundationPose/FreeZe 已有 mask/bbox/render-refine 验证。必须区分：我们不做目标实例分解、不依赖车辆/近真值初始化/只旋转；单侧实例边界+两侧有向深度差在单帧不完整无色目标点云上的全局 SE(3) 选择是否**可靠并补充结构评分**是待证命题；raw logits/无阈值只是实现约束不是创新。
+- **① 分区—扩散关系场**：对标图匹配/functional maps/**Spectral Gromov-Wasserstein**（Mémoli）/GW 谱聚类（Chowdhury-Needham）；同实例 ≠ 几何扩散可达（接触 vs 遮挡断裂），必须论证可观测几何承接机制，否则只是换核。
+- **④ 对象布局复合势**：对标高阶几何匹配（Bansal-Daniilidis）/Global Hypotheses Verification（Aldoma）/G2IA/PROSE；`prod L_j` 取负对数仍是加性，必须给出真正对象间关系/排他分配/互可见性约束并证明改变 proposal，不能只是重加权；14 槽是公平预算不是创新。
+- **⑥ 实例相关深度误差场**：对标随机效应/低秩 GP（`r=Ab+eps` 可解析得 Σ=Σ0+τ²AAᵀ，公式本身非新）、DepthCov/COMO/DeepFactors；新意仅在冻结实例成员场构造误差相关结构、避免实例内相关 DA3 误差被重复计独立证据；需验证候选固定时 log det 常数不影响排序、按可见性删观测不可比、实例偏置吸收真实位姿误差；对照需同对角方差独立噪声/空间分区相关噪声/实例分区相关噪声（仅打乱实例编号无意义）。
+- **G2IA 提升对标**：全文 §III-C 已用 source mask frustum 截取目标点云 + DBSCAN 形状/布局重排（learned place recognition）；不能以“它做 retrieval”排除其机制相关性；我们的区别必须落在 training-free 单帧 6DoF、directed occlusion ownership、严格 DA3-only/伪分区/无方向对照与增量证据。
+- 结论：Novelty 为 **PROCEED WITH CAUTION**（positive receipt）；文献曾遗漏的直接先例（Rotter 2022/Calib-Anything 等）必须写入 related work 与实验区分；不宣称首次，不在 pilot 后未经评审直接改默认。
+
+
+### 2026-12-20 实例场 Pilot 1（② 有向遮挡所有权）结果：机制 NO-GO（详 `INSTANCE_FIELD_PILOT_RESULTS_20261220.md`）
+
+- **研究动机**：检验用户“结构场不适用于纹理多/实例多场景，能否构建实例场互补”的第一可证伪机制（Codex brainstorm ② directed occlusion ownership）。Pilot 样本：7S canonical dev56（56 对，7 scenes）+ ScanNet 固定规则 `PICF-P1-20261220` 16 distinct scenes×1 pair（16 对）；固定分母、非按结果选样；GT 仅离线评测/observability；默认 StructBank-MEV 未改。
+- **实现/评审**：`experiments/freereg_instancefield/{prepare_pilot_pairs,sam3_instance_field,instance_field_probe,texture_premise_diag,test_instance_field_units}.py`；流程图 `idea-stage/figures/instance_field_pilot_flow.png`；SAM3 raw `forward_grounding`（model.eval+inference_mode，无 processor 过滤，same max-magnitude query signed boundary vector，Gx/Gy/B float16 缓存；cache key resolved source_rgb+sha1）；5 项 unit tests 全过（pose direction good rmse 4.64e-16 vs wrong 1.534；zero evidence=0；synthetic occ directed 1.0 vs flip .0008；free_safe matched/penetration/back/empty；query permutation+duplicate invariance）。Plan/code review thread `01a293ce-8c54-7060-b9c0-f6ea5f20e73b`：ACCEPT WITH FIXES（7 MAJOR 已全部修复后才运行；旧版 NO-GO）；novelty thread `01a293d5-ba28-7a23-a411-96fabce06191`：四项 PROCEED WITH CAUTION，补充 Rotter 2022/Calib-Anything/EdgeCalib/PHOSA/P2ORM/SAM-6D/FoundationPose/FreeZe/DepthCov 等对标链。
+- **核心结果（scene-macro；72 对；GT offline；raw query=4000/prompt 不是实例数）**：
+  - 7S (56, oracle 37): existing_combined RR .5000 / RRE 5.232/4.694° / RTE .1735/.1420m / bad .7143/40 / AUC .8685。**inst_occ_dir RR .2857 / RRE 23.565/12.558° / RTE .4009/.2812m / bad .8393/47 / AUC .5669 / repairs-regressions 1/13 / ΔRR −.2143 CI[−.304,−.125]**。对照：undir .3036 AUC .5909；signflip .2857 AUC .5289；shuffled .3214 AUC .5343；spatial_shift .2500 AUC .5511；DA3-only .3214 AUC .5983；cross_mn_gw .3036 AUC .6081；cross_gn_mw .2857 AUC .5701；surface .2321 AUC .5263；boundary .3036 AUC .5828；free_safe .1964 AUC .5143；combined+occ_dir_w1 RR .4821；conditional residual AUC .4966/.4962。
+  - ScanNet (16, oracle12, AUC defined11, NA1): existing_combined RR .5625 / RRE 10.591° / RTE .2131m / bad .5000/8 / AUC .8972。**inst_occ_dir RR .3750 / RRE 15.229° / RTE .2831m / bad .6875/11 / AUC .4063 / rep-reg 0/3 / ΔRR −.1875 CI[−.375,0]**；undir .4375 AUC .4662；signflip .375/.4405；shuffled .3125/.3952；spatial .1875/.3246；DA3-only .375/.4222；cross .375/.4004, .375/.3959；surface .4375 AUC .7518；boundary .500 AUC .6409；free_safe .5625/.8778（one-sided 语义，GT observability 反向，不作正向证据）；combined+occ_dir RR .5625；conditional residual AUC .3787/.3804。
+  - GT observability near(±3°/±.05m)/far(±15°/±.25m) scene-macro GT−controls：7S occ_dir .00088/.732、.00135/.857 vs **occ_undir .00108/.768、.00159/.839；occ_da3 .00089/.643、.00127/.732；occ_shuffled .00102/.625、.00152/.732**；SN occ_dir .00189/.875、.00266/.875 vs **occ_undir .00182/.875、.00276/.938；occ_da3 .00242/.812、.00302/.875**；surface 7S .00828/1.0、.00994/1.0；SN .01689/1.0、.02018/1.0。GT-depth offline intervention 提升差值但 occ_dir 仍不及 surface/DA3-only。
+  - 纹理前提 full 2629/551：7S grad_mean 全局 texture→selected_RR AUC .4158，五分位 .617→.410，selection-failure .209→.322，**但 within-scene Spearman mean −.030、within-scene AUC .479；标准 partial Spearman 控制 scene+overlap 仅 −.008（SN +.045）**；SN grad_mean AUC .5018，熵 .5525；within-scene weak/reversed。=> 当前代理下“纹理多→结构场失效”场景内不支持；控制 scene+overlap 后全局相关基本消失（但不能断言完全由 scene 组成造成），也不能用整体 RR 证明结构场因果失效；实例多无有效度量（SAM3 raw query 恒 4000，不是实例数）。
+  - 成本：SAM3 共 63 unique source frames（1 smoke + 62 batch；0.86s/frame，4000 raw queries/frame）；probe 72 对（修正控制后）184.8s（field2.1s、candidate57.7s、controls99.1s、GTdepth20.3s）；非端到端 FPS。
+- **判定**：按预注册 kill criteria，**② directed occlusion ownership 机制 NO-GO**（directed 不优于 undirected/DA3-only/shuffled；候选 AUC 低于随机/远低于 combined；融合和 conditional residual 无增量）。用户“纹理多”前提目前无 within-scene 证据；实例场所有形式未被否定，但本轮唯一实测机制失败。文献先例（Rotter 2022 等）说明不能宣称首次实例边界投影验证。默认 StructBank-MEV 保持冻结，未改配置/权重/阈值。
+
+
+## External Critical Review（实例场 run，2026-12-20）
+
+- **Brainstorm / 机制评审**（thread `01a293c0-15fe-7ce3-b237-9d064f2bedb1`，gpt-6-astra max）：建议保留 8 个机制 ①–⑧，优先级 ②有向遮挡所有权 → ⑥实例相关深度误差 → ④对象布局复合势 → ①分区-扩散关系场；要求 raw SAM3 绕开 processor 阈值、source/target 不对称不强制实例编号、区分真正实例机制与已有几何/残差通道。
+- **Plan/code review**（thread `01a293ce-8c54-7060-b9c0-f6ea5f20e73b`，gpt-6-astra max）：**ACCEPT WITH FIXES；修复前 NO-GO**。7 项 MAJOR（GT pose c2i 方向、SAM3 cache key 冲突、free_safe 符号、dataset/scene-macro 指标与 fixed denominator/RRE/RTE/bad_pose、raw SAM3 forward_grounding/inference_mode/resize-sigmoid 顺序、same-query signed boundary/zero evidence/controls/support normalization/free-space synthetic cases、采样与 within-scene texture 前提）全部修复并通过單元测试后才运行 pilot。
+- **Novelty check**（thread `01a293d5-ba28-7a23-a411-96fabce06191`，gpt-6-astra max）：四项 **PROCEED WITH CAUTION**；明确最近先例 Rotter 2022（车辆实例边界有向深度校准）、Calib-Anything、EdgeCalib/PAIRS-Calib、PHOSA/P2ORM、SAM-6D/FoundationPose/FreeZe/MoDGS、DepthCov/COMO/DeepFactors、Spectral GW/G2IA；不能宣称首次或把工程实现/无阈值本身当创新。
+- **Pilot 后 critical review**：thread `01a293e5-0c34-74b0-b789-9d1e176002c6`（gpt-6-astra max）——② **ABANDON**；整体实例场 **PROCEED WITH CAUTION**；优先⑥（候选实验前需先解决逐query soft membership、离线误差相关性前提、固定方差仅变相关、完整对照与缺失观测数学处理，未完成前 NO-GO）→④→①；native semantic_seg/PCM 工具核验；控制变换旋转/平移 bug 已修并重跑（候选级结果不变）；默认未改。
+
+
+### Ranked update after Pilot 1（2026-12-20）
+- ② 有向遮挡所有权机制：**NO-GO**（pilot 结果见 `INSTANCE_FIELD_PILOT_RESULTS_20261220.md`；directed 不优于 undirected/DA3-only/shuffled，candidate AUC .567/.406 vs combined .869/.897，conditional residual/融合无增量；纹理前提 within-scene 不支持）。
+- 下一优先级（待外部研究评审后细化，不宣称已验证）：**⑥ 实例相关深度误差场**（实例只作为源深度误差相关分组，不要求 target 实例身份；需真实实例分组 vs 空间/面积匹配伪分组 vs 独立噪声；目标冻结 bank 选择头可回收增量）；其后 **④ 对象布局复合势 proposal**（等槽位/等搜索、真正对象间耦合、防退化为整场密度相关）与 **① 无身份分区–扩散关系场**；native SAM3 `semantic_seg`/PCM 冻结接口留作可选核验。
+- **没有任何新默认修改**；StructBank-MEV 冻结配置/权重/阈值未动。
+
+
+### Research Review 结果与代码纠错（thread `01a293e5-0c34-74b0-b789-9d1e176002c6`）
+- Verdict：② 有向遮挡所有权 **ABANDON**（触发 kill）；整体实例场方向 **PROCEED WITH CAUTION**；下一步优先 ⑥ 实例相关深度误差 → ④ 对象布局复合势 proposal → ① 分区—扩散关系场；native SAM3 semantic_seg/PCM 作为工具/表示审计。
+- 发现并修复控制变换 bug：旧 `CONTROL_SPECS` kind `near/far` 旋转被 `'rot' in kind` 错当平移（±3m/±15m）；改为 near_rot/near_tr/far_rot/far_tr + 单测，重跑 72 对。候选级 RR/AUC/融合不变（②仍 NO-GO），仅 observability/GT-depth 更新：7S occ_dir near/far +.00012/.625、+.00101/.804 不优于 undir +.00010/.554、+.00112/.821 / shuffled +.00043/.536、+.00115/.714 / spatial +.00045/.500、+.00120/.696；SN occ_dir +.00145/.812、+.00223/.938 vs undir +.00127/.812、+.00225/.938，DA3-only +.00185/.688、+.00282/1.0。GT-depth intervention 7S occ_dir +.00048/.750、+.00129/.911；SN +.00127/.562、+.00288/.812；仍不优于 undir/DA3-only 对照。
+- 指标披露修正：AUC 可定义分母 7S 37/56、SN 11/16（12 oracle pair 中 1 NA；总16对另4对全负）；surface/free_safe 分母含 front(T) 非完全固定源分母，free_safe 空支持0>负分，SN .8778 不作正向证据；纹理标准 partial Spearman 控制 scene+overlap：7S grad_mean −.008、SN +.045；entropy 为全图直方图谱熵非局部纹理；诚实动机改写为“未支持纹理越丰富结构场越不适用的普遍关系；对象复杂度未有效测量”。
+- ⑥ 候选实验前硬性条件：保存逐 query 低分辨率 soft membership（现有 M_s/B_s/Gx/Gy 不够；需 permutation/duplicate/prompt重复/重叠 mask 计票测试）；离线 DA3-vs-GT log-depth error 相关性前提（真实实例组 vs 空间/几何/伪分组，失败即停）；固定边际方差 diag(C)=1，Σρ=σ²[(1−ρ)I+ρC], ρ∈{0,1/2}（主ρ=1/2），Δℓcorr=logpΣ1/2−logpσ²I，σ 固定不调；对照包括对角、全局共同偏置、空间平滑、DA3几何、行置换 PCP^T；logdet 固定时为常数；**缺失观测/coverage 数学处理是硬性 NO-GO 前置**（空支持/删点压力测试，不能 GT 调罚项）。当前 ⑥ 仍为提案，不能说可运行或有正信号。
+
+
+## Instance Field Run — Final Summary / Next Steps（2026-12-20）
+
+- **问题重述**：结构场在纹理多/实例多场景是否可用实例场补足？结论：**用户前提目前证据不足；首选实例场机制②已失败；整体实例场方向仍可谨慎探索但尚无正面候选可改默认。**
+- **Literature/Nolvety**：新检索/落盘 24+ 篇（SAM3/SAM3 PCM/G2IA/PROSE/ZeroReg/MIRETR/3DFMNet/CrossWeave/Consistent Instance Field/SG-PGM/OpenSGA + 13 篇 novelty 对标 Rotter2022/Calib-Anything/EdgeCalib/PHOSA/P2ORM/SAM-6D/FoundationPose/FreeZe/MoDGS/DepthCov/COMO/DeepFactors/SpectralGW）；novelty **PROCEED WITH CAUTION**，不可宣称首次实例边界投影验证/深度协方差新算法。
+- **Pilot 1（② directed occlusion ownership）**：7S dev56 + SN16 distinct scenes（RULE PICF-P1-20261220），raw SAM3 forward_grounding 无过滤，same-query signed boundary，固定 source denominator，unit tests 6/6 pass（含控制变换修复）。候选结果：7S occ_dir RR .2857/AUC .5669 vs combined .5000/.8685（rep/reg 1/13，ΔRR −.2143 CI[−.304,−.125]）；SN .3750/.4063 vs .5625/.8972（0/3，ΔRR −.1875）。修正 near/far 控制后 observability：7S occ_dir near/far +.00012/.625、+.00101/.804 不优于 undir/shuffled/spatial；SN +.00145/.812、+.00223/.938 低于 DA3-only +.00185/.688、+.00282/1.0；GT-depth offline intervention 不救。**② ABANDON**。
+- **纹理前提（full 2629/551）**：7S grad_mean global quintile RR .617→.410 但 scene+overlap 标准 partial Spearman −.008、within-scene ρ −.030/AUC .479；SN +.045/.5018；不能断言纹理因果，也不能断言完全由 scene 组成；实例多未测（raw query 恒4000非实例数）。诚实动机改写为“未支持纹理越丰富结构场越不适用的普遍关系；对象复杂度未测；检验实例关系能否提供结构场外几何约束/误差结构，不预设其必然有效”。
+- **下一候选**：research-review **PROCEED WITH CAUTION**（thread `01a293e5-0c34-74b0-b789-9d1e176002c6`）建议 ⑥ 实例相关深度误差 → ④ 对象布局复合势 proposal → ① 分区-扩散关系场；native SAM3 semantic_seg/PCM 工具审计。⑥ 候选选择前硬性条件：逐 query soft membership 缓存与计票测试、离线 DA3-vs-GT log-depth 误差相关性前提、固定 `diag(C)=1`/`ρ∈{0,1/2}`/`Δℓ_corr`、对角/全局偏置/空间/几何/行置换 `PCP^T` 对照、**统一缺失观测数学处理与空支持/删点压力测试（未完成前 NO-GO）**。详见 `INSTANCE_FIELD_NEXT_PROPOSAL_20261220.md` §4、`refine-logs/FINAL_PROPOSAL.md` 2026-12-20 节、`refine-logs/EXPERIMENT_PLAN.md`。
+- **默认不变**：StructBank-MEV 冻结配置/权重/阈值/推理路径未改；selector/evaluator SHA256 与正式结果指纹一致。
+- **Artifacts**：plan `INSTANCE_FIELD_DISCOVERY_PLAN_20261220.md`；results `INSTANCE_FIELD_PILOT_RESULTS_20261220.md`；next `INSTANCE_FIELD_NEXT_PROPOSAL_20261220.md`；flow `figures/instance_field_pilot_flow.png`；code `experiments/freereg_instancefield/`；outputs `output/freereg_instancefield/`；contract `idea-stage/docs/research_contract.md`；logs in tracker/tree.
+
+
+---
+
+## 2026-12-21 方向修订（用户否决 ⑥；新方向 IABEF，未实现/未运行）
+
+- **用户指令**：上一版候选⑥“太麻烦、动机很奇怪”；要求重新思考研究动机、修改实例场研究方向。本轮不改默认/不实现/不跑候选实验。
+- **否决⑥**：⑥ ICEF（实例相关深度误差协方差/GP/边际似然/缺失观测模型）撤下主路线，仅留历史；不将 ⑥ 的计划当验证。
+- **新动机（重写）**：“结构评分按可见样本累积证据，区域面积与位姿判别力未必一致；检验源侧实例面积再权能否在冻结几何与选择流程下，提供超过对象性权及空间伪权重的稳定增量。”（Codex review 复述）。不再声称“纹理多→结构场失效”、错误独立/纹理相关、等实例票或隐藏支持不获益。
+- **新方向：IABEF（Instance-Area-Balanced Evidence Field，实例面积平衡证据场）**：
+  - 源侧冻结 SAM3 raw `forward_grounding`（20 prompts×200 queries，无过滤/无阈值）→ 每 query 软 mask `m_k`、置信度 `c_k`、源网格面积 `A_k=Σ m_k` → `r_k=c_k m_k/(A_k+ε)` → `b=max_k r_k` → `b̃=(b+δ)/(mean_valid(b)+δ)` → `w_inst=0.5*b̃+0.5`；δ 固定，无阈值分支。
+  - 只改源侧总权重：`w_t_new=q_t·B[M·w_inst](x_t)`，其中 `B` 冻结 masked-bilinear 算子、`M=vn_s`、`q_t=w_eff_norm(t)`、原 `dot_t` 不变；`normal_dot_area=Σ w_t_new dot_t/Σ w_t_new`。`w_inst≡1` 必须分数与最终选择精确复现冻结 `normal_dot`（硬契约）；另设固定源分母对照。
+  - 主评价：仅将冻结组合中的 `normal_dot` 替换为 `normal_dot_area`（权重 d5=3/normal_dot=4/edge_cd=2/rot=2/nn=1 及 z-score 不变），冻结 14 槽 bank 选择；先看无面积 objectness `max c_k m_k`，再看面积版；保留单通道结果。
+  - 对照/kill：均匀权、无面积 objectness、空间移位/置换伪 mask、面积匹配几何伪分区、固定源分母、纯权重敏感性（仅报告）、query/prompt 重复/嵌套/软 mask 压力、空支持/删点压力（不要求任意删点都不升分）；两数据集 selected RR 主终点，scene-macro RRE/RTE/bad_pose、repairs/regressions+bootstrap CI、AUC NA 披露；GO 需胜全部对照且各自 CI 下界>0，点估计>0但CI含0判 INCONCLUSIVE，任一数据集方向不一致/对照不胜/恶化则 NO-GO；含 SAM3 完整流程 FPS 与缓存单列。
+- **外部评审**：Codex CLI fallback（MCP 当前不可用；proxy 修复网络）gpt-6-astra(max) fresh session `01a29659-f4ad-78a3-afaa-34075c2180d0`，**ACCEPT WITH FIXES**（先导实验方向，不是贡献成立）；CRITICAL-1 归一化/小mask安全、CRITICAL-2 均匀权数学契约、MAJOR-1 隐藏支持、MAJOR-2 lock/重复碎片/一物体一票、MAJOR-3 证伪范围/CI/FPS 全部已修入修订文档 §8。
+- **产物**：`idea-stage/INSTANCE_FIELD_DIRECTION_REVISION_20261221.md`（§8 评审记录）；`idea-stage/docs/research_contract.md`（已改为 IABEF）；流程图 `idea-stage/figures/instance_measure_field_flow.png`（脚本 `draw_instance_measure_flow.py`）；评审 prompt/output `output/instance_field_rethink/`；brainstorm output `brainstorm_codex.md`（优先面积平衡①）。默认 `config/d1d_default.yaml`、StructBank-MEV selector/evaluator 未改；未写 IABEF 代码、未运行新 pilot。
+
+## 2026-12-21 研究动机复述（Codex 方向评审结论）
+- **研究动机**：结构评分按可见样本累积证据，区域面积与位姿判别力未必一致；检验源侧实例面积再权能否在冻结几何与选择流程下，提供超过对象性权及空间伪权重的稳定增量。
+- **结论**：IABEF 可在修正归一化与支持契约后开展冻结先导实验，但小 mask 安全性、等实例计票和隐藏支持不获益均不能作为既有保证；定位为源侧实例加权验证的增量工程假设，不宣称首创/新实例测度。
+
+
+---
+
+## 2026-12-21 IABEF 实验执行结果（/experiment-bridge；NO-GO）
+- 已实现并运行 IABEF（`experiments/freereg_instancefield/{sam3_area_weight,iabef_probe,test_iabef_units,test_sam3_area_units,test_iabef_mask_stress_units}.py`），流程图 `idea-stage/figures/instance_measure_field_flow.png`；Codex code review round1 REJECT（session `01a2966b-d8ee-7a41-aea6-06f4fbb7abf2`）→ round2 ACCEPT WITH FIXES（session `01a29677-5c1e-74f2-88ed-e61f86b1b4a5`）；全部 CRITICAL/MAJOR 修复并单测/smoke 验证；未开第三轮（规程最多两轮）。
+- 结果（固定 72 对；GT 仅 offline）：7S primary `combined_replace_normal_dot_area` RR .5000 vs uniform .5000（Δ0 CI[−.0536,+.0536], rep/reg 1/1）vs spatial .5000（Δ0, rep/reg 1/1）；SN primary .6875 vs uniform .5625（Δ+.125 CI[0,+.3125], rep/reg 2/0）vs spatial .6875（Δ0, rep/reg 1/1；spatial bad .375 vs .4375，AUC .9308 vs .8568）。fixed-denom RR差0；单通道/无面积无一致增量；低dot删点 area 34/72 选择翻转、combined 20/72。
+- 判定：预注册 KILL（7S ΔRR=0/方向不一致、未胜空间对照、CI下界未>0）→ **IABEF NO-GO**；默认未改、不调参、不宣称有效/首创。成本：SAM3 63帧 52.4s；probe 72对 157.43s（非controls 121.26s）；粗端到端 ~0.41 pair/s（不含controls）/~0.34 pair/s（含controls+stress），未优化非默认 FPS。
+- 产出：`output/freereg_instancefield/iabef_results.json`（+log）、`iabef_mask_stress_units.json`、`area_fields/`（63帧）、`area_extract_v2.log`；`refine-logs/EXPERIMENT_RESULTS.md` / `EXPERIMENT_TRACKER.md` / `实验树.md` 同步；详见 `INSTANCE_FIELD_IABEF_RESULTS_20261221.md`。
+
+
+---
+
+## 2026-12-21 Run：纹理多/实例多场景的人类自然观察架构（run `instance-observation-20261221`）
+
+### 0. 当前问题诊断（先回答用户）
+- **不是性能/优化问题**。IABEF 代码经两轮外部代码评审（round1 REJECT → round2 ACCEPT WITH FIXES，全部落实）；单测 5+2+1 通过；`w_inst≡1` 精确复现冻结 `normal_dot`（分数 maxabs=0、最终选择一致）；固定 72 对、冻结 14 槽 bank、GT 仅 offline、无阈值门控。
+- **机制结果**：7S primary `combined_replace_normal_dot_area` RR .5000 vs uniform .5000 vs spatial .5000（Δ0）；ScanNet .6875 vs uniform .5625（Δ+.125 CI[0,+.3125]）但 vs spatial .6875（Δ0；spatial AUC .9308/.bad .3750 更优）；固定源分母 RR 差 0；删点压力大量翻转（lowdot: area 34/72，combined 20/72）。按预注册 KILL → **IABEF NO-GO**。
+- **根因是观察/对应架构缺口**：IABEF 只在既有像素级冻结 `normal_dot` 证据上做源侧面积后验权重；观察单元、对应生成、验证都没有变（仍是一批像素/同一法向核），没有新增“看见什么、如何对应、为什么这个位姿能解释场景”的信息。把排序算得更快/更省不会改变 ΔRR=0。
+- **与“关键结构边缘”架构对比**：它成立是因为先定义稳定观察对象（源结构边/角点，目标几何边/平面交线），再做跨模态对应与验证；纹理多/实例多场景需类比地先立**人类自然观察流程**，而不是往 dense field 再加权。上一轮全量诊断也未支持“纹理越多→结构场越差”的简单因果；因此新架构以“杂乱多实例下如何组织观察/对应/验证”为问题，不断言纹理是已证因果。
+
+### 1. Literature Landscape（2026-12-21 observation architecture run）
+- 检索/记录：Crossref 查询 `scene graph image to point cloud registration`、`support relation 3D scene point cloud objects`、`object-centric RGB-D registration training-free`、`human visual attention object correspondence point cloud`、`occlusion reasoning 3D scene graph registration`（原始元数据 `output/instance_observation_rethink/crossref_queries.json`）；新增元数据笔记 `research-wiki/papers/vizor2026_viewpoint_invariant_scene_graph.md`、`rah3dsg2026_relationship_hierarchical_scene_graph.md`；深读本地相关笔记：`chen2026_prose_trainingfree.md`、`wang2024_zeroreg.md`、`sg_reg2025_scene_graph.md`、`xie2024_sg_pgm.md`、`an2026_hgi2p_bridging_modalities.md`、`jiao2026_g2ia_instance_aware.md`、`sam6d2023.md`、`foundationpose2023.md`、`freeze2023.md`、`sparsegraph2026_i2p_hypothesis.md`、`an2026_exsim3_2d3d_pruning.md`；记录 `research-wiki/LITERATURE_RETRIEVAL.md`。
+- 邻近工作版图：
+  - **免训练对象级场景图**：PROSE（双侧 RGB 序列 + VLM 对象实例匹配 + 高度先验 + 几何共识；目标侧有 RGB/语义）；但我们的 target 是无色点云，不能直接照搬实例身份。
+  - **对象 scene graph 消歧**：ZeroReg（多视图彩色对象定位+语义+空间关系图匹配）；SG-Reg/SG-PGM（学习式语义场景图配准/部分图匹配）；Hg-I2P（学习式 2D/3D 区域异构图 + 投影一致性剪枝；依赖训练与语义/3D 分割）。对象/关系/图匹配本身已有强先例。
+  - **对象/实例引导位姿验证**：G2IA、SAM-6D、FoundationPose、FreeZe（源 mask/裁剪/渲染验证；部分训练式）；支撑/遮挡/可见性/解释式验证也不是全新概念。
+  - **训练无关 2D-3D 假设/剪枝**：SparseGraph-I2P、Ex-Sim(3) 涉及学习式 patch 匹配外围/多假设选择/尺度扰动；不能认领“多假设”或“深度一致性”。
+- **空白定位**：现有对象级方法多假设两侧均可颜色/语义、或需训练；未见直接同设的“training-free、单帧 RGB+DA3 → 无色点云、以承载面上的物体—可见占位关系组织假设生成与可观测性约束验证”的人类观察流程。仅能说**未检索到**，不能宣称不存在/首创。
+
+### 2. Ranked Ideas（架构级候选，来自 Codex brainstorm + 本地综合）
+Codex brainstorm（gpt-6-astra max，session `01a296e9-4552-77c0-b223-dbaaf659c75d`）提出 5 类观察架构并排 ①＞③＞②＞④＞⑤；本次筛选（约束：source RGB+DA3，target 无色点云，无训练/GT/硬阈值，固定预算/低延迟，能接 14 槽或产新候选，不能只是旧评分加权/包装）：
+
+| Rank | 架构候选 | 人类观察原则 | 相对 IABEF 的新增 | 主要风险/判定 |
+|---:|---|---|---|---|
+| **1** | **SSCOF 承载面—物体星座观察流程（本 run 主候选）** | 先看房间骨架/承载面；再看面上物体可见占位/高度/间距星座；用支撑/布局/可见性解释候选；分歧驱动固定一轮局部复看 | 新观察单元（承载面卡片/物体可见占位卡片/目标占据峰）+ 星座假设生成 + 解释账本 + 可拆卸复看；不是权重 | 目标无色无 ID、split/merge、DA3 平面/尺度误差、部分观测/重复家具；需观察审计和严格对照 |
+| 2 | 重复/对称 **多置换假设展开**（Codex ③） | 先承认重复，找打破重复的端部/支撑/邻域结构 | 显式 enum 固定数量置换假设，多峰候选；不是把单个对齐当唯一 | 完全对称单帧不可辨；点云截断假端点；可作为 SSCOF Stage C 基础能力 |
+| 3 | **候选分歧驱动的主动复看/解释验证 overlay** | 人会对最能区分假设的邻接区域再看一眼 | 在固定 bank 上选分歧观察单元+固定一轮重渲染/采样+账本；不是新分数 | 若只重排旧候选或同数据重复计算即包装；应可拆卸、等成本随机复看对照 |
+| 4 | **遮挡/可见性顺序关系流程**（Codex ②） | 先看谁挡住谁、露出的后景 | 随视角可见性对应+独立遮挡处验证 | 依赖初始视角；DA3 把纹理误作深度边；仅在有可见表面支撑时保留；后置，不同时扩张 |
+| 5 | 普通对象卡片/场景关系图匹配（PROSE/ZeroReg 风格改 light target） | 物体卡+关系图匹配 | 对象图匹配但目标无语义 | 极易与已有对象/场景图先例重叠、目标峰无身份难对应；仅作 SSCOF 的普通几何图对照，不作独立新方向 |
+| 6 | 连续表面剖面/转折次序延续（Codex ④） | 沿形体连续看至转折 | 剖面次序对应 | DA3 系统偏差沿整段；初始视角大偏差失效；仅作备选 |
+| 7 | 通过开口看后景/围合结构（Codex ⑤） | 看间隙里露出的后景 | 开口+后景共同约束 | target (N,3) 无采集视点不能证明空洞/自由空间；不成立风险高，后置 |
+| 8 | 仅关键结构边/平面交线扩展到实例边界 | 原关键边缘架构自然延伸 | 边界更多、语义界 | 之前②有向遮挡/边界场 pilot NO-GO；新增信息不足，包装风险 |
+| 9 | 新 dense “实例场/占位场”连续加权 | 对占位/支撑做新 dense score | 仅换特征再做像素加权 | 与 IABEF 同类架构缺口，未增加显式对应/解释；排除为主方向 |
+| 10 | IABEF 面积/其他 soft-mask 后验加权 | — | 无新观察 | 已 NO-GO（72 对否证），停止 |
+
+**主候选选择理由**：SSCOF 把“实例多”转成“承载面上的可见占位布局”这一可利用关系，是人类可观察、双侧可提取（源 SAM3+DA3，目标纯几何高度场），并可独立生成候选/解释验证；不依赖目标语义/颜色，不是 dense 加权；保留关键结构边缘作为房间骨架与无承载面路径。备选不并行扩张两套完整架构；重复/对称置换作为 Stage C 基础能力优先；遮挡关系仅在有可见表面证据时再考虑。
+
+### 3. Novelty Verification（SSCOF）
+- Reviewer：Codex gpt-6-astra(max) fresh session `01a296ed-b04c-75f3-acad-2ed7ece3acfb`；记录 `output/instance_observation_rethink/novelty_codex.md`。
+- **Verdict：PROCEED WITH CAUTION**（值得进入外部 critical review；尚未确立独立机制创新，不是录用判断）。
+- 最近邻与差异：PROSE 最接近免训练对象级路线，但双侧 RGB 序列/VLM 实例匹配，SSCOF 是单帧 RGB→无色点云、用几何占位替代跨侧实例身份；ZeroReg 多视图彩色对象图消歧，SSCOF 无目标外观；SG-Reg/SG-PGM 学习式语义图；Hg-I2P 学习式区域异构图；G2IA/SAM-6D/FoundationPose/FreeZe 已有 mask/渲染/实例验证先例；SparseGraph/Ex-Sim(3) 已有假设选择/多假设先例；支撑关系/可见性/遮挡/解释式验证不能仅凭命名主张新。
+- 可能增量：**不对称部分观测下，以承载参照组织可对应占位关系，并在粒度不一致/未观测下限制解释过程使用不可观测证据**；须通过普通几何图/常规验证对照确认，不能声称首创/首次免训练对象图/场景图/支撑面配准。
+- novelty fixes 已写入：对象/占位允许 split/merge 多对多；区分遮挡/接触不可见、点云空洞、真冲突证据；复看明确改变采样/核验操作且固定预算；保留承载面缺失/非桌面场景，不缩小任务；允许冻结预训练模型先例资格。
+
+### 4. External Critical Review（SSCOF）
+- Reviewer：Codex gpt-6-astra(max) fresh session `01a296f1-39bf-7ab0-8756-e9fbad2ea166`；记录 `output/instance_observation_rethink/review_codex.md`。
+- **Verdict：PROCEED WITH CAUTION**（核心假设“承载坐标下的占位关系能提供额外跨模态约束”未被否定，值得 refinement/计划；尚不支持有效性/创新成立）。
+- **最强反方攻击**：共享物理场景≠共享可测星座；源 mask 是可见轮廓、目标峰是采样表面，都不代表完整物体/真实接触；错误观察可经 C 生成自洽位姿、D 用“未观测”解释矛盾、E 重算同数据确认自身 → 自证循环/昂贵包装。
+- **CRITICAL-1 观察契约未闭合**（已修入草案 §2.0）：明确坐标系/尺度/来源（源 DA3 预测深度米制且记录不确定性；目标原生云坐标）、法向符号、重力来源；逐字段标 observed/inferred；target 无采集视点→**删除目标自由空间断言**；禁止候选通过缩小证据分母获益。
+- **CRITICAL-2 硬约束落地**（已修）：稳定平面/占位峰/候选接近复看不得藏阈值门控；改连续支持/固定数量候选/固定一轮局部计算，不引入复杂概率模型；SAM3 raw/固定 prompt，不逐例人工挑/阈值筛选。
+- **MAJOR**（已修）：默认 StructBank-MEV 冻结；C 生成贡献用独立等槽预算验证，D/E 用相同 bank；不能只在重排旧候选时宣称新对应机制；无承载面场景统一走结构路径，不按场景标签切换/删样。
+- 其他攻击/保留风险：目标无色、DA3 尺度/形状偏差、单帧部分观测、重复/对称、split/merge、同帧复看不读取新细节=伪复看、固定候选数≠低延迟；回应已写进草案/计划（固定证据归属、同区公平复看、等成本随机复看对照、timing含基础模型）。
+- 评审建议：D/E 可拆卸，先保留 A–C；D 先做最小证据核对，不写无观察依据的悬空/接触断言；重复/对称置换作为 C 基础能力；遮挡关系后置；不同时扩张两套完整架构。
+
+### 5. Refined Proposal（架构先行；不填模块/公式）与最小计划
+- **SSCOF 流程**（见 `idea-stage/figures/observation_arch_flow_20261221.png`，脚本 `draw_observation_arch_flow.py`；详细草案 `output/instance_observation_rethink/architecture_draft.md`，建议作为项目记录归档）：
+  1. **A 观察房间骨架/承载面**（source: RGB+DA3 平面/重力；target: 几何平面/重力；继承 key structural edges；记录 provenance/uncertainty；保留无承载面路径）。
+  2. **B 读承载面上的可见占位**：source mask+DA3 → 可见 footprint/高度/中心/相对支撑布局（不称完整物体）；target → 支撑面上高度/占据峰/可见 footprint（无目标语义/ID；空格/未观测标 unknown；允许 split/merge）。
+  3. **C 承载星座对应→位姿假设**：重力/法向/支撑面范围 → 面配对；固定预算显著观察卡/占据峰（连续支持，不阈值挑）→ 几何属性+相对星座关系 → 固定数量位姿假设；含 split/merge 与重复/对称置换；独立等槽预算验证生成贡献，可接冻结 bank 作对照/fallback。
+  4. **D 解释账本（最小证据）**：固定证据归属/分母（重复 mask 不重复计票；候选不能缩分母）；只用 observed 证据核对支撑/接触、可见占位布局、可见表面遮挡/一致性；unknown 不充当矛盾/正证据；账本必须改变候选决策，不是日志；无目标自由空间断言。
+  5. **E 固定一轮局部复看**：每 pair 固定执行一次（不阈值触发），选连续分歧最大的预注册区域，对全部候选同区公平地提高采样/局部解析/重渲染；必须读取首轮未处理细节；等成本随机复看对照；可拆卸；同帧复看不称独立新视点。
+- **最小诊断/实验**（详细见 `refine-logs/EXPERIMENT_PLAN.md`）：先 M0 观察审计（固定 72 对 + 另设确认集；重采样/mask split-merge/DA3 扰动下的卡片稳定性、覆盖/失败类型；不算 oracle 上界）；M1 等预算/等槽架构对照（结构基线、普通几何图、承载星座、+账本、+复看、等成本随机/均匀复看、承载归属打乱、等规模伪分组、latency-matched 结构基线；D/E 同 bank；C 独立 slot；控制节点/点数/候选/复看次数）；主终点 scene-macro RR + 全部 pose-valid RRE/RTE/bad_pose/有效输出率；真实对应才报 IR/FMR；含基础模型端到端 FPS/P95 + 缓存单列。预注册 GO/KILL：最小有意义收益两数据集 scene-macro RR 均≥+.01 且净修复>0；首轮 FPS≥基线 80% 并公布绝对值；确认集收益 CI 上界未达要求→停止承载星座主张；账本不改变决策删除；复看不优于等成本随机/均匀复看删除；CI过宽只判证据不足；难例不删、不降任务为桌面配准。
+- **当前状态**：仅方向/架构设计与外部评审；未实现 SSCOF 模块/公式、未跑新 pilot、默认 StructBank-MEV 和 `config/d1d_default.yaml` 冻结未改；IABEF 已停止；下一步需用户批准后先跑 M0 观察审计，不先堆公式。
+
+### 6.1 M0 观察审计执行结果（2026-12-21；朴素布局卡 NO-GO）
+- 实现/评审：`experiments/freereg_objlayout/{source_owner_cards,objlayout_probe,test_objlayout_units}.py`；流程图 `idea-stage/figures/objlayout_m0_flow.png`；Codex 审读 round1/round2 REJECT→全部修复→round3 **ACCEPT WITH FIXES**（仅2 MINOR，已修并加回归，单测10/10 PASS）；记录 `output/instance_observation_rethink/objlayout_code_review*`。
+- 运行：冻结 SAM3 63 帧 owner 缓存提取 97.6s（GPU0，仅推理）；smoke 2 对 0.77s；全量固定 72 对观察审计 8.83s（无跳过/无空云）；默认未改。
+- 结果：7S 20 组合 selected RR 0.1429–0.2500（基线 0.5000，repairs 0–2/regressions 14–21），SN 0.2500–0.5000（基线 0.5625，repairs 0–2/regressions 2–5）；GT vs near control 布局距离差 ~0.0005–0.0013（尺度 ~0.09），winNear 0.588/0.635；SAM3 vs 几何源对照无一致收益（7S 560 次 490 ties/33 wins/37 losses；SN 160 次 130 ties/17 wins/13 losses）；seed argmin 一致率 0.580/0.594。
+- 诊断：source top-mass 选中大片背景/非物体卡，target 无支撑/重力/实例结构只是 kmeans 空间块；尺度/拓扑不匹配；对称最近质心距离对 ±3°/±5cm 近位姿几乎不变；未建模部分可见/split-merge/一对一对应与解释账本。
+- 判定：该朴素“关键物体布局”构建 **NO-GO**，不进入 M1；只否证实现，不否证 SSCOF 架构。下一步需先做承载参照/重力/占据峰对象级观察，并验证近位姿敏感性后再进布局星座匹配。完整表/诊断/命令见 `idea-stage/SSCOF_M0_LAYOUT_AUDIT_RESULTS_20261221.md`。
+
+### 7. StructBank-MEV 架构优化诊断入口（2026-12-21，多表示提案池+跨目标场证据）
+- 用户指令：停止实例场研究，回到 StructBank-MEV 找架构问题并优化，7S full 2629 目标 RR > FreeReg DA3 `0.5165937284327083`，RRE/RTE/bad 不劣于 D1-D default（精确 `RRE_mean 6.399527139830122`、`RTE_mean 0.19096631022938285`、`RRE_median 4.486135669613754`、`RTE_median 0.15522161549337232`、`bad_pose_rate 0.7300973237067412`、`bad_pose_total 1832`、`n_valid_pairs 2629`），不训练/无 GT 进选择/无硬阈值/不改默认。
+- 诊断假设：当前 D5 已使用 filled 目标场；需要检验的是 FixedSourceViewObjective 的目标场表示及与候选来源/表示的交互，以及有限 proposal 槽仅覆盖 raw 表示的问题；冻结仓库已有 dense_grid+filled 与 point2500+raw 提案。检验多表示候选集合（`pool_unique` 去重全池、`bank_b14_rr4` 四流 14 槽）与 raw/fill 双目标场证据（`M_raw5/M_fill5/M_dual_avg(主等权对照)/M_dual(次要加权)/单通道`）能否提高选择；候选代号表见 `idea-stage/MULTIREP_BANK_EVIDENCE_PLAN_20261221.md` §2。
+- 评审：Codex gpt-6-astra(max) round1 session `01a297fe-ba2c-7723-883e-8dcb38e353c3` **ACCEPT WITH FIXES**；已按 8 条最小修正（冻结 bank 去重/槽位 4/3/3/3、pool_unique 去重、M_dual_avg 等总权重对照、严格 candidate_id/pose_hash 连接与 GT 两阶段隔离、指标分母/无效位姿/IR-FMR 契约、配对修复恒等式、明确 screen_pass 与探索披露、成本分项、流程图同步）。代码 round1 REJECT（C1/C2/M1-M5+MINOR）→ 修复；round2 REJECT（RRE/RTE 列长度、GT 文字、计时名称、文档）→ 已补 strict_join_check+负例、措辞/计时/文档同步；11/11 单测 PASS，limit=2 Phase-1 smoke 通过（2对/5.0s，不加载 GT 指标缓存/归档）；待再次代码准入评审后运行 7S full 2629 诊断。
+- 代码/图：`experiments/freereg_multirep/{build_allrep_metrics,multirep_diag,test_multirep_units}.py`（pipeline 已复制）；`idea-stage/figures/multirep_evidence_flow.png`；7S full 结果已回填 `idea-stage/D1E_MULTIREP_RESULTS_20261221.md`。
+- 后续对照（2026-12-21，用户“可以，做这个对照，并且也要评测 scannet。”）：计划 `idea-stage/MULTIREP_CONTROL_SCANNET_PLAN_20261221.md`、图 `idea-stage/figures/multirep_control_scannet_flow.png`（`draw_multirep_control_scannet_flow.py`）；设计评审 Codex gpt-6-astra(max) session `01a298a2-24d8-73c0-bbba-c450ea293437` **ACCEPT WITH FIXES**（已按四格配对/不称显著、ScanNet all 7×3+3参考+辅助条件、reuse sha/旧 6×3 不变/落盘屏障、sanitized/K/T 约定、AGENTS v2 断言、真实数据流图修正）。代号映射：`M_raw5_geomx2 = 3zD5 + 8z_raw.normal_dot + 4z_raw.edge_cd + 2z_rot + 1z_nn`（几何总权重 12、仅 raw，与 `M_dual` 同权重分配对照；geom6 对照 `M_raw5` / `M_dual_avg`）；代码在 `experiments/freereg_multirep/{multirep_common,build_allrep_metrics,build_inference_manifests,multirep_diag,test_multirep_units}.py`，19/19 单测 PASS；code round1 REJECT（reuse覆盖、旧6×3缺项绕过、Phase1加载GT pose、proposal重复覆盖、无效位姿schema拒绝、pose_hash唯一性误判、差值不全、逐pair计时累计）已全修并生成无GT白名单推理manifest；code round2 ACCEPT WITH FIXES（仅 MINOR 计划 sp_filled 候选数 11–13 已修，无 CRITICAL/MAJOR）。**已执行**：7S control 复现旧 6×3 max diff 0；pool_unique `M_raw5_geomx2` RR .528249 / RRE 7.660692 / RTE .188736 / bad 1679（screen/nonworse=False），`M_dual` .542424 / 6.298839 / .169255 / bad 1639；同 geom 权重12 `M_dual` vs `M_raw5_geomx2` RR +.014174（paired 91/49）、RRE mean −1.3619°、RTE mean −.0195m、bad −40。ScanNet full 551 default 复现 .707939/4.678130/.142233/bad253；primary `pool_unique×M_dual` RR .732451 / RRE 4.605133 (med 2.456057) / RTE .129975 (med .097330) / bad .399161/224 / valid551，vs default ΔRR +.024512、ΔRRE −.072996、ΔRTE −.012258、Δbad −29，checks/screen/nonworse 全 True；ScanNet `M_raw5`(.744575)/`M_raw5_geomx2`(.740977) RR 更高但 RRE mean 5.0672/5.0481>default → screen False；geomx2→dual ScanNet RR −.008525 但 RRE −.443°/RTE −.00634m/bad −4。完整 7×3/差值/覆盖/per-scene 见 `idea-stage/D1E_CONTROL_SCANNET_RESULTS_20261221.md`；单测 19/19；7S reuse validation+refresh 61.56s、ScanNet Phase1 194.42s/24 workers（均非端到端 FPS），Phase2 6.99s/1.62s；默认未改；探索性/迁移诊断非独立确认，不称统计显著或双向协同。ScanNet 待评测（候选配置 default:false）；默认配置未改。
+
+### 6. 研究动机（复述，供记录）
+在纹理多、实例多的室内场景，人不会逐像素比纹理：先看稳定的房间骨架/承载面（地、墙、桌面等），再看承载面上物体的可见占位、高度、相对布局/遮挡，用整体解释核对候选位姿，遇到歧义再看最能区分假设的一处观察。SSCOF 要把这一“参照面→占位星座→假设→解释账本→固定一轮复看”的观察流程先立起来；训练无关、源 RGB+DA3、无色目标几何、无 GT/标注/硬阈值，模块与公式后填。
+
+## 2026-12-21 新用户指令：RGBDScenesV2 test 判据 + 自然 RR 证据方向（替换旧“暂不测 RGBDv2”）
+
+- 用户明确要求：用 **RGBDScenesV2 test**（`/home/data/return/paper_exam/datasets/RGBDScenesV2`，curated `matchable_20261021`）作为评判数据集；希望以**更自然的方式**达到 RR 提升（类似 D5 连续结构似然），而非依赖多表示候选池扩张或手调 z-score 权重。旧记录中“RGBDv2 暂不测试”从本节起按用户新指令失效。
+- 数据口径：原始 497 -> curated 468（按 curated README 规则排除 29）-> overlap>=0.5 231（原始 overlap>=0.5 242，其中 curated 规则再排除 11；82 唯一图/82 唯一云；scenes 11/12/13/14=20/41/73/97）；只称“既有人工规则筛选集合”，不称逐对人工确认。GT/传感器深度只在离线 Phase-2 evaluator；推理/选择跳过 GT 与 overlap 等 GT 派生字段。
+- 位姿约定：`T_gt_c2i=inv(image_pose)@cloud_pose`（cloud→image）；`T_gt_i2c=inv(T_gt_c2i)`；候选统一为 `T_i2c`（image→cloud）；evaluator 按 AGENTS v2 取逆后算 RR/RRE/RTE。
+- 计划/图/代码：`idea-stage/RGBDV2_NATURAL_RR_PLAN_20261221.md`（v2）；`idea-stage/figures/rgbdv2_natural_flow.png`（`draw_rgbdv2_natural_flow.py`）；`experiments/freereg_rgbdv2/`（R0 八个脚本 + 复制 `pipeline/`）。
+- 设计评审：Codex gpt-6-astra(max) **ACCEPT WITH FIXES**（已全部修入 v2：anchor/D4 分开契约分别保存、推理白名单移除 overlap、显式 T 方向、冻结 B14 定义与 D5-only 共同 D5 重算、retention gap 失败归因、D6/互支持/联合似然的新增量与物理边界、无效/完整性/FPS 口径、R1 从首次 R0 GT 选择起为探索性、流程图 GT 边界仅包围离线 evaluator、树/映射登记）。
+
+**RGBD-v2 代号映射（2026-12-21）**
+
 | 代号 | 含义 |
 |---|---|
-| `EDGEPX2_MAIN` | 源/目标稠密深度图（空洞=+inf）+法向图+B/C 稠密结构边；只在结构变化处采样（源端 SAM3 简化轮廓转角≥45°+稠密事件，目标端稠密事件）；3 点相似 RANSAC(12000)+精化；双分支互助 rounds=2（对称候选+闭环+侧唯一+稳健内点+非退化 G0 提交+状态推进）；冻结 G0 门控 support≥8 |
-| `EDGEPX2_NO_MUTUAL` | 同 MAIN 前端/匹配/门控，互助 rounds=0 |
-| `EDGEPX2_ONE_ROUND` | 同 MAIN，互助 rounds=1 |
-| `EDGEPX2_DENSE_ONLY` | 消融：源端仅稠密结构变化点（匹配与互助事件均不含 SAM3 轮廓角点） |
+| R0_anchor | TF-Global V2 anchor：`run_rgbdv2_anchor.py`，npz 原 dtype(float32) + `solve_continuous(seeds=(0,1), stage2_top=4)`，单独运行 |
+| R0_D4 | `run_rgbdv2_d4.py`，npz float64 + `solve_continuous(seeds=(0,1), stage2_top=4, n_cand_top=20)`，单独运行 |
+| SP_raw / SP_filled / SP_point | `run_rgbdv2_sp.py` 三表示：`dense_source_grid+raw_target_field` / `dense_source_grid+filled_target_field` / `point_cache_2500+raw_target_field`，proxy=representation, rng=independent |
+| B14 | 冻结 bank：anchor + ≤13 个 rank 交错去重槽（D4 与 SP_raw 轮流）；允许欠填，anchor-first tie，不保证 14 个不同姿态 |
+| M_raw5 | 默认 StructBank-MEV 选择：五通道 bank 内 zscore 权重 D5=3, raw.normal_dot=4, raw.edge_cd=2, rot=2, nn_abs=1 的 argmax |
+| D5-only_B14 | 同一 B14 上以共同 D5 composite `S_sel+0.05*S_search` 重算选择（不用 SP proxy score） |
+| pool_unique | anchor+D4+三 SP 表示的姿态去重全集（诊断/多表示对照）；bank_b14_rr4 为四流交错去重 bank |
+| generation gap / retention gap / selection gap | 离线 GT 归因：raw pool 无正确候选 / pool 有但 B14 无 / B14 有但未选中 |
+| H-NAT1 (D6) | 源视角渲染—可见性一致度：目标点云变到源相机，连续深度/法向/边+深度顺序/遮挡项；新增量是源视角深度顺序/遮挡解释 |
+| H-NAT2 | D5 可见性/互支持连续化：新增量为连续互支持/覆盖归一，固定 bank 做旧机制/去新增项消融 |
+| H-NAT3 | 联合边—法向连续似然：新增量为新的联合对应/耦合机制，替代 zscore 权重堆叠；先 RGBD-v2 后 7S/SN 回测 |
 
-## EdgePX-CoarsePose（2026-12-16）代号映射
-| 代号 | 含义 |
-|---|---|
-| `CP_MAIN` | 新流程主配置：图像侧 RGB+DA3 预测深度（逐帧 GPT 词表 + SAM3 去重 mask；对象轮廓 B/wall-floor 边界 C/主顶点 J，DA3 法向/跳变/二面角验证与严格 3D 提升）；点云侧目标 dense 深度（空洞=+inf；25px normals、逆深度 B 边、法向不连续 C 骨架、骨架采样与 RANSAC 平面交线）；3 点相似 RANSAC 匹配；无 GT 几何验证（forward/reverse dense depth + edge alignment，val_score+0.001*support 排名，阈值弃权）选 accepted；G0 仅诊断 |
-| `CP_G0_SELECT` | 消融：同 CP_MAIN 前端与匹配，accepted 改由冻结 G0 观测门控（使用新逐帧 GPT+SAM3 mask witness）选择 |
-| `CP_RAW_CLOUD`（已移除正式配置） | 原计划：点云侧改用目标帧 raw 稀疏深度；因 raw 仅 4–6% 有效像素，与 dense-grid 结构算子不兼容（24 对 21 对 0 目标点），未进入正式结果，作为负诊断记录 |
+- 当前状态：仅代码/文档完成并编译；未跑 RGBD-v2 推理/缓存/评测；下一步 R0 代码评审后执行 manifest/DA3/caches/anchor/D4/SP/selection/eval -> R0 诊断 -> 冻结 R1；默认 `config/d1d_default.yaml` 未改。
 
-| `CP_REGION` | 点云侧 retained-regions 前端：dense depth 上区域生长+边界包含+破碎平面补全 -> retained regions -> 无向关键结构边（B 深度跳变/C 平面折线/P 平面接缝，骨架化+短边过滤）-> 边点采样（type/tangent/side normals/struct/plane id）；图像侧同 CP_MAIN（GPT+SAM3+DA3）；匹配同 CP_MAIN 3 点相似 RANSAC；无 GT 几何验证门控 |
+### 2026-12-22 RGBDScenesV2 R0 完成 + R1 D6（H-NAT1）登记
+- R0 已执行（GT-free 推理/选择 + Phase-2 离线 GT）：231 固定分母；R0 default `current_bank14::M_raw5` RR **0.6512031509949333**，RRE 5.4249°，RTE .1548m，bad 121/231；anchor .5554；identity .0709；oracle B14 .8470；selection_gap 57 / retention_gap 14 / generation_gap 33；成本 full selector-only 59.96s、default actual 23.52s（match 231/231）；详 `idea-stage/RGBDV2_R0_RESULTS_20261221.md`；R0 code review round7 ACCEPT。
+- R1 方向/公式：`idea-stage/RGBDV2_R1_D6_PLAN_20261222.md`（v2，design ACCEPT WITH FIXES 修复：贡献限定、occ 非对称降权解释、正则中心化余弦 max0、FRONT_EPS .05/NORMAL_EPS .01 采样契约、no_depth/FSV-control 消融、D6 binding/完整精度、无阈值）；图 `idea-stage/figures/rgbdv2_d6_flow.png`（draw_rgbdv2_d6_flow.py）；代码 `experiments/freereg_d6/`（含复制 pipeline/；d6_sourceview/d6_binding/run_d6_rgbdv2/eval_d6_rgbdv2/test_d6_units；2/2 PASS）。
+- R1 代号：D6_primary（filled 目标，0.5*(S_vis+S_edge)，同一冻结 B14，argmax anchor-first tie）；D6_raw；D6_no_occ；D6_no_normal；D6_no_depth；D6_point_only；D6_edge_only；fsv_full_fill_control；对照 R0 default/anchor/D5-only/fill_normal_dot。主终点 RR(D6_primary) > .6512031509949333（231 固定分母，scene-macro）；探索性验证；默认 config/d1d_default.yaml 与 R0 冻结产物不改。
+- **R1 D6 结果（2026-12-22，探索性；已执行）**：同一冻结 B14/231 固定分母；`D6_primary` RR **0.6538** > R0 default 0.6512031509949333（`pre_registered.primary_pass=true`，Δ+.0026；RRE 4.779° vs 5.425°；RTE .1264 vs .1548m；bad 122 vs 121；paired 29/30；changed 177）；但 **no_occ 消融 RR 0.6658**（Δ+.0146，vs primary changed 11/repairs 4/regressions 0；RRE 5.194/RTE .1291/bad 120 均优于 default）表明 occ 预测表面后方降权项无益，机制支持仅限源视角深度-法向-边联合连续似然（no_occ 形式）；no_depth .5055/no_normal .6167/point_only .6378/edge_only .4239/raw .5426/fsv_full_fill_control .3126；D6 全 8 方法 selection wall 40.72s jobs16 (5.67 pairs/s，非 primary-only FPS)；结果 `idea-stage/RGBDV2_R1_D6_RESULTS_20261222.md`，JSON `output/freereg_d6/rgbdv2_d6_eval_r1.json`；schema/binding/冻结 R0 reference 校验通过；默认 `config/d1d_default.yaml` 未改；R1 探索性，不追认 no_occ 为主方法（若采用需新预注册）。
 
+## 2026-12-22 RGBDScenesV2 DA3+prune B 冻结参考评测（跨数据集架构判据）
 
-## 方向更新：阈值审计与鲁棒非线性特征重设计（2026-12-16）
-见 `idea-stage/ADAPTIVE_THRESHOLD_REDESIGN_20261216.md`：审计区域分割/边缘分类/匹配/门控中全部固定阈值，提出用局部深度噪声尺度归一化残差、法向不确定性归一化角度、鲁棒 F-test/图结构合并、软 B/C/P 后验、比值检验/圆形统计、以及每 pair 置换零假设门控替换绝对值阈值；关键结构边缘跨模态对应主体方向不变。
-
-
-## 自适应 5 方向原型实验（2026-12-16）
-- 子调研：`research-wiki/ADAPTIVE_THRESHOLD_SURVEY_20261216.md`
-- 探针结果：`idea-stage/ADAPTIVE_THRESHOLD_PROBE_RESULTS_20261216.md`；代码 `experiments/freereg_coarsepose/{adaptive_features.py,probe_adaptive.py}`；输出 `output/freereg_coarsepose/adaptive_probe/summary.json`。
-- 发现：固定阈值约等于 15–72×局部噪声（跨 pair 1.5×波动）；descriptor 固定距离阈值保留 97–99.8% 查询近乎无筛选，ratio 检验保留 7–11%；朴素 pair 内 z/rank 归一化门控分数反降 AUC（.762→.617/.631），需置换零分布；软边相对斜率归一化与噪声缩放区域测试已启动。
-
-| `CP_ADAPT_REGION` | CP_REGION + D1/D2 局部噪声归一化：sigma_med/sigma_ref 缩放米制区域阈值与边 B 阈值 |
-| `CP_ADAPT_RATIO` | CP_REGION + D4 描述子一/二近邻 ratio 检验匹配（ratio_thr=.85） |
-| `CP_ADAPT` | CP_ADAPT_REGION + CP_ADAPT_RATIO 组合 |
-
-
-## 方向更正：废弃阈值缩放，改为去阈值连续优化方案（2026-12-16）
-用户指出 D1–D5 不能用任何阈值（自适应缩放仍是阈值）。`CP_ADAPT*` 阈值缩放实验废弃；新方案见 `idea-stage/THRESHOLD_FREE_REDESIGN_20261216.md`：连续几何特征场（D1）、概率平面混合全局优化（D2）、连续边缘概率场（D3）、连续描述子+最优传输+GNC（D4）、连续后验/模型证据门控（D5），不使用手工几何硬阈值。
-
-
-## 去阈值连续全局配准代号映射（2026-12-17 补充）
-| 代号 | 含义 |
-|---|---|
-| `TF_GLOBAL` | D1 连续特征场 + D2 BIC 概率平面混合 + D3 tie-aware 幅度-秩连续边缘场 + D4 两阶段连续全局优化（稳健有限支撑各向异性 Welsch DE/IRLS + 固定旋转锐利平移搜索）+ D5 复合连续似然 MAP 选择（含 identity）；无训练/无 GT 推理/无手工几何硬阈值 |
-| `D4 Stage1` | 双向有符号法向、边缘权重 finite-support anisotropic Welsch（法向 σ=.15，切向 σ=.40）全局差分进化搜索 SO(3)×R³ 与连续 IRLS |
-| `D4 Stage2` | 对 Stage1 候选固定旋转，在锐利边缘权重（w_exp=2,w_floor=0）有限支撑似然下做 3D 平移 DE 优化，保留原始+精化候选（不做几何阈值去重） |
-| `D5` | 在全部候选（含 identity）中按 `sharp_score + 0.05*robust_score` 连续似然选 MAP，输出 4×4 位姿 |
-| `dev24` | 6 ScanNet 场景 ×4 相邻帧对，共24对；TF_GLOBAL RR1.000/RRE3.23°/RTE.140m |
-| `test24` | 6 ScanNet 场景 ×4 gap5 帧对，共24对；TF_GLOBAL RR.292/RRE67.9°/RTE.986m（低重叠/零共视对未解决） |
-
-
-## 评测重叠率 >=50% 筛选（2026-12-17 补充）
-| 代号 | 含义 |
-|---|---|
-| `overlap50` | 评测筛选：直接读取源 `data/scannet/<scene>/query/overlap.txt`（UniCorrn ScanNet builder 权威口径）的 overlap>=0.50；dev24 24/24、test24 3/24；manifests `scannet_{dev24,test24}_overlap50.json` |
-| `TF_GLOBAL_overlap50` | 筛选后结果：dev24 RR1.000/RRE3.23°/RTE.140m（n=24）；test24 RR1.000/RRE6.32°/RTE.078m（n=3） |
-
-
-## FreeReg 原始 ScanNet overlap≥50% 架构对比（2026-12-17 补充）
-| 代号 | 含义 |
-|---|---|
-| `scannet_original_overlap50` | 原始 `data/scannet` 31 场景，按源 `overlap.txt >= 0.50` 筛选得到 2635 对（manifest `output/freereg_coarsepose/manifests/scannet_original_overlap50.json`） |
-| `FREEREG_RAW_ORIGINAL` | FreeReg 原版架构（ZoeDepth+原版特征缓存 `tale_features`）在该 2635 对上按统一 pose-only 协议重评 |
-| `TF_GLOBAL_ORIGINAL_EVAL` | 我们的 TF_GLOBAL 连续架构（DA3 源深度+目标 dense；全量评测预算 seeds=(0,1),stage2_top=4）在该 2635 对上评测 |
-
-
-## 统一 pose-only 评测协议与 DA3+剪枝变体（2026-12-17 修正）
-| 代号 | 含义 |
-|---|---|
-| `unified_pose_eval` | 同一 2635 对、同一 `T_gt=inv(Pt)@Ps`、同一 `compute_T_err`；RR 20°/0.5m、strict RR 5°/0.2m；同时报全对与成功对 RRE/RTE；不跨架构比较 IR/IN/FMR |
-| `FREEREG_DA3_PRUNE_B` | FreeReg 变体 B：DA3 源深度 + 严格 I2P + 尺度一致性剪枝 τ=0.3 + 原版 ransacor（`idea-stage/pilots/strict_original_prune.py`；按 2635 对过滤 `output/matchanything/strict_orig_prune_scannet.json`） |
-| `TF_GLOBAL_ORIGINAL_EVAL` | 我们的 TF_GLOBAL 连续架构（DA3 源深度+目标 dense；搜索预算 seeds=(0,1),stage2_top=4）在该 2635 对上评测 |
-| `unified_compare_result` | Identity RR.6046 / raw RR.5036 / DA3+剪枝B RR.9677 / TF_GLOBAL RR.8782（strict .7416/.5104）；详见 `idea-stage/COMPARE_ORIGINAL_OVERLAP50_20261217.md` |
-
-
-## 7Scenes test 统一评测（2026-12-17 补充）
-| 代号 | 含义 |
-|---|---|
-| `7scenes_test_overlap50` | 7Scenes test，matchable_20261021 人工可配准筛选 + 源 overlap（双向 3D NN r=0.0375 取 min）>=0.50，共 2629 对（7 场景，507 源图/544 目标 cloud） |
-| `FREEREG_RAW_7SCENES` | FreeReg 原版架构：ZoeDepth 源深度 + ControlNet/FCGF 特征 + 互选 NN + 原 ransacor |
-| `FREEREG_DA3_PRUNE_7SCENES` | FreeReg 变体 B：DA3 源深度 + 严格 I2P + τ=0.3 尺度剪枝 + 原 ransacor |
-| `TF_GLOBAL_7SCENES` | 我们的 training-free 连续全局配准（DA3 源深度 + 渲染目标点云深度；seeds=(0,1), stage2_top=4） |
-| `IR_match` / `IR_pose` | 对应级内点率（仅 FreeReg 两版，排除渲染填洞像素用真实点云点）/ 统一位姿级内点率（所有方法） |
-| `7SCENES_RESULT_20261217` | n=2629：Identity RR .3317；FreeReg raw RR .8551/RRE 8.29°(valid)/8.42°(pen)/RTE .309/.316m/IR_match .7420/IR_pose .8980；DA3+剪枝B RR .9779/RRE 4.69/4.76°/.177/.181m/IR_match .9479/IR_pose .9163；TF_GLOBAL RR .9095/RRE 8.89°/RTE .266m/IR_pose .8944 |
-
-
-## AGENTS v2 统一评测协议重评（2026-12-17 补充）
-| 代号 | 含义 |
-|---|---|
-| `AGREEMENT_V2` | 按 FreeReg/AGENTS.md v2 的统一评测：GT depth=metadata depth_file uint16/1000 0<d<=6m；IR 3D<0.05m；FMR IR>=0.1；RR PnP-RANSAC(SOLVEPNP_P3P,50000,8px)+RMSE<0.1m on cloud；RRE/RTE 全 pose-valid；逐 scene 宏平均 |
-| `7SCENES_AGREEMENT_V2` | 7Scenes test matchable_20261021 overlap>=0.5，n=2629（7 场景） |
-| `SCANNET_AGREEMENT_V2` | ScanNet test matchable_20261021 overlap>=0.5，n=551（31 场景，datasets/scannet_gen test） |
-| `TF_GLOBAL_IR_NA` | TF_GLOBAL 无对应关系输出，按用户确认 IR/FMR=N/A；RR/RRE/RTE 直接用预测位姿（T_est=inv(T_ours)） |
-| `7SCENES_V2_RESULT` | raw IR .2057/FMR .7652/RR .3978/RRE 10.66°/RTE .285m；DA3+剪枝B IR .4046/.8961/.5166/7.64°/.217m；TF_GLOBAL N/A/.3130/8.71°/.241m |
-| `SCANNET_V2_RESULT` | raw IR .2834/FMR .8681/RR .5246/RRE 6.59°/RTE .237m；DA3+剪枝B IR .5322/.9622/.6218/4.85°/.182m；TF_GLOBAL N/A/.5781/6.10°/.168m |
+- 研究动机（用户新指令）：R1 D6 是从 RGBD-v2 诊断得到的单数据集方案，不能外推泛化性。目标改为同一套 training-free 架构在 7Scenes test 2629、ScanNet test 551、RGBDScenesV2 test 231 上同时满足 RR > FreeReg DA3+prune B，且 RRE/RTE/bad/valid 等其他指标不劣化。7S/SN 已有 AGENTS v2 DA3 参考；RGBD-v2 目前没有 FreeReg DA3 参考，因此先补齐冻结参考再筛查已有候选/设计通用架构。
+- 计划/图：`idea-stage/RGBDV2_DA3REF_PLAN_20261222.md`；`idea-stage/figures/rgbdv2_da3ref_flow.png`（`draw_rgbdv2_da3ref_flow.py`）。
+- 设计与评审：Codex gpt-6-astra(max) `ACCEPT WITH FIXES`（session 01a29b90-beb1-7901-9c52-374a0f5530e9；已修：PCA 缓存 key 含变体+config SHA；目标渲染 82 个与冻结 R0 NPY/PNG 严格一致绑定；smoke 独立目录/固定顺序/失败语义；共同 7S 超参下两个官方层级变体表述准确；FPS 分阶段+缓存/首次构建口径；跨数据集筛查分列 RR>DA3 与不劣化 default；树/图/代号映射）。
+- 代号映射：`DA3_l246`=共同 7Scenes 配置下 check_layers=[2,4,6]（7S/3DMatch 官方层级列表）；`DA3_l046`=check_layers=[0,4,6]（ScanNet/KITTI/demo 官方层级列表）；`UnionFeat`=一次前向保存 save_layers=[0,2,4,6] 的共享特征（不改变前向）；`RefScreen`=只读已有 Phase-2 汇总的跨数据集筛查。两变体均完整报告，RGBD-v2 参考达标预注册为 RR 同时超过两者 RR，其他指标分别报告相对冻结 default 与相对 DA3 差值。
+- 状态：仅计划/图/设计评审；代码与运行待进行；未改变默认（`config/d1d_default.yaml` 冻结）。

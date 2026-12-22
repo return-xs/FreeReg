@@ -1,0 +1,122 @@
+name: StructBank-MEV-MR
+full_name: Structural Interleaved-Bank Multi-Evidence Verification — Multi-Representation
+  extension
+internal_code: d1d_multirep_v1
+version: d1d_multirep_v1_20261221
+default: false
+candidate_for_datasets:
+- 7scenes
+status: 7Scenes full 2629 exploratory diagnostic passed target; follow-up M_raw5_geomx2 control and ScanNet full 551 transfer diagnostic completed; not independent confirmation; default frozen
+description: Training-free coarse registration architecture extending StructBank-MEV
+  with all frozen unique multi-representation structural proposals (anchor + D4 +
+  SP dense_grid+raw + SP dense_grid+filled + SP point2500+raw; numeric dedup rtol=0
+  atol=1e-9 first occurrence) and cross-target-field continuous evidence (D5, FixedSourceViewObjective
+  on raw and filled target fields, D1-A rot, nn). No training, no GT in selection,
+  no hard threshold classification, no pose refinement; output selected original T_s2t
+  unchanged.
+proposal_sources:
+  anchor: frozen TF-Global V2 default top1
+  d4: 13 frozen TF-Global D4 candidates
+  sp_raw: 10-13 frozen SP dense_grid+raw candidates
+  sp_filled: 10-13 frozen SP dense_grid+filled candidates
+  sp_point: 10-13 frozen SP point2500+raw candidates
+  pool_rule: 'pool_unique: union in order anchor,D4,sp_raw,sp_filled,sp_point; numeric
+    duplicates rtol=0 atol=1e-9 first occurrence kept; 7S raw 48..53, unique 47..53
+    per pair; fixed 2629 manifest denominator'
+evidence_channels:
+  zscore: per-candidate-set population zscore ddof=0; std<=1e-12 -> zeros
+  d5:
+    source_rep: point_cache_2500
+    target_rep: filled_target_field
+    weight: 3.0
+  fixedfield_raw:
+    source_rep: dense_source_grid
+    target_rep: raw_target_field
+    components:
+      normal_dot: 4.0
+      edge_cd: 2.0
+  fixedfield_filled:
+    source_rep: dense_source_grid
+    target_rep: filled_target_field
+    components:
+      normal_dot: 4.0
+      edge_cd: 2.0
+  rot:
+    rule: D1-A multisacle normal kernel kappas [5,10,25,50], seed0 <=300; weight 2.0
+  nn:
+    rule: nn_abs seed0 <=400 structural-cache points weighted absolute normal alignment;
+      weight 1.0
+  combine: M_dual = 3*z_d5 + 4*z_raw_normal_dot + 4*z_fill_normal_dot + 2*z_raw_edge_cd
+    + 2*z_fill_edge_cd + 2*z_rot + 1*z_nn
+  selection: argmax within pool_unique; ties follow candidate order; output original
+    candidate T_s2t unchanged
+results_7scenes_full_2629:
+  protocol: AGENTS v2 fixed manifest 2629, scene-macro; GT only offline evaluator;
+    parity default reproduced exactly
+  baseline_d1d_default:
+    RR: 0.4641916415121596
+    RRE_mean: 6.399527139830122
+    RRE_median: 4.486135669613754
+    RTE_mean: 0.19096631022938285
+    RTE_median: 0.15522161549337232
+    bad_pose_rate: 0.7300973237067412
+    bad_pose_total: 1832
+    n_valid_pairs: 2629
+  target_freeReg_DA3_da3_prune:
+    RR: 0.5165937284327083
+    RRE_mean: 7.643392521887294
+    RTE_mean: 0.21664325212235583
+  new_pool_unique_M_dual:
+    RR: 0.5424236293887866
+    RRE_mean: 6.298838748084257
+    RRE_median: 4.2270140010342505
+    RTE_mean: 0.16925535776647105
+    RTE_median: 0.13006094878022875
+    bad_pose_rate: 0.6725799329357294
+    bad_pose_total: 1639
+    n_valid_pairs: 2629
+  checks:
+    RR_gt_DA3: true
+    RRE_mean_le_default: true
+    RTE_mean_le_default: true
+    RRE_median_le_default: true
+    RTE_median_le_default: true
+    bad_pose_rate_le_default: true
+    bad_pose_total_le_default: true
+    n_valid_pairs_not_reduced: true
+  paired_vs_default:
+    repairs: 307
+    regressions: 87
+  oracle_pool_unique_RR1_scene_macro: 0.7515082852876599
+  result_doc: idea-stage/D1E_MULTIREP_RESULTS_20261221.md
+
+followup_control_scan_net_20261221:
+  status: completed_exploratory_transfer_diagnostic
+  formula_M_raw5_geomx2: 3*zD5 + 8*z_raw_normal_dot + 4*z_raw_edge_cd + 2*z_rot + 1*z_nn
+  purpose: fixed-field geometry-total-weight-12 raw-only control vs M_dual (raw/fill 6/6)
+  results_7scenes_pool_unique_geomx2:
+    RR: 0.528249357
+    RRE_mean: 7.660692
+    RTE_mean: 0.188736
+    bad_pose_total: 1679
+    screen_pass: false
+  results_7scenes_pool_unique_dual_reproduced:
+    RR: 0.542423629
+    RRE_mean: 6.298839
+    RTE_mean: 0.169255
+    bad_pose_total: 1639
+    screen_pass: true
+  scannet_full_551_primary_pool_unique_M_dual:
+    status: completed
+    RR: 0.732451498
+    RRE_mean: 4.605133
+    RRE_median: 2.456057
+    RTE_mean: 0.129975
+    RTE_median: 0.097330
+    bad_pose_rate: 0.399161
+    bad_pose_total: 224
+    n_valid_pairs: 551
+    checks_all_true: true
+    disclosure: pre-registered transfer diagnostic; all 7 formulas x 3 sets reported; not independent confirmation
+  result_doc: idea-stage/D1E_CONTROL_SCANNET_RESULTS_20261221.md
+  default: false

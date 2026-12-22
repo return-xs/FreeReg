@@ -1,0 +1,32 @@
+import matplotlib
+matplotlib.use('Agg')
+import matplotlib.pyplot as plt
+from matplotlib.patches import FancyBboxPatch, Rectangle
+fig, ax = plt.subplots(figsize=(15.5, 8.4))
+ax.set_xlim(0, 15.5); ax.set_ylim(0, 8.4); ax.axis('off')
+def box(x, y, w, h, txt, fc, fs=8.0):
+    ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle='round,pad=0.05', fc=fc, ec='#333', lw=1.1))
+    ax.text(x + w/2, y + h/2, txt, ha='center', va='center', fontsize=fs)
+def arr(x1, y1, x2, y2):
+    ax.annotate('', xy=(x2, y2), xytext=(x1, y1), arrowprops=dict(arrowstyle='->', lw=1.3, color='#333'))
+ax.add_patch(Rectangle((0.1, 4.8), 15.3, 3.3, fill=False, ec='#555', ls='--', lw=1.2))
+ax.text(0.25, 7.9, 'A. SHARED INPUTS + FROZEN TF-Global D4 CANDIDATE GENERATOR (existing pipeline)', fontsize=10, weight='bold')
+box(0.3, 6.55, 3.4, 1.15, 'Pair from manifest\n7Scenes 2629 pairs / 7 scenes\nScanNet 551 pairs / 31 scenes\nfixed denominator; no drop', '#f1f5f9', 8.0)
+box(4.0, 6.55, 4.2, 1.15, 'Existing TF-Global caches\nstructural_cache/src + tgt_conf_adap_v2\nsource DA3 depth D_s + target cloud Q\n(no training; K585 chain, P0 open)', '#e0e7ff', 7.8)
+box(8.5, 6.55, 3.2, 1.15, 'TF-Global D4 generator\nsolve_continuous seeds(0,1)\nstage2_top4 n_cand_top20\n→ 13 D4 candidate slots', '#fef3c7', 7.8)
+box(12.0, 6.55, 3.1, 1.15, 'Historical TF-Global archive\nTF_GLOBAL_CONF_ADAP_V2.json\nindependent historical env/run\nsame evaluator protocol check', '#f1f5f9', 7.5)
+arr(3.7, 7.12, 4.0, 7.12); arr(8.2, 7.12, 8.5, 7.12)
+box(0.3, 5.05, 14.8, 1.0, 'SwapView Structural-prior v2 (frozen; additive, does not modify TF-Global internals): fixed source field (vc*conf holes; no fill) -> 64 soft-normal rotation starts (uniform 200/side, seed0, kappa=10) + per-rotation FFT normal-conditioned density peaks (h=.10, sigma=.8, zero-pad>=3sigma, lag box [-2,2]^3, soft diversity sigma_d=.10) -> 512 starts -> FixedSourceViewObjective proxy + fixed pattern refine -> 13 slots', '#dcfce7', 7.0)
+ax.add_patch(Rectangle((0.1, 2.0), 15.3, 2.5, fill=False, ec='#222', lw=1.5))
+ax.text(0.25, 4.25, 'B. CURRENT COMBINATION: POST-CANDIDATE FUSION HEAD (merge 13+13 -> rotation consensus; no extra translation refinement after selection)', fontsize=10, weight='bold')
+box(0.3, 2.8, 4.5, 1.15, 'Merge candidate slots\nD4 13 + Structural v2 13 = 26\nno re-proposal, fixed slots\nassert candidate/ID/index/T contracts', '#fde68a', 7.8)
+box(5.1, 2.8, 4.7, 1.15, 'RRE-only rotation-consensus selector\nR_i = T_s2t[:3,:3]; theta_ij = angle(R_i,R_j)\nS_cons(R_i)=sum_j exp(-0.5(theta_ij/10deg)^2)\nselect top-1; no GT / no threshold / no training', '#dbeafe', 7.8)
+box(10.1, 2.8, 5.0, 1.15, 'Output: coarse pose T_s2t (pose-only)\nkeeps selected candidate translation unchanged\n(candidate generation internally optimizes t)\nIR/FMR=N/A; no extra translation refinement here', '#f3e8ff', 7.7)
+arr(4.8, 3.37, 5.1, 3.37); arr(9.8, 3.37, 10.1, 3.37)
+ax.add_patch(Rectangle((0.1, 0.15), 15.3, 1.7, fill=False, ec='#555', ls='--', lw=1.2))
+ax.text(0.25, 1.6, 'C. FULL EVALUATION — AGENTS.md UNIFIED v2 PROTOCOL (GT offline only; errors/missing in fixed denominator)', fontsize=10, weight='bold')
+box(0.3, 0.55, 4.9, 0.85, '7Scenes 2629 + ScanNet 551 all manifest pairs\nT_gt_c2i=inv(source_pose)@target_pose;\nT_est pose from method; RMSE<0.1 -> RR; RRE/RTE all valid', '#fff7ed', 7.4)
+box(5.5, 0.55, 4.9, 0.85, 'Per-scene then equal-weight macro:\nRR / RRE mean+median / RTE mean+median / bad\nfixed denominator; pose valid flags; bad=RRE>=5 or RTE>=.1 or invalid', '#fff7ed', 7.4)
+box(10.7, 0.55, 4.4, 0.85, 'Compare current config vs TF-Global baseline;\nFPS from mean pair time (D4+Structural+consensus;\nno DA3 / no offline GT; not end-to-end realtime)', '#fff7ed', 7.4)
+plt.tight_layout(); plt.savefig('idea-stage/figures/full_eval_architecture_flow.png', dpi=180, bbox_inches='tight')
+print('saved idea-stage/figures/full_eval_architecture_flow.png')

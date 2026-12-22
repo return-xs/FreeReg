@@ -12,7 +12,7 @@ OFFS = [(dy, dx) for dy in range(-2, 3) for dx in range(-2, 3) if dy*dy + dx*dx 
 
 def render_cloud(C, K):
     C = np.asarray(C, np.float64)
-    ok = np.isfinite(C).all(1) & (C[:, 2] > 0.01) & (C[:, 2] < 15.0)
+    ok = np.isfinite(C).all(1) & (C[:, 2] > 0.0)
     C = C[ok]; z = C[:, 2]
     u = np.round(K[0, 0] * C[:, 0] / z + K[0, 2]).astype(np.int32)
     v = np.round(K[1, 1] * C[:, 1] / z + K[1, 2]).astype(np.int32)

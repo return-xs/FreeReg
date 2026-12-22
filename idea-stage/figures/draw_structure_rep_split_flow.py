@@ -1,0 +1,33 @@
+import matplotlib
+matplotlib.use('Agg')
+import matplotlib.pyplot as plt
+from matplotlib.patches import FancyBboxPatch, Rectangle
+fig, ax = plt.subplots(figsize=(16, 9.2)); ax.set_xlim(0, 16); ax.set_ylim(0, 9.2); ax.axis('off')
+def box(x,y,w,h,t,fc,fs=8.0):
+    ax.add_patch(FancyBboxPatch((x,y),w,h,boxstyle='round,pad=0.04',fc=fc,ec='#333',lw=1.1))
+    ax.text(x+w/2,y+h/2,t,ha='center',va='center',fontsize=fs)
+def arr(x1,y1,x2,y2):
+    ax.annotate('',xy=(x2,y2),xytext=(x1,y1),arrowprops=dict(arrowstyle='->',lw=1.3,color='#222'))
+ax.text(0.25,8.9,'Structure representation split (v2): one D1-D3 core; four representations; branches read declared contracts',fontsize=11,weight='bold')
+box(0.3,7.35,3.0,1.0,'Source DA3 depth D_s\n(dense 480x640)', '#dbeafe')
+box(0.3,5.85,3.0,1.0,'Target cloud Q + K585', '#dbeafe')
+box(3.75,7.35,2.75,1.0,'raw target render\nz-buffer, no fill', '#fef3c7')
+box(3.75,5.85,2.75,1.0,'filled target render\nnearest-fill + conf dist', '#fef3c7')
+box(2.0,6.25,1.35,1.7,'D1-D3\nsingle core\nlocal_features\n→ plane_mixture\n→ edge_score', '#dcfce7',7.4)
+arr(3.3,7.85,3.75,7.85); arr(3.3,6.35,3.75,6.35)
+arr(6.5,7.85,3.35,7.2); arr(6.5,6.35,3.35,6.75)
+box(7.0,6.2,8.65,2.05,'Four explicit representations (task contracts; not one D4/D5-defined .npz)\n• dense_source_grid: all valid coarse cells (19200), raw_edge*conf, pid dense\n• point_cache_2500: deterministic 2500 sample seed1, raw_edge/max, float32 cache convention\n• raw_target_field: raw z-buffer visible cells, NO fill, X_t=Q[pid_t], max(raw_edge*conf,0)\n• filled_target_field: filled render -> D1-D3 -> 2500 sample, raster P, edge/max*(.5+.5*conf)', '#e0e7ff',7.6)
+arr(3.35,7.2,7.0,7.2); arr(3.35,6.75,7.0,6.75)
+ax.add_patch(Rectangle((0.2,3.25),15.6,2.55,fill=False,ec='#333',lw=1.5))
+ax.text(0.35,5.45,'Branches read only declared representations; frozen SPv2 params; independent RNG streams for rotation starts across all combos',fontsize=9.2,weight='bold')
+box(0.45,3.45,4.6,1.65,'TF-Global V2 D4/D5 branch (frozen)\nreads point_cache_2500 source\n+ filled_target_field target (frozen cache)\n-> D4 13 candidates (best_T = D5 top1 baseline)\nreused tf_candidates_ind56.json', '#f1f5f9',7.4)
+box(5.35,3.45,5.35,1.65,'SPv2 representation branch (6 combos)\nproposal source ∈ {dense_source_grid, point_cache_2500}\nproposal/proxy target ∈ {raw_target_field, filled_target_field}\nproxy contract: historical OR fixed_dense_raw (2 controls)\n-> SP 13 slots; rng_mode=independent frozen', '#dcfce7',7.3)
+box(11.0,3.45,4.55,1.65,'Frozen selector + offline eval\n26 slots = D4 13 + SP 13; all valid_T required\nrot_cluster10 σ=10° top-1; selection before GT\nunified v2 dev56 offline metrics + oracle\nper-scene valid counts / high27 / timing', '#fde68a',7.4)
+arr(5.05,4.3,5.35,4.3); arr(10.7,4.3,11.0,4.3)
+ax.add_patch(Rectangle((0.2,0.25),15.6,2.65,fill=False,ec='#222',lw=1.4))
+ax.text(0.35,2.72,'Experiment/QA (official env return-freereg py3.8.5; OMP=1; dev56 fixed 56 pairs / 7 scenes x 8)',fontsize=9.3,weight='bold')
+box(0.4,1.5,4.85,1.05,'QA gate before table\ncore vs direct TF exact; dense+raw vs legacy exact\nfrozen-cache diff disclosed separately; named6 sanity\nnon-zero exit on QA failure', '#f8fafc',7.3)
+box(5.55,1.5,4.7,1.05,'Primary 2x2 + controls\n(1) dense+raw  (2) dense+filled\n(3) point2500+raw  (4) point2500+filled\n(5) point2500+raw fixed_dense_raw_proxy\n(6) point2500+filled fixed_dense_raw_proxy', '#f8fafc',7.2)
+box(10.55,1.5,4.9,1.05,'Audit/evidence\nblock on global schema/env mismatch\nper-pair contract failures kept in 56 denominator\nselection stored before GT; metric errors isolated\noracle only valid candidates + n_valid_candidates', '#fff7ed',7.2)
+box(0.4,0.42,15.05,0.8,'No training / no GT in proposal or selection / no threshold classification / no RoMa / no FreeReg branch cache; dev56 exploratory; P0 camera chain open; proxy≠D3(render(TQ)); pose-only IR/FMR N/A', '#f1f5f9',8.0)
+plt.tight_layout(); plt.savefig('idea-stage/figures/structure_rep_split_flow.png',dpi=180,bbox_inches='tight'); print('saved')
