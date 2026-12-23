@@ -96,7 +96,14 @@ def index_unique_pair_rows(rows, source='rows'):
 def load_proposal_rows(dataset='7scenes'):
     maps = {}
     for k, (f, key) in get_dataset_spec(dataset)['proposal_files'].items():
-        maps[k] = index_unique_pair_rows(json.load(open(f))[key], source=f'{dataset}:{k}:{f}')
+        m = index_unique_pair_rows(json.load(open(f))[key], source=f'{dataset}:{k}:{f}')
+        if k.startswith('sp_'):
+            for pid, r in m.items():
+                cs = list(r.get('candidates') or [])
+                for c in (r.get('refined_candidates') or []):
+                    cc = dict(c); cc['rank'] = len(cs); cs.append(cc)
+                r = dict(r); r['candidates'] = cs; m[pid] = r
+        maps[k] = m
     return maps
 
 

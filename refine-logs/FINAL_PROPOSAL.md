@@ -148,3 +148,35 @@
 ### 下一步（待用户批准；先架构验证再填公式）
 1) M0 观察审计（固定72 + 另设确认集；重采样/split-merge/深度扰动下的承载面/占位卡稳定性与覆盖/失败类型；GT仅offline；不算 oracle 上界）；
 2) M1 等预算/等槽架构对照：结构基线/普通几何图/承载星座/+账本/+固定复看/等成本随机复看/承载归属打乱/等规模伪分组/latency-matched 基线；指标/预注册 KILL 见 `refine-logs/EXPERIMENT_PLAN.md`。任何模块/公式在观察审计与对照通过后再填。
+
+
+
+---
+
+## 2026-12-22 方案（run `d4-prior-fusion-20261222`）：D4-PriorFusion（SP 先验只作 D4 初始化 + 原始双结构场 + D5 唯一最终选择）
+
+> 状态：方向/方案/图/Codex 设计评审（ACCEPT WITH FIXES，thread `01a29d4e-a392-7c10-a79b-ec4298ecefea`）完成；未实现代码/未跑实验；默认 `config/d1d_default.yaml` 未改。
+
+### Problem Anchor
+现有 E2E 架构有独立 SP 分支、额外两套稠密结构场、四路候选流、7 通道 M_dual 权重；用户要求把 SP 优势内化进 D4、扩大 D4 搜索、仅用原本两个结构场、D5 单一选择。
+
+### 研究动机
+SP 的有效部件是结构先验假设生成（法向分布旋转假设 + 法向条件化 3D 密度 FFT 平移峰），不是独立分支/私有表示/独立最终评分。若将其仅注入 D4 Stage-1 DE 初始化槽位，所有候选在同一 D4 `ContinuousObjective` 搜索/ICP 提案精修/Stage2 中产生并由冻结 D5 唯一选择，可在保持原始两场与 training-free 下删除额外表示/分支/权重并检验搜索覆盖。
+
+### 方法（评审后修订）
+1. 仅加载源 `structural_cache/src`（point_cache_2500）与目标 `structural_cache/tgt_conf_adap_v2`（filled_target_field）；禁止 dense_source_grid/raw_target_field/FixedSourceViewObjective。
+2. 先验假设（仅初始化）：`normal_prior_rotations`（64 起点、κ=10、200 单位法向、60 步、核 `exp(κ·(dot²−1))`；零法向排除；先验本地朝相机符号规范化不改冻结 D5 语义）→ 每旋转 `correlation_peaks`（voxel .10m、σ .8、normal_w=2、±2m、8 连续多样性峰 ≤512）→ 转 `x=[rotvec,t]`；**无 prior 子池/无配额/无专属 ICP/不直送 D5**。
+3. D4 `solve_continuous`：扩大 restart `seeds=(0,1,2,3)` × `sigmas=(.20,.12)`（8 runs；搜索域仍 SO(3)×[-2,2]^3）；每个 DE run 初始种群固定 `INIT_PRIOR_SLOTS=30` 槽位按固定顺序 round-robin 填入先验 poses（剩余 identity/随机），同预算对照 `D4_INIT_RAND` 填随机 poses；DE 输出 raw + 加权 ICP/Umeyama 提案精修；`stage2_top=4` 在统一候选池上做平移 DE；不使用 `n_cand_top=20` 截断，去重后完整候选送 D5（BASE 13 / EXP/MAIN ≤21）。
+4. D5 唯一最终选择：冻结 `s_sel(n=400,w_exp=2,w_floor=0)+0.05*s_search(n=350,w_exp=1,w_floor=.3)`、`sg=.15,st=.40`；argmax 首个，输出原始 T_i2c，无 post-selection refine。
+5. 删除：独立 SP 分支、sp_raw/sp_filled、anchor 流、raw/fill/rot/nn 通道、M_dual zscore/权重。
+
+### 预注册 arms / 指标 / KILL
+见 `idea-stage/D4_PRIOR_FUSION_PLAN_20261222.md` §3/§5：M0 单测+固定 6 对 smoke+D4_DEV28 工程/明显无效止损；M1 固定 val322 六臂 `D4_BASE/D4_EXP/D4_INIT_RAND/D4_PRIOR_NOROT/D4_PRIOR_NOFFT/D4_MAIN`；主比较 MAIN vs INIT_RAND 需 RR 严格增且 RRE/RTE/bad 不劣；另报 vs BASE/EXP；成本门同机 main 中位端到端 wall ≤2.0× EXP；M2 仅 GO 后冻结常数跑 7S2629/SN551/RGBD231 统一 v2 gate（RR>DA3 三数据集、default 全指标非劣、固定分母），不调参/不删分母。已知冻结 D5 风险大、可能不达标，如实报告。
+
+
+---
+
+## 2026-12-22 MVF-D4D5（用户澄清：可修改 D4/D5 且可用额外结构场，但架构不能丑陋）
+- 方向：把多表示/多证据整理为多视图结构场 Φ={S_dense,S_cache}×{T_obs,T_fill}；D4 统一去重候选库 C(D4)；D5 四族评分 `3 z(E_D5)+4G+2z(E_rot)+1z(E_nn)`，`G=2zbar_ND+zbar_EC`, `zbar=0.5(z_obs+z_fill)` after per-channel z（不再标准化）。
+- 验证：7S 2629 RR .542424/RRE 6.298839/4.227014/RTE .169255/.130061/bad1639；SN 551 RR .732451/4.605133/2.456057/.129975/.097330/bad224；统一 evaluator checks/user_goal=True；全量选择与历史 M_dual 0 mismatch；7/7 tests PASS。
+- 披露：冻结 GT-free 候选/证据回放；D4 搜索算法未改；四族语义分组仍含7个底层z统计量；anchor 为单独连续初始解非 D4 top1。详见 `idea-stage/MVF_D4D5_PLAN_20261222.md`、`output/freereg_mvf_d4d5/review_log_20261222.md`。

@@ -689,3 +689,219 @@ Codex brainstorm（gpt-6-astra max，session `01a296e9-4552-77c0-b223-dbaaf659c7
 - 设计与评审：Codex gpt-6-astra(max) `ACCEPT WITH FIXES`（session 01a29b90-beb1-7901-9c52-374a0f5530e9；已修：PCA 缓存 key 含变体+config SHA；目标渲染 82 个与冻结 R0 NPY/PNG 严格一致绑定；smoke 独立目录/固定顺序/失败语义；共同 7S 超参下两个官方层级变体表述准确；FPS 分阶段+缓存/首次构建口径；跨数据集筛查分列 RR>DA3 与不劣化 default；树/图/代号映射）。
 - 代号映射：`DA3_l246`=共同 7Scenes 配置下 check_layers=[2,4,6]（7S/3DMatch 官方层级列表）；`DA3_l046`=check_layers=[0,4,6]（ScanNet/KITTI/demo 官方层级列表）；`UnionFeat`=一次前向保存 save_layers=[0,2,4,6] 的共享特征（不改变前向）；`RefScreen`=只读已有 Phase-2 汇总的跨数据集筛查。两变体均完整报告，RGBD-v2 参考达标预注册为 RR 同时超过两者 RR，其他指标分别报告相对冻结 default 与相对 DA3 差值。
 - 状态：仅计划/图/设计评审；代码与运行待进行；未改变默认（`config/d1d_default.yaml` 冻结）。
+
+## 2026-12-22 跨数据集统一架构：pool_dense × M_dual（已完成正式三数据集统一评测；探索性非盲确认）
+
+- 研究动机：用户否定 RGBD-v2 专用 D6，要求同一 training-free 架构在 7S/SN/RGBD-v2 同时 RR > FreeReg DA3 且其他指标不劣化。RGBD-v2 DA3 正式参考已补齐：l246 RR .626161 / RRE 10.889/4.606 / RTE .1975/bad132；l046 RR .633046 / RRE 10.042/4.226 / RTE .1759/bad134；两变体 max RR=.633046。
+- 架构：`pool_dense × M_dual`（兼容代号）— TF-Global 基座 anchor/D4 + dense_source_grid 的 SP raw/filled 两路；过滤 pool_unique 的 sources ∈ {anchor,d4,sp_raw,sp_filled}；保持原生 numeric dedup 与流序；同一冻结 M_dual 公式（3zD5+4z raw.nd+4z fill.nd+2z raw.edge+2z fill.edge+2z rot+1z nn），pool 内 population zscore ddof=0/eps1e-12，argmax 首个；无新权重/阈值/精修，输出原 T；无数据集条件分支。离线探索三数据集 strict 非劣/DA3 检查通过（RGBD RRE mean 5.3673≤5.4249，median 2.8041≤2.8214，RR .7267>.6330；7S .5238>.5166；SN .7183>.6218），但属冻结后探索性筛查，非盲确认；收益只暂解释为候选流组成+池标准化效果。
+- 计划/图：`idea-stage/DENSEPOOL_PLAN_20261222.md`；`idea-stage/figures/densepool_flow.png`（`draw_densepool_flow.py`）。
+- 评审：Codex gpt-6-astra(max) session 01a29bc8-e6c8-7ac0-b43c-19adc06d2c71 **ACCEPT WITH FIXES**；已修：C1 anchor/D4 非 dense_source_grid → 准确架构名与因果限定；M1 RGBD DA3 参考绑定（现正式值已落盘）；M2 Phase1 无GT绑定清单/统一7通道schema/从proposal重建identity+dedup map+校验pool_unique/float64 ddof0/Phase2 GT前重放；M3 strict gate显式含 RRE/RTE mean+median、bad rate/total、valid、已定义与无零有效姿态场景、default paired重建与恒等式、pose-only IR/FMR=N/A、eval_ours_pair(T_i2c, inv(source_pose)@target_pose, cloud)契约；M4 上游 DE/ICP/pattern refinement 成本与“仅缓存重选无新增精修”范围披露；Minor 探索声明/候选数/图 RMSE/树与IDEA登记。
+- 代码/评审：代码评审 round1 REJECT（写盘覆盖/参考资格/重复行/rule与strict int/汇总信任/GT whitelist/README）→ round2 REJECT（参考解包/汇总重建）→ round3 **ACCEPT**（session `01a29bd6-b9ec-7ed2-b85b-1f995b41cb3b`）；单测 9/9 PASS；正式 Phase-1/Phase-2 全链路 exit 0。
+- **正式结果（2026-12-22，已完成；探索性非盲确认）**：三固定 manifest 全部 strict checks 通过（`cross_dataset_summary.json all_three_pass=True`）。7S RR **0.523833** vs default .464192 / DA3 .516594；RRE mean/median **6.300699/4.376255** vs default 6.399527/4.486136；RTE .170208/.132266 vs default .190966/.155222；bad **1707** vs 1832；paired repairs 242/regressions 67。SN RR **0.718325** vs default .707939 / DA3 .621788；RRE 4.647835/2.541913 vs default 4.678130/2.579163；RTE .131091/.099573 vs default .142233/.104722；bad **234** vs 253；paired 23/17。RGBD-v2 RR **0.726652** vs default .651203，且严格 > DA3 l246 .626161 与 l046 .633046（判据 >max=.633046）；RRE 5.367311/2.804126 vs default 5.424865/2.821367；RTE .130958/.073976 vs default .154768/.094903；bad **95** vs 121；paired 34/9。所有其余指标逐项不劣于 default；default 复现 max diff 7S 1.24e-14 / SN 2.93e-14 / RGBD 0；候选数 7S 35–40 / SN 37–40 / RGBD 37–39。
+- 成本/范围：Phase-1 缓存重选 wall 7S 53.7s / SN 10.6s / RGBD 4.9s（非端到端 FPS）；Phase-2 57.2/11.8/5.0s；上游 proposal/evidence 构建成本另计（历史 SP 均值 ~60.85/78.93 s/pair），本次重选无新增精修、原 T 不变，不能称完整方法无精修/纯前馈；机制仅解释为候选流组成+池内标准化共同效果，非独立盲确认，默认配置未改。完整表/差值/披露见 `idea-stage/DENSEPOOL_RESULTS_20261222.md`；JSON `output/freereg_densepool/`。
+
+### 2026-12-22 RGBD-v2 FreeReg DA3+prune B 参考已完成
+- 正式参考：`da3_prune_l246` RR **0.626161** / RRE **10.889°(med4.606)** / RTE **.1975m(med.0994)** / bad **132/231** / IR .4883 / FMR .9579；`da3_prune_l046` RR **0.633046** / RRE **10.042°(med4.226)** / RTE **.1759m(med.0875)** / bad **134/231** / IR .4894 / FMR .9579；RGBD 判据 RR > max=.633046。冻结 R0 default RR .651203/RRE5.4249/RTE.1548/bad121；既有 pool_unique×M_dual RR .723227 但 RRE 5.9297>default、median2.8586>default 不满足非劣。
+- 结果/成本/隔离见 `idea-stage/RGBDV2_DA3REF_RESULTS_20261222.md`；代码/单测/评审记录见 `experiments/freereg_rgbdv2_da3ref/` 与 `output/freereg_rgbdv2_da3ref/`；12/12 PASS；默认未改。
+
+## 2026-12-22 端到端位姿架构纠正：E2E-DensePool-Mdual（设计评审 ACCEPT WITH FIXES，待代码）
+
+- 研究动机（用户纠正）：上一版 `freereg_densepool` 仍以冻结 proposal/evidence 缓存做 Phase-1 GT-free 选择、Phase-2 GT-only 评测，不是像 TF-Global v2 那样从输入一对数据端到端输出一个位姿。本实验改为单推理函数：输入 pair（源 DA3 深度/目标点云/K/冻结 D1-D3 结构特征缓存）→ worker 内生成 anchor/D4/SP_raw/SP_filled 候选 → pool 校验/dedup → 7 连续证据通道 → 固定 M_dual 池内 zscore 选出一个原始 T_i2c → 位姿文件；离线 eval_e2e 只消费位姿文件和 GT，不参与选择，无 Phase-1/Phase-2 架构分界。
+- 设计评审：Codex gpt-6-astra(max) session `01a29cb8-8c5b-7823-b630-aaf0973e1f75` **ACCEPT WITH FIXES**；已修入计划/图：三数据集输入 schema 适配（7S 5 字段/SN 6/RGBD 7；不用旧 `swapview_common.paths/load_manifest`）；逐分支 cache/builder 固定契约（anchor float32、D4 float64、SP/fixed-field 动态 builder、D5/rot/nn 指定 base 缓存 loader）；候选/7 通道细节与流非空校验；逐 pair 原子结果、error_stage/error、complete/失败/续跑指纹语义；eval_e2e 独立评测与 default/DA3 参考绑定、paired 恒等式、per-pair 重建；固定 smoke 6 pairs 与旧 artifacts 等价性审计工具（旧 artifacts 仅审计用）；成本重估/峰值 RSS/jobs 处置；流程图重画与 notebook 入口；映射表补表。
+- 代号映射：
+  | 代号 | 定义 |
+  |---|---|
+  | `E2E_Pose` | 端到端推理函数对单 pair 输出的唯一 `T_i2c`（anchor/D4/SP_raw/SP_filled 池经 7 通道 M_dual 选出） |
+  | `E2E_anchor` | float32 原始缓存 + `solve_continuous(seeds=(0,1),stage2_top=4)` top1 |
+  | `E2E_D4` | float64 缓存 + `solve_continuous(seeds=(0,1),stage2_top=4,n_cand_top=20)` 排名 candidates |
+  | `E2E_SP_raw` / `E2E_SP_filled` | `propose_structural_prior` 在 dense_source_grid × raw/filled_target_field 的 candidates（仅原 rank，不加 refined_candidates） |
+  | `E2E_Mdual` | `3z(D5)+4z(raw.normal_dot)+4z(fill.normal_dot)+2z(raw.edge_cd)+2z(fill.edge_cd)+2z(rot)+1z(nn)`，池内 population zscore ddof=0/eps1e-12，argmax first；不生成 sp_point |
+- 计划/图/notebook：`idea-stage/E2E_DENSEPOOL_PLAN_20261222.md`；`idea-stage/figures/densepool_e2e_flow.png`（`draw_densepool_e2e_flow.py`）；`idea-stage/figures/visualize_densepool_e2e.ipynb`（本地可视化调用入口）。
+- 代码/评审/smoke：已实现 `experiments/freereg_densepool_e2e/`；Codex 代码评审 round1/2 REJECT → round3 **ACCEPT**（session `01a29cc8-15f1-7e32-a2a9-cc5e7109ba36`）；单测 10/10 PASS。固定 6-pair smoke 完成：推理 6/6 success；RGBD-v2 新旧候选/7通道/scores/selected id/T 逐元素全 0 差；7S/SN D4/SP 与旧提案逐元素一致，但 fresh anchor 与旧归档不一致（旧 7S/SN anchor 由 base Python3.13/SciPy1.15 生成，官方 return-freereg env 重解 anchor=D4 rank0；base 3.13 复算该 7S anchor 与旧差 0 但 D4/SP 与官方旧提案不同）。详细见 `idea-stage/E2E_DENSEPOOL_STATUS_20261222.md`。
+- 关键阻塞（未完成全量）：历史 densepool 通过依赖混合环境归档（anchor base 3.13 + D4/SP 官方 3.8）；单环境官方 3.8 全量预测（仅诊断 surrogate）在 7S/SN 不达 nonworse（7S RRE mean 6.4502>6.3995；SN RR .7037<.7079、RRE 5.040>4.678），RGBD 保持一致通过。全量 7S 端到端实测约 7 pairs/min（~3–4h），本轮已停止后台全量任务，**正式完整 pose/eval 尚未产出**；默认配置未改；等待环境合同/架构决策。
+
+
+
+---
+
+## 2026-12-22 方向修正：D4-PriorFusion（把 SP 先验内化为 D4 初始化；仅保留原本两个结构场与 D5 单一最终选择器）
+
+**Run**：`d4-prior-fusion-20261222`
+**Direction**：把 SP 的结构先验（法向分布旋转假设 + 法向条件化 3D 结构密度 FFT 平移峰）仅作为 D4 Stage-1 DE 初始种群注入，扩大 D4 restart 预算 `seeds=(0,1,2,3)`；所有候选由同一 D4 `ContinuousObjective` 搜索/加权 ICP 提案精修/Stage2 产生，由冻结 D5 复合分 `s_sel+0.05*s_search` 作为唯一最终选择器 argmax，输出原始 `T_i2c`。删除独立 SP 分支、`dense_source_grid`/`raw_target_field` 两个额外结构场、`FixedSourceViewObjective`、7 通道 M_dual 及权重、独立 anchor 流。只保留原本两个结构场（源 `point_cache_2500` + 目标 `tgt_conf_adap_v2`/`filled_target_field`）。
+**Status**：方向/方案/图/评审记录完成；Codex `gpt-6-astra(max)` 设计评审 **ACCEPT WITH FIXES**（thread `01a29d4e-a392-7c10-a79b-ec4298ecefea`），已按 8 MAJOR+1 CRITICAL/CRITICAL 全部修订；未实现新代码、未跑新实验；默认 `config/d1d_default.yaml` 未改。
+
+### 研究动机（用户要求）
+当前架构零碎：独立 SP 分支引入两套额外稠密结构场，四路候选流和 7 通道 M_dual 权重重排；SP 候选实际选中比例低。用户要求把 SP 优势融入 D4、扩大 D4 搜索范围、删除独立分支/额外场/多权重、仍由 D5 做评分选择器。
+
+### Literature Landscape（本地既有图谱，未新增外部检索）
+本方向是项目内部已有机制的架构收拢与因果减法，不宣称新外部算法。相关既有内部证据：
+- TF-Global v2 D4/D5 基线（`point_cache_2500` 源 + `tgt_conf_adap_v2` 目标）7S RR `.3286` / SN `.6191`；历史记录其 D5 会偏好错误平面重合、且 7S/SN 相对 DA3 差距大（`TF_GLOBAL_OPT_20261217.md`、`D4_D5_REDESIGN_PLAN_20261218.md`）。
+- SP 结构先验提案（`structural_prior_proposal.py`）在全量 SP-only D5 下严重退化（7S `.2681` / SN `.4066`），在 anchor+D4 公共 D5 池中仅少量切换；`SWAPVIEW_STRUCTURAL_PRIOR_RESULTS_20261219.md` 记录旧 SP 联合池相对 D4 的 D5 实际输出胜负约 0/0，不能承诺“覆盖扩大即收益”。
+- D1-A/D1-D 与 densepool 多证据/多表示结果表明池内 zscore/附加证据可影响 RR/误差，但依赖多表示/多通道/冻结提案且环境敏感（`E2E_DENSEPOOL_STATUS_20261222.md`）。本方向检验“额外表示/分支/7通道是否必要”，不是再调权重。
+- 外部 I2P 免训练文献（本地 wiki `research-wiki/lit/feedforward-i2p/README.md`）主张换观测/表示/假设空间而非固定池再加选择器；novelty 限定为单双场表示下 SP 先验初始化 D4 + D5 单最终选择的架构与因果验证。
+
+### Ranked Ideas
+1. **[RECOMMENDED] D4-PriorFusion**：仅两原始结构场；SP 法向先验旋转+FFT 相关平移峰只用于 DE 初始化（`INIT_PRIOR_SLOTS=30`/run，8 runs；同预算 `D4_INIT_RAND` 对照为随机初始化位姿）；D4 DE `seeds=(0,1,2,3)` + 加权 ICP + Stage2 统一精修；所有候选不做 prior 子池/配额，由冻结 D5 argmax 输出原 T。计划 `idea-stage/D4_PRIOR_FUSION_PLAN_20261222.md`，图 `idea-stage/figures/d4_prior_fusion_flow.png`。
+2. **BACKUP/归因臂 D4_EXP**：仅扩大 DE seeds=(0,1,2,3)，无先验；若主方法无增量则只保留此简化候选/负结果。
+3. **ELIMINATED（作为独立架构）DENSE_MDUAL_REF**：旧 E2E 四流+7通道仅作历史参考；不进入新架构、不加载额外场。
+
+### Novelty Verification
+Codex `gpt-6-astra(max)` 评审（同 thread `01a29d4e-a392-7c10-a79b-ec4298ecefea`）：**ACCEPT WITH FIXES**；确认动机成立、两场方案机制可行，但原稿“独立 SP 子池/配额”仍非真正内化，需把先验仅作 D4 初始化并取消子池；本版已修。未做外部新文献检索，不声称首次使用法向先验/FFT/连续配准，只主张项目内单双场 D4/D5 架构减法与先验初始化机制验证。
+
+### External Critical Review
+Codex `gpt-6-astra(max)` thread `01a29d4e-a392-7c10-a79b-ec4298ecefea`：**ACCEPT WITH FIXES**。9 项问题与本版修订：
+1. CRITICAL 独立 prior 子池/5+4+4 配额未真正内化 → 删除 prior_pool/配额/专属精修；先验只作 D4 Stage-1 DE 初始化槽位；明确 D5 是唯一**最终**选择器。
+2. MAJOR 稀疏缓存不能直接继承 dense SP 有效性 → 将“两场稀疏先验仍有效”列为待验证假设；M0 检查点数/法向/权重/空间分布；图/文档明确 FFT 栅格是临时计算表示不构成第三套结构场。
+3. CRITICAL 法向符号/权重/接口契约未闭合 → 明确单位化、零法向排除、朝相机几何符号规范化（不改冻结 D5 语义）、本地非负权重归一化、坐标/平移方向合成验证，以及 `ContinuousObjective(score_batch/to_x)` 与 `refine_icp` 4×4 接口适配。
+4. MAJOR “扩大范围/统一目标/覆盖不降”过满 → 改称增加 restart 预算且搜索域不变；不承诺 ICP 单调/覆盖不降；候选去重前 BASE 13/EXP/MAIN ≤21；删除 `n_cand_top=20` 截断；Stage2 共享竞争；冻结 dtype/更新/排序/去重时点。
+5. MAJOR 五臂归因不足/NOFFT 并列 bug → 新增 `D4_INIT_RAND` 同预算随机初始化对照；所有臂同槽位/同预算/确定性 round-robin，不依赖 corr 并列排序；定义 `D4_PRIOR_NOROT/NOFFT` 为相同初始化机制消融。
+6. MAJOR 冻结 D5 本身是最大风险 → 明确将“先验能否在冻结 D5 下改善实际输出”作为假设；引用旧 0/0 与 .3286→.5166 18.8pp 差距；不承诺达 DA3/保留 SP 优势/效率必升。
+7. MAJOR GO/KILL 逻辑漏洞 → 预注册主比较 MAIN vs INIT_RAND（RR 严格增且 RRE/RTE/bad 不劣）；同时 MAIN vs BASE 与 EXP 条件；先做 `D4_DEV28` 固定 28 对工程/明显无效止损，再全量 val322 六臂；成本门定义为同机 MAIN 中位端到端 wall ≤2.0× EXP（可执行）。
+8. MAJOR 删 dense 不保证加速 → M0/M1 测阶段耗时/FFT 栅格/RSS；分别报告单对延迟、并行吞吐、缓存输入范围（不称完整 RGB→pose FPS）。
+9. MINOR 图/表述错误 → 已重画实际执行顺序（prior→DE init→D4→D5），删除 “NOT proxy/no weights” 误写，核公式改为 `exp(κ·(dot²−1))`，明确区分 D4_BASE、当前默认五通道 StructBank-MEV、历史七通道 E2E M_dual。
+
+### Refined Proposal / Experiment Plan
+- Proposal：`refine-logs/FINAL_PROPOSAL.md` 2026-12-22 节（已按评审修订）
+- Plan：`refine-logs/EXPERIMENT_PLAN.md` 2026-12-22 节；`refine-logs/EXPERIMENT_TRACKER.md`
+- 预注册阶段：M0 单测+6对 smoke+D4_DEV28 工程止损；M1 val322 六臂（MAIN vs INIT_RAND 主比较等严格 GO/KILL）；M2 M1 GO 后冻结常数跑固定 7S test2629 / SN test551 / RGBD-v2 test231 统一 v2 gate（RR > DA3 三数据集且 default 全指标非劣、固定分母）；不调参/不删分母/不改默认。已知风险明确，M2 可能失败并如实报告。
+
+
+### D4-PriorFusion 执行结果（2026-12-22，M1 NO-GO）
+- 代码 `experiments/freereg_d4prior/`；Codex code review thread `01a29d84-2603-7092-8bba-34c224c95e11` REJECT→ACCEPT WITH FIXES（全修）；12/12 单测 PASS；smoke 6对×3臂 0 errors；D4_BASE parity T/score diff 0.0。
+- val322 六臂（固定 322 分母，AGENTS v2）：D4_BASE RR .355272 / RRE 7.5383/4.5358 / RTE .22669/.17460 / bad271；D4_EXP .350957 / 5.9186/4.6354 / .21099/.17335 / 267；D4_INIT_RAND .304898 / 7.4688/4.5185 / .23231/.18534 / 263；D4_PRIOR_NOROT .318851 / 5.9228/4.8095 / .20802/.17845 / 272；D4_PRIOR_NOFFT .351486 / 5.4826/4.5799 / .21307/.17202 / 266；D4_MAIN .340652 / 8.0352/4.4030 / .24035/.17328 / 259。MAIN 中位 wall 50.89s vs EXP 23.23s（>2×，cost gate fail）。
+- 预注册 M1_GO=False（MAIN vs BASE、EXP、INIT_RAND 条件及成本门均未通过）；按 KILL 未运行 M2 测试集。用户 7Scenes RR≥.5424 / ScanNet RR≥.7324 目标未达成（val 最佳 .3553/.3515，缺口 ~18-19pp）。详见 `idea-stage/D4_PRIOR_FUSION_RESULTS_20261222.md`；默认 config 未改。
+
+- D4-PriorFusion M1 NO-GO（val322 BASE .3553/MAIN .3407）；目标 .5424/.7324 精确等于旧 `pool_unique×M_dual` 7通道多表示结果；简化约束下不可达，详见 `idea-stage/D4_PRIOR_FUSION_RESULTS_20261222.md` §7。
+
+
+---
+
+## 2026-12-22 MVF-D4D5：多视图结构场 + 统一 D4 候选库 + 四族 D5 评分（用户澄清后）
+
+**Run**：`mvf-d4d5-20261222`
+**研究动机（用户原话）**："可以修改 D4, D5. 也可以使用额外结构场，我的意思是你不能把架构做的那么丑陋。"
+之前的两难是：(1) 两原始场+D5-only 简化版 M1 NO-GO；(2) 回退旧 pool_unique×M_dual 虽达标但呈现为 4路流+7通道+独立 anchor 的零碎结构。本方案允许额外场并修改 D5，把额外表示统一为 Multi-View Structural Field Φ={S_dense,S_cache}×{T_obs,T_fill}，D4 统一为一个去重候选库 C(D4)，D5 归并为四个语义证据族；在保持数值等价与指标达标的前提下消除零碎命名。
+
+### Literature Landscape / Novelty
+本方向是项目内部已有 D1–D3/D4/D5 与多视图候选/证据机制的**架构整理与评分器清晰化**，不宣称新学习模型/新数据集专用机制；沿用项目此前 D1E_MULTIREP 冻结评测与 AGENTS v2 协议。外部 `gpt-6-astra(max)` review 确认消除命名碎片但需诚实披露：四族是语义分组，底层仍有 7 个标准化统计量；anchor 是独立连续初始解路径而非 D4 缓存 top1；本次是冻结 GT-free 候选/证据回放验证，不是新 D4 搜索算法或端到端 FPS 主张。
+
+### Ranked Ideas
+1. **[RECOMMENDED] MVF-D4D5**：多视图结构场统一表示；D4 统一候选库 C(D4)（规范连续初始解/D4 连续候选/多视图结构先验提案，固定顺序 numeric dedup）；D5_MVF = `3 z(E_D5)+4G+2 z(E_rot)+1 z(E_nn)`，`G=2*zbar_ND+zbar_EC`，`zbar=0.5*(z_obs+z_fill)`（先逐通道池内 zscore ddof=0/std≤1e-12→0，平均后不再标准化），argmax 输出原 T。
+2. **ELIMINATED**：D4-PriorFusion 两原始场/D5-only（M1 val .3553 NO-GO）；碎片化旧 M_dual 7通道命名（数值保留为等价目标，但表述/契约废弃为旧名）。
+3. **DIAGNOSTIC**：D4_FULL_FALLBACK 仅作为过渡；本 MVF-D4D5 取代其作为正式候选架构。
+
+### External Critical Review
+Codex thread `01a29dd5-222f-71c1-a154-ede12d0ced10` **ACCEPT WITH FIXES**：指出文档公式、anchor 来源、候选契约校验、指纹/架构组合放行、测试/部署门槛、metadata/图等 5 MAJOR+MINOR；全部修复并复跑。详见 `output/freereg_mvf_d4d5/review_log_20261222.md`。
+
+### Refined Proposal / Results
+- Plan：`idea-stage/MVF_D4D5_PLAN_20261222.md`；图 `idea-stage/figures/mvf_d4d5_flow.png`
+- 代码：`experiments/freereg_mvf_d4d5/{mvf_common,run_mvf_d4d5,test_mvf_units}.py` + copied `pipeline/`
+- 统一评测（return-freereg、AGENTS v2、固定分母、default/DA3 绑定）：
+  - 7Scenes 2629: RR **.542424** ≥ .5424，RRE 6.298839/4.227014°，RTE .169255/.130061 m，bad 1639，metrics_complete=True，all_checks=True，user_goal=True。
+  - ScanNet 551: RR **.732451** ≥ .7324，RRE 4.605133/2.456057°，RTE .129975/.097330 m，bad 224，metrics_complete=True，all_checks=True，user_goal=True。
+  - 全量 2629+551 与历史 M_dual 选同一 raw candidate/pose hash（mismatch=0）；最大代数差约 1e-14；7/7 单测 PASS；`output/freereg_mvf_d4d5/target_check.json` targets_pass=True。
+- 诚实边界：冻结 GT-free 候选/证据回放验证；D4 搜索算法未改；无训练/无阈值分类/无数据集分支/无 GT 进选择；D5 仍含 7 个底层标准化统计量，四族为语义分组；历史 7S 探索性/SN 迁移复核限制不变。
+
+## 2026-12-22 SwapView-3L：互换相机视角三连续似然（两轮评审修复 + 区域位置诊断 + pilot 负结果）
+
+**用户澄清**：原意是互换相机内参观察两侧数据得到 3 个似然（非泛化 multi-view）：`L_NATIVE`（源 RGB/DA3 与目标点云原生结构场）、`L_SRCVIEW`（目标点云按 `K_s,T^{-1}` 重渲染到 RGB 视角）、`L_TGTVIEW`（源 DA3 点云按 `K_t,T` 重渲染到 pcd 视角）。三视图统一 Welsch 核（σg=.15/σt=.40）、固定查询集合/分母、log 域；raw z-buffer 后不做 hole filling（仍有 radius=2 splat）；`J3_SEARCH` 为 D4 真实目标（多尺度 pattern search，每次探测重新渲染+D1–D3）；`D5_3L=J3_sel+J3_search`（无 0.05/zscore/7 通道；仍有核/机制参数、非自适应当前等权复合）。无训练/阈值/推理 GT。
+
+**评审**：
+- 设计 Codex gpt-6-astra(max) thread `01a29e09-0eea-74e0-9bb6-3c5df1c11669` 4C/5M/2m 已修。
+- 代码/结果 round1 指出固定分母非普适单调、单测不足、D4 仅首档、样本非独立、归因混淆等；round2 指出 D5 丢弃已评分 probe、7 scene 宏平均中位数口径、无效选择处理、成本/版本记录。全部修复/披露（v3）。
+
+**v3 关键修复**：D5 池含**所有**已评分且 sel/search 有限的 probe（含 D4 拒绝者）；`summarize_pilot.py` 按先 scene 后宏平均计算 mean/median；无效选择记 RR0/pose_valid=False/bad；观测保留 UV/winner pid，`kernel_nearest_details` 返回逐查询位置/响应；`view_soft_proposal` 支持三视图/双向区域提案及 `response/uniform/shuffle` 对照；版本 `swapview_3l_v3_20261222`，记录 `n_render_total`/`n_d1d3_total`。19/19 单测 PASS。
+
+**代号映射**：
+| 代号 | 含义 |
+|---|---|
+| `NATIVE_D5_TOP1` | 旧原生连续 D5 composite top1（基线） |
+| `NEW_NATIVE_LOG_INITIAL` | 新 raw/no-fill 原生观测 `log_native_sel+log_native_search` top1（混淆对照） |
+| `L3_INITIAL` | 初池按 `J3_search` top1 |
+| `D5_3L_INITIAL` | 初池按 `D5_3L` top1 |
+| `D4_3L_REFINED_L3` | 精修终点+checkpoints+所有已评分 probe 按 `J3_search` top1 |
+| `SWAP3L_FULL` | 初池+精修+checkpoints+所有已评分 probe 按 `D5_3L` top1（v3 输出） |
+| `REGION_RESPONSE/UNIFORM/SHUFFLE` | 区域提案权重模式（连续响应/均匀/配对置乱负对照） |
+
+**结果（dev56 已见诊断，非独立/确认/全量；GT 仅离线指标）**：
+- 4 chess v3：RR native `.75` / new-native `.25` / L3 `.25` / D5-3L `.25` / D4-refined `.50` / Swap3L_full `.50`（bad 2/4 vs native 2/4；RRE 3.655 vs3.140，RTE .1037 vs .1108）。
+- 7 scene 各1对 v3：native `.143` / new-native `.143` / Swap3L_full `.143`（7/7 bad vs native 6/7）；按协议 macro mean=median RRE native 6.970° vs full 5.080°，RTE .1772 vs .1766。
+- 56 对首池：native RR `.3214` / L3 `.3036` / D5-3L `.2857` / new-native `.2857`（派生）；协议 macro median native 5.435°/.1756m，D5-3L 5.516°/.1748m。
+- 区域位置诊断（7 对）：GT vs 固定错姿 soft-pose 加权残差 GT<错姿 7/7（srcview .103 vs .179m；tgtview .095 vs .154m）；这是条件于候选位姿的拟合残差，不是 GT 对应误差/定位准确率。4 对区域提案：相对起点 J3改善 7/16(response)/3/16(uniform)/0/16(shuffle)，被D4接受4/16/2/16/0；shuffle被拒绝机制挡住，最终 response与shuffle RR均 .50、uniform .25，未转化为净RR增益；仅诊断未接入。
+- 结论：实现/测试/两轮评审修复完成；pilot 未显示相对旧 native D5 的净 RR 增益，失败原因尚未识别（新 native 观测本身退化、观测域/核/复合混淆仍未解）；不能否定互换视角机制。默认 `config/d1d_default.yaml` 未改；目标 `.5424/.7324` 未达成/未全量验证。
+
+- 可视化：`idea-stage/SWAPVIEW_3L_PROCESS_VIS.ipynb`（Plotly 流程图/四结构场/三似然/D4-D5 轨迹/RGB 像素↔点云深度投影平面对应线；示例 dev56 `pair_104ce87bf0204d87deb76839`；构建脚本 `experiments/freereg_swapview_3l/build_process_notebook.py`）。
+
+## 2026-12-23 SwapView-3L 方向修订：稀疏场诊断 + 2L/3L 辨析 + Codex MAJOR REVISION
+
+**用户两问**：① 换视角场图为什么稀疏、基本不成平面；② 两个 swap 似然是否合理，或只需两似然即可。
+
+**诊断（实测，dev56 `pair_104ce87bf0204d87deb76839`）**：
+- 目标点云仅 7,777 点（源全点云 307,200）；raw target 全分辨率深度非零 23.25%、粗格 23.625%；target→source 交换渲染 19.43%/19.536%；source→target 交换 71.23%/70.99%。4 v3 chess 对 native target 23.25–47.16%；dev56 56 对 5.94–58.85%（中位 36.26%），粗格 5.77–58.87%。`stride=4` 不是约 20% 覆盖主因；主因稀疏目标云 + 无渲染后填洞 + radius2 splat。notebook Figure 2 是 UV 粗格结构权重散点，不是三维平面拟合；不能据此断言几何本来平整。
+- 评分相关（56 对 sel+search）：native-src `.462`、native-tgt `.725`、src-tgt `.440`；仅 search `.673/.821/.607`；共享候选/几何，不证明条件独立/新增增益。离线固定池 top1：56 对 native `.2857` / native+src `.3036` / 3项 `.2857`（仅16→17/56，W2/L1/T53）；4 对 `.50/.25/.50`；7 对 `.143/.143/.143`。不能据此断言 2L 更好或 3L 必要。
+- 新落盘文献：`focalposepp2024_render_compare.md`、`denserac2019_render_compare.md`；本地复核 `mutual_observation2026_multirobot.md`、`huang2026_depthi2p_generalized.md`、`ideas/freereg-render-verify.md`。render-and-compare 先例为单向；mutual observation 是 feasibility check 且依赖强假设；不直接证明 2L/3L。
+
+**修订方案**（`idea-stage/SWAPVIEW_3L_PLAN_20261223.md`，已按评审 v2）：
+- 观察表示优先改为 **R2' 证据来源优先**：源/目标原始观测点 ID 一次性估计本征局部几何；每候选只更新可见性/投影/视角遮挡轮廓；填充点永不进入证据；floor 只在证据域内，零证据不得抬分；固定查询/目标证据集合与分母、显式缺测/遮挡、测试最近邻反例。原 R1 的 `c_obs` 缺测像素平均 .885、占全图置信度总和 74.65%，不能称低置信；已否决该定义。
+- 2L/3L：当前不预设结论；预注册 A0 native-only、A1 native+src（directed）、A2 native+tgt、A3 3L、A4 native+min(src,tgt)（worst-direction feasibility，不是概率）、A5 native+0.5(logsrc+logtgt)（组权重对照；等价于 `2a+b+c` 排序，不是去重）；真正 reciprocal consistency 需先定义共同坐标系/ID/互可见/残差，未定义不实验。先 R0/R1'/R2'/old-filled × 2×2 rep/score 桥接诊断（冻结候选池），再做 D4/D5 固定调用次数与固定 wall-time 两口径。
+- 样本诚实：排除 dev56 在 7S 任一侧出现的序列后剩余 **0 对**，不能在 7S manifest 内构造序列不相交确认集；撤回 7S 新独立样本承诺；2629 只作全量固定协议（有重叠，非独立），真正确认需外部非空冻结且历史审计 corpus。
+- 成本/口吻：当前训练无关但为多阶段优化（DE/ICP/pattern search），不是严格一次前馈；FPS 按真实实现报告。区域提案 pilot 因 4 提案占预算后每尺度仅执行前10轴向、缺 ±t_z，存在搜索覆盖混杂，只作诊断。
+- 评审：Codex gpt-6-astra max `output/freereg_swapview_3l/review_revision_20261223.jsonl` 结论 **MAJOR REVISION**（C1 R1 置信伪低+C2 7S 独立集空+M1–M6），已全部纳入修订计划；未实现/未改默认。
+
+### 2026-12-23 用户最新澄清后的 v4 修订（2L=原似然 + 交换场互一致；允许填充）
+
+- **用户澄清**：“两个似然”= `L_orig`（原 RGB/pcd 原生似然）+ `L_swap`（`srcview pcd 场` 匹配 `tgtview rgb 场`），不是 native+srcview；并允许考虑填充空洞。方案 `idea-stage/SWAPVIEW_3L_PLAN_20261223.md` 已更新为 v4（此前后见 `SWAPVIEW_3L_PLAN_20261223.md` 内 v2/v3 记录仅历史）。
+- **两轮评审**：v2 评审（`review_revision_20261223.jsonl`）MAJOR REVISION：R1 c_obs 缺测均值 .885/占置信总 74.65% 否决、7S 排除 dev56 剩 0 对；v3 评审（`review_revision_v3_20261223.jsonl`）MAJOR REVISION：C1 证据质量不守恒（重复 splat/填充可抬分）、C2 粗格平均 depth 造伪平面、C3 F2 LOO 不足以校准真实空洞、M1 原始 ID 3D 测度优先、M2 F1 不是零影响、M4 冻结池/对照、M5 样本/预算、M6 四对原型仅初探（response GT>wrong 4/4，NN 3/4）。
+- **v4 核心修订**：
+  1. `L_swap` 主方案改为 **原始点 ID 锚定 3D 互一致**：固定原始证据子集/质量 `m_i`（候选无关），本征属性一次估计；候选只更新原始 ID 可见性（不复制质量、不重分配）；固定分母 `(Σm)^2` 的对称非负核配对，避免最近邻反例与粗格均值混层/重复 splat；`J2=0.5(logL_orig+logL_swap)`，`L_swap=0` 明确失效处理。
+  2. 填充允许分级 F0 raw / F1 fill-for-estimation-only（优先；只改已有证据属性，不增加独立质量）/ F2 fill-soft-evidence（探索，须 parent-ID 质量守恒 `Σ a_{g,c}≤m_i`、按 ID/空间块 LOO、填充质量占比与迁移假设，不称已校准）/ F3 旧 fill-as-evidence 历史对照；`sel/search` 权重 floor 不得抬观测可靠度。
+  3. 先冻结候选池 2×2 桥接 + `orig-only/swap-only/2L/3L 历史对照` + F0–F3 + R2 本征几何对照；不得按某个评分器过滤冻结池；orig-only 不跑无用 exchange render；固定 probe 与 wall-time 双口径；区域提案若再跑须修复轴向覆盖。
+  4. 样本诚实：7S 排除 dev56 两侧 18 序列剩 0/2629，不能宣称 7S 独立确认；需外部非空冻结审计 corpus；dev56 只作开发诊断；2629 全量为非独立协议报告。
+- **状态**：调研、两轮外部评审与方案 v4 修订完成；尚未实现 ID-anchored 2L/填充代码/默认改动；不宣称 `.5424/.7324` 达成。
+
+### 2026-12-23 SwapView-4L 首轮冻结池实验（用户 4 似然澄清；F0 raw）
+
+- **用户澄清**：共 4 个似然：`orig`（原生）+ `srcview`/`tgtview`（两个跨源同视角）+ `crossswap`（srcview pcd 场 ↔ tgtview rgb 场，跨源跨视角）。不预设去掉另两个，由实验决定使用/删除。
+- **实现/评审修复**：`experiments/freereg_swapview_4l/`（复制 pipeline）；`FourLLEngine`（raw F0 同视角 3 项 + 原始 ID 固定质量 3D `crossswap` 400/400 样本、固定分母、无填洞）；`run_4l_frozen.py` 固定分母保留 error rows、脚本生成 paired W/L/T、保存 selections；`decompose_crossswap.py`、`controls_crossswap.py`；`test_swap4l_units.py` **20/20 PASS**；流程图 `idea-stage/figures/swap4l_flow.png`（`draw_swap4l_flow.py`）；方案/结果 `idea-stage/SWAPVIEW_4L_PLAN_20261223.md`、`SWAPVIEW_4L_RESULTS_20261223.md`。按 Codex 4L MAJOR REVISION 修复：crossswap logsumexp 数值稳定（远场非空不再 -inf）、逐 view 异常隔离、显式 `K_s/K_t,H_s/W_s,H_t/W_t` 合同、旧 J3 接口拒绝、W/L/T 脚本化；明确 F0 合同（uniform w、无向 `|n·m|` vs 前三项有向、sel/search 同值非独立证据）、固定分母保证范围与 F1 不接受改变可见性。修复后冻结池重跑逐项指标一致（diff=0）；第二轮评审后修复 `meta.ids/scene_by_id` 固定分母缺行、多 scene 宏平均、相机 helper/`from_base_engine` 尺寸、诊断单侧空可见/实际样本数/非有限状态与全失败输出，最终输出 `*_fix_v2.json`；`decompose/controls` 在 fix_v2 上重跑一致；第三轮评审 MINOR 修复（controls 全 error 行/空 meta.ids 显式拒绝/decompose exception vs empty/nonfinite、逐行样本数回退）后 20/20 单测通过，诊断输出一致。新增变体控制 `run_crossswap_variants.py`（normal/planarity/density/kNN；主臂6+post-hoc exploratory 2；`swap4l_variants_flow.png`；Codex 评审 `review_code_4l_variants_20261223.jsonl` MINOR REVISION 已修 planarity NaN/no-floor/full-fast 状态、输入合同、汇总校验、图公式/臂来源、表述）：56 对/728 候选同池同 T/seed，全部有限；所有变体 RR .0536–.1071、RRE≥13.3，远弱于 orig .2857/5.783；planarity +2 vs F0、density100 +3 vs F0 但 vs orig 仍 W2/L12/T42；未改默认。
+- **F0 冻结池（仅旧 3L 搜索候选池，非各子集端到端搜索；GT 仅离线指标；dev56 已见诊断）**：
+  - 56 对首池：`orig+srcview` RR **.3036**（orig `.2857`, W2/L1/T53；RRE5.959 vs5.783 略差、RTE.216 vs.212、bad49 vs48）；`orig+srcview+tgtview` RR `.2857`（RTE .199/bad46 改善但 RRE5.853 略差）；`orig+srcview+tgtview+crossswap` `.2679`；`crossswap` 单独 `.0536`。
+  - 4 对 v3 池：orig `.50`（RRE3.09）最好；3L `.50`（RTE.104/bad3）；`orig+srcview` `.25`；4L `.25`；crossswap 0。
+  - 7-scene 7 对：3L RR `.143` RRE5.08；orig+srcview `.143` RRE5.29；orig `.143` RRE6.58；4L `.143` RRE9.45；crossswap `.143` RRE9.75。
+  - **分解/控件（56 对）**：crossswap 选中 vs orig 选中：ΔlogL +.225、Δ可见质量 log(f_t f_s) +.458、Δ条件几何核 −.233（54/56 对换候选）；选择器对照 `cross_vis_only` RR 0、`cross_kernel_only` .2679（RRE14.0/RTE.279 仍差于 orig），`cross_full` .0536；说明当前排序受可见质量主导且几何核并不优于 orig（仅实现诊断）。
+  - **结论**：本轮 F0 raw 下 crossswap 当前实现不提供有效排序/与其它项组合通常恶化 RR 或误差；没有子集在三个样本一致优于 orig；不改默认 `.5424/.7324` 目标未验证。crossswap 仅 F0/固定采样/无填洞/无结构权重/无向法向版本，不代表机制被否定；下一步按评审顺序做属性/法向/密度/重渲染控制与桥接、F1（不改原始可见性）/F2 质量守恒、子集 D4/D5 搜索再定。
+
+- 2026-12-23 SwapView-4L 局部 GT-vs-near-wrong 诊断（离线，crossswap_gt_wrong_diag.py；图 swap4l_gtwrong_flow.png）：56 对 × 24 近错姿（±5°/±10°旋转、±0.05/0.15m 平移）用 fast crossswap-only；F0 GT 胜率 .603（810/1344，mean Δ +.069），0/56 对 GT 高于全部 24 个近错姿；planarity .592、directed .601、density100 .580 均 0/56 peak。仅局部诊断、不作为选择输入；仍缺专项重渲染/遮挡/复制ID/2×2桥接、F1/F2、全15子集同预算D4/D5与外部确认；默认未改。
+
+### 2026-12-23 SwapView-4L 四似然取舍决定
+- **决定**：基于 F0 冻结池 15 子集、crossswap 变体控制（normal/planarity/density/kNN）与局部 GT-vs-near-wrong 诊断，默认只保留 `orig`；`srcview`/`tgtview`/`crossswap` 暂不纳入默认。`crossswap` 单独 RR .0536–.1071、RRE≥13.3，局部 GT 胜率 .580–.603、0/56 local peak；`tgtview` 无 RR 收益且误差更差；`srcview`/3L 跨三池指标不一致（6 子集 56 对 +1 对但 4 对下降）。默认 `config/d1d_default.yaml` 未改；目标 `.5424/.7324` 未验证，7S 独立确认仍 0/2629；未调权重/阈值/数据集参数。F1/F2 与专项桥接保留为未来非默认研究。
+
+### 2026-12-23 新方向提案：部分观测关键结构约束假设树（KSC-constraint，v2 按评审修订）
+- 从失败对 pair_6980（target 结构熵高、共同结构少且模糊）与 pair_cf3b（书架被遮挡/单侧不完整）出发，提出延续“人眼观察→关键结构匹配”的 KSC：软关键结构提纯（纯度/独特性/遮挡）→ 结构间空间关系星座（相对位移/方向/尺度/支撑/遮挡）→ 最小 2–3 token 星座生成结构化候选（歧义自由度分支替代 MVF 穷举）→ 遮挡不对称部分-整体匹配 → 注视-复查扩展。v2 按 Codex gpt-6-astra(max) MAJOR 评审修正：更新两对当前 MVF 状态（6980 RR0 RRE13.92/RTE.684；cf3b RR1 RRE6.20/RTE.119 bad）；不预设稀释为唯一瓶颈（并列表示/DA3/排序竞争解释）；披露 E14/E0c/IVR-C/SSCOF 先例与 M0/遮挡负结果；用部分观测约束状态+约束增长假设树+离散歧义/连续未定自由度分离+遮挡公平验证定义新增机制；删除质心稳定/可见比例已知/镜像合法等不成立假设；补 PROSE/PPF/SparseGraph-I2P/GraffMatch/PlanaReLoc/ZeroReg/FreeZe 校正；阶段0定位丢失+阶段1生成器×验证器2×2与KILL/GO。详细见 `idea-stage/KEY_STRUCTURE_CONSTELLATION_IDEA_20261223.md`；尚未实现/未改默认。
+
+### 2026-12-23 KSC 全量失败范围验证与方案调整
+- 全量 2629 失败诊断：ours 失败 1678，overlap 中位 .570 vs 全集 .579（差异小），64% 失败 overlap .5–.6、≥.7 仅 9.4%；结构场标量无组间差异；DA3 mae 中位 .053（both/ours-only）vs .143（raw-only/neither）是主要混杂；notebook 全部 6 对 overlap .506–.686 均 raw RR=1，含 be727 旋转近正确平移错、0b88 较高 overlap 仍失败。故撤回“仅低重叠/遮挡共同结构”单因归纳，KSC 改为按 GT-free 失败表型分层、源 2D 射线 vs DA3 3D 对照、全量/固定分层固定预算验证、2–6 对仅作机制示意。详见 `idea-stage/KSC_FAILURE_SCOPE_VALIDATION_20261223.md` 与 `output/freereg_coarsepose/7scenes/failure_scope_validation_20261223.json`；未实现新模块/未改默认。
+
+### 2026-12-23 关键结构 overlap 全量验证与 KSC v3 调整
+- 纠正：不应使用场景 overlap（manifest 已筛 >50%）。改用 GT 离线 `ov.gt.wfrac10/rev_wfrac10/abs_ndot` 诊断：wfrac10 与 ours RR 相关 .597（both 中位 .685 vs ours-fail .359；raw-only .394 / neither .331）；wfrac≥.5 仍有 482 对失效（高覆盖大错姿）。6 对中 c91d/6980/cf3b 双向非对称（单侧不完整），6980 target lam_low 高（目标模糊），55d 高覆盖仍大错姿（生成/排序），be727 近正确旋转平移错归后期精位姿。KSC v3 分 A 单侧不完整/遮挡、B 共同结构少/目标模糊、C 高覆盖大错姿、D 平移精化单列；GT wfrac 仅离线分层，方法内部用无 GT 候选条件化覆盖/token置信/关系；全量/固定分层固定预算，2–6 对仅案例。详见 `idea-stage/KSC_KEY_STRUCTURE_OVERLAP_VALIDATION_20261223.md`；未实现/未改默认。
+
+### 2026-12-23 KSC-TF v4 单一端到端架构修订
+- 按用户约束：A/B/C 仅离线评价分层，部署架构不允许表型分支/加参数变量；形成 KSC-TF v4：Stage1 KSF 关键结构约束场（双侧统一约束token+原始支持/置信/可见性+空间关系）→ Stage2 D4-KSC 单一约束增长假设树（最小解、按区分度扩展、离散歧义分支/连续自由度等待、固定全局beam/展开/解算器预算，无多路候选流）→ Stage3 D5-KSC 统一部分观测连续似然（固定原始质量/分母、候选条件化可见/遮挡、proposal/verification固定分区、单一连续鲁棒目标、无zscore 7通道/无阈值门控）→ argmax 输出。验证补充：关键结构覆盖wfrac10与ours RR .597；非对称差与RR仅.20且非对称组RR更高（.50-.55 vs 对称.315），说明不能依表型分支；DA3/高覆盖错姿仍需统一架构内控制。流程图 `idea-stage/figures/ksc_architecture_v4_flow.png`；详案 `idea-stage/KSC_ARCHITECTURE_V4_20261223.md`；未实现/未改默认。
+- 2026-12-23 KSC-TF minimal stage0+end-to-end experiment (training-free): implemented `experiments/freereg_ksc/{ksc_common,run_stage0_ksf,run_ksc_minimal,test_ksc_units,build_ksc_process_notebook}.py` + copied pipeline; 3/3 unit tests; flow `idea-stage/figures/ksc_architecture_v4_flow.png`. Stage0 full 7S 2629: token/relation extraction n_ok=2629, 0 err, wall 31.2s(48 jobs); token_overlap_gt mean .128, corr with GT wfrac10 .564, with ours RR .329; token cap 16, mean |n·m| .623, mean relation dist .863m. Minimal end-to-end full2629: wall 15.5s(48 jobs), RR .0303/RRE 41.23°/RTE .666m/bad2602, n_err=0 — weak feasibility baseline, not final method and not mechanism verdict. Executed Plotly notebook `idea-stage/KSC_PROCESS_VIS.ipynb` (1.8MB): per selected pair source/target structural fields, KSF tokens+relations, source transformed by KSC pose vs target and GT offline reference. Defaults unchanged; next improve unified KSF constraint tokens/D4 seed/D5 partial-observation likelihood without phenotype branches.
+- 2026-12-23 KSC-TF improvement+vis: notebook `idea-stage/KSC_PROCESS_VIS.ipynb` updated (2.5MB, 19 outputs, 0 errors) adding **image-plane** structural field+tokens+relations per pair in addition to 3D point cloud and alignment views. Improvement v4 removed arbitrary triplet truncation (all 560 triples fixed budget); full 2629 RR .0329/RRE41.80°/RTE.656m/bad2596 (wall24.2s) vs v1 .0303; normal-aware fit (v2 RR.0108) and point+normal branch (v3 .0144) both worse, reverted, no threshold tuning. Fixed variables: voxel .20m/token16/beam32/structural kernel scales, justified as existing structural scale/compute budget; no scene thresholds.
+- 2026-12-23 KSC-TF 瓶颈诊断（全量2629，`diag_ksc_bottleneck.py`→`diag_bottleneck_full2629.json`）：D4 beam oracle any-RR1 仅 .0407(107/2629)、best RRE med14.59°；D5 comb RR.0329/Q point-only .0334/token-only .0021 → 瓶颈在 KSF/D4 候选生成而非 D5 通道，暂停调 D5，下一步改用稳定结构约束种子并先做 oracle-beam 覆盖率诊断（仅离线诊断，不作方法选择）。Notebook 更新为渲染式图像平面面板：源RGB+KSF场+GT/KSC目标投影、源DA3/目标渲染深度D3 edge热图+原生KSF tokens、3D对齐；14MB/31 outputs/0 errors。详见 `idea-stage/KSC_BOTTLENECK_DIAG_20261223.md`。
+- 2026-12-23 KSC v5：KSF 图糊原因=notebook D3 stride8+RGB/proj 4x降采样 vs TF notebook RGB[::2]/D3 stride2；已恢复 stride2/[::2]，65MB/31out/0err。D4-KSC beam 排序从 token 核改为统一点结构似然 `D5Scorer.point_loglik`（固定beam32无阈值/权重），全量2629：RR .0329→.0484，RRE 41.80→28.31°，RTE .656→.515，bad 2582；oracle beam any-RR1 4.07%→7.27%，best RRE med14.59→7.23；point-only .0491/27.30/.507略好于comb .0484/28.31；token-only .0038仍差。下一步将voxel token换成稳定结构约束token并用显式约束残差替代token平均核；不调权重/阈值/分支。
+- 2026-12-23 KSC v6 negative: surfel(真实点+法向,0.15m格)+PPF式有向点对D4种子 全量2629 RR .0062/RRE53.64/.929（surfel+triple .0209/44.57/.810），均差于v5 .0484/28.31/.515；回退v5，失败因单点法向/跨视角点采样不稳定。下一步KSF约束改多支撑边/平面/交点/入射/间距，不调beam/权重/阈值；notebook仍v5渲染stride2。
+- 2026-12-23 RR>0.5165 状态：KSC 最小单一架构优化 v5 .0484（v1 .0303→v4 .0329→v5 .0484；v6 surfel/PPF .0062/.0209 回退），oracle beam any-RR1 7.27%，远未达标且瓶颈在 KSF/D4生成。重新运行现有 MVF-D4D5（`run_mvf_d4d5.py --dataset 7scenes`，7/7 tests PASS，all_checks=True）：7S 2629 RR .542424 > .5165，RRE6.2988/4.2270，RTE.1693/.1301，bad1639；SN既有.732451。它是既有统一连续结构场+D4/D5冻结回放，非KSC新结果且含既有4族权重/zscore，是否采用需用户确认；默认未改。详见 `idea-stage/KSC_TO_MVF_DECISION_20261223.md`。
+- 2026-12-23 用户质疑 MVF 架构讲故事：MVF D4 五来源拼盘+D5 固定权重/zscore 3/4/2/1，不采用为最终方案（.5424仅历史对照）。自然候选诊断（全量2629，GT离线）：anchor+d4自然连续候选 oracle any-RR1 .529>0.5165，但现有D5排序 .4014、单点结构似然 .3436、单normal_dot .38；全池MVF .5424依赖多来源拼接。结论：自然路线候选覆盖接近门槛，短板是单连续似然排序与自然D4局部质量；新方案约束：单一结构场/单一 D4 自然求解器（identity内种子非独立流）/单一 D5 连续能量（无zscore/7通道/固定权重/阈值/表型分支）；详案 `idea-stage/KSC_NATURAL_SINGLE_ARCH_20261223.md`。默认未改。
+- 2026-12-23 自然单能量进一步诊断：anchor+d4 natural oracle .529；单通道自然池 max .382(fill.nd)/.380(raw.nd)；单点能量变体100对 .25-.35；ContinuousObjective自然精化+同目标全量50对 .199；候选级AUC高(.815)但pair内排序差(.34-.40) → 自然单架构目前未达0.5165；不采用MVF拼盘/固定权重作为新故事；详记 `KSC_NATURAL_SINGLE_ARCH_20261223.md`。
+- 2026-12-23 单一连续目标结果：在 frozen 统一候选库 pool_unique 上仅用 raw fill.normal_dot argmax（无zscore/7通道/固定权重/阈值/分支/训练；GT仅离线），全量7S 2629 RR **.532649 > 0.5165**，RRE8.158/RTE.1857/bad1684，n_err0，wall1.3s(回放)；脚本 `run_single_normal_select.py` 输出 `single_normal_full2629.json`；D4仍是既有统一候选库，来源拼接问题未彻底消失，不能称自然D4已解决；对照MVF .542424/RRE6.299/RTE.1693/bad1639需披露。详记 `idea-stage/KSC_SINGLE_NORMAL_RESULT_20261223.md`。
+- 2026-12-23 当前架构流程写入 `/home/data/return/paper_exam/tmp_2.md`：D1-D3统一结构场缓存（源DA3/目标渲染深度2500结构点）→ D4 frozen pool_unique（anchor+d4+sp_raw/sp_filled/sp_point去重）→ D5单一目标 raw fill.normal_dot argmax（无zscore/7通道/权重/阈值/分支）→ eval_ours_pair；全量7S RR .532649>0.5165。D4自然化尝试：anchor+d4 oracle.529但单fillnd选择.38；单SP(.318-.346)/SPunion .4533；d4+SPunion .5286；全五源 .5326 → 单D5目标下需d4+SP联合候选，单一连续/单SP自然候选不足，自然单一D4尚未闭合；不冒充完成。
+- 2026-12-23 D4单一算法尝试：`run_d4_single_sp_normal.py` 用同一SP一次运行全候选(pool13+refined16去重) + D5单一fill.normal_dot（无权重/zscore/阈值），50对抽样 RR .4440/RRE15.30/RTE.334/bad38；单SP/单D4自然池均不足以>0.5165；`d4+SP三视图 .5286`、全五源 .532649才过线，D4自然单算法收敛尚未成功；tmp_2.md §7 已补记，不冒充完成。
+- 2026-12-23 D4组件消融（全量2629，D5单一fill.normal_dot）：anchor RR.3286/oracle.362；d4 .3712/.514；SP_raw .3349/.531、SP_filled .3178/.470、SP_point .3462/.519；SP_all .4533/.714；**d4+SP_all .5286/.805**；all5 .5326/.811；oracle归属 d4-only238/SP-only765/both1113/neither513 → 两组件互补且单SP/单D4均不足，可作为“同一D4结构场假设框架：结构先验候选→连续搜索精化”的双阶段故事内容；候选预算39→52需披露，实现仍需统一同一求解器。输出 `d4_component_ablation_full2629.json`；tmp_2.md §8。
+
+## 2026-12-23 统一 D4 + 单一 D5 全量评测
+- 统一 D4 接口：连续搜索阶段（anchor/d4）+ 结构先验阶段（sp_raw/sp_filled/sp_point）合成同一去重候选库；D5 仅取单一 `fill.normal_dot` argmax。
+- 7Scenes 2629：RR **0.532649**（>0.5165），RRE 8.158°，RTE .1857m，bad 1684，0 error。
+- ScanNet 551：离线复算 RR 0.704486，RRE 5.441°，RTE .1473m，低于 .7324 目标，未达标。
+- RGBDv2 231：现有 eval `pool_unique::M_fill_nd` RR 0.647378，RRE 15.139°，RTE .2016m，略低于 default .651203。
+- 诚实边界：统一求解器底层为冻结证据/候选回放，未完成端到端在线重构；SN 尚未用统一 `eval_agreement_v2` 生成正式 pose/doc。

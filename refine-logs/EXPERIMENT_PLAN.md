@@ -133,3 +133,20 @@
 - 实现/隔离：`experiments/freereg_multirep/`；`build_inference_manifests.py` 生成无 GT pose 的白名单推理 manifest（Phase1/reuse 只读）；`build_allrep_metrics.py` 重建两份 GT-only 缓存；`--dataset {7scenes,scannet}`、`--reuse-evidence`（默认输出 `_control.json`，拒绝覆盖输入；旧 6×3 完整断言不变）；`allow_nan=False`、严格 join/provenance。
 - 计划/图/结果：`idea-stage/MULTIREP_CONTROL_SCANNET_PLAN_20261221.md`、`idea-stage/figures/multirep_control_scannet_flow.png`、`idea-stage/D1E_CONTROL_SCANNET_RESULTS_20261221.md`。评审：设计 `01a298a2-...` ACCEPT WITH FIXES；代码 round1 `01a298aa-...` REJECT→全修；round2 `01a298b5-...` ACCEPT WITH FIXES（仅 1 MINOR 文档候选数已修）。
 - 结果摘要：7S pool_unique M_dual .542424 vs M_raw5_geomx2 .528249（RR +.014174，RRE mean −1.3619°，RTE mean −.0195m，bad −40；paired 91/49）；ScanNet pool_unique M_dual .732451 vs default .707939 / DA3 .621788 / raw .524640（RRE mean 4.6051 vs default 4.6781；RTE .1300 vs .1422；bad 224 vs 253；checks 全 True），但 ScanNet M_raw5_geomx2 RR .740977 略高且误差更差（RRE mean 5.0481）。完整表见结果文档。
+
+
+
+---
+
+## 2026-12-22 计划：D4-PriorFusion（run `d4-prior-fusion-20261222`，评审修订）
+- 代码目录（待实现）：`experiments/freereg_d4prior/`（复制 `pipeline/`）；图 `idea-stage/figures/d4_prior_fusion_flow.png`；计划 `idea-stage/D4_PRIOR_FUSION_PLAN_20261222.md`。
+- M0：单测（仅双场加载、无额外场/M_dual、D5 单选择、prior 仅 DE 初始化、法向/FFT 符号合成、SE3、无截断/去重、确定性）+ 固定 6 对 smoke（BASE/EXP/MAIN）+ 计时/RSS/FFT 栅格；`D4_DEV28`（val322 每 scene按 sha256(pair_id) 最小 4 对共 28，预注册文件 sha；仅工程/明显无效止损）。
+- M1：`7scenes_val_subset300_overlap50`（322 对）六臂：
+  - `D4_BASE`（seeds=(0,1) 随机 init，D5）
+  - `D4_EXP`（seeds=(0,1,2,3) 随机 init，D5）
+  - `D4_INIT_RAND`（EXP + 同 30 槽位随机位姿初始化，同预算对照）
+  - `D4_PRIOR_NOROT`（随机旋转 + 相同 FFT 平移峰初始化，同槽位；rotation_opt=False）
+  - `D4_PRIOR_NOFFT`（正常法向先验旋转 + 固定随机平移初始化，同槽位；不依赖 corr 排序）
+  - `D4_MAIN`（完整 SP 先验初始化 + D4 搜索/精修/Stage2 + D5 唯一最终选择）
+  统一 evaluator、固定 322 分母、不删 pair。GO/KILL（严格合取，详计划 §5.2）：完整性通过；MAIN vs INIT_RAND RR 严格↑且 RRE/RTE mean+median、bad_total 不劣；MAIN vs BASE RR 严格↑且指标不劣；MAIN vs EXP RR 不低且至少一误差指标严格改善；成本门 MAIN 中位端到端 wall ≤2.0× EXP。失败不调参/不改默认/只报负结果。
+- M2（仅 M1 GO 后冻结常数）：固定 test 7Scenes2629 / ScanNet551 / RGBD-v2 231 统一 AGENTS v2 pose-only evaluator、固定分母、GT 离线；门：RR > DA3（7S .5165937284327083；SN .6217875911477679；RGBD > max .6330456201928211/.6261609993765522）、RRE/RTE mean/median、bad rate/total 不劣 default、valid 不减、0 失败；未过如实报告，不调参/不删样本/不改默认。

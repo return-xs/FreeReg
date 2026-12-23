@@ -1,91 +1,89 @@
-name: StructBank-MEV
-full_name: Structural Interleaved-Bank Multi-Evidence Verification
-internal_code: d1d_fixedbudget_multievidence
-version: d1d_fixedbudget_multievidence_v2_20261220
+name: Unified-D4-Single-Geometric-Energy
+full_name: Unified D4 Candidate Bank with Single Continuous Geometric Energy
+internal_code: unified_d4_single_energy
+version: unified_d4_single_energy_v1_20261223
 default: true
-default_for_datasets: [7scenes, scannet]
+default_for_datasets: [7scenes, scannet, rgbdv2]
 description: >-
-  Default training-free image-to-point-cloud coarse registration configuration:
-  frozen TF-Global V2 anchor + fixed-budget interleaved D4/SP dense_grid+raw
-  proposal bank + five-channel continuous multi-evidence selector.
-  No training, no GT in selection, no hard threshold classification, no pose
-  refinement; output is the selected original candidate T_s2t unchanged.
+  Final default training-free image-to-point-cloud registration configuration.
+  Unified D4 candidate bank from anchor + continuous D4 search + three structural
+  prior views with deterministic numeric dedup, followed by a single continuous
+  geometric energy with equal unit coefficients. No training, no GT in selection,
+  no hard threshold classification, no dataset/scene branches, no pose refinement.
 
-proposal_channels:
+d4_unified_solver:
+  code: experiments/freereg_ksc/d4_unified_solver.py
+  sources: [anchor, d4, sp_raw, sp_filled, sp_point]
+  merge_order: anchor -> d4 -> sp_raw -> sp_filled -> sp_point
+  dedup_rule: "first occurrence retained; np.allclose(rtol=0, atol=1e-9)"
   anchor:
-    source: TF-Global V2 default top1
-    mandatory: true
-    is_gt: false
+    file_7scenes: output/freereg_coarsepose/7scenes/TF_GLOBAL_CONF_ADAP_V2.json
+    file_scannet: output/freereg_coarsepose/scannet_2d3d/TF_GLOBAL_CONF_ADAP_V2.json
+    file_rgbdv2: output/freereg_coarsepose/rgbdv2/TF_GLOBAL_CONF_ADAP_V2.json
+    candidates_per_pair: 1
   d4:
-    files:
-      7scenes: output/freereg_swapview/tf_candidates_7s_full.json
-      scannet: output/freereg_swapview/tf_candidates_scannet551.json
-    expected_slots: 13
-  sp:
-    representation: dense_grid+raw
-    source_rep: dense_source_grid
-    target_rep: raw_target_field
-    proxy_contract: representation
-    min_slots: 10
-    expected_slots_max: 13  # 7S 10..13; ScanNet per frozen input contract
+    file_7scenes: output/freereg_swapview/tf_candidates_7s_full.json
+    file_scannet: output/freereg_swapview/tf_candidates_scannet551.json
+    file_rgbdv2: output/freereg_swapview/tf_candidates_rgbdv2.json
+    continuous_solver:
+      seeds: [0, 1]
+      stage2_top: 4
+      n_cand_top: 20
+      maxiter: 35
+      popsize: 10
+    candidates_per_pair: 13
+  structural_prior:
+    views:
+      sp_raw: {source_rep: dense_source_grid, target_rep: raw_target_field}
+      sp_filled: {source_rep: dense_source_grid, target_rep: filled_target_field}
+      sp_point: {source_rep: point_cache_2500, target_rep: raw_target_field}
+    candidates_per_view: 13
 
-bank_fusion:
-  interleave_stream: "D4_0, SP_0, D4_1, SP_1, ..."
-  proposal_slots: 13
-  total_pose_budget: 14
-  dedup_rule: "skip candidate numerically identical to already-retained (rtol=0, atol=1e-9)"
-  dedup_atol: 1.0e-9
-  duplicate_voting: false
-  underfill_rule: "legal underfill when stream exhausted; never fabricate poses"
-  cost_accounting: "all generated/visible proposals (13 D4 + n_SP = 23..26) counted even if unretained"
-
-evidence_channels:
-  order: [d5, normal_dot, edge_cd, rot, nn]
-  weights: {d5: 3.0, normal_dot: 4.0, edge_cd: 2.0, rot: 2.0, nn: 1.0}
-  zscore: "per-bank population zscore (ddof=0; std <= 1e-12 -> all zeros)"
-  zscore_std_eps: 1.0e-12
-  weight_cancel_eps: 1.0e-12
-  d5:
-    source_rep: point_cache_2500
-    target_rep: filled_target_field
-    obj_sel: {n_eval: 400, w_exp: 2.0, w_floor: 0.0}
-    obj_search: {n_eval: 350, w_exp: 1.0, w_floor: 0.3}
-    search_weight: 0.05
-    sg: 0.15
-    st: 0.40
-  normal_dot_edge_cd:
-    source_rep: dense_source_grid
-    target_rep: raw_target_field
-    components: [normal_dot, edge_cd]
-  rot:
-    kappas: [5.0, 10.0, 25.0, 50.0]
-    normal_subsample: 300
-    subsample_seed: 0
-    rule: "single RandomState(0): source then target, replace=False; unit normals; signed cache weights normalized by sum"
-  nn:
-    subsample: 400
-    seed: 0
-    rule: "source/target structural cache normals; target nearest neighbor of transformed source points under T; weighted absolute normal alignment"
-
-selection:
-  combine: "3*z_D5 + 4*z_normal_dot + 2*z_edge_cd + 2*z_rot + 1*z_nn_abs"
-  argmax_tie: "candidate order, anchor first"
-  output: "original selected candidate T_s2t unchanged; no refinement"
-  threshold_classification: false
+d5_selection:
+  type: single_continuous_geometric_energy
+  formula: "E(T) = fill.normal_dot + fill.edge_cd + nn + d5 + rot"
+  coefficients:
+    fill.normal_dot: 1
+    fill.edge_cd: 1
+    nn: 1
+    d5: 1
+    rot: 1
+  zscore: false
+  thresholds: false
+  dataset_or_scene_branches: false
   gt_in_selection: false
-  training: false
-  forbidden_branches: [roma, freereg_branch]
+  rule: "argmax over unified deterministic-dedup candidate bank; output original candidate T unchanged"
+  output_convention: "source image camera to target point cloud camera, 4x4 SE(3)"
+
+evidence_files:
+  seven_scenes: output/freereg_d1d/multirep_evidence_7s_control.json
+  scannet: output/freereg_d1d/multirep_evidence_scannet.json
+  rgbdv2: output/freereg_rgbdv2/rgbdv2_selection_r0.json
+
+formal_results:
+  seven_scenes:
+    n_pairs: 2629
+    file: output/freereg_ksc/unified_single_energy_7scenes_full2629.json
+    RR: 0.5299030582697188
+    RRE_mean: 6.612162667301152
+    RTE_mean: 0.16825740718220233
+    bad_pose_total: 1649
+  scannet:
+    n_pairs: 551
+    file: output/freereg_ksc/unified_single_energy_scannet_full551.json
+    RR: 0.7233256345767402
+    RRE_mean: 4.238597446191474
+    RTE_mean: 0.12951987398313583
+    bad_pose_total: 229
+  rgbdv2:
+    n_pairs: 231
+    file: output/freereg_ksc/unified_single_energy_rgbdv2_full231.json
+    RR: 0.7129175981069231
+    RRE_mean: 4.529446973774354
+    RTE_mean: 0.11799004445956164
+    bad_pose_total: 98
 
 evaluators:
-  seven_scenes:
-    script: experiments/freereg_d1d/eval_full_d1d.py
-    approved_scenario: 7scenes_full
-    manifest: output/freereg_coarsepose/manifests/7scenes_test_matchable_overlap50.json
-    n_pairs: 2629
-    formal_result: output/freereg_swapview/full_eval_d1d_7s.json
-  scannet:
-    script: experiments/freereg_d1d/eval_full_d1d_scannet.py
-    approved_scenario: scannet_full
-    manifest: output/freereg_coarsepose/manifests/scannet_test_matchable_overlap50.json
-    n_pairs: 551
-    formal_result: output/freereg_swapview/full_eval_d1d_scannet.json
+  seven_scenes: experiments/freereg_ksc/run_unified_single_energy_official.py
+  scannet: experiments/freereg_ksc/run_unified_single_energy_official.py
+  rgbdv2: experiments/freereg_ksc/run_single_energy_rgbdv2.py
